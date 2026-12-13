@@ -96,7 +96,7 @@ input:focus{outline:1px solid var(--g3)}
 .legend{white-space:pre;font-size:12.5px;line-height:1.45}
 .res{white-space:pre-wrap}
 #rot{display:none;position:fixed;inset:0;background:#000;z-index:99;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--g2);font-size:15px}
-@media (orientation:landscape) and (max-height:520px){#rot{display:flex}}
+@media (orientation:landscape) and (max-height:520px) and (pointer:coarse){#rot{display:flex}}
 .note{color:var(--g1);font-size:12px}
 
 #app{max-width:560px;padding-left:8px;padding-right:8px}
@@ -147,3 +147,19 @@ input:focus{outline:1px solid var(--g3)}
 #bDlgClose{flex:none;min-height:44px;min-width:44px;padding:0;font-size:16px}
 .modeChips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
 @media (max-width:340px){#hud{font-size:11px}}
+
+/* Desktop: map on the left at full size; HUD, log or dialog and a keyboard toolbar on the right. */
+#app.desk{max-width:1500px;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,440px);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"map hud" "map bottom";column-gap:14px;padding-left:14px;padding-right:14px}
+#app.desk #hud{grid-area:hud}
+#app.desk #mapwrap{grid-area:map;height:100%;min-height:0;align-items:center;justify-content:center;border-right:1px solid var(--g0);padding:8px 0}
+#app.desk #map{width:max-content;cursor:pointer}
+#app.desk #bottom{grid-area:bottom;min-height:0;border-top:0}
+#app.desk #pad,#app.desk #zoomBtn{display:none}
+#app.desk #controls{grid-template-columns:1fr}
+#app.desk #acts{grid-template-columns:repeat(3,1fr)}
+#app.desk #acts #bA{grid-column:1/4}
+#app.desk #acts #bDirectMap{grid-column:2/4}
+#app.desk #acts button[data-key]::after{content:" [" attr(data-key) "]";color:var(--g1);font-size:11px}
+#app.desk .ov{padding-left:max(10px,calc((100% - 760px)/2));padding-right:max(10px,calc((100% - 760px)/2))}
+#app.desk #dlgText{max-height:40%}
+#keysHelp{text-align:center;margin:4px 0 0}

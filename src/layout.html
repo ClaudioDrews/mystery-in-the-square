@@ -29,10 +29,10 @@
 <div id="controls">
 <div aria-label="{{layout.joystick_drag_the_circle_to_move_61}}" id="pad" role="application" tabindex="0"><span class="dir up">▲</span><span class="dir left">◀</span><span class="dir right">▶</span><span class="dir down">▼</span><div id="stick"></div></div>
 <div id="acts">
-<button id="bA">{{layout.examine_2}}</button>
-<button id="bDog">{{layout.dog_3}}<br/><span class="note">{{layout.sniff_4}}</span></button>
-<button id="bItems">{{layout.items_5}}</button>
-<button id="bDiary">{{layout.diary_6}}</button><button aria-label="{{layout.wait_one_minute_62}}" id="bWait">{{layout.wait_7}}</button><button id="bDirectMap">{{layout.accuse_now_8}}</button>
+<button data-key="E" id="bA">{{layout.examine_2}}</button>
+<button data-key="F" id="bDog">{{layout.dog_3}}<br/><span class="note">{{layout.sniff_4}}</span></button>
+<button data-key="I" id="bItems">{{layout.items_5}}</button>
+<button data-key="J" id="bDiary">{{layout.diary_6}}</button><button aria-label="{{layout.wait_one_minute_62}}" data-key="Z" id="bWait">{{layout.wait_7}}</button><button data-key="Q" id="bDirectMap">{{layout.accuse_now_8}}</button>
 </div>
 </div>
 </div>
@@ -40,6 +40,7 @@
 <div class="ov on" id="ovIntro">
 <div id="title"></div>
 <div class="body" id="introText"></div>
+<p class="note" hidden="" id="keysHelp"></p>
 <div class="foot" style="flex-direction:column"><nav aria-label="Language / Idioma" class="language-switch"><a data-language="pt-BR" href="#pt-BR">Português</a><a data-language="en" href="#en">English</a></nav>
 <div class="chips" id="modeChips" style="justify-content:center">
 <button class="on" data-m="mvp">{{layout.normal_mode_9}}</button><button data-m="advanced">{{layout.advanced_mode_10}}</button>

@@ -27,7 +27,7 @@ Interrogue os suspeitos, junte as peças de histórias contraditórias e recolha
 - Mistérios gerados proceduralmente a partir de seis histórias originais.
 - Personagens com personalidades, memórias e dinâmicas sociais próprias. O que contam depende do que viram, em quem confiam e do que querem esconder.
 - Modos Normal e Avançado, apagões progressivos e gerenciamento de recursos. Quanto mais a investigação avança, menos luz e tempo restam.
-- Estética retrô de terminal verde, mapa com emojis e controles táteis para celulares.
+- Estética retrô de terminal verde e mapa com emojis. Controles de toque no celular; no computador, layout amplo com controles de teclado e mouse.
 - Inglês e português brasileiro. Os diálogos em português trazem gírias e expressões regionais de Pelotas.
 
 <p align="center"><img src="docs/gameplay.gif" alt="Jogabilidade de Mistério na Praça" width="360"></p>

@@ -1037,7 +1037,7 @@
     "ui.no_response_or_limit_reached_2787": "no response or limit reached",
     "ui.the_game_will_use_local_mode_2788": "). The game will use local mode.",
     "ui.ok_seu_bento_replies_2789": "OK! Seu Bento replies: ",
-    "ui.friday_november_20_2026_21_43_fine_drizzle_in_pra_a_co_2802": "<p>Friday, November 20, 2026. <b>21:43</b>. Fine drizzle in Praça Coronel Pedro Osório, downtown Pelotas, Brazil.</p>\n<p>A new case awaits each game. The LIBRARY lets you select stories or create new ones with AI. Tonight someone here is hiding what happened — and the square's power grid is collapsing.</p>\n<p>You are <b>Cláudio</b>. With Christopher and Lu, cross-check testimony and clues before the last streetlight goes out.</p>\n<p><b>How to win:</b> tap ACCUSE NOW at any time, choose a suspect and confirm. If correct, you win. The first mistake has serious consequences; the second ends the game. Use FREE CONVERSATION to build trust and negotiate information; traditional questions remain quick. Listen to nearby regulars and share notes with Lu to discuss hypotheses. Regulars form impressions, change strategies and react to pressure; personal opinion is not proof. Social dynamics evolve as the clock advances, even when you're not talking. The diary and confrontation with evidence are optional. Investigate to increase certainty.</p><p class=\"note\">Each case is generated and validated by an investigation and confrontation simulation.</p>",
+    "ui.friday_november_20_2026_21_43_fine_drizzle_in_pra_a_co_2802": "<p>Friday, November 20, 2026. <b>21:43</b>. Fine drizzle in Praça Coronel Pedro Osório, downtown Pelotas, Brazil.</p>\n<p>A new case awaits each game. The LIBRARY lets you select stories or create new ones with AI. Tonight someone here is hiding what happened — and the square's power grid is collapsing.</p>\n<p>You are <b>Cláudio</b>. With Christopher and Lu, cross-check testimony and clues before the last streetlight goes out.</p>\n<p><b>How to win:</b> use ACCUSE NOW at any time, choose a suspect and confirm. If correct, you win. The first mistake has serious consequences; the second ends the game. Use FREE CONVERSATION to build trust and negotiate information; traditional questions remain quick. Listen to nearby regulars and share notes with Lu to discuss hypotheses. Regulars form impressions, change strategies and react to pressure; personal opinion is not proof. Social dynamics evolve as the clock advances, even when you're not talking. The diary and confrontation with evidence are optional. Investigate to increase certainty.</p><p class=\"note\">Each case is generated and validated by an investigation and confrontation simulation.</p>",
     "ui.this_seed_belongs_to_a_case_no_longer_in_the_library_i_2805": "This seed belongs to a case no longer in the library. Import its backup or choose another mystery.",
     "ui.case_2822": "CASE: ",
     "ui.21_43_lu_pulls_your_arm_at_2826": "21:43. Lu pulls your arm: \"At ",
@@ -1172,7 +1172,8 @@
     "ui.pair_blurry": " · ≈ one of these notes is blurry in your memory",
     "layout.mode_applies_next_game": "The mode applies from the next game.",
     "game.saw_you_confront": "saw you",
-    "layout.leave_dialog": "Leave the conversation"
+    "layout.leave_dialog": "Leave the conversation",
+    "ui.keys_legend": "Keyboard: arrows or WASD move · E interact · F dog · I items · J or Tab diary · Z wait · Q accuse · M menu · 1–9 and 0 pick an option · Esc leaves. Mouse: click the map to walk, click a person to talk, click Cláudio to examine, click the dog to sniff."
   },
   "rules": {
     "engine.rule_64_0": {

@@ -1037,7 +1037,7 @@
     "ui.no_response_or_limit_reached_2787": "sem resposta ou limite",
     "ui.the_game_will_use_local_mode_2788": "). O jogo seguirá com modo local.",
     "ui.ok_seu_bento_replies_2789": "OK! Seu Bento responde: ",
-    "ui.friday_november_20_2026_21_43_fine_drizzle_in_pra_a_co_2802": "<p>Sexta-feira, 20 de novembro de 2026. <b>21:43</b>. Garoa fina na Praça Coronel Pedro Osório, centro de Pelotas.</p>\n<p>Um novo caso aguarda a cada partida. A BIBLIOTECA permite escolher histórias ou criar novas com IA. Esta noite alguém aqui esconde o que aconteceu — e a rede elétrica da praça está entrando em colapso.</p>\n<p>Você é <b>Cláudio</b>. Com Christopher e Lu, cruze os relatos e as pistas antes que o último poste apague.</p>\n<p><b>Como vencer:</b> toque em ACUSAR AGORA a qualquer momento, escolha o suspeito e confirme. Se acertar, vence. O primeiro erro traz consequências graves; o segundo encerra a partida. Use CONVERSA LIVRE para criar confiança e negociar informações; perguntas tradicionais continuam rápidas. Ouça conversas de frequentadores próximos e compartilhe anotações com Lu para discutir hipóteses. Os frequentadores formam impressões, mudam de estratégia e reagem à pressão; a opinião pessoal não é prova. A convivência muda conforme o relógio avança, inclusive quando não estás conversando. O diário e o confronto com provas são opcionais. Investigue para aumentar sua certeza.</p><p class=\"note\">Cada caso é gerado e validado por uma simulação de investigação e confronto.</p>",
+    "ui.friday_november_20_2026_21_43_fine_drizzle_in_pra_a_co_2802": "<p>Sexta-feira, 20 de novembro de 2026. <b>21:43</b>. Garoa fina na Praça Coronel Pedro Osório, centro de Pelotas.</p>\n<p>Um novo caso aguarda a cada partida. A BIBLIOTECA permite escolher histórias ou criar novas com IA. Esta noite alguém aqui esconde o que aconteceu — e a rede elétrica da praça está entrando em colapso.</p>\n<p>Você é <b>Cláudio</b>. Com Christopher e Lu, cruze os relatos e as pistas antes que o último poste apague.</p>\n<p><b>Como vencer:</b> use ACUSAR AGORA a qualquer momento, escolha o suspeito e confirme. Se acertar, vence. O primeiro erro traz consequências graves; o segundo encerra a partida. Use CONVERSA LIVRE para criar confiança e negociar informações; perguntas tradicionais continuam rápidas. Ouça conversas de frequentadores próximos e compartilhe anotações com Lu para discutir hipóteses. Os frequentadores formam impressões, mudam de estratégia e reagem à pressão; a opinião pessoal não é prova. A convivência muda conforme o relógio avança, inclusive quando não estás conversando. O diário e o confronto com provas são opcionais. Investigue para aumentar sua certeza.</p><p class=\"note\">Cada caso é gerado e validado por uma simulação de investigação e confronto.</p>",
     "ui.this_seed_belongs_to_a_case_no_longer_in_the_library_i_2805": "Esta seed pertence a um caso que não está mais na biblioteca. Importe o backup correspondente ou escolha outro mistério.",
     "ui.case_2822": "CASO: ",
     "ui.21_43_lu_pulls_your_arm_at_2826": "21:43. Lu te puxa pelo braço: \"Às ",
@@ -1172,7 +1172,8 @@
     "ui.pair_blurry": " · ≈ uma destas anotações está turva na memória",
     "layout.mode_applies_next_game": "O modo vale a partir da próxima partida.",
     "game.saw_you_confront": "te viu",
-    "layout.leave_dialog": "Sair da conversa"
+    "layout.leave_dialog": "Sair da conversa",
+    "ui.keys_legend": "Teclado: setas ou WASD andam · E interage · F cão · I itens · J ou Tab diário · Z espera · Q acusa · M menu · 1–9 e 0 escolhem uma opção · Esc sai. Mouse: clique no mapa para andar, numa pessoa para conversar, no Cláudio para examinar e no cão para farejar."
   },
   "rules": {
     "engine.rule_64_0": {

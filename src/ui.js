@@ -478,6 +478,7 @@
         const cam = rowsVis < H;
         const r0 = cam ? Math.max(0, Math.min(H - rowsVis, g.p.y - Math.floor(rowsVis / 2))) : 0, r1 = cam ? r0 + rowsVis : H;
         const c0 = colsVis < W ? Math.max(0, Math.min(W - colsVis, g.p.x - Math.floor(colsVis / 2))) : 0, c1 = c0 + colsVis;
+        mapOrigin = { x: c0, y: r0 };
         for (let y = r0; y < r1; y++) {
             let row = '';
             for (let x = c0; x < c1; x++) {
@@ -505,8 +506,30 @@
         $('bA').textContent = g.socialWorld && g.nearbyPair() ? L("ui.listen_interact_2238") : adj.length ? L("ui.talk_2239") + (adj.length > 1 ? '…' : nm(adj[0]).toUpperCase()) : g.node ? L("ui.examine_2241") + NODES[g.node].shortName.toUpperCase() : L("ui.examine_2242");
         updateAccusationNotice();
     }
-    let zoom = store.get('mp_zoom') !== '0', rowsVis = H, colsVis = W;
+    let zoom = store.get('mp_zoom') !== '0', rowsVis = H, colsVis = W, mapOrigin = { x: 0, y: 0 };
+    // Desktop layout: a mouse (or touchpad) and a wide window. The map then sits on the left at full
+    // size, and the HUD, the log or dialog and a keyboard toolbar sit on the right.
+    const deskQuery = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)');
+    const isDesk = () => $('app').classList.contains('desk');
+    function applyLayout() {
+        $('app').classList.toggle('desk', deskQuery.matches);
+        $('keysHelp').hidden = !deskQuery.matches;
+        if (game && game.w) {
+            fitMap();
+            render();
+        }
+    }
+    deskQuery.addEventListener('change', applyLayout);
     function fitMap() {
+        if (isDesk()) {
+            const wrap = $('mapwrap'), cell = Math.max(8, Math.min((wrap.clientWidth - 16) / W, (wrap.clientHeight - 16) / H / 1.25, 30));
+            colsVis = W;
+            rowsVis = H;
+            $('map').style.setProperty('--cell', cell + 'px');
+            $('map').style.setProperty('--cellh', cell * 1.25 + 'px');
+            $('map').style.fontSize = (cell * 1.5) + 'px';
+            return;
+        }
         const app = $('app'), inDlg = $('dlg').classList.contains('on');
         const h = app.clientHeight || window.innerHeight, w = app.clientWidth - 20;
         const hAvail = Math.max(100, h - $('hud').offsetHeight - (inDlg ? Math.max(290, h * .62) : $('controls').offsetHeight + Math.max(120, h * .24)) - 12);
@@ -919,7 +942,7 @@
     let rep = null, stickPointer = null, direction = null;
     function startMove(dx, dy) { if (!game || game.over || game.busy || document.querySelector('.ov.on') || $('dlg').classList.contains('on'))
         return; game.move(dx, dy); }
-    function stopMove() { if (rep)
+    function stopMove() { stopWalk(); if (rep)
         clearInterval(rep); rep = null; direction = null; stickPointer = null; $('stick').style.transform = 'translate(-50%,-50%)'; }
     const padEl = $('pad');
     function steer(e) {
@@ -944,6 +967,82 @@
     window.addEventListener('blur', stopMove);
     document.addEventListener('visibilitychange', () => { if (document.hidden)
         stopMove(); });
+    // Mouse: click the map to walk there, click a person to walk up and talk, click Cláudio to
+    // interact with the place and click the dog to sniff. Each step costs the same as a key press.
+    let walkTimer = null;
+    function stopWalk() { if (walkTimer)
+        clearInterval(walkTimer); walkTimer = null; }
+    const canWalk = () => game && game.w && !game.over && !game.busy && !document.querySelector('.ov.on') && !$('dlg').classList.contains('on');
+    function nextStep(tx, ty, reach) {
+        const blocked = game.occupied(true), start = [game.p.x, game.p.y, null], q = [start], seen = new Set([game.p.x + ',' + game.p.y]);
+        for (let i = 0; i < q.length; i++) {
+            const [x, y, first] = q[i];
+            if (Math.max(Math.abs(x - tx), Math.abs(y - ty)) <= reach && (first || reach))
+                return first;
+            for (const d of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+                const a = x + d[0], b = y + d[1], k = a + ',' + b;
+                if (!E.walkable(a, b) || blocked.has(k) || seen.has(k))
+                    continue;
+                seen.add(k);
+                q.push([a, b, first || d]);
+            }
+        }
+        return null;
+    }
+    function walkTo(tx, ty, person) {
+        stopMove();
+        const reach = person ? 1 : E.walkable(tx, ty) ? 0 : 1;
+        const step = () => {
+            if (!canWalk())
+                return stopWalk();
+            if (person) {
+                if (!game.visible(person))
+                    return stopWalk();
+                if (game.adjacentAll().includes(person)) {
+                    stopWalk();
+                    return person === 'lu' ? game.talkLu() : game.talk(person);
+                }
+                ({ x: tx, y: ty } = game.ent[person]);
+            }
+            const d = nextStep(tx, ty, reach);
+            if (!d)
+                return stopWalk();
+            const before = game.k(game.p);
+            game.move(...d);
+            if (game.k(game.p) === before)
+                stopWalk();
+        };
+        step();
+        walkTimer = setInterval(step, 110);
+    }
+    function mapCellAt(e) {
+        const row = $('map').querySelector('.maprow');
+        if (!row)
+            return null;
+        const r = row.getBoundingClientRect(), cw = r.width / row.children.length, chh = r.height;
+        const x = mapOrigin.x + Math.floor((e.clientX - r.left) / cw), y = mapOrigin.y + Math.floor((e.clientY - r.top) / chh);
+        return x >= 0 && y >= 0 && x < W && y < H ? { x, y } : null;
+    }
+    function personAt(c) { return [...NPCS, 'lu'].find(x => game.visible(x) && game.ent[x].x === c.x && game.ent[x].y === c.y) || null; }
+    $('map').addEventListener('click', e => {
+        const c = mapCellAt(e);
+        if (!c || !canWalk())
+            return;
+        const who = personAt(c);
+        if (who)
+            return walkTo(c.x, c.y, who);
+        if (c.x === game.p.x && c.y === game.p.y)
+            return game.act();
+        if (c.x === game.dog.x && c.y === game.dog.y)
+            return game.sniff();
+        walkTo(c.x, c.y, null);
+    });
+    $('map').addEventListener('mousemove', e => {
+        const c = game && game.w && mapCellAt(e), who = c && personAt(c);
+        const title = who ? nm(who) : c && c.x === game.p.x && c.y === game.p.y ? 'Cláudio' : c && c.x === game.dog.x && c.y === game.dog.y ? 'Christopher' : '';
+        if ($('map').title !== title)
+            $('map').title = title;
+    });
     $('bWait').onclick = () => { game.advance(1); ui.log(L("ui.you_wait_one_minute_listening_to_the_drizzle_2708"), 'dim'); };
     $('bA').onclick = () => game.act();
     $('bDog').onclick = () => game.sniff();
@@ -965,6 +1064,7 @@
         }
         if (game.over)
             return;
+        stopWalk();
         const k = e.key.toLowerCase(), inDlg = $('dlg').classList.contains('on');
         if (k === 'q') {
             e.preventDefault();
@@ -1003,8 +1103,15 @@
             game.act();
         else if (k === 'f')
             game.sniff();
+        else if (k === 'i')
+            $('bItems').click();
+        else if (k === 'z')
+            $('bWait').click();
+        else if (k === 'm')
+            openCfg();
     });
-    $('legend').innerHTML = L("ui.legend_cl_udio_christopher_lu_seu_bento_fiscal_dona_te_2738");
+    $('legend').innerHTML = L("ui.legend_cl_udio_christopher_lu_seu_bento_fiscal_dona_te_2738") + '\n\n' + esc(L("ui.keys_legend"));
+    $('keysHelp').textContent = L("ui.keys_legend");
     function openCfg() {
         stopMove();
         $('cKey').value = cfg.key;
@@ -1142,6 +1249,7 @@
         if (game.rainOn && !$('dlg').classList.contains('on'))
             render();
     } }, 700);
+    applyLayout();
     game = new Game(ui);
     {
         const c = getCase(openingSelection.caseId);

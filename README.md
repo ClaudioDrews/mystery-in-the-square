@@ -27,7 +27,7 @@ Question suspects, piece together conflicting stories and collect evidence befor
 - Procedurally generated mysteries across six original scenarios.
 - Characters with distinct personalities, memories and social dynamics. What they tell you depends on what they saw, who they trust and what they want to hide.
 - Normal and Advanced modes, progressive blackouts and resource management. The deeper you go, the less light and time you have.
-- Retro green terminal aesthetic, emoji map and mobile-friendly touch controls.
+- Retro green terminal aesthetic and emoji map. Touch controls on phones; on a computer, a wide layout with keyboard and mouse controls.
 - English and Brazilian Portuguese. The Portuguese dialogue features regional slang and expressions from Pelotas.
 
 <p align="center"><img src="docs/gameplay.gif" alt="Mystery in the Square gameplay" width="360"></p>
