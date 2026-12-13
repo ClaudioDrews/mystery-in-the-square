@@ -81,14 +81,14 @@ input:focus{outline:1px solid var(--g3)}
 .ov .foot{display:flex;gap:6px;padding-top:8px;flex-wrap:wrap}
 .ov .foot button{flex:1;height:46px;min-width:120px}
 .tabs{display:flex;gap:4px;margin-bottom:8px}
-.tabs button{flex:1;height:40px;font-size:12.5px}
+.tabs button{flex:1;height:44px;font-size:12.5px}
 .tabs button.on{background:var(--g0);color:var(--g3);border-color:var(--g2)}
 .card{border:1px solid var(--g0);padding:6px 8px;margin-bottom:5px;font-size:13px;line-height:1.35;cursor:pointer}
 .card .m{color:var(--g1);font-size:11.5px}
 .card.sel{border-color:var(--g3);background:#041a0b;color:var(--g3)}
 .card.key .m::after{content:" ★ troca"}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
-.chips button{padding:6px 9px;font-size:12.5px;min-height:36px}
+.chips button{padding:6px 9px;font-size:12.5px;min-height:44px}
 .chips button.on{background:var(--g0);color:var(--g3);border-color:var(--g2)}
 .slot{border:1px dashed var(--g1);padding:6px 8px;margin:4px 0;font-size:12.5px;min-height:34px}
 .slot b{color:var(--g3)}
@@ -115,9 +115,9 @@ input:focus{outline:1px solid var(--g3)}
 #pad .dir{position:absolute;pointer-events:none;color:var(--g2);font-size:12px;line-height:1}
 #pad .up{top:8%;left:50%;transform:translateX(-50%)}#pad .down{bottom:8%;left:50%;transform:translateX(-50%)}#pad .left{left:8%;top:50%;transform:translateY(-50%)}#pad .right{right:8%;top:50%;transform:translateY(-50%)}
 #stick{position:absolute;left:50%;top:50%;width:43%;height:43%;border-radius:50%;border:2px solid var(--g3);background:radial-gradient(circle at 35% 30%,#367747,#0e2d18);box-shadow:0 0 10px #2fd35a55;transform:translate(-50%,-50%);pointer-events:none;z-index:3}
-#acts button{min-height:39px;height:auto;padding:4px;font-size:12px}#acts #bA{height:42px;font-size:13px}
+#acts button{min-height:44px;height:auto;padding:4px;font-size:12px}#acts #bA{height:46px;font-size:13px}
 #acts #bDiary{grid-column:auto!important}#acts #bWait{font-size:12px}
-@media (max-height:640px){#controls{grid-template-columns:minmax(96px,112px) minmax(0,1fr)}#acts button{min-height:32px}#acts #bA{height:35px}#hud{font-size:11px}#log{font-size:12.5px;min-height:85px}}
+@media (max-height:640px){#controls{grid-template-columns:minmax(96px,112px) minmax(0,1fr)}#acts button{min-height:40px}#acts #bA{height:42px}#bDirectMap{min-height:40px!important}#hud{font-size:11px}#log{font-size:12.5px;min-height:85px}}
 #portrait{font-family:Arial,'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif;font-size:36px;text-shadow:none}
 .legend{white-space:pre-wrap;overflow-wrap:anywhere}
 
@@ -131,15 +131,20 @@ input:focus{outline:1px solid var(--g3)}
 .aProgress{display:flex;gap:4px;margin:7px 0}.aProgress span{flex:1;height:5px;background:var(--g0)}.aProgress .done{background:var(--g3)}
 .aStatus{border:1px solid var(--g1);padding:8px;margin:6px 0;color:var(--g3);overflow-wrap:anywhere}
 .aStatus .note{color:var(--g2)}.aTitle{margin:12px 0 5px;font-size:13px;font-weight:600;color:var(--g3)}
-.aPair{border:1px solid var(--g1);padding:8px;margin:6px 0}.pairRow{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pairSide{border:1px solid var(--g0);padding:5px;overflow-wrap:anywhere;font-size:12px}.pairSide b{display:block;color:var(--g3)}.aPair button{width:100%;min-height:40px;margin-top:7px}
-.aTools{display:flex;gap:6px;margin:6px 0}.aTools button{flex:1;min-height:38px;padding:4px;font-size:12px}
+.aPair{border:1px solid var(--g1);padding:8px;margin:6px 0}.pairRow{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pairSide{border:1px solid var(--g0);padding:5px;overflow-wrap:anywhere;font-size:12px}.pairSide b{display:block;color:var(--g3)}.aPair button{width:100%;min-height:44px;margin-top:7px}
+.aTools{display:flex;gap:6px;margin:6px 0}.aTools button{flex:1;min-height:44px;padding:4px;font-size:12px}
 #dBody .card[role=button]{touch-action:manipulation}#dBody .card[role=button]:focus-visible{outline:1px solid var(--g3)}
 
-#bDirectMap{grid-column:1/3;color:#ffcf77;border-color:#b78843;min-height:35px!important}
+#bDirectMap{grid-column:1/3;color:#ffcf77;border-color:#b78843;min-height:44px!important}
 #bAccuse,#bDirectDiary,#bDirectItems,#bDirectCfg{color:#ffcf77;border-color:#b78843}
 #ovAccuse{z-index:45}#directSuspects{display:grid;gap:6px}#directSuspects button{text-align:left;padding:10px;min-height:46px;font-size:14px}#directSuspects button.on{border-color:#ffcf77;color:#ffcf77;background:#30230f}
-#bConfirmAccuse{border-color:#b78843;color:#ffcf77}#accuseWarning{color:#ffcf77;line-height:1.45}#bAccuseBoard{margin-top:8px;min-height:40px;width:100%}
+#bConfirmAccuse{border-color:#b78843;color:#ffcf77}#accuseWarning{color:#ffcf77;line-height:1.45}#bAccuseBoard{margin-top:8px;min-height:44px;width:100%}
 
-#ovLibrary{z-index:46}#libList .card{cursor:default}#libList button{min-height:38px;width:100%;margin-top:6px;padding:5px}#libStatus{min-height:34px;color:var(--g3);overflow-wrap:anywhere}#eEpilogue{border-color:var(--g2);color:var(--g3)}#bLibrary,#bLibraryEnd,#bLibraryCfg{min-height:40px;color:var(--g3);border-color:var(--g2)}
+#ovLibrary{z-index:46}#libList .card{cursor:default}#libList button{min-height:44px;width:100%;margin-top:6px;padding:5px}#libStatus{min-height:34px;color:var(--g3);overflow-wrap:anywhere}#eEpilogue{border-color:var(--g2);color:var(--g3)}#bLibrary,#bLibraryEnd,#bLibraryCfg{min-height:44px;color:var(--g3);border-color:var(--g2)}
 
 .language-switch{display:flex;justify-content:center;gap:6px;margin:5px 0}.language-switch a{color:var(--g3);border:1px solid var(--g1);text-decoration:none;padding:8px 14px;font-size:13px}.language-switch a[aria-current=true]{background:var(--g0);border-color:var(--g3)}
+#bDlgDiary{flex:none;min-height:44px;padding:6px 9px;font-size:13px}
+#dlgOpts button[data-leave]{position:sticky;bottom:0;background:#000;z-index:1}
+.modeChips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+/* The HUD buttons stay small to leave room for the map, but their touch area is 44 px wide. */
+#menuBtn,#zoomBtn{position:relative}#menuBtn::after,#zoomBtn::after{content:'';position:absolute;inset:-2px -4px}

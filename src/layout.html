@@ -22,7 +22,7 @@
 <div id="bottom">
 <div aria-live="polite" id="log"></div>
 <div id="dlg">
-<div id="dlgHead"><pre id="portrait"></pre><div class="whoBlock"><div id="dlgWho"></div><div id="dlgRole"></div></div><button hidden="" id="bAccuse" type="button">{{layout.accuse_1}}</button></div>
+<div id="dlgHead"><pre id="portrait"></pre><div class="whoBlock"><div id="dlgWho"></div><div id="dlgRole"></div></div><button id="bDlgDiary" type="button">{{layout.diary_6}}</button><button hidden="" id="bAccuse" type="button">{{layout.accuse_1}}</button></div>
 <div id="dlgText"></div>
 <div id="dlgOpts"></div>
 </div>
@@ -71,7 +71,7 @@
 <p class="note" id="cStatus"></p>
 <p class="note">{{layout.the_key_is_stored_in_this_browser_localstorage_u_31}}</p><p class="note">{{layout.ai_receives_your_question_recent_memory_and_the__32}}</p>
 <hr style="border:0;border-top:1px solid var(--g0)"/>
-<p><b>{{layout.game_33}}</b></p><button id="bLibraryCfg" style="width:100%">{{layout.library_new_mystery_34}}</button>
+<p><b>{{layout.game_33}}</b></p><div class="chips modeChips"><button class="on" data-m="mvp">{{layout.normal_mode_9}}</button><button data-m="advanced">{{layout.advanced_mode_10}}</button></div><p class="note">{{layout.mode_applies_next_game}}</p><button id="bLibraryCfg" style="width:100%">{{layout.library_new_mystery_34}}</button>
 <label>{{layout.seed_35}}<br/><input id="cSeed" inputmode="numeric" type="text"/></label>
 <div class="foot" style="padding-top:8px"><button id="cNew">{{layout.new_game_seed_36}}</button><button id="cRand">{{layout.new_random_game_37}}</button></div>
 <hr style="border:0;border-top:1px solid var(--g0)"/>
@@ -104,7 +104,7 @@
 <div class="ov" id="ovEnd">
 <h2 id="eTitle"></h2>
 <div class="body res" id="eBody"></div>
-<div class="foot"><button id="eEpilogue">{{layout.ai_epilogue_52}}</button><button id="bLibraryEnd">{{layout.library_53}}</button><button id="eSame">{{layout.same_seed_54}}</button><button id="eNew">{{layout.new_game_55}}</button></div>
+<div class="chips modeChips" style="justify-content:center"><button class="on" data-m="mvp">{{layout.normal_mode_9}}</button><button data-m="advanced">{{layout.advanced_mode_10}}</button></div><div class="foot"><button id="eEpilogue">{{layout.ai_epilogue_52}}</button><button id="bLibraryEnd">{{layout.library_53}}</button><button id="eSame">{{layout.same_seed_54}}</button><button id="eNew">{{layout.new_game_55}}</button></div>
 </div>
 </div>
 <div id="rot">{{layout.rotate_your_device_56}}<br/>{{layout.this_terminal_works_in_portrait_mode_only_57}}</div>

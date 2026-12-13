@@ -37,6 +37,7 @@
         closeDialog() { const was = $('dlg').classList.contains('on'); $('dlg').classList.remove('on'); $('log').style.display = ''; $('controls').style.display = ''; if (was) {
             fitMap();
             render();
+            renderLog();
         } },
         update() { render(); },
         end(r) { showEnd(r); },
@@ -290,6 +291,7 @@
         }
     }
     $('eEpilogue').onclick = generateEpilogue;
+    const rejectionNote = () => { const r = window.GameAPI.lastRejection(); return r ? ' (' + r + ')' : ''; };
     const REACTION_RULE = `${L("ui.each_utterance_is_rejected_if_it_contains_any_of_these_2049")}${window.GameAPI.REACTION_AVOID}${L("ui.do_not_use_names_digits_brackets_braces_or_line_breaks_2050")}`;
     async function llmVoice(x, intent, d, fallback) {
         if (intent === 'lu' || intent === 'ambient')
@@ -310,11 +312,14 @@
         aiCalls++;
         try {
             const raw = await chatRequest(sys, payload, new AbortController(), DIALOG_TIMEOUT, 500, .75);
+            window.GameAPI.lastRejection(true);
             const parsed = window.GameAPI.parseSocial(raw, x, claims, d.scenario);
-            if (parsed?.tactic === "deflect" && !d.strategy?.targets.some(a => a.id === parsed.target))
-                throw Error(L("ui.unauthorized_target_2077"));
+            if (parsed?.tactic === "deflect" && !d.strategy?.targets.some(a => a.id === parsed.target)) {
+                delete parsed.tactic;
+                delete parsed.target;
+            }
             if (!parsed)
-                throw new Error(L("ui.invalid_response_format_or_factual_content_in_reaction_2078"));
+                throw new Error(L("ui.invalid_response_format_or_factual_content_in_reaction_2078") + rejectionNote());
             if (game === owner && owner.dialogRevision === rev && !owner.over && (!d.social || owner.busy)) {
                 aiState = 'on';
                 lastAIError = '';
@@ -347,9 +352,10 @@
         aiCalls++;
         try {
             const raw = await chatRequest(sys, payload, new AbortController(), DIALOG_TIMEOUT, 500, .75);
+            api.lastRejection(true);
             const parsed = intent === 'lu' ? api.parseLu(raw, d.plans, owner.w.scenario) : api.parseAmbient(raw, d.pair, d.claims, owner.w.scenario);
             if (!parsed)
-                throw Error(L("ui.invalid_social_response_2101"));
+                throw Error(L("ui.invalid_social_response_2101") + rejectionNote());
             if (game === owner && owner.dialogRevision === rev && owner.busy && !owner.over) {
                 aiState = 'on';
                 lastAIError = '';
@@ -471,9 +477,10 @@
         ents[g.k(g.p)] = [EMOJI.me, 'e e-me' + (g.min < g.emberUntil ? ' blink' : '')];
         const cam = rowsVis < H;
         const r0 = cam ? Math.max(0, Math.min(H - rowsVis, g.p.y - Math.floor(rowsVis / 2))) : 0, r1 = cam ? r0 + rowsVis : H;
+        const c0 = colsVis < W ? Math.max(0, Math.min(W - colsVis, g.p.x - Math.floor(colsVis / 2))) : 0, c1 = c0 + colsVis;
         for (let y = r0; y < r1; y++) {
             let row = '';
-            for (let x = 0; x < W; x++) {
+            for (let x = c0; x < c1; x++) {
                 const dark = g.isDark(MAP.Q[y][x]) && Math.max(Math.abs(x - g.p.x), Math.abs(y - g.p.y)) > 2;
                 let [ch, c] = ents[x + ',' + y] || baseCell(x, y, dark);
                 if (g.rainOn && !ents[x + ',' + y] && E.walkable(x, y) && Math.random() < .035) {
@@ -492,19 +499,26 @@
         $('hudText').innerHTML =
             `<span class="b">${g.clock}${L("ui.fri_20_11_2204")}${g.rainOn ? L("ui.drizzle_2205") : L("ui.damp_2206")}  ${streetlights}\n` +
                 `HP <span class="${g.hp < 30 ? 'b blink' : 'n'}">${bar(g.hp)}</span>${String(Math.round(g.hp)).padStart(4)}  SAN <span class="${g.san < 35 ? 'b blink' : 'n'}">${bar(g.san)}</span>${String(Math.round(g.san)).padStart(4)}\n` +
-                `EN <span class="${g.en < 10 ? 'b blink' : 'n'}">${bar(g.en)}</span>${String(Math.round(g.en)).padStart(4)}  M×${g.monster} C×${g.cig} <span class="d2">${ai}</span>\n` +
+                `EN <span class="${g.en < 10 ? 'b blink' : 'n'}">${bar(g.en)}</span>${String(Math.round(g.en)).padStart(4)}  M×${g.monster} C×${g.cig} <span class="d2"${aiState === 'fallback' && lastAIError ? ` title="${esc(lastAIError)}"` : ''}>${ai}</span>\n` +
                 `<span class="d2">@ ${esc(here)}${g.node && g.isDark(NODES[g.node].q) ? L("ui.dark_2231") : ''}${g.board.locked ? L("ui.board_2234") + esc(nm(g.board.suspect)) : ''}</span>`;
         const adj = g.adjacentAll();
         $('bA').textContent = g.socialWorld && g.nearbyPair() ? L("ui.listen_interact_2238") : adj.length ? L("ui.talk_2239") + (adj.length > 1 ? '…' : nm(adj[0]).toUpperCase()) : g.node ? L("ui.examine_2241") + NODES[g.node].shortName.toUpperCase() : L("ui.examine_2242");
         updateAccusationNotice();
     }
-    let zoom = store.get('mp_zoom') !== '0', rowsVis = H;
+    let zoom = store.get('mp_zoom') !== '0', rowsVis = H, colsVis = W;
     function fitMap() {
         const app = $('app'), inDlg = $('dlg').classList.contains('on');
         const h = app.clientHeight || window.innerHeight, w = app.clientWidth - 20;
         const hAvail = Math.max(100, h - $('hud').offsetHeight - (inDlg ? Math.max(290, h * .62) : $('controls').offsetHeight + Math.max(120, h * .24)) - 12);
         const fullCell = Math.min(w / W, hAvail / H / 1.25);
-        const cell = zoom || inDlg ? Math.min(w / W, 18) : fullCell;
+        let cell = zoom || inDlg ? Math.min(w / W, 18) : fullCell;
+        colsVis = W;
+        // On narrow screens the width already caps the cell size, so zoom enlarges the cells and
+        // follows Cláudio horizontally as well.
+        if (zoom && !inDlg && w / W < 14) {
+            cell = 16;
+            colsVis = Math.max(12, Math.floor(w / cell));
+        }
         const ch = cell * 1.25;
         rowsVis = zoom || inDlg ? Math.max(4, Math.min(H, Math.floor(hAvail / ch))) : H;
         $('map').style.setProperty('--cell', cell + 'px');
@@ -512,14 +526,31 @@
         $('map').style.fontSize = (cell * 1.5) + 'px';
     }
     $('zoomBtn').onclick = () => { zoom = !zoom; store.set('mp_zoom', zoom ? '1' : '0'); fitMap(); render(); };
+    // The log follows new lines unless the player has scrolled up to reread something.
+    let logHold = false, logAuto = false;
+    $('log').addEventListener('scroll', () => {
+        const el = $('log');
+        if (logAuto) {
+            logAuto = false;
+            return;
+        }
+        logHold = el.scrollHeight - el.scrollTop - el.clientHeight > 36;
+    });
+    function scrollLog(top) {
+        const el = $('log'), target = top === undefined ? el.scrollHeight - el.clientHeight : top;
+        if (Math.abs(el.scrollTop - target) > 1) {
+            logAuto = true;
+            el.scrollTop = target;
+        }
+    }
     function renderLog() {
         const el = $('log');
-        const follow = el.scrollHeight - el.scrollTop - el.clientHeight < 36 || logLines.length <= 2;
         const last = logLines.slice(-60);
         el.innerHTML = last.map((l, i) => `<p class="${l.cls}${i < last.length - 6 ? ' old' : ''}">${esc(l.t)}</p>`).join('');
-        if (follow)
-            el.scrollTop = el.scrollHeight;
+        if (!logHold)
+            scrollLog();
     }
+    let dlgModal = false, dlgWhoCur = null;
     function openDialog(d) {
         stopMove();
         const was = $('dlg').classList.contains('on');
@@ -535,9 +566,12 @@
         $('dlgWho').textContent = who ? nm(who) : 'Cláudio';
         const COL = { bento: '#55dcff', fiscal: '#ffe14a', tereza: '#ff8ae0', guri: '#ffa04a', leitor: '#bba4ff', lu: '#ff5a5a' };
         $('dlgWho').style.color = $('portrait').style.color = (who && COL[who]) || '';
-        $('dlgRole').textContent = NPCS.includes(who) ? game.social.mood(who) : '';
+        $('dlgRole').textContent = NPCS.includes(who) ? (game.social.mood(who) || game.hpMood()) : '';
         const ab = $('bAccuse');
-        ab.hidden = game.over;
+        dlgModal = !!d.modal;
+        dlgWhoCur = who;
+        ab.hidden = game.over || dlgModal;
+        $('bDlgDiary').hidden = game.over || dlgModal;
         const lockedHere = game.board.locked && game.board.suspect === who;
         ab.textContent = L("ui.accuse_2293");
         const ready = hasAccusation(game);
@@ -552,8 +586,12 @@
             $('dlgText').innerHTML = qh + L("ui.thinking_2301");
         else {
             $('dlgText').innerHTML = qh + esc(d.text);
-            if (who && d.text && d.q)
+            if (who && d.text && d.q) {
                 logLines.push({ t: `${nm(who)}: ${d.text}`, cls: 'npc' });
+                if (logLines.length > 120)
+                    logLines.shift();
+                renderLog();
+            }
         }
         $('dlgText').scrollTop = 0;
         const box = $('dlgOpts');
@@ -566,9 +604,11 @@
         }
         (d.options || []).forEach((o, i) => {
             const b = document.createElement('button');
-            b.textContent = `${i + 1}. ${o.label}`;
+            b.textContent = i < 10 ? `${(i + 1) % 10}. ${o.label}` : o.label;
             if (o.hot)
                 b.className = 'hot';
+            if (o.leave)
+                b.dataset.leave = '1';
             b.onclick = () => { if (game.busy)
                 return; o.fn(); };
             box.appendChild(b);
@@ -598,6 +638,7 @@
         box.appendChild(row);
         const back = document.createElement('button');
         back.textContent = L("ui.back_2333");
+        back.dataset.leave = '1';
         back.onclick = () => lu ? game.talkLu() : game.menuNPC(x, '...');
         box.appendChild(back);
         const mem = (lu ? game.lu.memory : game.social.states[x].memory).slice(-5);
@@ -617,11 +658,12 @@
         setTimeout(() => inp.focus(), 50);
     }
     let dTab = "facts", fFilter = null, bsel = { s: null, a: null, b: null, e: null }, bMsg = '', boardOnlyPairs = false, accuseFrom = null;
-    const glitch = s => s.replace(/[aeos]/g, ch => Math.random() < 0.35 ? ({ a: '@', e: '3', o: '0', s: '$' })[ch] : ch);
+    // A false note is corrupted the same way every time it is drawn (seeded by its number).
+    const glitch = (s, seed) => { let i = 0; return s.replace(/[aeos]/g, ch => (hash(seed, i++) % 100) < 35 ? ({ a: '@', e: '3', o: '0', s: '$' })[ch] : ch); };
     function claimText(c) {
         const who = c.kind === 'self' ? `${nm(c.speaker)}${L("ui.claims_to_have_been_2351")}` : `${nm(c.speaker)}${L("ui.saw_2353")}${nm(c.subject)}`;
         const t = `${who} ${NODES[c.node].locationPhrase} · ${E.spanShort(c.t0, c.t1)}`;
-        return c.fake ? glitch(t) : t;
+        return c.fake ? glitch(t, c.n) : t;
     }
     function evText(c) {
         switch (c.k) {
@@ -698,7 +740,7 @@
     }
     function pairMarkup(p, selectable = true) {
         const side = c => `<div class="pairSide"><b>#${c.n} · ${esc(nm(c.speaker))}</b>${esc(claimText(c))}</div>`;
-        return `<div class="aPair"><div class="note">${esc(nm(p.a.subject))}${L("ui.same_time_2455")}${esc(E.spanShort(p.from, p.to))}</div><div class="pairRow">${side(p.a)}${side(p.b)}</div>${selectable ? `<button data-pair="${p.a.n},${p.b.n}${L("ui.use_both_statements_2461")}` : ''}</div>`;
+        return `<div class="aPair"><div class="note">${esc(nm(p.a.subject))}${L("ui.same_time_2455")}${esc(E.spanShort(p.from, p.to))}${p.a.fake || p.b.fake ? L("ui.pair_blurry") : ''}</div><div class="pairRow">${side(p.a)}${side(p.b)}</div>${selectable ? `<button data-pair="${p.a.n},${p.b.n}${L("ui.use_both_statements_2461")}` : ''}</div>`;
     }
     function renderDiary() {
         const g = game, body = $('dBody');
@@ -732,7 +774,7 @@
             const available = hasAccusation(g);
             const supported = evs.filter(c => ['peg', 'frg', 'snf', 'odr', 'obj'].includes(c.k));
             const displayed = boardOnlyPairs && selected.s ? pairs.filter(p => [p.a.speaker, p.b.speaker].includes(selected.s)) : pairs;
-            const status = locked ? `${L("ui.accusation_validated_2530")}${esc(nm(selected.s))}</b><br>${nearLocked ? L("ui.you_re_nearby_tap_confront_now_2532") : L("ui.return_to_the_square_find_this_person_and_choose_confr_2533")}${L("ui.during_confrontation_present_the_contradiction_and_sup_2534")}` :
+            const status = locked ? `${L("ui.accusation_validated_2530")}${esc(nm(selected.s))}</b><br>${esc(g.boardVerdict())}<br>${nearLocked ? L("ui.you_re_nearby_tap_confront_now_2532") : L("ui.return_to_the_square_find_this_person_and_choose_confr_2533")}${L("ui.during_confrontation_present_the_contradiction_and_sup_2534")}<div class="aTools"><button id="bUnlock">${L("ui.discard_hypothesis")}</button></div>` :
                 `<div class="aStatus"><b>${count}${L("ui.4_elements_selected_div_class_aprogress_aria_label_2536")}${count}${L("ui.of_4_elements_2537")}${[selected.s, A, B, Ev].map(v => `<span class="${v ? 'done' : ''}"></span>`).join('')}</div>${missing.length ? L("ui.missing_2544") + missing.join(', ') + '.' : L("ui.all_fields_filled_check_before_validating_2547")}<br><span class="note">${available ? L("ui.the_diary_contains_enough_information_to_formulate_an__2549") : L("ui.keep_questioning_examining_the_setting_and_using_chris_2550")}</span></div>`;
             body.innerHTML = status + (bMsg ? `<div class="aStatus" role="status">${esc(bMsg)}</div>` : '') +
                 `${L("ui.1_who_do_you_accuse_2555")}${NPCS.map(x => `<button data-s="${x}" ${locked || g.refusing[x] ? 'disabled' : ''} class="${selected.s === x ? 'on' : ''}">${EMOJI[x]} ${esc(nm(x))}${g.refusing[x] ? L("ui.ruled_out_2566") : ''}</button>`).join('')}</div>` +
@@ -762,6 +804,14 @@
             renderDiary();
             $('dBody').scrollTop = 0;
             return;
+        }
+        if (e.target.id === 'bUnlock' && game.board.locked && !game.over) {
+            const { suspect: s, sel } = game.board;
+            game.board = { locked: false, suspect: null, sel: null };
+            bsel = { s: game.refusing[s] ? null : s, a: sel.a.n, b: sel.b.n, e: sel.e.n };
+            bMsg = '';
+            render();
+            return renderDiary();
         }
         if (game.board.locked)
             return;
@@ -830,7 +880,7 @@
             $('ovDiary').classList.remove('on');
             return;
         }
-        bMsg = r.ok ? L("ui.eureka_now_confront_the_accused_2657") : r.why;
+        bMsg = r.ok ? L("ui.eureka_now_confront_the_accused_2657") + ' ' + game.boardVerdict() : r.why;
         if (r.ok) {
             $('app').classList.add('flick');
             setTimeout(() => $('app').classList.remove('flick'), 1600);
@@ -847,13 +897,14 @@
         game.confront(x);
     };
     document.querySelectorAll('#dTabs button').forEach(b => b.onclick = () => { dTab = b.dataset.t; renderDiary(); $('dBody').scrollTop = 0; });
+    $('bDlgDiary').onclick = () => $('bDiary').click();
     $('bDiary').onclick = () => { stopMove(); if (game.over)
         return; accuseFrom = null; if (game.board.locked || hasAccusation(game))
         dTab = "board"; $('ovDiary').classList.add('on'); renderDiary(); $('dBody').scrollTop = 0; };
     $('dClose').onclick = closeDiary;
     function renderItems() {
         const g = game;
-        $('iBody').innerHTML = `${L("ui.monster_ultra_white_2675")}${g.monster}${L("ui.30_energy_and_faster_steps_for_10_min_agitation_4_san__2676")}${g.cig}${L("ui.12_san_clears_up_to_2_false_diary_notes_4_hp_ember_vis_2677")}${Math.round(g.hp)} · SAN ${Math.round(g.san)} · EN ${Math.round(g.en)}${L("ui.san_below_35_causes_your_mind_to_invent_notes_2680")}`;
+        $('iBody').innerHTML = `${L("ui.monster_ultra_white_2675")}${g.monster}${L("ui.30_energy_and_faster_steps_for_10_min_agitation_4_san__2676")}${g.cig}${L("ui.12_san_clears_up_to_2_false_diary_notes_4_hp_ember_vis_2677")}${Math.round(g.hp)} · SAN ${Math.round(g.san)} · EN ${Math.round(g.en)}${L("ui.san_below_35_causes_your_mind_to_invent_notes_2680")}${L("ui.hp_role_note")}`;
     }
     $('iBody').addEventListener('click', e => { const c = e.target.closest('[data-i]'); if (!c)
         return; game.useItem(c.dataset.i); renderItems(); });
@@ -892,7 +943,7 @@
     $('bA').onclick = () => game.act();
     $('bDog').onclick = () => game.sniff();
     document.addEventListener('keydown', e => {
-        if (!game || game.over || document.activeElement.tagName === 'INPUT')
+        if (!game || (document.activeElement.tagName === 'INPUT' && e.key !== 'Escape'))
             return;
         if (document.querySelector('.ov.on')) {
             if (e.key === 'Escape') {
@@ -907,20 +958,38 @@
             }
             return;
         }
-        if (e.key.toLowerCase() === 'q') {
+        if (game.over)
+            return;
+        const k = e.key.toLowerCase(), inDlg = $('dlg').classList.contains('on');
+        if (k === 'q') {
             e.preventDefault();
-            openDirectAccuse();
+            if (!(inDlg && dlgModal))
+                openDirectAccuse(inDlg && NPCS.includes(dlgWhoCur) ? dlgWhoCur : null);
             return;
         }
-        if ($('dlg').classList.contains('on')) {
-            const n = parseInt(e.key);
+        if (k === 'tab' || (k === 'j' && document.activeElement.tagName !== 'INPUT')) {
+            e.preventDefault();
+            if (!(inDlg && dlgModal))
+                $('bDiary').click();
+            return;
+        }
+        if (inDlg) {
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                if (game.busy)
+                    game.skipFree?.();
+                else
+                    $('dlgOpts').querySelector('button[data-leave]')?.click();
+                return;
+            }
+            const n = e.key === '0' ? 10 : parseInt(e.key);
             if (n) {
-                const b = $('dlgOpts').querySelectorAll('button')[n - 1];
+                const b = [...$('dlgOpts').querySelectorAll('button')].filter(b => /^\d\. /.test(b.textContent))[n - 1];
                 b && b.click();
             }
             return;
         }
-        const k = e.key.toLowerCase(), mv = { arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1], arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0] }[k];
+        const mv = { arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1], arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0] }[k];
         if (mv) {
             e.preventDefault();
             game.move(...mv);
@@ -929,10 +998,6 @@
             game.act();
         else if (k === 'f')
             game.sniff();
-        else if (k === 'tab' || k === 'j') {
-            e.preventDefault();
-            $('bDiary').click();
-        }
     });
     $('legend').innerHTML = L("ui.legend_cl_udio_christopher_lu_seu_bento_fiscal_dona_te_2738");
     function openCfg() {
@@ -940,7 +1005,7 @@
         $('cKey').value = cfg.key;
         $('cModel').value = cfg.model;
         $('cSeed').value = curSeed ?? '';
-        $('cStatus').textContent = cfg.key ? `${L("ui.key_loaded_requests_this_game_2744")}${aiCalls}/25.` : L("ui.no_key_conversation_uses_local_rules_2746");
+        $('cStatus').textContent = cfg.key ? `${L("ui.key_loaded_requests_this_game_2744")}${aiCalls}/25.` + (aiState === 'fallback' && lastAIError ? ' ' + L("ui.last_ai_error") + lastAIError : '') : L("ui.no_key_conversation_uses_local_rules_2746");
         $('bDirectCfg').hidden = $('ovIntro').classList.contains('on');
         $('ovCfg').classList.add('on');
     }
@@ -963,7 +1028,8 @@
     };
     $('cNew').onclick = () => { const s = parseInt($('cSeed').value, 10); newGame(Number.isFinite(s) ? s : undefined); $('ovCfg').classList.remove('on'); };
     $('cRand').onclick = () => { newGame(); $('ovCfg').classList.remove('on'); };
-    document.querySelectorAll('#modeChips button').forEach(b => b.onclick = () => { mode = b.dataset.m; document.querySelectorAll('#modeChips button').forEach(x => x.classList.toggle('on', x === b)); });
+    // Mode chips on the intro, the menu and the end screen; the choice applies to the next game.
+    document.querySelectorAll('button[data-m]').forEach(b => b.onclick = () => { mode = b.dataset.m; document.querySelectorAll('button[data-m]').forEach(x => x.classList.toggle('on', x.dataset.m === mode)); });
     $('title').textContent = TITLE;
     $('introText').innerHTML = L("ui.friday_november_20_2026_21_43_fine_drizzle_in_pra_a_co_2802");
     const lastCaseKey = language === 'en' ? 'mp_last_case_v16_en' : 'mp_last_case_v5';
@@ -1027,7 +1093,8 @@
         ui.log(`${L("ui.case_2822")}${w.scenario.title}. ${w.scenario.context}`, 'clue');
         ui.log(`${L("ui.21_43_lu_pulls_your_arm_at_2826")}${w.time}${L("ui.i_heard_2827")}${w.scenario.sound} ${NODES[w.S].locationPhrase}${L("ui.i_don_t_know_if_it_s_connected_to_the_lights_but_someo_2829")}${w.scenario.victim}${L("ui.let_s_separate_the_issues_okay_2830")}`, 'npc');
         ui.log(L("ui.accuse_now_is_available_from_the_beginning_choose_who__2832"), 'hint');
-        $('log').scrollTop = 0;
+        logHold = false;
+        scrollLog(0);
         try {
             screen.orientation && screen.orientation.lock && screen.orientation.lock('portrait').catch(() => { });
         }
@@ -1048,7 +1115,7 @@
             health: L("ui.cl_udio_collapses_breathless_on_the_wet_pavement_2851"),
             escape: `${L("ui.the_killer_disappears_into_the_shadows_in_the_darkness_2852")}${r.victim}.`,
         }[r.why];
-        $('eTitle').textContent = r.win ? (r.how === "shortcut" ? L("ui.unmasked_on_the_spot_2856") : L("ui.case_closed_2857")) : r.why === "wrong_accusation" ? L("ui.wrong_accusation_2859") : L("ui.the_square_went_dark_2860");
+        $('eTitle').textContent = r.win ? L("ui.case_closed_2857") : r.why === "wrong_accusation" ? L("ui.wrong_accusation_2859") : L("ui.the_square_went_dark_2860");
         $('eBody').textContent = (r.win ? (r.how === "accusation" ? `${L("ui.correct_accusation_2863")}${v.killer}${L("ui.was_the_killer_case_closed_at_2864")}${r.clock}.\n\n` : `${v.killer}${L("ui.confesses_at_2867")}${r.clock}${L("ui.the_remaining_lights_flicker_but_hold_2868")}`) : whyTxt + '\n\n') +
             `${L("ui.what_happened_case_2870")}${v.case}${L("ui.killer_2871")}${v.killer}${L("ui.scene_2872")}${v.scene}${L("ui.at_2873")}${v.time}${L("ui.lie_2874")}${v.lie}${L("ui.actual_route_2875")}${v.route}${L("ui.informants_2876")}${v.informants}${L("ui.neutrals_2877")}${v.neutrals}${L("ui.verified_victory_route_2878")}${v.solution}\n\nseed ${v.seed}${L("ui.mode_2880")}${v.mode === 'mvp' ? 'normal' : L("ui.advanced_2883")}`;
         const g = game;

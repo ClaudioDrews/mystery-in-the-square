@@ -55,7 +55,11 @@ The browser sends requests directly to OpenRouter, using a user-supplied key sto
 
 - Checks matching catalog keys and language rules, regular expression syntax and literal localization references.
 - Compares 120 seed/mode pairs (seeds 0–59 in each mode) across both languages, including accepted seeds, culprit, crime location and time, historical positions, deadlines, claims and verified routes.
-- Compares the resulting snapshots with `tests/v15-baseline.json`. Display prose is excluded from these snapshots.
+- Compares the resulting snapshots with two baselines. Display prose is excluded from both.
+  - `tests/v15-baseline.json` replays the historical v15 rules, with the HP drain from rain and darkness turned off (`Game.hpDrain = false`).
+  - `tests/current-baseline.json` covers the current rules. The worlds are the same; only the verified route's final HP differs.
+- After an intentional gameplay change that alters the verified route, regenerate the current baseline with `node tests/run.js --write-current`, then check the diff. Never regenerate `tests/v15-baseline.json`.
+- Checks gameplay regressions: the fiber never ends the case by itself, a well-formed board reports how plausible it is, the death checks after sanity loss, the HP effects on cooperation, and the AI reply and generated-case validators.
 - Starts each of the six built-in stories with seed 123 in each mode and language and checks the returned case ID. Game initialization invokes the route verifier; these checks do not separately assert proof details for each built-in story.
 - Checks generated case fixtures, local question interpretation and model response parsers.
 
@@ -68,7 +72,7 @@ Live model inference, browser interaction and real-device performance are outsid
 Potential improvements to evaluate independently:
 
 - Continuity of historical character routes.
-- Distinguishing plausible deductions from conclusive ones.
+- Finer feedback on plausible versus conclusive deductions. The board already lists the suspects that remain consistent with the notes.
 - Reducing predictable behavioral cues.
 - Dialogue continuity when NPCs relocate.
 - Improving natural-language response validation.

@@ -35,7 +35,6 @@
     const SHOES = [L("engine.rubber_boots_21"), L("engine.dress_shoes_22"), L("engine.worn_sneakers_23"), L("engine.flip_flops_24")];
     const COLORS = [L("engine.red_25"), L("engine.navy_blue_26"), L("engine.gray_27"), L("engine.brown_28"), L("engine.olive_green_29")];
     const SMELLS = [L("engine.tobacco_30"), L("engine.yerba_mate_31"), L("engine.pharmacy_chemicals_32"), L("engine.fish_and_mud_33")];
-    const SECRETS = [];
     const CASES = [
         { id: 'canal', title: L("engine.the_missing_fisherman_35"), victim: 'Zeca', context: L("engine.zeca_a_fisherman_on_the_s_o_gon_alo_canal_disappeared__37"), sound: L("engine.a_metallic_noise_and_a_groan_38"), objects: [L("engine.zeca_s_scaling_knife_with_dried_blood_on_the_handle_39"), L("engine.zeca_s_fishing_reel_with_its_line_cut_40"), L("engine.zeca_s_soaked_wallet_without_identification_41")], secrets: [L("engine.owed_zeca_money_42"), L("engine.transported_goods_without_invoices_43"), L("engine.argued_with_zeca_at_the_public_market_44"), L("engine.bought_fish_without_invoices_45"), L("engine.hid_a_document_belonging_to_zeca_46")], lu: [L("engine.zeca_taught_me_to_row_on_the_canal_47"), L("engine.he_called_me_saying_he_had_seen_suspicious_boats_48"), L("engine.i_kept_a_copy_of_his_notes_49")] },
         { id: 'relogio', title: L("engine.the_stopped_clock_51"), victim: 'Álvaro', context: L("engine.lvaro_a_downtown_watchmaker_was_found_dead_in_his_work_53"), sound: L("engine.glass_cracking_and_hurried_footsteps_54"), objects: [L("engine.the_engraved_back_of_lvaro_s_rare_clock_55"), L("engine.a_fragment_of_the_clock_case_56"), L("engine.the_key_to_lvaro_s_workshop_stained_with_blood_57")], secrets: [L("engine.owed_lvaro_money_58"), L("engine.traded_clocks_of_dubious_origin_59"), L("engine.argued_with_lvaro_in_his_workshop_60"), L("engine.tried_to_buy_the_rare_piece_61"), L("engine.hid_a_workshop_receipt_62")], lu: [L("engine.lvaro_used_to_repair_my_watches_63"), L("engine.he_was_worried_about_a_rare_piece_64"), L("engine.i_kept_a_copy_of_his_receipt_65")] },
@@ -83,18 +82,29 @@
         const fields = ['title', 'victim', 'occupation', 'scheme', 'sound', 'objects', 'secrets', 'lu', 'motive'];
         if (!z || typeof z !== 'object' || Array.isArray(z) || Object.keys(z).length !== fields.length || fields.some(k => !Object.prototype.hasOwnProperty.call(z, k)))
             throw Error(L("engine.invalid_case_structure_222"));
-        const list = (a, n, min, max, allowLu = false) => { if (!Array.isArray(a) || a.length !== n)
+        // Errors name the field, so the player (and a model asked to retry) can tell what was wrong.
+        const field = (name, fn) => { try {
+            return fn();
+        }
+        catch (e) {
+            throw Error(`${name}: ${e.message}`);
+        } };
+        const text = (name, min, max, allowLu = false) => field(name, () => caseText(z[name], min, max, allowLu));
+        const list = (name, n, min, max, allowLu = false) => field(name, () => { const a = z[name]; if (!Array.isArray(a) || a.length !== n)
             throw Error(L("engine.invalid_number_of_elements_223")); const clean = a.map(t => caseText(t, min, max, allowLu)); if (new Set(clean.map(caseNorm)).size !== n)
-            throw Error(L("engine.duplicate_elements_224")); return clean; };
-        const title = caseText(z.title, 5, 64), victim = caseText(z.victim, 3, 24), occupation = caseText(z.occupation, 3, 65), scheme = caseText(z.scheme, 8, 120), sound = caseText(z.sound, 5, 100), motive = caseText(z.motive, 10, 160);
+            throw Error(L("engine.duplicate_elements_224")); return clean; });
+        const title = text('title', 5, 64), victim = text('victim', 3, 24), occupation = text('occupation', 3, 65), scheme = text('scheme', 8, 120), sound = text('sound', 5, 100), motive = text('motive', 10, 160);
         if (!/^[\p{L}]+(?:[- ][\p{L}]+)?$/u.test(victim) || !/^\p{Lu}/u.test(victim))
-            throw Error(L("engine.invalid_victim_name_225"));
+            throw Error('victim: ' + L("engine.invalid_victim_name_225"));
         if (!R("engine.rule_74_0").test(motive))
-            throw Error(L("engine.motive_must_begin_with_an_infinitive_verb_226"));
-        const source = { title, victim, occupation, scheme, sound, objects: list(z.objects, 3, 8, 140), secrets: list(z.secrets, 5, 6, 120), lu: list(z.lu, 3, 8, 160, true), motive };
+            throw Error('motive: ' + L("engine.motive_must_begin_with_an_infinitive_verb_226"));
+        const source = { title, victim, occupation, scheme, sound, objects: list('objects', 3, 8, 140), secrets: list('secrets', 5, 6, 120), lu: list('lu', 3, 8, 160, true), motive };
         const id = 'ia-' + caseHash(JSON.stringify(source));
-        const context = `${L("engine.the_death_of_228")}${victim}, ${occupation}${L("engine.is_shrouded_in_mystery_the_victim_was_investigating_si_230")}${scheme.replace(/[.!?]+$/, '')}${L("engine.a_clue_linked_to_the_case_may_be_in_the_square_232")}`;
-        return { id, title, victim, context, sound, objects: source.objects, secrets: source.secrets, lu: source.lu, motive, source };
+        const context = `${L("engine.the_death_of_228")}${victim}, ${occupation}${L("engine.is_shrouded_in_mystery_the_victim_was_investigating_si_230")}${scheme.replace(/[.!?]+$/, '').replace(R("engine.rule_scheme_prefix"), '')}${L("engine.a_clue_linked_to_the_case_may_be_in_the_square_232")}`;
+        // Secrets are shown after "I …"; a model that already wrote the pronoun would repeat it.
+        // The stored source stays untouched so the case id does not change.
+        const secrets = source.secrets.map(t => { const v = t.replace(R("engine.rule_secret_prefix"), ''); return v.length >= 5 ? v : t; });
+        return { id, title, victim, context, sound, objects: source.objects, secrets, lu: source.lu, motive, source };
     }
     const caseMotive = c => c.motive || BUILTIN_MOTIVES[c.id] || L("engine.stop_the_victim_from_revealing_what_they_knew_233");
     const caseFor = seed => CASES[RNG((seed ^ 0x5a11cafe) >>> 0).int(0, CASES.length - 1)];
@@ -716,7 +726,7 @@
         return { ok: true };
     }
     const Engine = {
-        RNG, CASES, CASE_RESERVED, CASE_AVOID_TEXT, SAW_COUNTS, INNOCENT_GAP, caseFor, timeSelection, parseCase, caseMotive, NPCS, NPC_INFO, SHOES, COLORS, SMELLS, SECRETS, NODES, NODE_IDS, ADJ, QUADS, QUAD_NAMES, POLES, START, STEP_SEC,
+        RNG, CASES, CASE_RESERVED, CASE_AVOID_TEXT, SAW_COUNTS, INNOCENT_GAP, caseFor, timeSelection, parseCase, caseMotive, NPCS, NPC_INFO, SHOES, COLORS, SMELLS, NODES, NODE_IDS, ADJ, QUADS, QUAD_NAMES, POLES, START, STEP_SEC,
         W, H, MAP, walkable, nodeAt, bfs, TRAVEL, hhmm, bLabel, nowLabel, spanLabel, spanShort, blockTime,
         generate, generateValid, actionList, cardsFor, consistent, suspects, solve, solveBoard, schedule, checkInvariants,
         contradicts, validateBoard,

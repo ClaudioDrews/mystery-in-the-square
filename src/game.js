@@ -15,6 +15,8 @@
     const pickR = arr => arr[Math.floor(Math.random() * arr.length)];
     const VICTIM_TIES = [L("game.just_on_greeting_terms_a_sad_business_585"), L("game.barely_knew_them_why_do_you_ask_586"), L("game.i_knew_them_we_had_some_unfinished_business_but_i_don__587"), L("game.knew_them_by_sight_they_came_by_every_now_and_then_588"), L("game.we_exchanged_a_few_words_now_and_then_nothing_more_589"), L("game.we_ran_into_each_other_but_weren_t_close_590"), L("game.we_had_a_silly_argument_nothing_serious_591"), L("game.yes_i_knew_them_a_reserved_person_not_very_talkative_592")];
     const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+    // A prefix that ends a sentence ("Yeah, well.") is followed by a capitalized sentence.
+    const afterPrefix = (prefix, text) => prefix + (/[.!?]\s*$/.test(prefix) ? cap(text) : text);
     function sentence(c, x, variant) {
         const where = NODES[c.node].locationPhrase, when = E.spanLabel(c.t0, c.t1);
         const formal = x === 'fiscal';
@@ -36,7 +38,7 @@
         if (intent === 'key')
             return choose(v.key) + (facts ? cap(facts) : choose(v.empty));
         if (['self', 'scene', 'other', 'saw', 'about', 'free'].includes(intent))
-            return facts ? cap(choose(v.prefix) + facts) + gap : choose(v.empty) + gap;
+            return facts ? cap(afterPrefix(choose(v.prefix), facts)) + gap : choose(v.empty) + gap;
         if (d.text)
             return intent === 'confront' ? d.text : choose(v.prefix) + d.text.replace(/^"|"$/g, '');
         return choose(v.empty);
@@ -72,6 +74,8 @@
     const SOCIAL_PREF = { bento: ["respect", "discretion"], fiscal: ["precision", "respect"], tereza: ["empathy", "respect"], guri: ["recognition", "precision"], leitor: ["empathy", "respect"] };
     const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     const clamp = n => Math.max(0, Math.min(100, n));
+    // HP lost per game minute: soaked by the drizzle, and stumbling through dark sectors.
+    const HP_RAIN = 0.3, HP_DARK = 0.5;
     function localApproach(q) { const z = norm(q); if (R("game.rule_86_0").test(z))
         return "hostility"; if (R("game.rule_86_1").test(z))
         return "pressure"; if (R("game.rule_86_2").test(z))
@@ -85,12 +89,12 @@
         return []; const names = NPCS.filter(n => n !== x && norm(nm(n)).split(' ').some(t => t.length > 3 && new RegExp('\\b' + t + '\\b').test(z))); const self = R("game.rule_88_0").test(z) && !names.length; const saw = R("game.rule_88_1").test(z); let cs = claims.filter(c => names.length ? names.includes(c.subject) && c.kind === 'saw' : self ? c.kind === 'self' : saw ? c.kind === 'saw' : false); const ts = [...String(q).matchAll(/\b(\d{1,2})\s*[:h]\s*(\d{2})\b/g)].map(m => `${m[1].padStart(2, '0')}:${m[2]}`); if (ts.length)
         cs = cs.filter(c => ts.some(t => t >= E.bLabel(c.t0) && t < E.hhmm(E.blockTime(c.t1) + 5))); return cs.slice(0, 3).map(c => c.id); }
     const REACTION_VOCAB = {
-        [L("game.presence_and_observation_764")]: [L("game.saw_765"), L("game.seen_766"), L("game.observed_767"), L("game.spotted_768"), L("game.noticed_769"), L("game.was_at_770"), L("game.were_at_771"), L("game.was_there_772"), L("game.were_there_773"), L("game.visited_774"), L("game.went_to_775"), L("game.walked_by_776"), L("game.passed_by_777"), L("game.passed_778"), L("game.passed_through_779"), L("game.met_780"), L("game.encountered_781"), L("game.arrived_782"), L("game.arrived_at_783"), L("game.left_784"), L("game.left_785"), L("game.heard_786"), L("game.overheard_787"), L("game.witnessed_788"), L("game.testified_789"), L("game.lurking_790"), L("game.walked_around_791")],
-        [L("game.crime_and_guilt_792")]: [L("game.killed_793"), L("game.kill_794"), L("game.killing_795"), L("game.murder_796"), L("game.guilt_797"), L("game.innocen_798"), 'crime', L("game.stole_800"), L("game.lied_801"), L("game.lie_802"), L("game.lying_803"), L("game.confess_804"), L("game.confession_805"), L("game.evidence_806"), L("game.proof_807"), L("game.prove_808"), L("game.proved_809"), L("game.proven_810"), L("game.alibi_811"), L("game.victim_812"), L("game.hid_813"), L("game.hidden_814"), L("game.concealed_815"), L("game.body_816"), L("game.corpse_817"), L("game.blood_818"), L("game.knife_819"), L("game.weapon_820"), L("game.death_821"), L("game.died_822"), L("game.dead_823"), L("game.deceased_824"), L("game.escaped_825"), L("game.fled_826"), L("game.responsible_for_827"), L("game.it_was_him_828"), L("game.it_was_her_829")],
-        [L("game.clothes_footwear_and_traces_830")]: [L("game.footprint_831"), L("game.fiber_832"), L("game.trace_833"), L("game.fabric_834"), L("game.coat_835"), L("game.jacket_836"), L("game.shirt_837"), L("game.t_shirt_838"), L("game.pants_839"), L("game.clothing_840"), L("game.blouse_841"), L("game.hood_842"), L("game.boot_843"), L("game.boots_844"), L("game.shoe_845"), L("game.shoes_846"), L("game.sneakers_847"), L("game.flip_flop_848"), L("game.footwear_849"), L("game.red_850"), L("game.scarlet_851"), L("game.blue_852"), L("game.navy_853"), L("game.gray_854"), L("game.brown_855"), L("game.green_856"), L("game.olive_857"), L("game.black_858"), L("game.dark_colored_859"), L("game.white_860"), L("game.light_colored_861"), L("game.yellow_862"), L("game.beige_863")],
-        [L("game.odors_864")]: [L("game.smell_865"), 'odor', L("game.stench_867"), L("game.tobacco_868"), L("game.smoke_869"), L("game.yerba_870"), L("game.chemical_871"), L("game.chemistry_872"), L("game.fish_873"), L("game.mud_874")],
-        [L("game.locations_875")]: [L("game.scene_876"), L("game.monument_877"), L("game.fountain_878"), L("game.statue_879"), L("game.theater_880"), 'theatro', L("game.pharmacy_882"), L("game.bin_883"), L("game.bins_884"), L("game.north_bench_885"), L("game.square_886"), L("game.canal_887"), L("game.public_market_888"), L("game.steps_889"), L("game.shop_window_890"), L("game.library_891"), L("game.by_the_892"), L("game.at_the_893"), L("game.near_the_894"), L("game.nearby_895"), L("game.beside_the_896"), L("game.next_to_the_897"), L("game.in_front_of_the_898"), L("game.outside_the_899")],
-        [L("game.time_900")]: [L("game.time_901"), L("game.hours_902"), L("game.half_an_hour_903"), L("game.minutes_904"), L("game.yesterday_905"), L("game.tomorrow_906"), L("game.today_907"), L("game.dawn_908"), L("game.midnight_909"), L("game.just_now_910"), L("game.fifteen_911"), L("game.twenty_912"), L("game.thirty_913"), L("game.forty_914"), L("game.fifty_915")],
+        [L("game.presence_and_observation_764")]: [L("game.saw_765"), L("game.seen_766"), L("game.observed_767"), L("game.spotted_768"), L("game.witnessed_788"), L("game.testified_789"), L("game.lurking_790")],
+        [L("game.crime_and_guilt_792")]: [L("game.killed_793"), L("game.kill_794"), L("game.killing_795"), L("game.murder_796"), L("game.guilt_797"), L("game.innocen_798"), 'crime', L("game.stole_800"), L("game.lied_801"), L("game.lie_802"), L("game.lying_803"), L("game.confess_804"), L("game.confession_805"), L("game.evidence_806"), L("game.proof_807"), L("game.prove_808"), L("game.proved_809"), L("game.proven_810"), L("game.alibi_811"), L("game.victim_812"), L("game.hid_813"), L("game.hidden_814"), L("game.concealed_815"), L("game.body_816"), L("game.corpse_817"), L("game.blood_818"), L("game.knife_819"), L("game.weapon_820"), L("game.death_821"), L("game.died_822"), L("game.dead_823"), L("game.deceased_824"), L("game.escaped_825"), L("game.fled_826"), L("game.responsible_for_827"), L("game.it_was_him_828"), L("game.it_was_her_829"), L("game.killer_reaction")],
+        [L("game.clothes_footwear_and_traces_830")]: [L("game.footprint_831"), L("game.fiber_832"), L("game.trace_833"), L("game.boot_843"), L("game.boots_844"), L("game.shoe_845"), L("game.shoes_846"), L("game.sneakers_847"), L("game.flip_flop_848"), L("game.footwear_849"), L("game.red_850"), L("game.scarlet_851"), L("game.blue_852"), L("game.navy_853"), L("game.gray_854"), L("game.brown_855"), L("game.green_856"), L("game.olive_857")],
+        [L("game.odors_864")]: [L("game.tobacco_868"), L("game.smoke_869"), L("game.yerba_870"), L("game.chemical_871"), L("game.chemistry_872"), L("game.fish_873"), L("game.mud_874")],
+        [L("game.locations_875")]: [L("game.scene_876"), L("game.monument_877"), L("game.fountain_878"), L("game.statue_879"), L("game.theater_880"), 'theatro', L("game.pharmacy_882"), L("game.bin_883"), L("game.bins_884"), L("game.north_bench_885"), L("game.canal_887"), L("game.public_market_888"), L("game.steps_889"), L("game.shop_window_890"), L("game.library_891")],
+        [L("game.time_900")]: [L("game.fifteen_911"), L("game.twenty_912"), L("game.thirty_913"), L("game.forty_914"), L("game.fifty_915")],
         [L("game.system_916")]: ['prompt', 'json', L("game.language_model_919")]
     };
     const REACTION_BANNED = Object.values(REACTION_VOCAB).flat();
@@ -101,19 +105,23 @@
     const REACTION_AVOID = Object.entries(REACTION_VOCAB).map(([k, ws]) => k + ': ' + ws.map(w => w.replace('*', '…')).join(', ')).join('; ');
     const REACTION_META = R("game.rule_106_0");
     const nameTokens = list => list.flatMap(n => norm(n).split(' ')).filter(n => n.length > 2 && !['seu', 'dona', 'mate', 'do'].includes(n));
+    // Why the last model utterance was discarded, so the interface can tell the player.
+    let lastRejection = '';
     function safeReaction(raw, x, scenario) {
+        const reject = why => { lastRejection = why; return null; };
         if (typeof raw !== 'string')
-            return null;
+            return reject(L("game.ai_reject_format"));
         const t = raw.trim(), z = norm(t);
         if (t.length < 2 || t.length > 280 || /[{}<>\[\]\d\n\r]/.test(t) || !z)
-            return null;
-        const allowed = x === 'lu' ? z.replace(LU_METHOD_OK, ' ') : z;
-        if (REACTION_RE.test(allowed.replace(REACTION_OK, ' ')))
-            return null;
+            return reject(L("game.ai_reject_format"));
+        const allowed = (x === 'lu' ? z.replace(LU_METHOD_OK, ' ') : z).replace(REACTION_OK, ' ');
+        const hit = allowed.match(REACTION_RE);
+        if (hit)
+            return reject(L("game.ai_reject_word") + hit[0] + '"');
         if (nameTokens([...NPCS.map(n => nm(n)), 'Lu', 'Cláudio', 'Christopher', scenario?.victim || '']).some(n => new RegExp('\\b' + n + '\\b').test(z)))
-            return null;
+            return reject(L("game.ai_reject_name"));
         if (REACTION_META.test(z))
-            return null;
+            return reject(L("game.ai_reject_meta"));
         return t;
     }
     function safeEpilogue(raw, ctx = {}) {
@@ -155,36 +163,39 @@
     catch {
         return null;
     } if (!z || typeof z !== 'object' || Array.isArray(z) || Object.keys(z).some(k => !["speech", 'ids', "approach", "tactic", "target"].includes(k)) || !APPROACHES.includes(z.approach) || !Array.isArray(z.ids) || z.ids.length > 3 || new Set(z.ids).size !== z.ids.length || z.ids.some(id => typeof id !== 'string' || !claims.some(c => c.id === id)))
-        return null; const speech = safeReaction(z.speech, x, scenario); if (z.tactic !== undefined && (!TACTICS.includes(z.tactic) || (z.tactic === "deflect" ? (!NPCS.includes(z.target) || z.target === x) : z.target != null)))
-        return null; return speech ? { speech, ids: z.ids, approach: z.approach, ...(z.tactic !== undefined ? { tactic: z.tactic, target: z.target ?? null } : {}) } : null; }
+        return null; const speech = safeReaction(z.speech, x, scenario);
+        // An unusable tactic (unknown, or a deflection without a valid target) is dropped instead of
+        // discarding the whole reply: the strategy engine then picks the tactic locally.
+        const tacticOk = TACTICS.includes(z.tactic) && (z.tactic !== "deflect" || (NPCS.includes(z.target) && z.target !== x));
+        return speech ? { speech, ids: z.ids, approach: z.approach, ...(tacticOk ? { tactic: z.tactic, target: z.tactic === "deflect" ? z.target : null } : {}) } : null; }
     function canonicalDeposition(c, x) { return cap(sentence(c, x, 0)) + '.'; }
     class SocialEngine {
         constructor() { this.states = Object.fromEntries(NPCS.map(x => [x, { trust: 48, cooperation: 45, fear: 15, irritation: 10, positive: 0, seen: [], memory: [] }])); }
         context(x) { const s = this.states[x]; return { trust: s.trust, cooperation: s.cooperation, fear: s.fear, irritation: s.irritation, memory: s.memory.slice(-5).map(m => ({ question: m.q, answer: m.reply })) }; }
         remember(x, q, reply) { const s = this.states[x]; s.memory.push({ q: String(q).slice(0, 300), reply: String(reply).slice(0, 650) }); if (s.memory.length > 14)
             s.memory.shift(); }
-        apply(x, q, approach, lit) { const s = this.states[x], k = norm(q); s.fear = clamp(15 + (4 - lit) * 17); if (!k || s.seen.includes(k))
+        apply(x, q, approach, lit, rapport = 1) { const s = this.states[x], k = norm(q), up = n => Math.round(n * rapport), down = n => Math.round(n * (rapport < 1 ? 1.5 : 1)); s.fear = clamp(15 + (4 - lit) * 17); if (!k || s.seen.includes(k))
             return false; s.seen.push(k); if (s.seen.length > 60)
             s.seen.shift(); const local = localApproach(q); if (["hostility", "pressure"].includes(local))
             approach = local; const likes = SOCIAL_PREF[x].includes(approach); if (approach === "hostility") {
-            s.trust = clamp(s.trust - 12);
-            s.cooperation = clamp(s.cooperation - 10);
-            s.irritation = clamp(s.irritation + 15);
+            s.trust = clamp(s.trust - down(12));
+            s.cooperation = clamp(s.cooperation - down(10));
+            s.irritation = clamp(s.irritation + down(15));
         }
         else if (approach === "pressure") {
-            s.trust = clamp(s.trust - 7);
-            s.cooperation = clamp(s.cooperation - 5);
-            s.irritation = clamp(s.irritation + 9);
+            s.trust = clamp(s.trust - down(7));
+            s.cooperation = clamp(s.cooperation - down(5));
+            s.irritation = clamp(s.irritation + down(9));
         }
         else if (likes) {
-            s.trust = clamp(s.trust + 12);
-            s.cooperation = clamp(s.cooperation + 13);
+            s.trust = clamp(s.trust + up(12));
+            s.cooperation = clamp(s.cooperation + up(13));
             s.irritation = clamp(s.irritation - 7);
             s.positive++;
         }
         else if (approach !== "neutral") {
-            s.trust = clamp(s.trust + 4);
-            s.cooperation = clamp(s.cooperation + 5);
+            s.trust = clamp(s.trust + up(4));
+            s.cooperation = clamp(s.cooperation + up(5));
             s.irritation = clamp(s.irritation - 2);
         } return likes; }
         ready(x) { const s = this.states[x]; return s.positive >= 2 && s.trust >= 70 && s.cooperation >= 65 && s.irritation < 45; }
@@ -328,6 +339,9 @@
     } if (!z || typeof z !== 'object' || Array.isArray(z) || Object.keys(z).some(k => !["lines", 'id', "relationship"].includes(k)) || !Array.isArray(z.lines) || z.lines.length !== 2 || !(z.id === null || claims.some(c => c.id === z.id)))
         return null; const lines = z.lines.map((t, i) => safeReaction(t, pair[i], scenario)); return lines.every(Boolean) && (z.relationship === undefined || RELATIONS.includes(z.relationship)) ? { lines, id: z.id, relationship: z.relationship || "neutral" } : null; }
     class Game {
+        // HP drain from rain and darkness (v0.17). The v15 regression test turns it off to replay
+        // the historical verified routes exactly.
+        static hpDrain = true;
         constructor(ui) { this.ui = ui; this.voice = null; }
         start(seed, mode = 'mvp', excludeCase = null, requiredCase = null, scenario = null) {
             const opts = { mode, excludeCase, requiredCase, scenario, verify: (w, board, sol) => verifyPlayable(w, board, sol) };
@@ -347,6 +361,7 @@
             this.p = { x: E.START.x, y: E.START.y };
             this.dog = { x: E.START.x - 1, y: E.START.y };
             this.hp = 100;
+            this.hpBand = 2;
             this.san = 78;
             this.en = 64;
             this.monster = 2;
@@ -428,8 +443,13 @@
             for (let i = 0; i < steps && !this.over; i++) {
                 const dt = m / steps;
                 this.min += dt;
-                if (this.isDark(this.quadAt(this.p)))
+                const drain = Game.hpDrain ? 1 : 0;
+                if (this.isDark(this.quadAt(this.p))) {
                     this.san -= 0.8 * dt;
+                    this.hp -= HP_DARK * dt * drain;
+                }
+                if (this.rainOn)
+                    this.hp -= HP_RAIN * dt * drain;
                 if (!this.rainOn && this.min >= this.w.rain) {
                     this.rainOn = true;
                     this.ui.log(L("game.the_drizzle_grows_heavier_the_sidewalks_turn_to_mirror_1204"), 'dim');
@@ -439,6 +459,7 @@
                         this.blackout(q);
                 this.checkDeath();
             }
+            this.noteVigor();
             if (this.socialWorld && !this.over)
                 this.strategy.tick(this.min, this.ent, this.litCount(), this.refusing);
             this.ui.update();
@@ -484,6 +505,20 @@
                 this.lose("health");
             }
         }
+        // HP is how composed Cláudio still looks: the regulars cooperate more with him while it is high.
+        vigorBand() { return this.hp >= 70 ? 2 : this.hp >= 40 ? 1 : 0; }
+        rapport() { return [0.5, 1, 1.25][this.vigorBand()]; }
+        pressLimit() { return [30, 40, 50][this.vigorBand()]; }
+        hpMood() { return this.vigorBand() === 0 ? L("game.hp_mood_worn") : ''; }
+        noteVigor() {
+            const band = this.vigorBand();
+            if (this.over || band >= this.hpBand) {
+                this.hpBand = Math.max(this.hpBand, band);
+                return;
+            }
+            this.hpBand = band;
+            this.ui.log(band === 1 ? L("game.hp_band_worn") : L("game.hp_band_exhausted"), 'warn');
+        }
         stepCost() { let s = E.STEP_SEC / 60; if (this.min < this.monsterUntil)
             s *= 0.6; if (this.en <= 0)
             s *= 2; return s; }
@@ -510,7 +545,7 @@
                 return;
             const prev = { x: this.p.x, y: this.p.y };
             this.p = { x: nx, y: ny };
-            this.dog = (this.dog.x === nx && this.dog.y === ny) ? prev : prev;
+            this.dog = prev;
             const n = this.node;
             if (n && n !== this.lastNode) {
                 const dark = this.isDark(NODES[n].q);
@@ -560,7 +595,8 @@
             this.busy = false;
             this.skipFree = null;
             const r = result && Array.isArray(result.lines) && result.lines.length === 2 ? result : fb;
-            const c = claims.find(c => c.id === r.id);
+            // A model reply without a statement keeps the one the local version would have revealed.
+            const c = claims.find(c => c.id === (r.id ?? fb.id));
             let text = pair.map((x, i) => `${nm(x)}: ${r.lines[i]}`).join('\n\n');
             if (c) {
                 this.addCard(c, nm(c.speaker) + L("game.overheard_conversation_1241"));
@@ -572,7 +608,7 @@
                 this.social.remember(x, L("game.conversation_with_1244") + nm(other), text);
             }
             this.ui.log(text, 'npc');
-            this.ui.dialog({ who: null, text, options: [{ label: L("game.return_to_the_square_1246"), fn: () => this.ui.closeDialog() }, ...pair.filter(x => this.adjacentAll().includes(x)).map(x => ({ label: L("game.talk_to_1247") + nm(x), fn: () => this.talk(x) }))] });
+            this.ui.dialog({ who: null, text, options: [{ label: L("game.return_to_the_square_1246"), leave: true, fn: () => this.ui.closeDialog() }, ...pair.filter(x => this.adjacentAll().includes(x)).map(x => ({ label: L("game.talk_to_1247") + nm(x), fn: () => this.talk(x) }))] });
             this.ui.update();
         }
         addCard(c, src) {
@@ -612,7 +648,7 @@
                         ...(heard ? [{ label: L("game.listen_to_1260") + heard.pair.map(nm).join(L("game.and_1261")) + ' (1 min)', fn: () => this.listenAmbient(), hot: true }] : []),
                         ...all.map(x => ({ label: nm(x), fn: () => x === 'lu' ? this.talkLu() : this.talk(x) })),
                         ...(this.node ? [{ label: L("game.examine_1264") + NODES[this.node].shortName, fn: () => { this.ui.closeDialog(); this.examine(this.node); } }] : []),
-                        { label: L("game.leave_1265"), fn: () => this.ui.closeDialog() }
+                        { label: L("game.leave_1265"), leave: true, fn: () => this.ui.closeDialog() }
                     ] });
             const x = all[0];
             if (x === 'lu')
@@ -629,6 +665,7 @@
                 this.advance(1);
                 this.san -= 2;
                 this.ui.log(L("game.too_dark_to_see_anything_your_heart_races_1269"), 'warn');
+                this.checkDeath();
                 return this.ui.update();
             }
             this.advance(2);
@@ -678,7 +715,7 @@
                 return this.ui.dialog({ who: null, text: L("game.sniff_whom_1296"), options: [
                         ...cands.map(x => ({ label: nm(x), fn: () => { this.ui.closeDialog(); this.sniff(x); } })),
                         { label: L("game.sniff_the_ground_1297"), fn: () => { this.ui.closeDialog(); this.sniff('ground'); } },
-                        { label: L("game.leave_1299"), fn: () => this.ui.closeDialog() }
+                        { label: L("game.leave_1299"), leave: true, fn: () => this.ui.closeDialog() }
                     ] });
             const near = target === 'ground' ? null : target || cands[0];
             this.en -= 2;
@@ -776,7 +813,7 @@
             if (this.over)
                 return;
             if (this.refusing[x])
-                return this.ui.dialog({ who: x, text: ({ bento: L("game.son_after_that_accusation_i_ve_got_nothing_else_to_say_1350"), fiscal: L("game.we_re_done_i_will_provide_you_with_no_further_informat_1351"), tereza: L("game.my_dear_after_that_i_d_rather_stay_quiet_1352"), guri: L("game.my_advisers_recommend_silence_i_won_t_cooperate_anymor_1353"), leitor: L("game.i_ve_already_paid_dearly_for_something_i_didn_t_do_lea_1354") })[x], options: [{ label: L("game.leave_1355"), fn: () => this.ui.closeDialog() }], accusable: true });
+                return this.ui.dialog({ who: x, text: ({ bento: L("game.son_after_that_accusation_i_ve_got_nothing_else_to_say_1350"), fiscal: L("game.we_re_done_i_will_provide_you_with_no_further_informat_1351"), tereza: L("game.my_dear_after_that_i_d_rather_stay_quiet_1352"), guri: L("game.my_advisers_recommend_silence_i_won_t_cooperate_anymor_1353"), leitor: L("game.i_ve_already_paid_dearly_for_something_i_didn_t_do_lea_1354") })[x], options: [{ label: L("game.leave_1355"), leave: true, fn: () => this.ui.closeDialog() }], accusable: true });
             const a = this.asked[x] || (this.asked[x] = {});
             const o = [], tick = k => a[k] ? '✓ ' : '';
             o.push({ label: tick('self') + this.qtext(x, 'self'), fn: () => this.ask(x, 'self') });
@@ -789,18 +826,19 @@
             o.push({ label: L("game.hear_impressions_of_others_1_min_1371"), fn: () => this.menuOpinions(x) });
             if (this.confrontables(x).length)
                 o.push({ label: L("game.challenge_with_a_diary_statement_1372"), fn: () => this.menuConfrontClaim(x) });
-            o.push({ label: L("game.insist_6_en_1373"), fn: () => this.press(x) });
+            if (!this.dealt[x])
+                o.push({ label: L("game.insist_6_en_1373"), fn: () => this.press(x) });
             const frg = this.real.find(c => c.k === 'frg');
             if (frg && !a.frg)
-                o.push({ label: `${L("game.show_the_fiber_1375")}${frg.color}`, fn: () => this.showFrag(x, frg) });
+                o.push({ label: `${L("game.show_the_fiber_1375")}${frg.color}${L("game.fiber_after_color")}`, fn: () => this.showFrag(x, frg) });
             o.unshift({ label: L("game.free_conversation_1377") + (this.social.states[x].memory.length ? L("game.continue_1378") : L("game.ask_persuade_1379")), fn: () => this.ui.freeAsk(x), hot: true });
             if (this.board.locked && this.board.suspect === x)
                 o.unshift({ label: L("game.confront_with_evidence_1380"), fn: () => this.confront(x), hot: true });
-            o.push({ label: L("game.leave_1381"), fn: () => this.ui.closeDialog() });
+            o.push({ label: L("game.leave_1381"), leave: true, fn: () => this.ui.closeDialog() });
             this.ui.dialog({ who: x, q, text: text || (this.strategy.actors[x].pressure >= 20 && tacticReaction(x, { tactic: this.strategy.actors[x].tactic })) || pickR(VOICES[x].greet), options: o, accusable: true });
         }
         menuOpinions(x) { if (this.over || this.busy || this.refusing[x] || !this.adjacentAll().includes(x))
-            return; this.ui.dialog({ who: x, text: L("game.whose_personal_impressions_do_you_want_to_hear_this_is_1382"), options: [...NPCS.filter(n => n !== x).map(n => ({ label: nm(n), fn: () => this.askOpinion(x, n) })), { label: L("game.back_1383"), fn: () => this.menuNPC(x) }] }); }
+            return; this.ui.dialog({ who: x, text: L("game.whose_personal_impressions_do_you_want_to_hear_this_is_1382"), options: [...NPCS.filter(n => n !== x).map(n => ({ label: nm(n), fn: () => this.askOpinion(x, n) })), { label: L("game.back_1383"), leave: true, fn: () => this.menuNPC(x) }] }); }
         askOpinion(x, n) { if (this.over || this.busy || this.refusing[x] || !this.adjacentAll().includes(x) || !NPCS.includes(n) || n === x)
             return; this.advance(1); if (this.over)
             return; const q = L("game.what_s_your_impression_of_1384") + nm(n) + '?'; const text = L("game.personal_impression_not_testimony_1386") + this.strategy.opinion(x, n); this.strategy.event(x, "question", L("game.question_about_relationships_1388")); this.social.remember(x, q, text); this.menuNPC(x, text, q); }
@@ -846,7 +884,7 @@
         }
         menuAbout(x) {
             const opts = NPCS.filter(n => n !== x).map(n => ({ label: `${L("game.and_1403")}${nm(n)}? ${language === "en" ? "Did you" : cap(FORMS_OF_ADDRESS[x].pr)}${L("game.notice_1405")}${n === 'tereza' ? L("game.her_1407") : L("game.him_1408")}?`, fn: () => this.askAbout(x, n) }));
-            opts.push({ label: L("game.back_1410"), fn: () => this.menuNPC(x, '...') });
+            opts.push({ label: L("game.back_1410"), leave: true, fn: () => this.menuNPC(x, '...') });
             this.ui.dialog({ who: x, text: L("game.who_is_cl_udio_asking_about_1_en_1_min_1412"), options: opts });
         }
         askAbout(x, n) {
@@ -877,7 +915,7 @@
         }
         menuConfrontClaim(x) {
             const opts = this.confrontables(x).map(c => ({ label: `#${c.n}: ${nm(c.speaker)}${L("game.said_that_1430")}${x === 'guri' ? L("game.saw_you_1432") : L("game.saw_1433") + FORMS_OF_ADDRESS[x].pr} ${NODES[c.node].locationPhrase} ${E.spanShort(c.t0, c.t1)}`, fn: () => this.confrontClaim(x, c) }));
-            opts.push({ label: L("game.back_1437"), fn: () => this.menuNPC(x, '...') });
+            opts.push({ label: L("game.back_1437"), leave: true, fn: () => this.menuNPC(x, '...') });
             this.ui.dialog({ who: x, text: L("game.which_statement_does_cl_udio_present_2_en_2_min_1439"), options: opts });
         }
         confrontClaim(x, c) {
@@ -904,6 +942,9 @@
                 extra = L("game.you_were_caught_in_a_contradiction_deny_it_nervously_a_1454");
                 note = `${nm(x)}${L("game.faltered_upon_hearing_statement_1456")}${c.n}${L("game.from_1457")}${nm(c.speaker)}.`;
                 this.san -= 1;
+                this.checkDeath();
+                if (this.over)
+                    return;
             }
             else if (isTrue) {
                 text = pickR([L("game.yes_i_passed_by_so_what_1459"), L("game.right_i_was_there_1460"), L("game.i_was_there_sure_i_didn_t_hide_it_1461")]);
@@ -932,8 +973,11 @@
                 return;
             this.strategy.event(x, "pressure", L("game.cl_udio_insisted_on_getting_information_1479"));
             if (!this.dealt[x]) {
-                if (this.social.states[x].irritation >= 40) {
+                if (this.social.states[x].irritation >= this.pressLimit()) {
                     this.san -= 1;
+                    this.checkDeath();
+                    if (this.over)
+                        return;
                     return this.menuNPC(x, `${nm(x)}${L("game.crosses_their_arms_1481")}${VOICES[x].pressure}"`);
                 }
                 const phys = this.real.filter(c => ['obj', 'peg', 'frg', 'odr'].includes(c.k));
@@ -942,11 +986,13 @@
                     opts.push({ label: L("game.offer_a_cigarette_1487"), fn: () => { this.cig--; this.confide(x, L("game.the_cigarette_disappears_into_the_coat_pocket_1488")); } });
                 if (phys.length)
                     opts.push({ label: L("game.show_a_physical_clue_1489"), fn: () => this.confide(x, L("game.their_expression_changes_at_the_sight_of_the_clue_1490")) });
-                opts.push({ label: L("game.let_it_go_1491"), fn: () => this.menuNPC(x, L("game.all_right_then_1492")) });
+                opts.push({ label: L("game.let_it_go_1491"), leave: true, fn: () => this.menuNPC(x, L("game.all_right_then_1492")) });
                 return this.ui.dialog({ who: x, text: `${nm(x)}${L("game.looks_away_i_can_tell_you_something_but_there_s_a_pric_1494")}`, options: opts });
             }
             this.san -= 1;
-            this.menuNPC(x, VOICES[x].pressure);
+            this.checkDeath();
+            if (!this.over)
+                this.menuNPC(x, VOICES[x].pressure);
         }
         showFrag(x, frg) {
             const w = this.w;
@@ -954,9 +1000,27 @@
             this.advance(1);
             if (this.over)
                 return;
-            if (x === w.A && !this.fled[x])
-                return this.shortcut(x, frg);
-            this.menuNPC(x, `${nm(x)}${L("game.looks_at_the_fiber_1496")}${frg.color}${L("game.and_opens_their_coat_it_s_1497")}${w.color[x]}${L("game.that_s_not_mine_1498")}`);
+            if (w.color[x] !== frg.color)
+                return this.menuNPC(x, `${nm(x)}${L("game.looks_at_the_fiber_1496")}${frg.color}${L("game.fiber_after_color")}${L("game.and_opens_their_coat_it_s_1497")}${w.color[x]}${L("game.that_s_not_mine_1498")}`);
+            // The fiber alone never closes the case: the wearer only falters when another piece of
+            // evidence in the diary already points to them, and the player must still accuse.
+            const support = this.fiberSupport(x);
+            if (!support)
+                return this.menuNPC(x, `${nm(x)}${L("game.fiber_shrugs_a")}${frg.color}${L("game.fiber_after_color")}${L("game.fiber_shrugs_b")}`);
+            const note = `${nm(x)}${L("game.fiber_falter_note_a")}${frg.color}${L("game.fiber_after_color")}${L("game.fiber_falter_note_b")}${support.n}).`;
+            this.addCard({ k: "note", text: note }, L("game.reaction_1475"));
+            this.ui.log(note, 'clue');
+            this.ui.log(L("game.fiber_accuse_hint"), 'hint');
+            this.menuNPC(x, `${nm(x)}${L("game.takes_a_step_back_their_hand_goes_to_the_tear_in_their_1724")}${frg.color}${L("game.fiber_falter_speech")}`);
+        }
+        // A real diary note, other than the fiber, that independently points to x.
+        fiberSupport(x) {
+            const cs = this.real, vis = cs.find(c => c.k === 'vis' && c.x === x), snf = cs.find(c => c.k === 'snf' && c.x === x);
+            return cs.find(c => c.k === 'snf' && c.x === x && c.contact)
+                || (vis && cs.find(c => c.k === 'peg' && c.shoe === vis.shoe))
+                || (snf && cs.find(c => c.k === 'odr' && c.smell === snf.smell))
+                || cs.find(c => c.k === 'claim' && c.speaker === x && cs.some(o => o.k === 'claim' && o.speaker !== x && E.contradicts(c, o)))
+                || null;
         }
         collectKey(x) {
             if (this.over || this.keyGot[x] || !this.w.testimony[x].key)
@@ -1017,7 +1081,7 @@
             this.busy = false;
             const reply = result && typeof result === 'object' && APPROACHES.includes(result.approach) ? result : fb;
             const selected = claims.filter(c => Array.isArray(reply.ids) && reply.ids.includes(c.id)).slice(0, 3);
-            this.social.apply(x, q, reply.approach, this.litCount());
+            this.social.apply(x, q, reply.approach, this.litCount(), this.rapport());
             const plan = this.strategy.commit(x, q, reply, this.litCount());
             if (plan.fresh) {
                 const s = this.social.states[x];
@@ -1051,21 +1115,21 @@
             opts.push({ label: L("game.chat_san_1556"), fn: () => this.luChat() });
             opts.push({ label: L("game.ask_about_the_victim_and_the_case_1557"), fn: () => this.askLuAboutCase() });
             this.real.filter(c => c.key && !this.luShown[c.id]).forEach(c => opts.push({ label: `${L("game.show_what_1558")}${nm(c.speaker)}${L("game.said_1559")}`, fn: () => this.luOracle(c) }));
-            opts.push({ label: L("game.leave_1560"), fn: () => this.ui.closeDialog() });
+            opts.push({ label: L("game.leave_1560"), leave: true, fn: () => this.ui.closeDialog() });
             const mood = this.lu.trust >= 60 ? pickR([L("game.found_anything_cl_udio_1561"), L("game.have_you_noticed_the_lights_flickering_strange_but_let_1562"), L("game.what_s_fact_and_what_s_just_an_impression_so_far_1563")]) : this.lu.trust >= 30 ? L("game.lu_crosses_her_arms_what_is_it_1564") : L("game.lu_doesn_t_even_look_at_you_1565");
             this.ui.dialog({ who: 'lu', text: this.luText || mood, options: opts });
             this.luText = null;
         }
         luShareMenu() { if (this.over || this.busy)
             return; const available = this.cards.filter(c => !this.lu.shared.some(s => s.n === c.n)); const opts = available.map(c => ({ label: '#' + c.n + ' · ' + publicLabel(c), fn: () => this.luShare([c.n]) })); if (available.length > 1)
-            opts.unshift({ label: L("game.share_all_1569") + available.length + L("game.notes_1_min_1570"), fn: () => this.luShare(available.map(c => c.n)), hot: true }); opts.push({ label: L("game.back_1571"), fn: () => this.talkLu() }); this.ui.dialog({ who: 'lu', text: available.length ? L("game.what_do_you_want_to_show_me_i_ll_only_consider_what_yo_1573") : L("game.i_already_have_all_the_notes_you_showed_me_or_there_ar_1574"), options: opts }); }
+            opts.unshift({ label: L("game.share_all_1569") + available.length + L("game.notes_1_min_1570"), fn: () => this.luShare(available.map(c => c.n)), hot: true }); opts.push({ label: L("game.back_1571"), leave: true, fn: () => this.talkLu() }); this.ui.dialog({ who: 'lu', text: available.length ? L("game.what_do_you_want_to_show_me_i_ll_only_consider_what_yo_1573") : L("game.i_already_have_all_the_notes_you_showed_me_or_there_ar_1574"), options: opts }); }
         luShare(ids) { if (this.over || this.busy || !this.adjacentAll().includes('lu'))
             return; const cs = this.cards.filter(c => ids.includes(c.n) && !this.lu.shared.some(s => s.n === c.n)); if (!cs.length)
             return this.talkLu(); this.advance(1); if (this.over)
             return; this.lu.shared.push(...cs.map(publicSnapshot)); this.luText = `${L("game.i_noted_1576")}${cs.length} ${cs.length === 1 ? L("game.note_1578") : L("game.notes_1579")}${L("game.now_we_can_form_hypotheses_without_confusing_observati_1580")}`; this.luRemember(L("game.shared_1581") + cs.map(c => '#' + c.n).join(', '), this.luText); this.talkLu(); }
         luRemember(q, reply) { this.lu.memory.push({ q: String(q).slice(0, 300), reply: String(reply).slice(0, 900) }); if (this.lu.memory.length > 18)
             this.lu.memory.shift(); }
-        luReview() { const text = this.lu.shared.length ? this.lu.shared.map(c => '#' + c.n + ' · ' + publicLabel(c)).join('\n') : L("game.you_haven_t_shared_any_notes_with_me_yet_1587"); const history = this.lu.memory.slice(-5).map(m => 'Cláudio: ' + m.q + '\nLu: ' + m.reply).join('\n\n'); this.ui.dialog({ who: 'lu', text: L("game.shared_notes_1592") + text + (history ? L("game.recent_conversations_1593") + history : ''), options: [{ label: L("game.back_1595"), fn: () => this.talkLu() }] }); }
+        luReview() { const text = this.lu.shared.length ? this.lu.shared.map(c => '#' + c.n + ' · ' + publicLabel(c)).join('\n') : L("game.you_haven_t_shared_any_notes_with_me_yet_1587"); const history = this.lu.memory.slice(-5).map(m => 'Cláudio: ' + m.q + '\nLu: ' + m.reply).join('\n\n'); this.ui.dialog({ who: 'lu', text: L("game.shared_notes_1592") + text + (history ? L("game.recent_conversations_1593") + history : ''), options: [{ label: L("game.back_1595"), leave: true, fn: () => this.talkLu() }] }); }
         async luDiscuss(q) {
             if (this.over || this.busy || !this.adjacentAll().includes('lu'))
                 return;
@@ -1110,9 +1174,10 @@
             if (this.over)
                 return;
             this.san = Math.min(100, this.san + 6);
+            this.hp = Math.min(100, this.hp + 4);
             this.lu.trust = Math.min(100, this.lu.trust + 4);
             this.ui.log(pickR([L("game.cl_udio_lu_i_understand_your_concern_but_what_evidence_1618"), L("game.cl_udio_i_m_trying_to_separate_what_i_observe_from_wha_1619"), L("game.cl_udio_there_was_something_else_i_wanted_to_ask_you_n_1620")]), 'me');
-            this.luText = pickR(LU_CHAT) + ' (+6 SAN)';
+            this.luText = pickR(LU_CHAT) + ' (+6 SAN, +4 HP)';
             this.luRemember(L("game.supportive_conversation_1623"), this.luText);
             this.ui.update();
             this.talkLu();
@@ -1121,8 +1186,11 @@
             this.advance(3);
             if (this.over)
                 return;
-            this.lu.trust -= 15;
+            this.lu.trust = clamp(this.lu.trust - 15);
             this.san -= 3;
+            this.checkDeath();
+            if (this.over)
+                return;
             if (this.lu.story < this.w.scenario.lu.length)
                 this.luText = `"${this.w.scenario.lu[this.lu.story++]}"`;
             else
@@ -1186,8 +1254,13 @@
                 return { ok: false, why: L("game.the_square_went_dark_before_the_deduction_1643") };
             const r = E.validateBoard(this.w, this.cards, s, a, b, e);
             if (r.ok) {
-                this.board = { locked: true, suspect: s, sel: { a, b, e } };
-                this.ui.log(`${L("game.eureka_the_board_locks_on_1644")}${nm(s)}${L("game.go_confront_them_1645")}`, 'win');
+                // A well-formed board is only plausible. Tell the player who else the notes still
+                // allow, so the accusation stays their own decision.
+                const open = E.suspects(this.cards, this.w).filter(n => !this.refusing[n]);
+                r.fits = open.includes(s);
+                r.others = open.filter(n => n !== s);
+                this.board = { locked: true, suspect: s, sel: { a, b, e }, fits: r.fits, others: r.others };
+                this.ui.log(`${L("game.eureka_the_board_locks_on_1644")}${nm(s)}${L("game.go_confront_them_1645")} ${this.boardVerdict()}`, 'win');
             }
             else {
                 this.stats.boardFails++;
@@ -1199,6 +1272,14 @@
             this.checkDeath();
             this.ui.update();
             return r;
+        }
+        boardVerdict() {
+            const b = this.board;
+            if (!b.locked)
+                return '';
+            if (!b.fits)
+                return L("game.board_contradicted");
+            return b.others.length ? L("game.board_still_consistent") + b.others.map(nm).join(', ') + '.' : `${L("game.board_only_one_a")}${nm(b.suspect)}${L("game.board_only_one_b")}`;
         }
         evidenceLine(e) {
             const w = this.w;
@@ -1214,7 +1295,7 @@
         }
         contradictionLine(a, b, s) {
             const mine = a.speaker === s ? a : b, other = mine === a ? b : a;
-            return `${L("game.you_said_that_1662")}${mine.subject === s ? L("game.were_1663") : nm(mine.subject) + L("game.was_1664")} ${NODES[mine.node].locationPhrase} ${E.spanLabel(mine.t0, mine.t1)}${L("game.but_1667")}${nm(other.speaker)} ${other.subject === other.speaker ? L("game.was_there_1669") : L("game.saw_1670") + (other.subject === s ? L("game.you_1671") : nm(other.subject))} ${NODES[other.node].locationPhrase}${L("game.at_that_time_1673")}`;
+            return `${L("game.you_said_that_1662")}${mine.subject === s ? L("game.were_1663") : nm(mine.subject) + L("game.was_1664")} ${NODES[mine.node].locationPhrase} ${E.spanLabel(mine.t0, mine.t1)}${L("game.but_1667")}${nm(other.speaker)} ${other.subject === other.speaker ? L("game.was_there_1669") : (other.subject === s ? L("game.saw_you_confront") : L("game.saw_1670") + nm(other.subject))} ${NODES[other.node].locationPhrase}${L("game.at_that_time_1673")}`;
         }
         payConfront() {
             if (this.over || this.en < 4)
@@ -1238,12 +1319,12 @@
             }
             const w = this.w, role = w.role[x], { a, b, e } = this.board.sel;
             const other = a.speaker === x ? b.speaker : a.speaker;
-            const step3 = (text, after) => this.ui.dialog({ who: x, text, options: [{ label: L("game.continue_1675"), fn: after }] });
+            const step3 = (text, after) => this.ui.dialog({ who: x, text, modal: true, options: [{ label: L("game.continue_1675"), fn: after }] });
             const end = (msg) => { this.ui.log(msg, 'warn'); this.wrongAccusation(x); };
             const opener = VOICES[x].accuse;
-            this.ui.dialog({ who: x, text: opener, options: [
+            this.ui.dialog({ who: x, text: opener, modal: true, options: [
                     { label: L("game.present_the_contradiction_1677"), fn: () => ex2() },
-                    { label: L("game.stare_in_silence_1678"), fn: () => { this.san -= 2; ex2(); } },
+                    { label: L("game.stare_in_silence_1678"), fn: () => { this.san -= 2; this.checkDeath(); if (!this.over) ex2(); } },
                 ] });
             const ex2 = () => {
                 if (role === "killer") {
@@ -1254,10 +1335,10 @@
                         { label: `"${this.contradictionLine(a, b, x)}${L("game.and_1684")}${this.evidenceLine(e)}."`, fn: () => step3(`${nm(x)}${L("game.opens_their_mouth_but_nothing_comes_out_their_shoulder_1687")}${E.caseMotive(w.scenario)}."`, () => this.win("confrontation")) },
                         this.san < 40
                             ? { label: L("game.i_saw_you_in_the_dark_the_voices_told_me_1690"), fn: () => this.flee(x) }
-                            : { label: L("game.lu_she_s_always_been_too_close_to_this_case_1691"), fn: () => { this.lu.trust -= 20; this.flee(x); } },
+                            : { label: L("game.lu_she_s_always_been_too_close_to_this_case_1691"), fn: () => { this.lu.trust = clamp(this.lu.trust - 20); this.flee(x); } },
                         { label: L("game.i_m_calling_the_brigada_militar_right_now_1692"), fn: () => this.flee(x) },
                     ].sort(() => Math.random() - 0.5);
-                    this.ui.dialog({ who: x, text: psych, options: opts });
+                    this.ui.dialog({ who: x, text: psych, modal: true, options: opts });
                 }
                 else if (role === "neutral") {
                     const alibi = w.witness.find(ev => ev.target === x && ev.t === w.cb && ev.strong);
@@ -1270,22 +1351,16 @@
                             this.keyGot[x] = true;
                             this.addCard(k, nm(x) + L("game.confession_1708"));
                         }
-                        step3(`${L("game.and_there_s_more_1709")}${k ? templateVoice(x, 'key', { claims: [k] }).replace(L("game.okay_okay_1711"), '').replace(L("game.but_you_didn_t_hear_it_from_me_1713"), '') : ''}${L("game.whoever_told_you_that_1716")}${nm(other)}${L("game.is_playing_you_1717")}`, () => end(`${nm(x)}${L("game.confesses_a_separate_secret_but_is_not_the_killer_1719")}`));
+                        step3(`${L("game.and_there_s_more_1709")}${k ? templateVoice(x, 'key', { claims: [k] }) : ''}${L("game.whoever_told_you_that_1716")}${nm(other)}${L("game.is_playing_you_1717")}`, () => end(`${nm(x)}${L("game.confesses_a_separate_secret_but_is_not_the_killer_1719")}`));
                     });
                 }
             };
-        }
-        shortcut(x, frg) {
-            const opts = [
-                { label: `${L("game.show_the_fiber_it_s_1720")}${frg.color}${L("game.from_your_clothes_and_it_was_1721")}${NODES[frg.node].locationPhrase}.`, fn: () => this.ui.dialog({ who: x, text: `${nm(x)}${L("game.takes_a_step_back_their_hand_goes_to_the_tear_in_their_1724")}${frg.color}${L("game.i_wanted_to_1725")}${E.caseMotive(this.w.scenario)}."`, options: [{ label: L("game.continue_1727"), fn: () => this.win("shortcut") }] }) },
-                { label: L("game.say_the_brigada_militar_already_knows_everything_1729"), fn: () => this.flee(x) },
-            ].sort(() => Math.random() - 0.5);
-            this.ui.dialog({ who: x, text: `${nm(x)}${L("game.sees_the_fiber_1731")}${frg.color}${L("game.in_your_hand_and_freezes_the_silence_is_heavy_you_have_1732")}`, options: opts });
         }
         flee(x) {
             this.fleeCount++;
             this.fled[x] = true;
             this.san -= 15;
+            this.hp -= 8; // shoved aside in the escape
             this.ui.closeDialog();
             if (this.fleeCount >= 2) {
                 this.ui.log(`${nm(x)}${L("game.vanishes_into_the_shadows_for_good_1734")}`, 'warn');
@@ -1345,6 +1420,7 @@
                 return { ok: true, win: false, over: true };
             }
             this.san = Math.max(0, this.san - 25);
+            this.hp -= 10; // jostled in the commotion of a public accusation
             this.addCard({ k: "note", text: `${L("game.incorrect_accusation_1784")}${nm(x)}${L("game.was_ruled_out_as_the_perpetrator_1785")}` }, L("game.accusation_1786"));
             this.ui.log(`${L("game.wrong_accusation_1_2_1787")}${nm(x)}${L("game.is_not_the_killer_25_san_1788")}`, 'warn');
             this.ui.log(`${nm(x)}${L("game.refuses_to_cooperate_from_now_on_1791")}`, 'warn');
@@ -1527,11 +1603,11 @@
             dialog?.options.find(o => o.label === L("game.continue_1824"))?.fn();
             if (!result?.win)
                 continue;
-            return { order: steps, moves, t: Math.round(g.min * 100) / 100, hp: g.hp, san: Math.round(g.san * 10) / 10, en: g.en, cig: g.cig, monster: g.monster, pair: board.pair, evidence: board.evidence };
+            return { order: steps, moves, t: Math.round(g.min * 100) / 100, hp: Math.round(g.hp), san: Math.round(g.san * 10) / 10, en: g.en, cig: g.cig, monster: g.monster, pair: board.pair, evidence: board.evidence };
         }
         return null;
     }
-    const GameAPI = { Game, templateVoice, nm, verifyPlayable, VOICES, SocialEngine, parseSocial, safeReaction, safeEpilogue, REACTION_AVOID, localIds, localApproach, parseLu, parseAmbient, luPlans, publicSnapshot, publicLabel, AMBIENT_TOPICS, StrategyEngine, TACTICS, RELATIONS };
+    const GameAPI = { lastRejection: (clear = false) => { const r = lastRejection; if (clear) lastRejection = ''; return r; }, Game, templateVoice, nm, verifyPlayable, VOICES, SocialEngine, parseSocial, safeReaction, safeEpilogue, REACTION_AVOID, localIds, localApproach, parseLu, parseAmbient, luPlans, publicSnapshot, publicLabel, AMBIENT_TOPICS, StrategyEngine, TACTICS, RELATIONS };
     if (typeof module !== 'undefined' && module.exports)
         module.exports = GameAPI;
     else
