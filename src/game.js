@@ -96,6 +96,8 @@
     const REACTION_BANNED = Object.values(REACTION_VOCAB).flat();
     const REACTION_RE = new RegExp('\\b(?:' + REACTION_BANNED.map(w => norm(w) + (w.endsWith('*') ? '\\w*' : '')).join('|') + ')\\b');
     const REACTION_OK = R("game.rule_104_0");
+    // Lu discusses method, not facts: she may mention evidence, observations and timing in general terms.
+    const LU_METHOD_OK = R("game.rule_lu_method");
     const REACTION_AVOID = Object.entries(REACTION_VOCAB).map(([k, ws]) => k + ': ' + ws.map(w => w.replace('*', '…')).join(', ')).join('; ');
     const REACTION_META = R("game.rule_106_0");
     const nameTokens = list => list.flatMap(n => norm(n).split(' ')).filter(n => n.length > 2 && !['seu', 'dona', 'mate', 'do'].includes(n));
@@ -105,7 +107,8 @@
         const t = raw.trim(), z = norm(t);
         if (t.length < 2 || t.length > 280 || /[{}<>\[\]\d\n\r]/.test(t) || !z)
             return null;
-        if (REACTION_RE.test(z.replace(REACTION_OK, ' ')))
+        const allowed = x === 'lu' ? z.replace(LU_METHOD_OK, ' ') : z;
+        if (REACTION_RE.test(allowed.replace(REACTION_OK, ' ')))
             return null;
         if (nameTokens([...NPCS.map(n => nm(n)), 'Lu', 'Cláudio', 'Christopher', scenario?.victim || '']).some(n => new RegExp('\\b' + n + '\\b').test(z)))
             return null;
@@ -121,7 +124,9 @@
             return null;
         if (R("game.rule_113_0").test(z))
             return null;
-        if (nameTokens(NPCS.map(n => nm(n))).some(n => new RegExp('\\b' + n + '\\b').test(z)))
+        // The payload names the person who died in the final blackout, so that name is allowed.
+        const endVictimTokens = nameTokens([ctx.endVictim || '']);
+        if (nameTokens(NPCS.map(n => nm(n))).some(n => !endVictimTokens.includes(n) && new RegExp('\\b' + n + '\\b').test(z)))
             return null;
         const FAIL = R("game.rule_116_0");
         const WIN = R("game.rule_117_0");
@@ -443,7 +448,7 @@
             for (const x of NPCS)
                 this.strategy.event(x, "blackout", L("game.another_sector_has_lost_its_lights_1207"));
             this.ui.log(`${L("game.the_streetlights_in_the_1208")}${QUAD_NAMES[q]}${L("game.sector_flicker_and_go_out_1209")}`, 'warn');
-            const occ = this.occupied(true);
+            const occ = this.occupied(); // includes the dog, so nobody is hidden under it
             occ.add(this.k(this.p));
             for (const x of [...NPCS, 'lu']) {
                 if (NODES[this.npcNode[x]].q !== q)

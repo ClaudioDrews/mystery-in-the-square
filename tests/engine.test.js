@@ -29,5 +29,20 @@ assert.equal(G.parseSocial(JSON.stringify({...response,speech:english?'I saw the
 assert.ok(G.parseLu(JSON.stringify({speech:safe,plans:['p0']}),[{id:'p0'}],w.scenario));
 assert.ok(G.parseAmbient(JSON.stringify({lines:[safe,safe],id:null,relationship:'neutral'}),['bento','fiscal'],[],w.scenario));
 const generated = english ? {title:'The Hidden Ledger',victim:'Nestor',occupation:'a musician',scheme:'fraud in a charity fund',sound:'a muffled cry',objects:['a torn envelope','a broken pendant','a damaged notebook'],secrets:['owed a small debt','hid an old receipt','borrowed a guitar','sold a damaged watch','argued over a payment'],lu:['He played beautifully.','He seemed worried.','I kept his letter.'],motive:'prevent the disclosure of the fraud'} : {title:'O livro escondido',victim:'Nestor',occupation:'músico',scheme:'fraude em um fundo beneficente',sound:'um grito abafado',objects:['um envelope rasgado','um pingente quebrado','um caderno danificado'],secrets:['devia uma pequena dívida','escondi um recibo antigo','peguei um violão emprestado','vendi um relógio danificado','discuti por um pagamento'],lu:['Ele tocava lindamente.','Ele parecia preocupado.','Guardei uma carta dele.'],motive:'impedir a divulgação da fraude'};
+// Polite or empathetic phrasing must not be classified as pressure.
+assert.equal(G.localApproach(english?"I can't stop thinking about it, I'm sorry.":'Não consigo parar de pensar nisso, sinto muito.'),'empathy');
+assert.equal(G.localApproach(english?'Stop lying to me!':'Pare de mentir para mim!'),'pressure');
+// The defeat epilogue may name the person who died in the blackout, but no other regular.
+const lossText=english?'We could not save Seu Bento tonight.':'Não salvamos o Seu Bento esta noite.';
+assert.ok(G.safeEpilogue(lossText,{win:false,caseVictim:'Zeca',endVictim:'Seu Bento'}));
+assert.equal(G.safeEpilogue(lossText,{win:false,caseVictim:'Zeca',endVictim:'Lu'}),null);
+// Lu may talk about method, but not about facts.
+assert.ok(G.safeReaction(english?'Separate what was observed from what was inferred.':'Separe o que foi observado do que foi inferido.','lu',w.scenario));
+assert.equal(G.safeReaction(english?'The knife is the key.':'A faca é a chave.','lu',w.scenario),null);
+// Lu's memories may quote the victim calling her by name; other fields may not mention her.
+const luMemory={...(english?{lu:['He used to say: trust your instincts, Lu.','He seemed worried.','I kept his letter.']}:{lu:['Ele dizia: confia no teu faro, Lu.','Ele parecia preocupado.','Guardei uma carta dele.']})};
+const generatedBase = english ? {title:'The Hidden Ledger',victim:'Nestor',occupation:'a musician',scheme:'fraud in a charity fund',sound:'a muffled cry',objects:['a torn envelope','a broken pendant','a damaged notebook'],secrets:['owed a small debt','hid an old receipt','borrowed a guitar','sold a damaged watch','argued over a payment'],motive:'prevent the disclosure of the fraud'} : {title:'O livro escondido',victim:'Nestor',occupation:'músico',scheme:'fraude em um fundo beneficente',sound:'um grito abafado',objects:['um envelope rasgado','um pingente quebrado','um caderno danificado'],secrets:['devia uma pequena dívida','escondi um recibo antigo','peguei um violão emprestado','vendi um relógio danificado','discuti por um pagamento'],motive:'impedir a divulgação da fraude'};
+assert.ok(E.parseCase({...generatedBase,...luMemory}));
+assert.throws(()=>E.parseCase({...generatedBase,...luMemory,title:english?'The Secret of Lu':'O segredo da Lu'}));
 const c=E.parseCase(generated);for (const mode of ['mvp','advanced']) assert.ok(new G.Game(ui).start(123,mode,null,c.id,c).proof);
 console.log(JSON.stringify(worlds));

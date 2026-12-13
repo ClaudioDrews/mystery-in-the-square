@@ -1324,6 +1324,10 @@
     "game.rule_655_1": {
       "source": "\\b(pista|relato|suspeito|hipotese|caso|evidencia|culpado)\\b",
       "flags": ""
+    },
+    "game.rule_lu_method": {
+      "source": "\\b(?:observad[oa]s?|observacao|observacoes|evidencias?|provas?|provar|ao mesmo tempo|no mesmo horario|mesmo horario)\\b",
+      "flags": "g"
     }
   }
 }

@@ -75,17 +75,13 @@
         epCtl.abort();
         epCtl = null;
     } }
-    async function narrativeRequest(sys, payload, ctl, timeout, tokens) {
-        if (!cfg.key)
-            throw Error(L("ui.configure_the_openrouter_key_first_1900"));
-        if (aiCalls >= 25)
-            throw Error(L("ui.request_limit_for_this_game_reached_1901"));
-        if (Date.now() < aiCooldownUntil)
-            throw Error(L("ui.temporary_openrouter_limit_try_again_later_1902"));
+    /* One OpenRouter chat request. Reasoning is disabled: reasoning models otherwise spend the
+       whole max_tokens budget thinking and return empty content (the default openrouter/free
+       router selects such models). The caller counts the request and handles its abort. */
+    async function chatRequest(sys, payload, ctl, timeout, tokens, temperature) {
         const to = setTimeout(() => ctl.abort(), timeout);
-        aiCalls++;
         try {
-            const r = await fetch('https://openrouter.ai/api/v1/chat/completions', { method: 'POST', signal: ctl.signal, headers: { Authorization: 'Bearer ' + cfg.key, 'Content-Type': 'application/json', 'X-Title': 'Misterio na Praca' }, body: JSON.stringify({ model: cfg.model || 'openrouter/free', temperature: .85, max_tokens: tokens, messages: [{ role: 'system', content: sys }, { role: 'user', content: JSON.stringify(payload) }] }) });
+            const r = await fetch('https://openrouter.ai/api/v1/chat/completions', { method: 'POST', signal: ctl.signal, headers: { Authorization: 'Bearer ' + cfg.key, 'Content-Type': 'application/json', 'X-Title': 'Misterio na Praca' }, body: JSON.stringify({ model: cfg.model || 'openrouter/free', reasoning: { enabled: false }, temperature, max_tokens: tokens, messages: [{ role: 'system', content: sys }, { role: 'user', content: JSON.stringify(payload) }] }) });
             if (!r.ok) {
                 if (r.status === 429)
                     aiCooldownUntil = Date.now() + 60000;
@@ -97,6 +93,17 @@
         finally {
             clearTimeout(to);
         }
+    }
+    const DIALOG_TIMEOUT = 20000;
+    async function narrativeRequest(sys, payload, ctl, timeout, tokens) {
+        if (!cfg.key)
+            throw Error(L("ui.configure_the_openrouter_key_first_1900"));
+        if (aiCalls >= 25)
+            throw Error(L("ui.request_limit_for_this_game_reached_1901"));
+        if (Date.now() < aiCooldownUntil)
+            throw Error(L("ui.temporary_openrouter_limit_try_again_later_1902"));
+        aiCalls++;
+        return chatRequest(sys, payload, ctl, timeout, tokens, .85);
     }
     function renderLibrary() {
         $('libStatus').textContent = libStatus || `${E.CASES.length}${L("ui.originals_1918")}${extraCases.length}${L("ui.generated_in_this_browser_1919")}`;
@@ -127,7 +134,7 @@
         renderLibrary();
         try {
             const sys = `${L("ui.create_one_original_fictional_detective_case_for_a_gam_1954")}${E.CASE_RESERVED.join(', ')}${L("ui.no_field_may_describe_any_suspect_s_occupation_origin__1956")}${E.CASE_AVOID_TEXT}${L("ui.return_only_json_with_these_exact_keys_title_victim_oc_1957")}`;
-            const raw = await narrativeRequest(sys, { existingTitles: allCases().map(c => c.title).slice(-40), variation: E.timeSelection(new Date()).seed }, ctl, 25000, 1800);
+            const raw = await narrativeRequest(sys, { existingTitles: allCases().map(c => c.title).slice(-40), variation: E.timeSelection(new Date()).seed }, ctl, 45000, 1800);
             if (libCtl !== ctl || ctl.signal.aborted)
                 return;
             const c = E.parseCase(raw);
@@ -260,7 +267,7 @@
         $('eEpilogue').textContent = L("ui.cancel_epilogue_2022");
         const r = state.result, g = state.game;
         try {
-            const raw = await narrativeRequest(L("ui.write_a_brief_emotional_reaction_in_english_to_the_end_2023"), { result: r.win ? L("ui.victory_2024") : L("ui.defeat_2025"), endReason: r.why || r.how, luAvailable: r.victim !== 'Lu' && r.victim !== 'Cláudio', luTrust: Math.round(g.lu.trust), sanity: Math.round(g.san), notes: g.cards.length, errors: g.stats.wrongAccusations, context: r.reveal.case, endVictim: r.victim || L("ui.none_2028"), peopleInterviewed: NPCS.filter(x => g.asked[x] && Object.keys(g.asked[x]).length).length, physicalEvidence: g.real.filter(c => ['peg', 'frg', 'odr', 'obj'].includes(c.k)).length, dogSniffs: Object.keys(g.sniffed).length, successfulConversations: NPCS.reduce((s, x) => s + g.social.states[x].positive, 0), confidencesObtained: Object.keys(g.dealt).length, notesSharedWithLu: g.lu.shared.length, darkSectors: QUADS.filter(q => g.dark[q]).length, minutesUntilFinalBlackout: Math.max(0, Math.round(Math.max(...Object.values(g.w.blackout)) - g.min)) }, ctl, 12000, 380);
+            const raw = await narrativeRequest(L("ui.write_a_brief_emotional_reaction_in_english_to_the_end_2023"), { result: r.win ? L("ui.victory_2024") : L("ui.defeat_2025"), endReason: r.why || r.how, luAvailable: r.victim !== 'Lu' && r.victim !== 'Cláudio', luTrust: Math.round(g.lu.trust), sanity: Math.round(g.san), notes: g.cards.length, errors: g.stats.wrongAccusations, context: r.reveal.case, endVictim: r.victim || L("ui.none_2028"), peopleInterviewed: NPCS.filter(x => g.asked[x] && Object.keys(g.asked[x]).length).length, physicalEvidence: g.real.filter(c => ['peg', 'frg', 'odr', 'obj'].includes(c.k)).length, dogSniffs: Object.keys(g.sniffed).length, successfulConversations: NPCS.reduce((s, x) => s + g.social.states[x].positive, 0), confidencesObtained: Object.keys(g.dealt).length, notesSharedWithLu: g.lu.shared.length, darkSectors: QUADS.filter(q => g.dark[q]).length, minutesUntilFinalBlackout: Math.max(0, Math.round(Math.max(...Object.values(g.w.blackout)) - g.min)) }, ctl, DIALOG_TIMEOUT, 380);
             if (epCtl !== ctl || endState !== state || ctl.signal.aborted)
                 return;
             const reaction = parseEpilogue(raw, g.w.scenario, { win: !!r.win, caseVictim: g.w.scenario.victim, endVictim: r.victim || null });
@@ -300,16 +307,9 @@
         const facts = claims.map(c => ({ id: c.id, type: c.kind, person: c.kind === 'self' ? L("ui.i_2055") : nm(c.subject), place: NODES[c.node].name, time: E.spanShort(c.t0, c.t1) }));
         const sys = `${L("ui.play_2056")}${info.name}${L("ui.a_fictional_character_in_pelotas_november_2026_interna_2057")}${info.bio}${L("ui.tone_2058")}${v.greet[0]} / ${v.banter[0]}${L("ui.do_not_reveal_this_direction_speak_in_english_the_utte_2060")}${REACTION_RULE}${L("ui.return_only_json_speech_up_to_280_characters_1_or_2_se_2061")}`;
         const payload = { question: d.q || '', memory: d.social?.memory || [], state: d.social ? { trust: d.social.trust, cooperation: d.social.cooperation, fear: d.social.fear, irritation: d.social.irritation } : null, allowedFacts: facts, strategy: d.strategy || null };
-        const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 12000);
         aiCalls++;
         try {
-            const r = await fetch('https://openrouter.ai/api/v1/chat/completions', { method: 'POST', signal: ctl.signal, headers: { Authorization: 'Bearer ' + cfg.key, 'Content-Type': 'application/json', 'X-Title': 'Misterio na Praca' }, body: JSON.stringify({ model: cfg.model || 'openrouter/free', temperature: 0.75, max_tokens: 500, messages: [{ role: 'system', content: sys }, { role: 'user', content: JSON.stringify(payload) }] }) });
-            if (!r.ok) {
-                if (r.status === 429)
-                    aiCooldownUntil = Date.now() + 60000;
-                throw new Error('HTTP ' + r.status);
-            }
-            const j = await r.json(), raw = (j.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/gi, '');
+            const raw = await chatRequest(sys, payload, new AbortController(), DIALOG_TIMEOUT, 500, .75);
             const parsed = window.GameAPI.parseSocial(raw, x, claims, d.scenario);
             if (parsed?.tactic === "deflect" && !d.strategy?.targets.some(a => a.id === parsed.target))
                 throw Error(L("ui.unauthorized_target_2077"));
@@ -330,9 +330,6 @@
             }
             return fallback;
         }
-        finally {
-            clearTimeout(to);
-        }
     }
     async function llmSocialExtra(intent, d, fallback) {
         if (!cfg.key || aiCalls >= 25 || Date.now() < aiCooldownUntil)
@@ -347,16 +344,9 @@
             sys = `${L("ui.write_a_casual_conversation_between_two_fictional_char_2085")}${REACTION_RULE}${L("ui.return_only_json_lines_first_line_second_line_id_null__2086")}`;
             payload = { characters: d.pair.map(x => ({ name: nm(x), direction: NPC_INFO[x].bio, topic: api.AMBIENT_TOPICS[x] })), litSectors: d.lit, relations: d.relations || [], allowedFacts: d.claims.map(c => ({ id: c.id, statement: api.publicLabel({ ...c, n: 0 }) })) };
         }
-        const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 12000);
         aiCalls++;
         try {
-            const r = await fetch('https://openrouter.ai/api/v1/chat/completions', { method: 'POST', signal: ctl.signal, headers: { Authorization: 'Bearer ' + cfg.key, 'Content-Type': 'application/json', 'X-Title': 'Misterio na Praca' }, body: JSON.stringify({ model: cfg.model || 'openrouter/free', temperature: .75, max_tokens: 500, messages: [{ role: 'system', content: sys }, { role: 'user', content: JSON.stringify(payload) }] }) });
-            if (!r.ok) {
-                if (r.status === 429)
-                    aiCooldownUntil = Date.now() + 60000;
-                throw Error('HTTP ' + r.status);
-            }
-            const j = await r.json(), raw = (j.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/gi, '');
+            const raw = await chatRequest(sys, payload, new AbortController(), DIALOG_TIMEOUT, 500, .75);
             const parsed = intent === 'lu' ? api.parseLu(raw, d.plans, owner.w.scenario) : api.parseAmbient(raw, d.pair, d.claims, owner.w.scenario);
             if (!parsed)
                 throw Error(L("ui.invalid_social_response_2101"));
@@ -374,9 +364,6 @@
                 render();
             }
             return fallback;
-        }
-        finally {
-            clearTimeout(to);
         }
     }
     window.__llmVoice = llmVoice;

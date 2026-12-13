@@ -54,13 +54,14 @@
     const CASE_RESERVED_RE = new RegExp('\\b(?:' + [...CASE_RESERVED, ...CASE_META, ...CASE_PROFILE, ...CASE_GUILT].map(caseWord).join('|') + ')\\b');
     const CASE_AVOID_TEXT = [...CASE_PROFILE, ...CASE_GUILT].map(w => w.replace('*', '…')).join(', ');
     const CASE_FISCAL_OK = R("engine.rule_64_0");
-    function caseText(v, min, max) {
+    // allowLu: Lu's own memories may quote the victim addressing her by name.
+    function caseText(v, min, max, allowLu = false) {
         if (typeof v !== 'string')
             throw Error(L("engine.invalid_text_field_201"));
         const t = v.trim().replace(/\s+/g, ' ');
         if (t.length < min || t.length > max || /[<>\x00-\x1f{}\[\]`\d]/.test(t) || !caseNorm(t))
             throw Error(L("engine.text_outside_allowed_limits_203"));
-        const hit = caseNorm(t).replace(CASE_FISCAL_OK, ' ').match(CASE_RESERVED_RE);
+        const hit = caseNorm(t).replace(CASE_FISCAL_OK, ' ').replace(allowLu ? /\blu\b/g : /$^/, ' ').match(CASE_RESERVED_RE);
         if (hit)
             throw Error(`${L("engine.reserved_word_in_text_205")}${hit[0]}")`);
         return t;
@@ -82,15 +83,15 @@
         const fields = ['title', 'victim', 'occupation', 'scheme', 'sound', 'objects', 'secrets', 'lu', 'motive'];
         if (!z || typeof z !== 'object' || Array.isArray(z) || Object.keys(z).length !== fields.length || fields.some(k => !Object.prototype.hasOwnProperty.call(z, k)))
             throw Error(L("engine.invalid_case_structure_222"));
-        const list = (a, n, min, max) => { if (!Array.isArray(a) || a.length !== n)
-            throw Error(L("engine.invalid_number_of_elements_223")); const clean = a.map(t => caseText(t, min, max)); if (new Set(clean.map(caseNorm)).size !== n)
+        const list = (a, n, min, max, allowLu = false) => { if (!Array.isArray(a) || a.length !== n)
+            throw Error(L("engine.invalid_number_of_elements_223")); const clean = a.map(t => caseText(t, min, max, allowLu)); if (new Set(clean.map(caseNorm)).size !== n)
             throw Error(L("engine.duplicate_elements_224")); return clean; };
         const title = caseText(z.title, 5, 64), victim = caseText(z.victim, 3, 24), occupation = caseText(z.occupation, 3, 65), scheme = caseText(z.scheme, 8, 120), sound = caseText(z.sound, 5, 100), motive = caseText(z.motive, 10, 160);
         if (!/^[\p{L}]+(?:[- ][\p{L}]+)?$/u.test(victim) || !/^\p{Lu}/u.test(victim))
             throw Error(L("engine.invalid_victim_name_225"));
         if (!R("engine.rule_74_0").test(motive))
             throw Error(L("engine.motive_must_begin_with_an_infinitive_verb_226"));
-        const source = { title, victim, occupation, scheme, sound, objects: list(z.objects, 3, 8, 140), secrets: list(z.secrets, 5, 6, 120), lu: list(z.lu, 3, 8, 160), motive };
+        const source = { title, victim, occupation, scheme, sound, objects: list(z.objects, 3, 8, 140), secrets: list(z.secrets, 5, 6, 120), lu: list(z.lu, 3, 8, 160, true), motive };
         const id = 'ia-' + caseHash(JSON.stringify(source));
         const context = `${L("engine.the_death_of_228")}${victim}, ${occupation}${L("engine.is_shrouded_in_mystery_the_victim_was_investigating_si_230")}${scheme.replace(/[.!?]+$/, '')}${L("engine.a_clue_linked_to_the_case_may_be_in_the_square_232")}`;
         return { id, title, victim, context, sound, objects: source.objects, secrets: source.secrets, lu: source.lu, motive, source };

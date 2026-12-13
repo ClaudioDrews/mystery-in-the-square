@@ -1250,7 +1250,7 @@
       "flags": ""
     },
     "game.rule_86_1": {
-      "source": "\\b(confess|admit|answer now|stop|report you|threaten|pressure)",
+      "source": "\\b(confess|admit it|just admit|answer now|answer me|stop (?:lying|stalling|hiding|dodging|playing|pretending|wasting)|report you|threaten|pressure)",
       "flags": ""
     },
     "game.rule_86_2": {
@@ -1324,6 +1324,10 @@
     "game.rule_655_1": {
       "source": "\\b(clue|statement|suspect|hypothesis|case|evidence|culprit)\\b",
       "flags": ""
+    },
+    "game.rule_lu_method": {
+      "source": "\\b(?:observed|observation|evidence|proof|prove|at the same time|same time)\\b",
+      "flags": "g"
     }
   }
 }
