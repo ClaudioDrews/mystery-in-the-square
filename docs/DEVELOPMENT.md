@@ -78,4 +78,4 @@ Potential improvements to evaluate independently:
 - Improving natural-language response validation.
 - Rendering performance and mobile testing.
 
-These are development candidates, not changes included in v0.16.0.
+These are development candidates, not changes included in v0.17.0.
