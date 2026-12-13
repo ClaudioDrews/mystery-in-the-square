@@ -74,8 +74,9 @@
     const SOCIAL_PREF = { bento: ["respect", "discretion"], fiscal: ["precision", "respect"], tereza: ["empathy", "respect"], guri: ["recognition", "precision"], leitor: ["empathy", "respect"] };
     const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     const clamp = n => Math.max(0, Math.min(100, n));
-    // HP lost per game minute: soaked by the drizzle, and stumbling through dark sectors.
-    const HP_RAIN = 0.3, HP_DARK = 0.5;
+    // HP lost per game minute: soaked by the drizzle, stumbling through dark sectors, and pushing on
+    // with no energy left.
+    const HP_RAIN = 0.3, HP_DARK = 1, HP_EXHAUSTED = 1.5;
     function localApproach(q) { const z = norm(q); if (R("game.rule_86_0").test(z))
         return "hostility"; if (R("game.rule_86_1").test(z))
         return "pressure"; if (R("game.rule_86_2").test(z))
@@ -339,7 +340,7 @@
     } if (!z || typeof z !== 'object' || Array.isArray(z) || Object.keys(z).some(k => !["lines", 'id', "relationship"].includes(k)) || !Array.isArray(z.lines) || z.lines.length !== 2 || !(z.id === null || claims.some(c => c.id === z.id)))
         return null; const lines = z.lines.map((t, i) => safeReaction(t, pair[i], scenario)); return lines.every(Boolean) && (z.relationship === undefined || RELATIONS.includes(z.relationship)) ? { lines, id: z.id, relationship: z.relationship || "neutral" } : null; }
     class Game {
-        // HP drain from rain and darkness (v0.17). The v15 regression test turns it off to replay
+        // HP drain from rain and darkness. The v15 regression test turns it off to replay
         // the historical verified routes exactly.
         static hpDrain = true;
         constructor(ui) { this.ui = ui; this.voice = null; }
@@ -450,6 +451,8 @@
                 }
                 if (this.rainOn)
                     this.hp -= HP_RAIN * dt * drain;
+                if (this.en <= 0)
+                    this.hp -= HP_EXHAUSTED * dt * drain;
                 if (!this.rainOn && this.min >= this.w.rain) {
                     this.rainOn = true;
                     this.ui.log(L("game.the_drizzle_grows_heavier_the_sidewalks_turn_to_mirror_1204"), 'dim');
@@ -701,6 +704,7 @@
             }
             if (!got)
                 this.ui.log(pickR(FLAVOR[n]), 'dim');
+            this.checkDeath();
             this.ui.update();
         }
         sniff(target) {
@@ -996,17 +1000,21 @@
         }
         showFrag(x, frg) {
             const w = this.w;
-            this.asked[x].frg = true;
             this.advance(1);
             if (this.over)
                 return;
-            if (w.color[x] !== frg.color)
+            // The option stays in the menu after a shrug, so the fiber can be shown again once
+            // another note backs it up; it is spent only by a conclusive reaction.
+            if (w.color[x] !== frg.color) {
+                this.asked[x].frg = true;
                 return this.menuNPC(x, `${nm(x)}${L("game.looks_at_the_fiber_1496")}${frg.color}${L("game.fiber_after_color")}${L("game.and_opens_their_coat_it_s_1497")}${w.color[x]}${L("game.that_s_not_mine_1498")}`);
+            }
             // The fiber alone never closes the case: the wearer only falters when another piece of
             // evidence in the diary already points to them, and the player must still accuse.
             const support = this.fiberSupport(x);
             if (!support)
                 return this.menuNPC(x, `${nm(x)}${L("game.fiber_shrugs_a")}${frg.color}${L("game.fiber_after_color")}${L("game.fiber_shrugs_b")}`);
+            this.asked[x].frg = true;
             const note = `${nm(x)}${L("game.fiber_falter_note_a")}${frg.color}${L("game.fiber_after_color")}${L("game.fiber_falter_note_b")}${support.n}).`;
             this.addCard({ k: "note", text: note }, L("game.reaction_1475"));
             this.ui.log(note, 'clue');

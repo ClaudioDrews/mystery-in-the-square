@@ -35,12 +35,12 @@ input:focus{outline:1px solid var(--g3)}
 .e.sus{animation:blink 1s steps(2) infinite;text-decoration:underline}
 .cq{color:var(--g1);font-size:13px;margin-bottom:4px}
 #log .me{color:var(--g1)}
-#zoomBtn{border:1px solid var(--g1);width:36px;height:36px;align-self:center;flex:none;font-size:15px}
+#zoomBtn{border:1px solid var(--g1);width:44px;height:44px;align-self:center;flex:none;font-size:15px}
 
 
 #hud{font-size:12.5px;line-height:1.35;padding:4px 2px 3px;border-bottom:1px solid var(--g0);white-space:pre;overflow:hidden;display:flex;justify-content:space-between;gap:6px}
 #hud .l{flex:1;overflow:hidden}
-#menuBtn{border:1px solid var(--g1);width:36px;height:36px;align-self:center;flex:none;font-size:16px}
+#menuBtn{border:1px solid var(--g1);width:44px;height:44px;align-self:center;flex:none;font-size:16px}
 
 #mapwrap{flex:none;display:flex;justify-content:center;padding:4px 0}
 #map{margin:0;line-height:1.02;white-space:pre;letter-spacing:0}
@@ -117,7 +117,7 @@ input:focus{outline:1px solid var(--g3)}
 #stick{position:absolute;left:50%;top:50%;width:43%;height:43%;border-radius:50%;border:2px solid var(--g3);background:radial-gradient(circle at 35% 30%,#367747,#0e2d18);box-shadow:0 0 10px #2fd35a55;transform:translate(-50%,-50%);pointer-events:none;z-index:3}
 #acts button{min-height:44px;height:auto;padding:4px;font-size:12px}#acts #bA{height:46px;font-size:13px}
 #acts #bDiary{grid-column:auto!important}#acts #bWait{font-size:12px}
-@media (max-height:640px){#controls{grid-template-columns:minmax(96px,112px) minmax(0,1fr)}#acts button{min-height:40px}#acts #bA{height:42px}#bDirectMap{min-height:40px!important}#hud{font-size:11px}#log{font-size:12.5px;min-height:85px}}
+@media (max-height:640px){#controls{grid-template-columns:minmax(96px,112px) minmax(0,1fr)}#acts button{min-height:44px}#acts #bA{height:44px}#hud{font-size:11px}#log{font-size:12.5px;min-height:85px}}
 #portrait{font-family:Arial,'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif;font-size:36px;text-shadow:none}
 .legend{white-space:pre-wrap;overflow-wrap:anywhere}
 
@@ -144,7 +144,6 @@ input:focus{outline:1px solid var(--g3)}
 
 .language-switch{display:flex;justify-content:center;gap:6px;margin:5px 0}.language-switch a{color:var(--g3);border:1px solid var(--g1);text-decoration:none;padding:8px 14px;font-size:13px}.language-switch a[aria-current=true]{background:var(--g0);border-color:var(--g3)}
 #bDlgDiary{flex:none;min-height:44px;padding:6px 9px;font-size:13px}
-#dlgOpts button[data-leave]{position:sticky;bottom:0;background:#000;z-index:1}
+#bDlgClose{flex:none;min-height:44px;min-width:44px;padding:0;font-size:16px}
 .modeChips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
-/* The HUD buttons stay small to leave room for the map, but their touch area is 44 px wide. */
-#menuBtn,#zoomBtn{position:relative}#menuBtn::after,#zoomBtn::after{content:'';position:absolute;inset:-2px -4px}
+@media (max-width:340px){#hud{font-size:11px}}

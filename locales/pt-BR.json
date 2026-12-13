@@ -1156,7 +1156,7 @@
     "game.hp_mood_worn": "Mantém distância: você parece encharcado e exausto.",
     "game.hp_band_worn": "A roupa encharcada e o frio começam a pesar. Os frequentadores já não se abrem tão fácil (HP abaixo de 70).",
     "game.hp_band_exhausted": "Você treme e está pálido. Os frequentadores mantêm distância e perdem a paciência mais rápido (HP abaixo de 40).",
-    "ui.hp_role_note": "<p class=\"note\">HP é o quanto você ainda parece inteiro. A garoa, os setores escuros e os cigarros desgastam; uma conversa com Lu recupera um pouco. Acima de 70 os frequentadores se abrem mais rápido; abaixo de 40 se abrem menos e perdem a paciência antes. Em 0 você desaba.</p>",
+    "ui.hp_role_note": "<p class=\"note\">HP é o quanto você ainda parece inteiro. A garoa, os setores escuros, os cigarros e seguir sem energia desgastam; uma conversa com Lu recupera um pouco. Acima de 70 os frequentadores se abrem mais rápido; abaixo de 40 se abrem menos e perdem a paciência antes. Em 0 você desaba.</p>",
     "game.fiber_after_color": "",
     "game.fiber_shrugs_a": " olha o fiapo ",
     "game.fiber_shrugs_b": " e dá de ombros. \"Muita gente usa isso. Me traz algo de verdade.\"",
@@ -1171,7 +1171,8 @@
     "ui.discard_hypothesis": "DESCARTAR HIPÓTESE",
     "ui.pair_blurry": " · ≈ uma destas anotações está turva na memória",
     "layout.mode_applies_next_game": "O modo vale a partir da próxima partida.",
-    "game.saw_you_confront": "te viu"
+    "game.saw_you_confront": "te viu",
+    "layout.leave_dialog": "Sair da conversa"
   },
   "rules": {
     "engine.rule_64_0": {

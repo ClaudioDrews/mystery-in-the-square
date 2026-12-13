@@ -517,7 +517,8 @@
         // follows Cláudio horizontally as well.
         if (zoom && !inDlg && w / W < 14) {
             cell = 16;
-            colsVis = Math.max(12, Math.floor(w / cell));
+            // Leave room for the emoji in the last column, which is wider than its cell.
+            colsVis = Math.max(12, Math.floor((w - 8) / cell));
         }
         const ch = cell * 1.25;
         rowsVis = zoom || inDlg ? Math.max(4, Math.min(H, Math.floor(hAvail / ch))) : H;
@@ -572,6 +573,8 @@
         dlgWhoCur = who;
         ab.hidden = game.over || dlgModal;
         $('bDlgDiary').hidden = game.over || dlgModal;
+        // Leave stays at the end of the list; the header ✕ reaches it without scrolling.
+        $('bDlgClose').hidden = !(d.options || []).some(o => o.leave);
         const lockedHere = game.board.locked && game.board.suspect === who;
         ab.textContent = L("ui.accuse_2293");
         const ready = hasAccusation(game);
@@ -639,6 +642,7 @@
         const back = document.createElement('button');
         back.textContent = L("ui.back_2333");
         back.dataset.leave = '1';
+        $('bDlgClose').hidden = false;
         back.onclick = () => lu ? game.talkLu() : game.menuNPC(x, '...');
         box.appendChild(back);
         const mem = (lu ? game.lu.memory : game.social.states[x].memory).slice(-5);
@@ -898,6 +902,7 @@
     };
     document.querySelectorAll('#dTabs button').forEach(b => b.onclick = () => { dTab = b.dataset.t; renderDiary(); $('dBody').scrollTop = 0; });
     $('bDlgDiary').onclick = () => $('bDiary').click();
+    $('bDlgClose').onclick = () => { if (game.busy) game.skipFree?.(); else $('dlgOpts').querySelector('button[data-leave]')?.click(); };
     $('bDiary').onclick = () => { stopMove(); if (game.over)
         return; accuseFrom = null; if (game.board.locked || hasAccusation(game))
         dTab = "board"; $('ovDiary').classList.add('on'); renderDiary(); $('dBody').scrollTop = 0; };

@@ -29,7 +29,7 @@ const check=(snapshots,file,label)=>{
 };
 if(process.argv.includes('--write-current')){
  const fixtures=a.current.map(({mode,...snapshot})=>({mode,seed:snapshot.seed,sha256:createHash('sha256').update(JSON.stringify(snapshot)).digest('hex')}));
- fs.writeFileSync(path.join(root,'tests/current-baseline.json'),JSON.stringify({note:'SHA-256 of JSON snapshots of the current engine and verified route (v15 worlds; since v0.17 the route proof includes HP drain from rain and darkness); no narrative text included.',fixtures},null,2)+'\n');
+ fs.writeFileSync(path.join(root,'tests/current-baseline.json'),JSON.stringify({note:'SHA-256 of JSON snapshots of the current engine and verified route (v15 worlds; the route proof now includes HP drain from rain and darkness); no narrative text included.',fixtures},null,2)+'\n');
 }
 check(a.v15,'tests/v15-baseline.json','v15');
 check(a.current,'tests/current-baseline.json','current');

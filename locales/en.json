@@ -1156,7 +1156,7 @@
     "game.hp_mood_worn": "Keeps some distance: you look soaked and worn out.",
     "game.hp_band_worn": "Your clothes are soaked and the cold is getting to you. The regulars warm to you less easily (HP below 70).",
     "game.hp_band_exhausted": "You're shivering and pale. The regulars keep their distance and lose patience sooner (HP below 40).",
-    "ui.hp_role_note": "<p class=\"note\">HP is how composed you look. The drizzle, dark sectors and cigarettes wear it down; a chat with Lu restores a little. Above 70 the regulars warm to you faster; below 40 they open up less and lose patience sooner. At 0 you collapse.</p>",
+    "ui.hp_role_note": "<p class=\"note\">HP is how composed you look. The drizzle, dark sectors, cigarettes and carrying on with no energy wear it down; a chat with Lu restores a little. Above 70 the regulars warm to you faster; below 40 they open up less and lose patience sooner. At 0 you collapse.</p>",
     "game.fiber_after_color": " fiber",
     "game.fiber_shrugs_a": " glances at the ",
     "game.fiber_shrugs_b": " and shrugs. \"Lots of people wear that. Bring me something real.\"",
@@ -1171,7 +1171,8 @@
     "ui.discard_hypothesis": "DISCARD HYPOTHESIS",
     "ui.pair_blurry": " · ≈ one of these notes is blurry in your memory",
     "layout.mode_applies_next_game": "The mode applies from the next game.",
-    "game.saw_you_confront": "saw you"
+    "game.saw_you_confront": "saw you",
+    "layout.leave_dialog": "Leave the conversation"
   },
   "rules": {
     "engine.rule_64_0": {

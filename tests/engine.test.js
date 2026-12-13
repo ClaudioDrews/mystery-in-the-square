@@ -62,7 +62,10 @@ const play = (seed, mode='mvp') => { const r = {end: null, logs: []}; const g = 
   assert.equal(g.over, false); assert.equal(r.end, null);
   assert.ok(!g.cards.some(c => c.k === 'note'));
   g.addCard({k:'snf', x:k, smell:g.w.smell[k], contact:true}, 'test');
-  g.asked[k].frg = false; g.showFrag(k, frg);
+  // The shrug does not spend the option: it can be shown again once another note backs it up.
+  assert.ok(!g.asked[k].frg);
+  g.showFrag(k, frg);
+  assert.ok(g.asked[k].frg);
   assert.equal(g.over, false); assert.equal(r.end, null);
   assert.ok(g.cards.some(c => c.k === 'note'));
 }
@@ -91,6 +94,18 @@ const play = (seed, mode='mvp') => { const r = {end: null, logs: []}; const g = 
   const [g, r] = play(7); const n = E.NODE_IDS[0];
   g.dark[E.NODES[n].q] = true; g.san = 1; g.examine(n);
   assert.equal(g.over, true); assert.equal(r.end.why, 'sanity'); assert.equal(g.san, 0);
+}
+// Examining the crime scene cannot leave sanity below zero either.
+{
+  const [g, r] = play(7);
+  g.san = 3; g.examine(g.w.S);
+  assert.equal(g.over, true); assert.equal(r.end.why, 'sanity'); assert.equal(g.san, 0);
+}
+// Carrying on with no energy wears HP down until the health ending.
+{
+  const [g, r] = play(11);
+  g.en = 0; g.hp = 5; g.advance(5);
+  assert.equal(g.over, true); assert.equal(r.end.why, 'health');
 }
 // HP drains in the rain and sets how cooperative the regulars are.
 {
