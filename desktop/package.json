@@ -1,0 +1,7 @@
+{
+  "name": "mystery-in-the-square-reloaded",
+  "productName": "Mystery in the Square Reloaded",
+  "desktopName": "mystery-in-the-square-reloaded.desktop",
+  "private": true,
+  "main": "main.js"
+}

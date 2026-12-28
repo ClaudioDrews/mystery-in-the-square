@@ -1,0 +1,55 @@
+# Builds the painted game and publishes it as the page of this repository.
+# In the settings of the repository, Pages must have "GitHub Actions" as its source.
+name: Publish the game
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+env:
+  GODOT: 4.7.2
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.page.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - run: npm test
+      - id: cache
+        uses: actions/cache@v6
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT }}-web
+      - name: Get Godot and its web template
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          base=https://github.com/godotengine/godot/releases/download/$GODOT-stable
+          mkdir -p ~/godot && cd ~/godot
+          curl -fsSL -o godot.zip $base/Godot_v$GODOT-stable_linux.x86_64.zip
+          curl -fsSL -o templates.tpz $base/Godot_v$GODOT-stable_export_templates.tpz
+          unzip -q godot.zip && mv Godot_v$GODOT-stable_linux.x86_64 godot
+          unzip -q -j templates.tpz templates/web_nothreads_release.zip templates/version.txt
+          rm godot.zip templates.tpz
+      - name: Build the game
+        run: |
+          templates=~/.local/share/godot/export_templates/$GODOT.stable
+          mkdir -p $templates && cp ~/godot/*.zip ~/godot/version.txt $templates/
+          export PATH=~/godot:$PATH
+          npm run build:godot
+          test -s godot/square/index.wasm && test -s godot/square/index.pck
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: godot
+      - id: page
+        uses: actions/deploy-pages@v5

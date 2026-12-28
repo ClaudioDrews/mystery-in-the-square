@@ -1,0 +1,838 @@
+{
+  "Ramiro Milonga": [
+    "Hoje está quente demais para uma milonga. Volta quando fizer menos de dez graus, aí a gente conversa.",
+    "Passei três anos procurando a última palavra desta milonga. Era “umidade”.",
+    "O violão está afinado. Quem desafina é a cidade, de tanta garoa.",
+    "Me pediram uma música alegre. Toquei a mesma, só que mais rápido.",
+    "Levo o violão embaixo do braço porque ele não gosta de caminhar no sereno.",
+    "Esta milonga tem quarenta versos. Trinta e nove são sobre a chuva. O outro é uma pausa, para escutar a chuva."
+  ],
+  "Perna de Pau": [
+    "Daqui de cima eu vejo tudo! Só não me pergunte quem era. Eu só conheço as pessoas pelo chapéu.",
+    "O mais difícil não é subir. É amarrar o cadarço.",
+    "O circo foi embora na terça. Só me dei conta na quinta: aqui em cima as notícias demoram a chegar.",
+    "Já tive baixa estatura. Superei.",
+    "Se ouvires alguém gritar “olha o galho!”, sou eu, falando comigo.",
+    "Me ofereceram emprego para trocar as lâmpadas da praça. Recusei. Não aceito trabalho à minha altura."
+  ],
+  "Atriz": [
+    "O senhor também veio para a estreia? Já faz uns cento e quarenta anos que estou esperando a minha deixa.",
+    "Morri em cena onze vezes. Na décima segunda, ninguém aplaudiu. Achei estranho.",
+    "Dizem que o Theatro é assombrado. Que absurdo! Vou lá todas as noites e nunca vi nada.",
+    "O jornal foi cruel: escreveu que me faltava vida no palco. Hoje admito que só se adiantou.",
+    "Estas flores do canteiro são para mim? Não precisava! Há anos que ninguém me joga nada, nem tomate.",
+    "O ponto ainda me sopra as falas. Mas ele também já morreu, e anda muito rouco."
+  ],
+  "Lu": "E se esse negócio de apagão começar a acontecer no mundo inteiro? Tá, tá. Eu sei: hipótese não é evidência. Primeiro essa praça.",
+  "Seu Bento": "Lá em São Paulo a gente aprende a andar rápido. Aqui parece que até o relógio espera a chuva passar.",
+  "Fiscal": "Se cada comerciante entendesse uma linha do código tributário, meu trabalho seria bem menos irritante.",
+  "Dona Tereza": "Uma caminhada e dois dedos de prosa fazem mais bem que ficar olhando parede.",
+  "Guri": "Meu método de investimento é infalível. Só não deu lucro ainda porque o mercado não entendeu o método.",
+  "Leitor": "A cidade precisa de emprego, não de mais uma apresentação dizendo que o futuro chegou.",
+  "en": {
+    "Ramiro Milonga": [
+      "It's far too warm tonight for a milonga. Come back when it drops below ten degrees, then we'll talk.",
+      "I spent three years looking for the last word of this milonga. It was “humidity”.",
+      "The guitar is in tune. It's the city that goes flat, with all this drizzle.",
+      "They asked me for a cheerful song. I played the same one, only faster.",
+      "I carry the guitar under my arm because it doesn't like walking in the night dew.",
+      "This milonga has forty lines. Thirty-nine are about the rain. The other is a pause, to listen to the rain."
+    ],
+    "Perna de Pau": [
+      "I can see everything from up here! Just don't ask me who it was. I only know people by their hats.",
+      "Getting up here isn't the hard part. Tying my shoelaces is.",
+      "The circus left on Tuesday. I noticed on Thursday: news takes a while to get up here.",
+      "I used to be short. I rose above it.",
+      "If you hear someone shout “mind the branch!”, that's me, talking to myself.",
+      "They offered me a job changing the bulbs in the square. I said no. I won't take work that's on my level."
+    ],
+    "Atriz": [
+      "Are you here for the premiere too, sir? I've been waiting for my cue for some hundred and forty years.",
+      "I died on stage eleven times. The twelfth time, nobody clapped. I thought it odd.",
+      "They say the Theatro is haunted. Nonsense! I go there every night and I've never seen a thing.",
+      "The newspaper was cruel: it wrote that I lacked life on stage. I now admit it was merely early.",
+      "Are these flowers for me? You shouldn't have! It's been years since anyone threw me anything, even a tomato.",
+      "The prompter still whispers me my lines. But he has died too, and he's terribly hoarse."
+    ],
+    "dark": {
+      "Ramiro Milonga": "With no light, I play by ear. With light too, but don't spread it around.",
+      "Perna de Pau": "All dark? Watch out down there! I can't even see my feet. Mind you, I never could.",
+      "Atriz": "At last, they've dimmed the lights! Silence, please, the show is about to begin.",
+      "Gaudério": "Dark like this, out in the country, we call it night. Here they call it a blackout.",
+      "Herdeiro": "In the dark, you see, my jacket is new again.",
+      "Doceira": "With no light, I sell by the smell. No complaints so far.",
+      "Vigia": "You see? And they laughed at my lantern.",
+      "Dama da Vela": "There. This is how the square used to be. I almost feel at home.",
+      "Seu Ariosto": "Let them put it all out. I could find this bench in my sleep.",
+      "Seu Menéndez": "Power cut? My grill runs on gas. People have thanked me for that in the middle of a storm.",
+      "Mãe Noemia": "The dark isn't wicked, my son. It is only short of conversation. Talk to me as far as the corner.",
+      "Dr. Flávio": "Interruption of an essential service. I have drafted the claim. There is no light to sign it by."
+    },
+    "sky": {
+      "clear": {
+        "Ramiro Milonga": "A clear sky is bad for the milonga. Nobody gets sad looking at stars.",
+        "Perna de Pau": "What a view! From here I look the moon in the eye.",
+        "Atriz": "What a clear night! At last, lighting worthy of my talent.",
+        "Gaudério": "A clear night. There'll be frost tomorrow, and they'll blame the city hall.",
+        "Herdeiro": "Under a sky like this one can almost see the days when people greeted us.",
+        "Doceira": "A dry night is good for meringue. Good for business, too.",
+        "Vigia": "A clear night is more work: one can see.",
+        "Dama da Vela": "Too many stars tonight. A discreet person has nowhere to hide.",
+        "Seu Menéndez": "A clear night is good for business. Cold with stars makes for an honest hunger.",
+        "Mãe Noemia": "Open sky. A great many are looking down tonight.",
+        "Dr. Flávio": "Good weather. Do not get used to it.",
+        "Seu Inácio": "A clear sky, wide margins. A handsome page.",
+        "Dona Eulália": "A clear night. One can even see my house from here. I would rather not.",
+        "Dr. Fabrício": "A sky like this requires no legal opinion.",
+        "Jade": "Open sky, and the lines just fly.",
+        "Acendedor de Lampiões": "A clear night. The moon does half my work and never sends a bill.",
+        "Jornaleiro de 1931": "Extra! Fine weather! Denial tomorrow!",
+        "Prima-dona": "What acoustics these clear nights have! One can hear even the regrets.",
+        "Poeta de 1888": "So many stars! And not one of them pays rent.",
+        "Barqueiro de 41": "Clear sky, still water. A good night for a crossing.",
+        "Porta-estandarte": "On a night like this even the pavement asks for samba."
+      },
+      "fog": {
+        "Ramiro Milonga": "Fog is the best audience: it comes early, doesn't talk and stays to the end.",
+        "Perna de Pau": "The fog's only down there. The weather's lovely up here!",
+        "Atriz": "Fog! In my day that cost a fortune every night, and the stagehand coughed.",
+        "Gaudério": "In fog like this, out in the fields, you drop the reins and let the horse do the thinking.",
+        "Herdeiro": "Fog has such good manners: it hides what we have sold.",
+        "Doceira": "In this fog I've already sold two sweets to the same statue.",
+        "Vigia": "In fog I do my rounds from memory. I've walked into two houses so far.",
+        "Dama da Vela": "In fog nobody can tell who is alive. It is the only night I get invitations.",
+        "Seu Menéndez": "In a fog like this I once charged a lamp post for a coffee. It paid.",
+        "Mãe Noemia": "Fog is the town asking leave to change the subject.",
+        "Dr. Flávio": "Reduced visibility. As in my case files."
+      },
+      "drizzle": {
+        "Ramiro Milonga": "This drizzle is in three-four time. Listen.",
+        "Perna de Pau": "The drizzle gets to me first. I'll let you know when it's on its way down.",
+        "Atriz": "I don't even feel the drizzle. It goes right through me without asking for an autograph.",
+        "Gaudério": "This isn't rain. It's the sky brewing its mate.",
+        "Herdeiro": "The drizzle and I have been here for generations. Neither of us pays rent.",
+        "Doceira": "Damp is the enemy of meringue. And of my knee.",
+        "Vigia": "The rules mention rain. They say nothing of drizzle, so on I go.",
+        "Dama da Vela": "The drizzle goes right through me. At first it was annoying.",
+        "Seu Menéndez": "Drizzle fills my place. Nobody orders a thing, but it's full.",
+        "Mãe Noemia": "This drizzle doesn't wet. It reminds.",
+        "Dr. Flávio": "Drizzle. It does not amount to force majeure.",
+        "Seu Inácio": "Drizzle is the enemy of paper. It has given up on me.",
+        "Dona Eulália": "Drizzle. Auntie would send me indoors. I shall take one more turn.",
+        "Dr. Fabrício": "Drizzle: rain in the first instance. It may be appealed.",
+        "Jade": "A little drizzle won't make me fizzle.",
+        "Acendedor de Lampiões": "Nothing uses up matches like drizzle.",
+        "Jornaleiro de 1931": "Extra! Drizzle! That one runs every day!",
+        "Prima-dona": "This damp is dreadful for the voice. Fortunately I no longer use mine.",
+        "Poeta de 1888": "The drizzle writes better than I do, and all over what I write.",
+        "Barqueiro de 41": "Drizzle never filled a river. But that is how the river opens the conversation.",
+        "Porta-estandarte": "Drizzle weighs on velvet. But I never did carry little."
+      },
+      "rain": {
+        "Ramiro Milonga": "In heavy rain I don't play. One doesn't interrupt a better musician.",
+        "Perna de Pau": "Rain I can take. Thunder is the problem: up here, I'm the lightning rod!",
+        "Atriz": "What rain! Or is it applause? Let me believe it's applause.",
+        "Gaudério": "A wet poncho weighs fifteen kilos. Sixteen, with the debts.",
+        "Herdeiro": "It rains at my house too. In the music room, mostly.",
+        "Doceira": "I cover the sweets first. People dry by themselves.",
+        "Vigia": "Today's report: wet. Yesterday's too.",
+        "Dama da Vela": "Don't worry about the candle. It is dead too.",
+        "Seu Menéndez": "When it rains, futsal is indoors. When the roof leaks, it's water polo.",
+        "Mãe Noemia": "Rain washes the street. The rest is our work, my son.",
+        "Dr. Flávio": "Rain. Now that is force majeure.",
+        "Seu Inácio": "Rain like this smudges even what has not been written yet.",
+        "Dona Eulália": "I brought the family umbrella. It has three holes and a coat of arms.",
+        "Dr. Fabrício": "With this rain, I postpone everything I was not going to do.",
+        "Jade": "Let it thunder, let it pour. I only stop to breathe, then I rhyme some more.",
+        "Acendedor de Lampiões": "In the rain the flame shivers. I gave that up long ago.",
+        "Jornaleiro de 1931": "Extra! Rain all over town! The paper makes a good boat, and the news won't sink!",
+        "Prima-dona": "It rains as it does at the end of a third act.",
+        "Poeta de 1888": "Rain on the page. At last, an editor.",
+        "Barqueiro de 41": "Now we are talking. Two more days of this and I am back at work.",
+        "Porta-estandarte": "Carnival in the rain is carnival twice over."
+      },
+      "birds": {
+        "Ramiro Milonga": "Those birds by the playground sing off key with great conviction. I envy them.",
+        "Perna de Pau": "The birds by the playground? Neighbours. In the dark they take me for a branch.",
+        "Atriz": "Did you hear the birds? No technique at all. But what projection!",
+        "Gaudério": "I know cowbirds. They lay in other birds' nests and then complain about the service.",
+        "Herdeiro": "They arrive at dusk, settle in and pay nothing. I'd say they're family.",
+        "Doceira": "Those cowbirds took a whole quindim from me. They came back to complain about the change.",
+        "Vigia": "Those cowbirds are the only ones who respect the curfew.",
+        "Dama da Vela": "The cowbirds fall silent when I pass. The polite ones do.",
+        "Seu Menéndez": "Those cowbirds by the playground know my bins better than I do.",
+        "Mãe Noemia": "Let the birds sleep. They have had their day too.",
+        "Dr. Flávio": "A few hundred occupants without title. Adverse possession, probably."
+      }
+    },
+    "Gaudério": [
+      "I came to town to buy mate and stayed. That was in March.",
+      "Care for a mate? It's hot, bitter and washed out. Like life, only with a gourd.",
+      "I left the horse tied at the corner. They gave the horse a ticket.",
+      "Out in the country the silence is vast. Here too, but they charge for parking.",
+      "This poncho was my grandfather's. Only the patch is mine.",
+      "They called me typical. I'm just cold."
+    ],
+    "Herdeiro": [
+      "That mansion was ours. So was the one next door. The debt, happily, still is.",
+      "I am not poor. I am between inheritances.",
+      "Could you lend me ten reais? I offer a surname as security.",
+      "I sold the silver, but kept the habit of counting it.",
+      "My great-grandfather lit cigars with letters from creditors. I have no cigars, so I read them.",
+      "This cane is silver. The silver part, at any rate."
+    ],
+    "Doceira": [
+      "Bem-casado, quindim, mother-in-law's eye. The last one takes no responsibility for relatives.",
+      "The recipe is a family secret. It's the family that can't keep one.",
+      "Sweets solve half of all problems. The other half was hunger all along.",
+      "Someone once asked me for a sugar-free quindim. I called them a doctor.",
+      "My camafeu has sealed three engagements and two divorces. The camafeu was excellent all five times.",
+      "Our sweets travel the whole world. I stay, so nobody gets the texture wrong."
+    ],
+    "Vigia": [
+      "Thirty years on the beat. I've never seen a thing. That's what they pay me for.",
+      "I have the keys to every mansion. It's the doors that were changed.",
+      "I hear footsteps every night. They're usually mine.",
+      "At three in the morning even the statues shift. I don't write it down, to avoid a fuss.",
+      "I was let go in 1998. Nobody told me properly, so I carry on.",
+      "Sleep soundly. I'm about to do the same."
+    ],
+    "Dama da Vela": [
+      "I am looking for a letter. If you find it, do not read it. I know how it ends.",
+      "You can see me? How rude. Or how kind, I no longer remember which.",
+      "This candle has been burning since 1887. They don't make them like this any more.",
+      "I went to the seventh-day mass. Mine. Poor attendance.",
+      "They say I appear to bring bad news. Not true. I merely appear. The news was coming anyway.",
+      "I was married in black. It proved practical."
+    ],
+    "Seu Ariosto": [
+      "I've sat on this bench for forty years. It's the bench that got old.",
+      "I read yesterday's paper. By now I know which news was false.",
+      "Everybody rushes through this square. The square has never gone anywhere.",
+      "I'm not one for giving opinions. I just sit here, being right.",
+      "You're investigating? Good. Somebody had to lose sleep over it."
+    ],
+    "Seu Menéndez": [
+      "I've just closed the grill. Whoever is hungry after ten has a problem, and problems I listen to for free.",
+      "Bra-Pel? At my snack bar they support both. They just won't sit at the same table. Or share the ketchup.",
+      "Thursday is futsal night. I play on the wing, up front and, after twenty minutes, on a chair.",
+      "The paper says it will rain tomorrow. It said so yesterday too. The paper scores more than my team.",
+      "Crooks, police, poets: at the counter they all order the same pastel.",
+      "I don't judge anybody. I just remember what each one ordered.",
+      "Fresh coffee at six. The one at eleven is the same, but with experience.",
+      "The things I hear at that counter! I'm not telling. That is, not today."
+    ],
+    "Mãe Noemia": [
+      "Good evening, my son. Good evening to whoever is with you, too. Ah, you hadn't noticed?",
+      "Whoever runs in a square is fleeing or looking. You haven't decided yet.",
+      "I have been coming through here for sixty years. It is the square that crosses the street when it sees me.",
+      "There is no bad question, my son. There are questions put to the wrong person.",
+      "Keep a little of your silence for the end. You will need it.",
+      "That dog knows more than he says. Just like me."
+    ],
+    "Dr. Flávio": [
+      "I am not on duty.",
+      "Be brief. Silence is also a right. Exercise it.",
+      "Dark glasses at night. So as not to see other people's petitions.",
+      "If it is about the parking space, the answer is still no.",
+      "Signed anything today? No? Then you are doing better than my clients.",
+      "I have read the town's articles of association. There is an unfair clause."
+    ],
+    "Seu Inácio": [
+      "On Fridays I walk. On Saturdays I wash my hands. The ink has been there since 1974.",
+      "I set a great many wedding invitations in this town. Some of them twice, for the same groom.",
+      "Lead type is read backwards. In time you learn to read people that way too.",
+      "I once printed an obituary with a mistake. The family thanked me: he came out better than he was.",
+      "Anybody can publish now. In my day, nonsense weighed four kilos a page.",
+      "Look at this paving. Well aligned, good space between the stones. Whoever laid it understood a page."
+    ],
+    "Dona Eulália": [
+      "Good evening. I stepped out for a moment. I left the house shut, but it was already.",
+      "Auntie used to say that a girl from a good family does not stroll. I waited for her to die, and eighteen more years, out of courtesy.",
+      "Twenty-two windows, and I open only one. The others creak, and the neighbours count.",
+      "I own a tea service for thirty. I use one cup at a time, so that none of them takes offence.",
+      "I was asked to dance in this square in 1951. I said I would think about it. I am still thinking.",
+      "Have you noticed? Out here nobody asks for one's surname. It is quite a rest."
+    ],
+    "Dr. Fabrício": [
+      "I stroll on medical advice. The doctor owed me a favour.",
+      "I took a law degree so as to have time for novels. So far the strategy is a triumph.",
+      "I keep an office on Félix da Cunha. It opens on Tuesdays, should the Tuesday cooperate.",
+      "A man without cases never loses one. Mine is the finest practice in town.",
+      "Machado said that we kill time, and time buries us. I merely invite it for a walk.",
+      "Haste is a form of bad manners. In Pelotas, it is also a foreign custom."
+    ],
+    "Jade": [
+      "Friday is cypher night and the square is my home. Come in easy, friend, and you're never alone.",
+      "You look at the fountain, the fountain looks back. I rhyme to its face and I don't lose the track.",
+      "My teacher told me rap isn't poetry. I wrote him one. He cried on Friday, and by Saturday it was gone from memory.",
+      "No battle tonight, I'm just walking around. Even an MC lets her tongue touch the ground.",
+      "Grandma sang her verses, I freestyle mine. Same stubborn blood, just a different line.",
+      "They asked for a rhyme with Pelotas. I gave them three. They asked for more, for free."
+    ],
+    "Acendedor de Lampiões": [
+      "Tonight they are all lit. Odd. I hardly know what to do with my hands.",
+      "I say good night to each of them by name. That one over there is Stubborn.",
+      "Good evening. I lit this one yesterday. Yesterday was in 1887, if I am counting right.",
+      "So many lamps and only one man. The Council has promised me a helper since the Empire.",
+      "They say electric light is coming and I will be out of work. And who will say good night to the lamp posts?",
+      "Listen: we do not light the lamps to see the square. We light them so the square knows somebody is here. Excuse me, there is a whole street to go."
+    ],
+    "Jornaleiro de 1931": [
+      "Extra! Extra! Nothing happened today! I have never shouted that before, let me enjoy it!",
+      "You want tomorrow's paper? It is the same as yesterday's. Yesterday's I have.",
+      "Extra! The Banco Pelotense has closed its doors! Read it now, tomorrow nobody will have a penny for the paper!",
+      "Extra! The Colonel is dead, and the square is to change its name! I still call it República, but nobody pays me to call it anything.",
+      "Extra! A monument for the most beautiful girl in the world, and she is from here! That one I shout for free.",
+      "The man at the newsroom said 1931 would be a long year. It is. I have sold this same paper some thirty thousand times."
+    ],
+    "Prima-dona": [
+      "A whole square and not one tenor. The evening improves.",
+      "I have been saving a high note for over a century. Do not ask for it tonight: people are asleep.",
+      "What a cold town! In Buenos Aires they threw flowers. Here they threw their surname.",
+      "A young man in the boxes promised to elope with me on Thursday's steamer. Is it Thursday?",
+      "The gentlemen applauded in gloves. It makes a sound like snow falling.",
+      "I sang La Traviata in this house. I died so well that they asked for an encore."
+    ],
+    "Poeta de 1888": [
+      "Somebody wished me good evening today. I shall need a new notebook.",
+      "I am looking for a rhyme for peace. All I can think of is lease, and I will not spoil the line.",
+      "Will you buy a sonnet? I take soup, a drink or a good morning. Good mornings are in short supply.",
+      "They crossed the street to avoid greeting me. I thought it kind: I had the whole pavement to myself.",
+      "They say they'll give me a street. What I wanted was a room.",
+      "I wrote a line about this bench. The bench liked it."
+    ],
+    "Barqueiro de 41": [
+      "The street is dry tonight. We row all the same, out of respect.",
+      "If you sight a piano, let me know. I promised to go back for the stool.",
+      "Climb in, the water hasn't gone down yet. Where to? Everywhere is a harbour now.",
+      "I carried a piano, a bride and three dogs. The piano got seasick.",
+      "Rich and poor in the same boat. The only time I ever saw it. Nobody mentioned surnames until it dried.",
+      "The water leaves a mark on the wall. So do people, only nobody paints over that one."
+    ],
+    "Porta-estandarte": [
+      "Tonight you may pass. The parade is only out for a walk.",
+      "I learned to twirl from my mother, and she from hers. It is the banner that changes hands.",
+      "Make way! You are standing on the parade.",
+      "They shut their windows and peeped through the crack. The crack was who we danced for.",
+      "In the small hours the fine young men sneaked out of their ball to dance at ours. They came in solemn and went out human.",
+      "Listen to the drum. It's made of a barrel and stubbornness."
+    ],
+    "walk": {
+      "Seu Ariosto": [
+        "I've sat on this bench for forty years. It's the bench that got old.",
+        "I read yesterday's paper. By now I know which news was false.",
+        "Everybody rushes through this square. The square has never gone anywhere.",
+        "I'm not one for giving opinions. I just sit here, being right.",
+        "Flying saucers, fish-men, the mafia. In my day it was one rumour a week, and we made better use of it."
+      ],
+      "Ramiro Milonga": [
+        "It's far too warm tonight for a milonga. Come back when it drops below ten degrees, then we'll talk.",
+        "I spent three years looking for the last word of this milonga. It was “humidity”.",
+        "The guitar is in tune. It's the city that goes flat, with all this drizzle.",
+        "They asked me for a cheerful song. I played the same one, only faster.",
+        "I carry the guitar under my arm because it doesn't like walking in the night dew.",
+        "This milonga has forty lines. Thirty-nine are about the rain. The other is a pause, to listen to the rain.",
+        "A fisherman from Z3 told me about the fish-man. The tune is ready. What I lack is the courage for the words."
+      ],
+      "Perna de Pau": [
+        "I can see everything from up here! Just don't ask me who it was. I only know people by their hats.",
+        "Getting up here isn't the hard part. Tying my shoelaces is.",
+        "The circus left on Tuesday. I noticed on Thursday: news takes a while to get up here.",
+        "I used to be short. I rose above it.",
+        "If you hear someone shout “mind the branch!”, that's me, talking to myself.",
+        "They offered me a job changing the bulbs in the square. I said no. I won't take work that's on my level.",
+        "The other night a light went by up here, at my height. I made way. It blinked to say thanks."
+      ],
+      "Gaudério": [
+        "I came to town to buy mate and stayed. That was in March.",
+        "Care for a mate? It's hot, bitter and washed out. Like life, only with a gourd.",
+        "I left the horse tied at the corner. They gave the horse a ticket.",
+        "Out in the country the silence is vast. Here too, but they charge for parking.",
+        "This poncho was my grandfather's. Only the patch is mine.",
+        "They called me typical. I'm just cold.",
+        "They told me of a fish-man at Z3. Out in the country there are stranger things, but they are all relatives."
+      ],
+      "Seu Inácio": [
+        "On Fridays I walk. On Saturdays I wash my hands. The ink has been there since 1974.",
+        "I set a great many wedding invitations in this town. Some of them twice, for the same groom.",
+        "Lead type is read backwards. In time you learn to read people that way too.",
+        "I once printed an obituary with a mistake. The family thanked me: he came out better than he was.",
+        "Anybody can publish now. In my day, nonsense weighed four kilos a page.",
+        "Look at this paving. Well aligned, good space between the stones. Whoever laid it understood a page.",
+        "A young man in a suit ordered a notary's stamp from me. I said I was out of lead. I have a ton of it."
+      ],
+      "Dona Eulália": [
+        "Good evening. I stepped out for a moment. I left the house shut, but it was already.",
+        "Auntie used to say that a girl from a good family does not stroll. I waited for her to die, and eighteen more years, out of courtesy.",
+        "Twenty-two windows, and I open only one. The others creak, and the neighbours count.",
+        "I own a tea service for thirty. I use one cup at a time, so that none of them takes offence.",
+        "I was asked to dance in this square in 1951. I said I would think about it. I am still thinking.",
+        "Have you noticed? Out here nobody asks for one's surname. It is quite a rest.",
+        "A young man in a suit asked whether the house was still mine. I said I would think about it."
+      ],
+      "Dr. Fabrício": [
+        "I stroll on medical advice. The doctor owed me a favour.",
+        "I took a law degree so as to have time for novels. So far the strategy is a triumph.",
+        "I keep an office on Félix da Cunha. It opens on Tuesdays, should the Tuesday cooperate.",
+        "A man without cases never loses one. Mine is the finest practice in town.",
+        "Machado said that we kill time, and time buries us. I merely invite it for a walk.",
+        "Haste is a form of bad manners. In Pelotas, it is also a foreign custom.",
+        "They say there is a mafia in the notaries' offices. I doubt it. They would have to open early."
+      ],
+      "Jade": [
+        "Friday is cypher night and the square is my home. Come in easy, friend, and you're never alone.",
+        "You look at the fountain, the fountain looks back. I rhyme to its face and I don't lose the track.",
+        "My teacher told me rap isn't poetry. I wrote him one. He cried on Friday, and by Saturday it was gone from memory.",
+        "No battle tonight, I'm just walking around. Even an MC lets her tongue touch the ground.",
+        "Grandma sang her verses, I freestyle mine. Same stubborn blood, just a different line.",
+        "They asked for a rhyme with Pelotas. I gave them three. They asked for more, for free.",
+        "A doctor listens to the toads and she writes down every note. If the swamp drops a verse, Pelotas gets the vote."
+      ],
+      "Acendedor de Lampiões": [
+        "Tonight they are all lit. Odd. I hardly know what to do with my hands.",
+        "I say good night to each of them by name. That one over there is Stubborn.",
+        "Good evening. I lit this one yesterday. Yesterday was in 1887, if I am counting right.",
+        "So many lamps and only one man. The Council has promised me a helper since the Empire.",
+        "They say electric light is coming and I will be out of work. And who will say good night to the lamp posts?",
+        "Listen: we do not light the lamps to see the square. We light them so the square knows somebody is here. Excuse me, there is a whole street to go.",
+        "Yesterday they lit a light up there that is not one of mine. I wished it good night all the same."
+      ],
+      "Jornaleiro de 1931": [
+        "Extra! Extra! Nothing happened today! I have never shouted that before, let me enjoy it!",
+        "You want tomorrow's paper? It is the same as yesterday's. Yesterday's I have.",
+        "Extra! The Banco Pelotense has closed its doors! Read it now, tomorrow nobody will have a penny for the paper!",
+        "Extra! The Colonel is dead, and the square is to change its name! I still call it República, but nobody pays me to call it anything.",
+        "Extra! A monument for the most beautiful girl in the world, and she is from here! That one I shout for free.",
+        "The man at the newsroom said 1931 would be a long year. It is. I have sold this same paper some thirty thousand times.",
+        "Extra! Fishermen pull a man up in the net! He asks us not to print his name!"
+      ],
+      "Prima-dona": [
+        "A whole square and not one tenor. The evening improves.",
+        "I have been saving a high note for over a century. Do not ask for it tonight: people are asleep.",
+        "What a cold town! In Buenos Aires they threw flowers. Here they threw their surname.",
+        "A young man in the boxes promised to elope with me on Thursday's steamer. Is it Thursday?",
+        "The gentlemen applauded in gloves. It makes a sound like snow falling.",
+        "I sang La Traviata in this house. I died so well that they asked for an encore.",
+        "They say a doctor is studying toads nearby. One of them is a baritone. At last, somebody."
+      ],
+      "Poeta de 1888": [
+        "Somebody wished me good evening today. I shall need a new notebook.",
+        "I am looking for a rhyme for peace. All I can think of is lease, and I will not spoil the line.",
+        "Will you buy a sonnet? I take soup, a drink or a good morning. Good mornings are in short supply.",
+        "They crossed the street to avoid greeting me. I thought it kind: I had the whole pavement to myself.",
+        "They say they'll give me a street. What I wanted was a room.",
+        "I wrote a line about this bench. The bench liked it.",
+        "They tell of a doctor who talks to toads. Lucky toads. All I got from her was a good evening."
+      ],
+      "Barqueiro de 41": [
+        "The street is dry tonight. We row all the same, out of respect.",
+        "If you sight a piano, let me know. I promised to go back for the stool.",
+        "Climb in, the water hasn't gone down yet. Where to? Everywhere is a harbour now.",
+        "I carried a piano, a bride and three dogs. The piano got seasick.",
+        "Rich and poor in the same boat. The only time I ever saw it. Nobody mentioned surnames until it dried.",
+        "The water leaves a mark on the wall. So do people, only nobody paints over that one.",
+        "During the flood a man swam past, in a tie. I offered him the boat. He said he was already home."
+      ],
+      "Porta-estandarte": [
+        "Tonight you may pass. The parade is only out for a walk.",
+        "I learned to twirl from my mother, and she from hers. It is the banner that changes hands.",
+        "Make way! You are standing on the parade.",
+        "They shut their windows and peeped through the crack. The crack was who we danced for.",
+        "In the small hours the fine young men sneaked out of their ball to dance at ours. They came in solemn and went out human.",
+        "Listen to the drum. It's made of a barrel and stubbornness.",
+        "They say there are strangers about, from really far off, from up there. If they can samba, they join the parade."
+      ]
+    }
+  },
+  "dark": {
+    "Ramiro Milonga": "Sem luz, eu toco de ouvido. Com luz também, mas não espalha.",
+    "Perna de Pau": "Apagou tudo? Cuidado aí embaixo! Não enxergo nem os meus pés. Se bem que nunca enxerguei.",
+    "Atriz": "Enfim apagaram as luzes! Silêncio, por favor, que o espetáculo vai começar.",
+    "Gaudério": "Escuro assim, lá fora, a gente chama de noite. Aqui chamam de apagão.",
+    "Herdeiro": "No escuro, veja o senhor, meu paletó volta a ser novo.",
+    "Doceira": "Sem luz, vendo pelo cheiro. Ninguém reclamou até agora.",
+    "Vigia": "Viu só? Riram do meu lampião.",
+    "Dama da Vela": "Agora, sim. Assim era a praça. Quase me sinto em casa.",
+    "Seu Ariosto": "Podem apagar tudo. Este banco eu acho até dormindo.",
+    "Seu Menéndez": "Faltou luz? A chapa é a gás. Já me agradeceram por isso em plena tempestade.",
+    "Mãe Noemia": "Escuro não é maldade, meu filho. É só falta de conversa. Fala comigo até a esquina.",
+    "Dr. Flávio": "Interrupção de serviço essencial. Já redigi a inicial. Falta luz para assinar."
+  },
+  "sky": {
+    "clear": {
+      "Ramiro Milonga": "Céu limpo é ruim para a milonga. Ninguém fica triste olhando estrela.",
+      "Perna de Pau": "Que vista! Daqui dá para ver a lua de igual para igual.",
+      "Atriz": "Que noite clara! Finalmente uma iluminação à altura do meu talento.",
+      "Gaudério": "Noite limpa. Amanhã geia, e a culpa vai ser da prefeitura.",
+      "Herdeiro": "Com o céu assim, quase se enxerga o tempo em que nos cumprimentavam.",
+      "Doceira": "Noite seca é boa para o merengue. Para o negócio, também.",
+      "Vigia": "Noite clara dá mais trabalho: a gente enxerga.",
+      "Dama da Vela": "Há estrelas demais esta noite. Uma pessoa discreta não tem onde se esconder.",
+      "Seu Menéndez": "Noite limpa é boa para o movimento. Frio com estrela dá uma fome honesta.",
+      "Mãe Noemia": "Céu aberto. Hoje tem muita gente olhando para baixo.",
+      "Dr. Flávio": "Tempo bom. Não acostume.",
+      "Seu Inácio": "Céu limpo, margem larga. Bela página.",
+      "Dona Eulália": "Uma noite clara. Vê-se até a minha casa daqui. Preferia que não.",
+      "Dr. Fabrício": "Um céu destes dispensa parecer.",
+      "Jade": "Céu aberto, verso certo.",
+      "Acendedor de Lampiões": "Noite clara. A lua faz metade do meu serviço e não cobra.",
+      "Jornaleiro de 1931": "Extra! Tempo bom! Amanhã desmentem!",
+      "Prima-dona": "Que acústica têm as noites limpas! Ouvem-se até os arrependimentos.",
+      "Poeta de 1888": "Quanta estrela! E todas sem pagar aluguel.",
+      "Barqueiro de 41": "Céu limpo, água parada. Noite boa de travessia.",
+      "Porta-estandarte": "Noite assim, até a calçada pede samba."
+    },
+    "fog": {
+      "Ramiro Milonga": "A neblina é a melhor plateia: chega cedo, não conversa e fica até o fim.",
+      "Perna de Pau": "A neblina está só aí embaixo. Aqui em cima faz um tempo ótimo!",
+      "Atriz": "Neblina! No meu tempo, isso custava três contos por noite, e o maquinista tossia.",
+      "Gaudério": "Neblina dessas, no campo, a gente solta as rédeas e deixa o cavalo pensar.",
+      "Herdeiro": "A neblina é muito educada: esconde o que a gente vendeu.",
+      "Doceira": "Com esta neblina, já vendi dois doces para a mesma estátua.",
+      "Vigia": "Na neblina eu faço a ronda de memória. Já entrei em duas casas.",
+      "Dama da Vela": "Na neblina ninguém distingue quem está vivo. É a única noite em que me convidam.",
+      "Seu Menéndez": "Numa neblina dessas, uma vez cobrei o café de um poste. Pagou.",
+      "Mãe Noemia": "Neblina é a cidade pedindo licença para mudar de assunto.",
+      "Dr. Flávio": "Visibilidade reduzida. Como nos meus autos."
+    },
+    "drizzle": {
+      "Ramiro Milonga": "Esta garoa está em compasso ternário. Escuta.",
+      "Perna de Pau": "A garoa chega primeiro em mim. Quando chegar aí, eu já aviso.",
+      "Atriz": "Garoa eu nem sinto. Ela passa por mim sem pedir autógrafo.",
+      "Gaudério": "Isso não é chuva. É o céu cevando o mate.",
+      "Herdeiro": "A garoa e eu somos daqui há gerações. Nenhum dos dois paga aluguel.",
+      "Doceira": "Umidade é inimiga do merengue. E do meu joelho.",
+      "Vigia": "O regulamento fala em chuva. De garoa não diz nada, então sigo.",
+      "Dama da Vela": "A garoa me atravessa. A princípio incomodava.",
+      "Seu Menéndez": "Garoa enche a lancheria. Ninguém pede nada, mas enche.",
+      "Mãe Noemia": "Essa garoa não molha. Lembra.",
+      "Dr. Flávio": "Garoa. Não configura força maior.",
+      "Seu Inácio": "Garoa é inimiga do papel. De mim, já desistiu.",
+      "Dona Eulália": "Garoa. Titia mandaria entrar. Vou dar mais uma volta.",
+      "Dr. Fabrício": "Garoa: chuva em primeira instância. Cabe recurso.",
+      "Jade": "Garoa fina não me desafina.",
+      "Acendedor de Lampiões": "Garoa é o que mais gasta fósforo.",
+      "Jornaleiro de 1931": "Extra! Garoa! Essa notícia sai todo dia!",
+      "Prima-dona": "Esta umidade é péssima para a voz. Felizmente já não a uso.",
+      "Poeta de 1888": "A garoa escreve melhor do que eu, e em cima de tudo o que escrevo.",
+      "Barqueiro de 41": "Garoa não enche rio. Mas é assim que ele começa a conversa.",
+      "Porta-estandarte": "Garoa no veludo pesa. Mas eu nunca carreguei pouco."
+    },
+    "rain": {
+      "Ramiro Milonga": "Com chuva forte eu não toco. Não se interrompe quem toca melhor.",
+      "Perna de Pau": "Chuva eu até aguento. O problema é trovão: aqui em cima, eu sou o para-raios!",
+      "Atriz": "Que chuva! Ou são aplausos? Deixe-me acreditar que são aplausos.",
+      "Gaudério": "Poncho molhado pesa quinze quilos. Dezesseis, com as dívidas.",
+      "Herdeiro": "Lá em casa também chove. Na sala de música, sobretudo.",
+      "Doceira": "Cubro os doces primeiro. Gente seca sozinha.",
+      "Vigia": "Relatório de hoje: molhado. O de ontem também.",
+      "Dama da Vela": "Não se preocupe com a vela. Ela também já morreu.",
+      "Seu Menéndez": "Com chuva, o futsal é no ginásio. Com goteira, é polo aquático.",
+      "Mãe Noemia": "Chuva lava a rua. O resto é serviço nosso, meu filho.",
+      "Dr. Flávio": "Chuva. Isto, sim, é força maior.",
+      "Seu Inácio": "Chuva assim borra até o que ainda não foi escrito.",
+      "Dona Eulália": "Trouxe a sombrinha da família. Tem três furos e um brasão.",
+      "Dr. Fabrício": "Com esta chuva, adio tudo o que não ia fazer.",
+      "Jade": "Pode chover, pode trovejar. Eu só paro a rima pra respirar.",
+      "Acendedor de Lampiões": "Com chuva a chama treme. Eu, faz tempo que não.",
+      "Jornaleiro de 1931": "Extra! Chove na cidade inteira! O jornal vira barquinho, mas a notícia não afunda!",
+      "Prima-dona": "Chove como em fim de terceiro ato.",
+      "Poeta de 1888": "Chove no papel. Finalmente alguém corrige.",
+      "Barqueiro de 41": "Agora sim. Mais dois dias disso e eu trabalho.",
+      "Porta-estandarte": "Carnaval com chuva é carnaval em dobro."
+    },
+    "birds": {
+      "Ramiro Milonga": "Esses pássaros do parquinho desafinam com muita convicção. Tenho inveja.",
+      "Perna de Pau": "Os pássaros do parquinho? Vizinhos. No escuro, me confundem com um galho.",
+      "Atriz": "Ouviu os pássaros? Gritam sem técnica nenhuma. Mas que projeção!",
+      "Gaudério": "Chopim eu conheço. Bota o ovo no ninho dos outros e ainda reclama do serviço.",
+      "Herdeiro": "Chegam ao entardecer, instalam-se e não pagam. Diria que são da família.",
+      "Doceira": "Aqueles chopins me levaram um quindim inteiro. Voltaram para reclamar do troco.",
+      "Vigia": "Os chopins são os únicos que respeitam o horário de recolher.",
+      "Dama da Vela": "Os chopins calam quando eu passo. Só os educados.",
+      "Seu Menéndez": "Os chopins do parquinho conhecem o meu lixo melhor do que eu.",
+      "Mãe Noemia": "Deixa os passarinhos dormirem. Também tiveram o dia deles.",
+      "Dr. Flávio": "Algumas centenas de ocupantes sem título. Usucapião, provavelmente."
+    }
+  },
+  "Gaudério": [
+    "Vim à cidade comprar erva e fiquei. Isso foi em março.",
+    "Aceita um mate? Está quente, amargo e lavado. Como a vida, mas com cuia.",
+    "Deixei o cavalo amarrado na esquina. Me multaram o cavalo.",
+    "Lá fora, o silêncio é grande. Aqui também, mas cobram estacionamento.",
+    "Este poncho foi do meu avô. O remendo é que é meu.",
+    "Me chamaram de típico. Eu só estou com frio."
+  ],
+  "Herdeiro": [
+    "Aquele casarão era nosso. O do lado também. A dívida, felizmente, ainda é.",
+    "Não estou pobre. Estou entre duas heranças.",
+    "O senhor me empresta dez reais? Dou como garantia um sobrenome.",
+    "Vendi a prataria, mas fiquei com o costume de contá-la.",
+    "Meu bisavô acendia charutos com cartas de cobrança. Eu, sem charutos, só leio.",
+    "Esta bengala é de prata. A parte de prata, pelo menos."
+  ],
+  "Doceira": [
+    "Bem-casado, quindim, olho de sogra. Este último não se responsabiliza por parentes.",
+    "A receita é segredo de família. A família é que não guarda segredo.",
+    "Doce resolve metade dos problemas. A outra metade era fome mesmo.",
+    "Já me pediram um quindim sem açúcar. Chamei um médico para a pessoa.",
+    "Meu camafeu já selou três noivados e dois divórcios. O camafeu estava ótimo nas cinco vezes.",
+    "Levam os doces daqui para o mundo inteiro. Eu fico, para ninguém errar o ponto."
+  ],
+  "Vigia": [
+    "Trinta anos de ronda. Nunca vi nada. É para isso que me pagam.",
+    "Tenho a chave de todos os casarões. As portas é que foram trocadas.",
+    "Escuto passos toda noite. Costumam ser os meus.",
+    "Às três da manhã até as estátuas mudam de posição. Eu não anoto, para não criar caso.",
+    "Já fui dispensado em 1998. Ninguém me avisou direito, então continuo.",
+    "Durma tranquilo, que eu também vou."
+  ],
+  "Dama da Vela": [
+    "Procuro uma carta. Se a encontrar, não a leia. Eu já sei como termina.",
+    "O senhor pode me ver? Que falta de educação. Ou que gentileza, já não me lembro.",
+    "Esta vela está acesa desde 1887. Não se fazem mais velas assim.",
+    "Fui à missa de sétimo dia. A minha. Pouca gente.",
+    "Dizem que apareço para dar notícias ruins. Mentira. Só apareço. As notícias já vinham.",
+    "Casei-me de preto. Foi prático."
+  ],
+  "Seu Ariosto": [
+    "Sento neste banco há quarenta anos. O banco é que envelheceu.",
+    "Leio o jornal de ontem. Já sei quais notícias eram mentira.",
+    "Todo mundo passa correndo por esta praça. A praça nunca saiu do lugar.",
+    "Não sou de dar palpite. Só fico aqui, sentado, tendo razão.",
+    "O senhor investiga? Que bom. Alguém precisava perder o sono."
+  ],
+  "Seu Menéndez": [
+    "Fechei a chapa agora. Quem tem fome depois das dez tem é problema, e problema eu escuto de graça.",
+    "Bra-Pel? Na minha lancheria torcem os dois. Só não sentam na mesma mesa. Nem usam o mesmo ketchup.",
+    "Quinta tem futsal. Eu jogo de ala, de pivô e, depois dos vinte minutos, de cadeira.",
+    "Li no jornal que amanhã chove. Li ontem também. O jornal acerta mais do que o meu time.",
+    "Bandido, polícia, poeta: no balcão todo mundo pede o mesmo pastel.",
+    "Eu não julgo ninguém. Só lembro o que cada um pediu.",
+    "Café passado às seis. O das onze é o mesmo, mas com experiência.",
+    "Ouço cada coisa naquele balcão! Não conto. Quer dizer, hoje não conto."
+  ],
+  "Mãe Noemia": [
+    "Boa noite, meu filho. Boa noite para quem vem contigo também. Ah, não tinhas visto?",
+    "Quem corre na praça ou foge ou procura. Tu ainda não decidiste.",
+    "Eu passo por aqui há sessenta anos. A praça é que muda de calçada quando me vê.",
+    "Pergunta ruim não existe, meu filho. Existe pergunta feita para a pessoa errada.",
+    "Guarda um pouco do teu silêncio para o fim. Vai fazer falta.",
+    "Esse cachorro sabe mais do que diz. Igual a mim."
+  ],
+  "Dr. Flávio": [
+    "Não estou de plantão.",
+    "Seja breve. O silêncio também é um direito. Exerça-o.",
+    "Óculos escuros à noite. É para não ver a petição dos outros.",
+    "Se for sobre a vaga de estacionamento, a resposta continua sendo não.",
+    "Assinou alguma coisa hoje? Não? Então está melhor que os meus clientes.",
+    "Li o contrato social da cidade. Tem cláusula abusiva."
+  ],
+  "Seu Inácio": [
+    "Sexta-feira eu ando. Sábado eu lavo as mãos. A tinta não sai desde 1974.",
+    "Compus muito convite de casamento nesta cidade. Alguns, duas vezes para o mesmo noivo.",
+    "Letra de chumbo a gente lê ao contrário. Depois a gente aprende a ler as pessoas assim também.",
+    "Já imprimi um necrológio com erro. A família agradeceu: o homem saiu melhor do que era.",
+    "Hoje qualquer um publica. No meu tempo, a bobagem pesava quatro quilos por página.",
+    "Olhe esse calçamento. Bem alinhado, bom espaço entre as pedras. Quem fez isso entendia de página."
+  ],
+  "Dona Eulália": [
+    "Boa noite. Saí um instante. A casa ficou fechada, mas isso ela já estava.",
+    "Titia dizia que moça de família não passeia. Esperei ela morrer e mais dezoito anos, por educação.",
+    "Vinte e duas janelas, e eu só abro uma. As outras rangem, e os vizinhos contam.",
+    "Tenho um serviço de chá para trinta pessoas. Uso uma xícara de cada vez, para nenhuma se ofender.",
+    "Nesta praça me tiraram para dançar em 1951. Respondi que ia pensar. Ainda estou pensando.",
+    "O senhor repare: aqui fora ninguém pergunta pelo sobrenome. É um descanso."
+  ],
+  "Dr. Fabrício": [
+    "Passeio por recomendação médica. O médico me devia um favor.",
+    "Formei-me em Direito para ter tempo de ler romances. Até aqui, a estratégia é um sucesso.",
+    "Tenho um escritório na Félix da Cunha. Abre às terças, se a terça colaborar.",
+    "Um homem sem causa não perde nenhuma. É a melhor banca da cidade.",
+    "Dizia Machado que matamos o tempo, e o tempo nos enterra. Eu apenas o convido para dar uma volta.",
+    "A pressa é uma forma de má educação. E, em Pelotas, de estrangeirismo."
+  ],
+  "Jade": [
+    "Sexta é dia de roda, e a praça é a minha casa. Quem chega na manha não precisa de asa.",
+    "Tu olha pra fonte, a fonte te encara. Eu rimo na cara, e a rima não para.",
+    "Meu professor disse que rima não é poesia. Fiz uma pra ele. Ele chorou na sexta e negou no outro dia.",
+    "Hoje não tem batalha, é só caminhada. Até MC descansa a língua afiada.",
+    "Minha vó fazia trova, eu faço freestyle. É a mesma teimosia, só mudou o detalhe.",
+    "Me pediram uma rima com Pelotas. Dei três. Eles acharam poucas."
+  ],
+  "Acendedor de Lampiões": [
+    "Hoje estão todos acesos. Estranho. Fico sem saber onde pôr as mãos.",
+    "Dou boa-noite a cada um pelo nome. Aquele ali é o Teimoso.",
+    "Boa noite. Este aqui eu acendi ontem. Ontem foi em 1887, se não me falha a conta.",
+    "São muitos lampiões e um homem só. A Câmara promete um ajudante desde o Império.",
+    "Dizem que vem aí a luz elétrica e que vou ficar sem serviço. E quem é que vai dar boa-noite aos postes?",
+    "Escute: a gente não acende a luz para ver a praça. Acende para a praça saber que tem alguém. Com licença, falta uma rua inteira."
+  ],
+  "Jornaleiro de 1931": [
+    "Extra! Extra! Hoje não aconteceu nada! É a primeira vez que eu grito isso, deixa eu aproveitar!",
+    "O senhor quer o jornal de amanhã? É igual ao de ontem. O de ontem eu tenho.",
+    "Extra! O Banco Pelotense fechou as portas! Leia agora, porque amanhã ninguém tem o tostão do jornal!",
+    "Extra! Morreu o Coronel, e a praça vai trocar de nome! Eu ainda chamo de República, mas ninguém me paga para chamar.",
+    "Extra! Vai ter monumento para a moça mais bonita do mundo, que é daqui! Isso eu grito de graça.",
+    "O senhor da redação disse que 1931 vai ser um ano comprido. Está sendo. Já vendi este mesmo jornal umas trinta mil vezes."
+  ],
+  "Prima-dona": [
+    "Uma praça inteira e nenhum tenor. A noite melhora.",
+    "Guardo um agudo há mais de um século. Não me peça hoje: há gente dormindo.",
+    "Que cidade fria! Em Buenos Aires jogavam flores. Aqui jogaram o sobrenome.",
+    "Um rapaz do camarote prometeu fugir comigo no vapor de quinta. É quinta?",
+    "Os senhores aplaudiam de luvas. Faz um som de neve caindo.",
+    "Cantei a Traviata nesta casa. Morri tão bem que me pediram bis."
+  ],
+  "Poeta de 1888": [
+    "Hoje me deram boa-noite. Vou precisar de um caderno novo.",
+    "Procuro uma rima para sossego. Só me ocorre emprego, e não quero estragar o verso.",
+    "O senhor compra um soneto? Aceito uma sopa, um gole ou um bom-dia. O bom-dia anda em falta.",
+    "Atravessavam a rua para não me cumprimentar. Eu achava gentil: assim a calçada ficava toda minha.",
+    "Dizem que vão me dar uma rua. Eu queria era um quarto.",
+    "Fiz um verso sobre este banco. O banco gostou."
+  ],
+  "Barqueiro de 41": [
+    "Hoje a rua está seca. A gente rema igual, por respeito.",
+    "Se avistar um piano, me avise. Fiquei de voltar para buscar a banqueta.",
+    "Suba, que a água ainda não baixou. Para onde é? Tudo vira porto.",
+    "Levei um piano, uma noiva e três cachorros. O piano enjoou.",
+    "Rico e pobre no mesmo barco. Foi a única vez que vi. Ninguém falou de sobrenome até secar.",
+    "A marca da água fica na parede. A das pessoas também, só que ninguém pinta por cima."
+  ],
+  "Porta-estandarte": [
+    "Hoje o senhor pode passar. O desfile está só passeando.",
+    "Aprendi a girar com a minha mãe, e ela com a dela. O estandarte é que muda de mão.",
+    "Abre alas! O senhor está em cima do desfile.",
+    "Eles fechavam as janelas e espiavam pela fresta. A gente dançava era para a fresta.",
+    "De madrugada os moços finos fugiam do baile deles para dançar no nosso. Entravam sérios e saíam gente.",
+    "Escuta o tambor. Isso é feito de barril e de teimosia."
+  ],
+  "walk": {
+    "Seu Ariosto": [
+      "Sento neste banco há quarenta anos. O banco é que envelheceu.",
+      "Leio o jornal de ontem. Já sei quais notícias eram mentira.",
+      "Todo mundo passa correndo por esta praça. A praça nunca saiu do lugar.",
+      "Não sou de dar palpite. Só fico aqui, sentado, tendo razão.",
+      "Disco voador, homem-peixe, máfia. No meu tempo era um boato por semana, e a gente aproveitava melhor."
+    ],
+    "Ramiro Milonga": [
+      "Hoje está quente demais para uma milonga. Volta quando fizer menos de dez graus, aí a gente conversa.",
+      "Passei três anos procurando a última palavra desta milonga. Era “umidade”.",
+      "O violão está afinado. Quem desafina é a cidade, de tanta garoa.",
+      "Me pediram uma música alegre. Toquei a mesma, só que mais rápido.",
+      "Levo o violão embaixo do braço porque ele não gosta de caminhar no sereno.",
+      "Esta milonga tem quarenta versos. Trinta e nove são sobre a chuva. O outro é uma pausa, para escutar a chuva.",
+      "Um pescador da Z3 me contou do homem-peixe. A melodia já está pronta. Falta coragem para a letra."
+    ],
+    "Perna de Pau": [
+      "Daqui de cima eu vejo tudo! Só não me pergunte quem era. Eu só conheço as pessoas pelo chapéu.",
+      "O mais difícil não é subir. É amarrar o cadarço.",
+      "O circo foi embora na terça. Só me dei conta na quinta: aqui em cima as notícias demoram a chegar.",
+      "Já tive baixa estatura. Superei.",
+      "Se ouvires alguém gritar “olha o galho!”, sou eu, falando comigo.",
+      "Me ofereceram emprego para trocar as lâmpadas da praça. Recusei. Não aceito trabalho à minha altura.",
+      "Outra noite passou uma luz aqui em cima, na minha altura. Dei licença. Ela agradeceu piscando."
+    ],
+    "Gaudério": [
+      "Vim à cidade comprar erva e fiquei. Isso foi em março.",
+      "Aceita um mate? Está quente, amargo e lavado. Como a vida, mas com cuia.",
+      "Deixei o cavalo amarrado na esquina. Me multaram o cavalo.",
+      "Lá fora, o silêncio é grande. Aqui também, mas cobram estacionamento.",
+      "Este poncho foi do meu avô. O remendo é que é meu.",
+      "Me chamaram de típico. Eu só estou com frio.",
+      "Me contaram de um homem-peixe na Z3. Lá fora tem coisa mais estranha, mas é tudo parente."
+    ],
+    "Seu Inácio": [
+      "Sexta-feira eu ando. Sábado eu lavo as mãos. A tinta não sai desde 1974.",
+      "Compus muito convite de casamento nesta cidade. Alguns, duas vezes para o mesmo noivo.",
+      "Letra de chumbo a gente lê ao contrário. Depois a gente aprende a ler as pessoas assim também.",
+      "Já imprimi um necrológio com erro. A família agradeceu: o homem saiu melhor do que era.",
+      "Hoje qualquer um publica. No meu tempo, a bobagem pesava quatro quilos por página.",
+      "Olhe esse calçamento. Bem alinhado, bom espaço entre as pedras. Quem fez isso entendia de página.",
+      "Um moço de terno me encomendou um carimbo de cartório. Eu disse que estava sem chumbo. Tenho uma tonelada."
+    ],
+    "Dona Eulália": [
+      "Boa noite. Saí um instante. A casa ficou fechada, mas isso ela já estava.",
+      "Titia dizia que moça de família não passeia. Esperei ela morrer e mais dezoito anos, por educação.",
+      "Vinte e duas janelas, e eu só abro uma. As outras rangem, e os vizinhos contam.",
+      "Tenho um serviço de chá para trinta pessoas. Uso uma xícara de cada vez, para nenhuma se ofender.",
+      "Nesta praça me tiraram para dançar em 1951. Respondi que ia pensar. Ainda estou pensando.",
+      "O senhor repare: aqui fora ninguém pergunta pelo sobrenome. É um descanso.",
+      "Um rapaz de terno perguntou se a casa ainda era minha. Respondi que ia pensar."
+    ],
+    "Dr. Fabrício": [
+      "Passeio por recomendação médica. O médico me devia um favor.",
+      "Formei-me em Direito para ter tempo de ler romances. Até aqui, a estratégia é um sucesso.",
+      "Tenho um escritório na Félix da Cunha. Abre às terças, se a terça colaborar.",
+      "Um homem sem causa não perde nenhuma. É a melhor banca da cidade.",
+      "Dizia Machado que matamos o tempo, e o tempo nos enterra. Eu apenas o convido para dar uma volta.",
+      "A pressa é uma forma de má educação. E, em Pelotas, de estrangeirismo.",
+      "Dizem que há uma máfia nos cartórios. Acho improvável. Teriam de abrir cedo."
+    ],
+    "Jade": [
+      "Sexta é dia de roda, e a praça é a minha casa. Quem chega na manha não precisa de asa.",
+      "Tu olha pra fonte, a fonte te encara. Eu rimo na cara, e a rima não para.",
+      "Meu professor disse que rima não é poesia. Fiz uma pra ele. Ele chorou na sexta e negou no outro dia.",
+      "Hoje não tem batalha, é só caminhada. Até MC descansa a língua afiada.",
+      "Minha vó fazia trova, eu faço freestyle. É a mesma teimosia, só mudou o detalhe.",
+      "Me pediram uma rima com Pelotas. Dei três. Eles acharam poucas.",
+      "Tem doutora ouvindo sapo e anotando cada nota. Se sair rima do brejo, a batida é de Pelotas."
+    ],
+    "Acendedor de Lampiões": [
+      "Hoje estão todos acesos. Estranho. Fico sem saber onde pôr as mãos.",
+      "Dou boa-noite a cada um pelo nome. Aquele ali é o Teimoso.",
+      "Boa noite. Este aqui eu acendi ontem. Ontem foi em 1887, se não me falha a conta.",
+      "São muitos lampiões e um homem só. A Câmara promete um ajudante desde o Império.",
+      "Dizem que vem aí a luz elétrica e que vou ficar sem serviço. E quem é que vai dar boa-noite aos postes?",
+      "Escute: a gente não acende a luz para ver a praça. Acende para a praça saber que tem alguém. Com licença, falta uma rua inteira.",
+      "Ontem acenderam uma luz lá em cima que não é das minhas. Dei boa-noite assim mesmo."
+    ],
+    "Jornaleiro de 1931": [
+      "Extra! Extra! Hoje não aconteceu nada! É a primeira vez que eu grito isso, deixa eu aproveitar!",
+      "O senhor quer o jornal de amanhã? É igual ao de ontem. O de ontem eu tenho.",
+      "Extra! O Banco Pelotense fechou as portas! Leia agora, porque amanhã ninguém tem o tostão do jornal!",
+      "Extra! Morreu o Coronel, e a praça vai trocar de nome! Eu ainda chamo de República, mas ninguém me paga para chamar.",
+      "Extra! Vai ter monumento para a moça mais bonita do mundo, que é daqui! Isso eu grito de graça.",
+      "O senhor da redação disse que 1931 vai ser um ano comprido. Está sendo. Já vendi este mesmo jornal umas trinta mil vezes.",
+      "Extra! Pescadores puxam um homem na rede! Ele pede para não publicar o nome!"
+    ],
+    "Prima-dona": [
+      "Uma praça inteira e nenhum tenor. A noite melhora.",
+      "Guardo um agudo há mais de um século. Não me peça hoje: há gente dormindo.",
+      "Que cidade fria! Em Buenos Aires jogavam flores. Aqui jogaram o sobrenome.",
+      "Um rapaz do camarote prometeu fugir comigo no vapor de quinta. É quinta?",
+      "Os senhores aplaudiam de luvas. Faz um som de neve caindo.",
+      "Cantei a Traviata nesta casa. Morri tão bem que me pediram bis.",
+      "Dizem que uma doutora estuda sapos aqui perto. Um deles é barítono. Enfim, alguém."
+    ],
+    "Poeta de 1888": [
+      "Hoje me deram boa-noite. Vou precisar de um caderno novo.",
+      "Procuro uma rima para sossego. Só me ocorre emprego, e não quero estragar o verso.",
+      "O senhor compra um soneto? Aceito uma sopa, um gole ou um bom-dia. O bom-dia anda em falta.",
+      "Atravessavam a rua para não me cumprimentar. Eu achava gentil: assim a calçada ficava toda minha.",
+      "Dizem que vão me dar uma rua. Eu queria era um quarto.",
+      "Fiz um verso sobre este banco. O banco gostou.",
+      "Contam que uma doutora conversa com os sapos. Sorte deles. A mim, ela só deu boa-noite."
+    ],
+    "Barqueiro de 41": [
+      "Hoje a rua está seca. A gente rema igual, por respeito.",
+      "Se avistar um piano, me avise. Fiquei de voltar para buscar a banqueta.",
+      "Suba, que a água ainda não baixou. Para onde é? Tudo vira porto.",
+      "Levei um piano, uma noiva e três cachorros. O piano enjoou.",
+      "Rico e pobre no mesmo barco. Foi a única vez que vi. Ninguém falou de sobrenome até secar.",
+      "A marca da água fica na parede. A das pessoas também, só que ninguém pinta por cima.",
+      "Na enchente passou um homem nadando, de gravata. Ofereci o barco. Disse que já estava em casa."
+    ],
+    "Porta-estandarte": [
+      "Hoje o senhor pode passar. O desfile está só passeando.",
+      "Aprendi a girar com a minha mãe, e ela com a dela. O estandarte é que muda de mão.",
+      "Abre alas! O senhor está em cima do desfile.",
+      "Eles fechavam as janelas e espiavam pela fresta. A gente dançava era para a fresta.",
+      "De madrugada os moços finos fugiam do baile deles para dançar no nosso. Entravam sérios e saíam gente.",
+      "Escuta o tambor. Isso é feito de barril e de teimosia.",
+      "Dizem que anda por aí gente de fora, mas de fora mesmo, lá de cima. Se souber sambar, entra na ala."
+    ]
+  }
+}

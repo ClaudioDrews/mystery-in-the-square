@@ -1,0 +1,338 @@
+/* The page around the painted square (godot/index.html): the square fills the window and the
+ * panels are the dark plaques with gold and cream of its own signs. Loaded after style.css. */
+#app.paint{--g0:rgba(197,158,105,.24);--g1:#b09a76;--g2:#e9dfcc;--g3:#edba76;--glow:none;--plate:rgba(7,8,12,.9);--ts:1;
+  --font:'Adwaita Sans','Noto Sans',system-ui,sans-serif;--serif:'Noto Serif','Liberation Serif',Georgia,serif;
+  font-family:var(--font);color:var(--g2);max-width:560px}
+body:has(#app.paint){background:#05060a}
+#app.paint::after{display:none}
+#app.paint button{border-color:var(--g0);background:rgba(237,186,118,.05);border-radius:3px}
+#app.paint button:hover:not(:disabled){background:rgba(237,186,118,.16);border-color:var(--g1)}
+#app.paint button.on,#app.paint .language-switch a[aria-current=true]{background:rgba(237,186,118,.2);color:var(--g3);border-color:var(--g3)}
+#app.paint input{background:rgba(0,0,0,.5);color:#f4ede0;border-color:var(--g0);border-radius:3px}
+#app.paint .card{border-color:var(--g0);border-radius:3px;background:rgba(237,186,118,.03)}
+#app.paint .card.sel{background:rgba(237,186,118,.16);color:#f4ede0}
+#app.paint #pad{background:radial-gradient(circle,#3a2f1e,#14110c 65%,#0a0a0c 70%);box-shadow:none;border-color:var(--g1)}
+#app.paint #stick{background:radial-gradient(circle at 35% 30%,#8a6b3f,#3a2c19);box-shadow:none}
+#app.paint .aProgress span{background:var(--g0)}#app.paint .aProgress .done{background:var(--g3)}
+#app.paint #top{gap:6px}
+#app.paint #objective{min-height:0;font-size:12px;line-height:1.4;padding:7px 8px 7px 10px;background:var(--plate);border:1px solid rgba(197,158,105,.46);border-radius:2px;align-items:flex-start;gap:8px}
+#app.paint .objLabel{font-family:var(--serif);font-size:11px;letter-spacing:.1em;color:var(--g3);padding-top:1px}
+#app.paint #bHistory{font-family:var(--font);font-size:10px;letter-spacing:.05em;min-height:32px;padding:2px 8px;color:var(--g3);background:rgba(237,186,118,.1);border-color:var(--g0);border-radius:3px}
+#app.paint .briefCard{background:var(--plate);border:1px solid rgba(197,158,105,.55);border-radius:6px;box-shadow:0 6px 28px #000a}
+#app.paint .briefKind{font-family:var(--font);letter-spacing:.18em;color:var(--g1)}
+#app.paint .briefCard h2{font:600 25px/1.18 var(--serif);color:var(--g3)}
+#app.paint #briefDesc{font-size:15px;line-height:1.55;color:#f4ede0}
+#app.paint .briefLead{border-left:2px solid var(--g3)}
+#app.paint #briefLeadLabel{font-family:var(--font);letter-spacing:.16em;color:var(--g3)}
+#app.paint #briefLeadText{font:600 16px/1.4 var(--serif);color:#f4ede0}
+#app.paint #briefNote{color:var(--g1)}
+#app.paint .briefFoot{background:linear-gradient(transparent,var(--plate) 34%)}
+#app.paint #bBriefOk{font-size:16px;background:rgba(237,186,118,.16);border-color:var(--g3);color:var(--g3)}
+#app.paint #ovHistory .body{font-size:14px;line-height:1.5}
+#app.paint #ovHistory .body p.npc::before{color:var(--g1)}
+#app.paint #ovHistory .body p.hint{color:var(--g2)}
+
+/* what is happening: clock, place, lamps and how Cláudio holds up */
+#app.paint #hud{white-space:normal;font-size:13px;line-height:1.4;border:0;overflow:visible}
+#app.paint #log{border:0;font-size:13.5px;line-height:1.5}
+#app.paint #log p.old{opacity:.62;color:inherit}
+#app.paint #log .me{color:#cfc09f}#app.paint #log .warn{color:#ff9d80}#app.paint #log .clue{color:var(--g3)}
+#app.paint #log .dim{color:var(--g1)}
+#app.paint #portrait{width:92px;height:92px;background:linear-gradient(#2a2620,#14120f);border:1px solid var(--g0);border-radius:3px;overflow:hidden}
+#app.paint #portrait img{display:block;width:100%;height:100%;object-fit:cover}
+#app.paint #dlgWho{font:600 18px/1.2 var(--serif)}
+#app.paint #dlgRole{font-size:12px}
+#app.paint #dlgText{font-size:15.5px;line-height:1.5;color:#f4ede0}
+#app.paint .cq{color:var(--g1);font-size:13.5px;font-style:italic}
+#app.paint #dlgOpts button{font-size:14px;min-height:38px;padding:7px 12px}
+#app.paint #dlgOpts button.hot{border-color:var(--g1);color:var(--g3)}
+#app.paint #dlgOpts button[data-leave]{color:var(--g1)}
+
+/* full screens */
+#app.paint .ov{background:rgba(7,8,12,.96)}
+#app.paint .ov h2{font:600 21px/1.2 var(--serif)}
+#app.paint .ov .body{font-size:14.5px}
+#app.paint #ovIntro{background:linear-gradient(rgba(5,6,10,.35),rgba(5,6,10,.86) 45%,rgba(5,6,10,.95))}
+#app.paint #title{white-space:normal;text-align:center;font:600 clamp(32px,5vw,54px)/1.1 var(--serif);margin:10px 0 4px;overflow:visible}
+#app.paint #title small{display:block;font:400 15px/1.5 var(--font);letter-spacing:.06em;color:#d8ccb4}
+#app.paint details summary{cursor:pointer;color:var(--g3);margin:6px 0}
+#app.paint #bStart,#app.paint #bContinue{font-size:17px}
+
+/* a window with a mouse: the square takes all of it and the plaques float over */
+#app.paint.desk{display:block;max-width:none;padding:0}
+#app.paint.desk #mapwrap{position:absolute;inset:0;height:auto!important}
+#app.paint.desk #top{position:absolute;z-index:6;left:16px;top:16px;width:290px;display:flex;flex-direction:column;gap:8px;zoom:var(--ts)}
+#app.paint.desk #hud{position:static;width:auto;padding:11px 13px 10px;zoom:1}
+#app.paint.desk #bottom{position:static;display:block;border:0}
+#app.paint.desk :is(#hud,#log,#controls,#dlg){background:var(--plate);border:1px solid rgba(197,158,105,.46);outline:3px solid var(--plate);border-radius:2px}
+#app.paint.desk #objective{outline:3px solid var(--plate);padding:8px 10px;font-size:12.5px}
+#app.paint.desk #log{position:absolute;z-index:6;left:16px;bottom:16px;width:min(430px,34vw);max-height:30vh;min-height:0;padding:8px 12px;zoom:var(--ts);opacity:.93;transition:max-height .2s}
+#app.paint.desk #log:hover{max-height:46vh;opacity:1}
+/* Only what has just happened; the rest is in the history (H), or under the mouse. */
+#app.paint.desk #log:not(:hover) p.past{display:none}
+#app.paint.desk #controls{position:absolute;z-index:6;right:16px;bottom:16px;padding:8px;display:block;zoom:var(--ts)}
+#app.paint.desk #acts{display:grid;grid-template-columns:repeat(3,108px);gap:6px}
+#app.paint.desk #acts button{font-size:11.5px;letter-spacing:.03em;min-height:36px;height:auto}
+#app.paint.desk #acts #bA{font-size:13px;min-height:42px;text-wrap:balance}
+#app.paint.desk #acts .note{display:none}#app.paint.desk #acts br{display:none}
+#app.paint.desk #dlg{position:absolute;z-index:7;left:50%;bottom:18px;transform:translateX(-50%);width:min(880px,calc((100vw - 40px) / var(--ts)));max-height:max(47vh,min(310px,calc(62vh / var(--ts))));padding:13px 16px;zoom:var(--ts)}
+#app.paint.desk #dlg.on{display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:16px}
+#app.paint.desk #dlgHead{grid-column:1/3;grid-row:1;padding-left:108px;min-height:34px}
+#app.paint.desk #dlgHead button{min-height:32px;padding:3px 10px;font-size:12px}
+#app.paint.desk #portrait{position:absolute;left:16px;top:13px}
+#app.paint.desk #dlgText{grid-column:2;grid-row:2;max-height:21vh;min-height:48px;margin:4px 0 9px}
+#app.paint.desk #dlgOpts{grid-column:2;grid-row:3;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;gap:6px;align-content:start}
+#app.paint.desk #dlgOpts button:not(.row *){display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+#app.paint.desk #dlgOpts .price{margin-left:auto;flex:none}
+#app.paint.desk #acts :is(#bDog,#bWait){display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:0 4px;padding-inline:2px}
+#app.paint.desk #acts :is(#bDog,#bWait) .price{order:9;flex-basis:100%;margin:0;font-size:10px}
+#app.paint.desk #dlgOpts>:is(.row,details,.hot:first-child){grid-column:1/3}
+#app.paint.desk .ov{inset:0;padding:22px max(26px,calc((100vw - 820px)/2))}
+#app.paint.desk .ov:not(#ovIntro){inset:calc(5vh / var(--ts)) auto auto 50%;transform:translateX(-50%);width:min(860px,calc(94vw / var(--ts)));height:90vh;padding:16px 22px;border:1px solid rgba(197,158,105,.46);outline:100vmax solid rgba(3,4,7,.6);zoom:var(--ts);max-height:calc(90vh / var(--ts))}
+#app.paint.desk #ovIntro{justify-content:center}
+#app.paint.desk #ovIntro .body{flex:none;max-height:44vh;width:min(640px,92vw);margin:14px auto;font-size:16px;line-height:1.55}
+#app.paint.desk #ovIntro .foot{align-self:center;width:min(460px,92vw)}
+#app.paint.desk #keysHelp{display:none}
+#app.paint .foot button{height:42px}
+@media (max-width:1100px){#app.paint.desk #log{width:300px}#app.paint.desk #acts{grid-template-columns:repeat(3,92px)}}
+#app.paint:has(#ovIntro.on) :is(#top,#bottom){visibility:hidden}
+#app.paint ::-webkit-scrollbar{width:9px}#app.paint ::-webkit-scrollbar-thumb{background:rgba(197,158,105,.4);border-radius:5px}
+#app.paint *{scrollbar-color:rgba(197,158,105,.45) transparent;scrollbar-width:thin}
+.chips img,.face{width:26px;height:26px;border-radius:3px;vertical-align:middle;object-fit:cover;object-position:top}
+#app.paint.desk #hud{padding-right:9px}#app.paint.desk #menuBtn{width:34px;height:34px;align-self:flex-start}
+#app.paint #ovIntro .foot>div:last-child{order:-2}#app.paint #bContinue{order:-3;color:var(--g3);border-color:var(--g3)}
+#app.paint button img{width:44px;height:44px;border-radius:3px;vertical-align:middle;margin-right:8px;background:#1b1814}
+#app.paint .chips button img{width:28px;height:28px;margin:0}
+#app.paint.desk #acts #bA{grid-column:1/4}#app.paint.desk #acts #bDirectMap{grid-column:3}#app.paint.desk #acts{grid-template-columns:repeat(3,112px)}
+#app.paint #directSuspects{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+#app.paint.desk :is(#ovAccuse,#ovItems,#ovEnd){height:auto!important;max-height:calc(90vh / var(--ts))}
+#app.paint.desk #acts #bDirectMap{font-size:10.5px;letter-spacing:0;white-space:nowrap;padding:2px}
+#app.paint #bContinue{min-height:44px;margin-bottom:4px}
+#app.paint #leadCards img{width:54px;height:54px;margin:0;border-radius:3px;object-fit:cover;object-position:top}
+#app.paint #leadCards button:not(.on) img{filter:grayscale(.7) brightness(.7)}
+#app.paint input[type=range]{accent-color:#c59e69}#app.paint.desk #ovReplay{height:auto!important;max-height:calc(90vh / var(--ts))}
+#app.paint .ideas button{min-height:34px;padding:4px 10px;font-size:12px}#app.paint.desk #dlgOpts .ideas{margin:0}
+#app.paint #coach{background:var(--plate);border-color:rgba(237,186,118,.7);border-radius:2px;font-size:14px;line-height:1.5;color:#f4ede0}#app.paint #coach b{font-family:var(--serif)}
+#app.paint.desk #coach{position:absolute;z-index:6;right:16px;top:16px;width:min(340px,38vw);zoom:var(--ts)}
+#app.paint.desk.touring:has(.ov.on) #coach{z-index:60;right:auto;left:50%;transform:translateX(-50%);top:6px;width:min(860px,calc(94vw / var(--ts)));padding:6px 12px}
+#app.paint.desk.touring:has(.ov.on) #coach div{display:none}#app.paint.desk.touring:has(.ov.on) #coach p{margin:0}
+#app.paint.desk.touring .ov:not(#ovIntro){top:calc(112px / var(--ts));height:calc(100vh - 128px);max-height:calc((100vh - 128px) / var(--ts))}
+#app.paint #lastRow{order:5;flex:none;margin-top:4px}#app.paint #lastRow button{height:36px;color:var(--g1)}
+#app.paint #top,#app.paint #bottom{transition:opacity .8s}#app.paint.beholding #top,#app.paint.beholding #bottom{opacity:0;pointer-events:none}
+#app.paint #ovEnd.on{animation:endIn .7s ease-out}@keyframes endIn{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){#app.paint #ovEnd.on{animation:none}}
+
+#app.paint #ovCredits.ov,#app.paint.desk #ovCredits.ov{inset:0;transform:none;width:auto;height:auto;max-height:none;padding:0;border:0;outline:0;background:#05060a;animation:endIn .9s ease-out}
+#app.paint #crRoll h1{font:600 clamp(32px,5vw,54px)/1.1 var(--serif)}#app.paint #crRoll p{font:400 23px/1.3 var(--serif);color:#f4ede0}#app.paint #crRoll .small p{font-size:17px}
+#app.paint #crRoll h2{font:400 13px/1.4 var(--font);letter-spacing:.18em}#app.paint #crRoll small{font:400 13px/1.5 var(--font);color:#b9ab90}
+#app.paint #crClose{background:var(--plate)}
+@media (prefers-reduced-motion:reduce){#app.paint #ovCredits.ov{animation:none}}
+#app.paint .thing{display:block;background-image:var(--things);background-repeat:no-repeat}
+#app.paint .sheet .thing{float:right;width:104px;height:104px;margin:0 0 8px 16px}
+#app.paint .album button .thing{width:72px;height:72px;margin:0 auto 4px}
+
+/* Briefing and history on the painted page: the scrim shows the square behind it. */
+#app.paint .ov#ovBrief{background:rgba(3,4,7,.55);z-index:48;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px)}
+#app.paint .ov#ovHistory{background:#07080c;z-index:49}
+#app.paint.desk .ov#ovBrief{inset:0;top:0;left:0;transform:none;width:auto;height:auto;max-height:none;padding:20px;border:0;outline:0;background:rgba(3,4,7,.55);zoom:1}
+#app.paint.desk .ov#ovBrief .briefCard{width:min(560px,94vw);max-height:calc(100dvh - 40px);padding:24px 26px 12px}
+#app.paint.desk #ovBrief{display:none}
+#app.paint.desk #ovBrief.on{display:flex}
+#app.paint .ov#ovScene,#app.paint.desk .ov#ovScene{background:none;padding:12px 12px calc(env(safe-area-inset-bottom) + 14px);border:0;outline:0}
+#app.paint.desk .ov#ovScene{inset:0;transform:none;width:auto;height:auto;max-height:none}
+#app.paint.desk #ovScene:not(.on){display:none}
+#app:has(#ovScene.on) :is(#bottom,#log,#controls){visibility:hidden}
+#app.paint .briefCard{max-height:100%}
+#app.paint #ovScene .briefCard{max-height:62%}
+#app.paint .briefFoot{bottom:-12px}
+
+/* Phones and tablets: the square fills the screen, plaques float over it and the whole bottom
+ * left corner belongs to the transparent joystick. Portrait and landscape use the same pieces. */
+#app.paint.world:not(.desk){display:block;position:relative;max-width:none;width:100%;height:100dvh;padding:0;overflow:hidden}
+#app.paint.world:not(.desk) #mapwrap{position:absolute;inset:0;width:100%;height:auto!important;padding:0;border:0;z-index:0;overflow:hidden;background:#05060a}
+#app.paint.world:not(.desk) #map{display:none}
+#app.paint.world:not(.desk) #top{position:absolute;z-index:6;left:max(8px,env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + 8px);width:min(300px,calc(100vw - 96px));max-width:calc(100% - 16px);gap:6px}
+#app.paint.world:not(.desk) #hud{position:static;width:auto;padding:8px 10px;background:var(--plate);border:1px solid rgba(197,158,105,.46);border-radius:2px;font-size:12px;line-height:1.35}
+#app.paint.world:not(.desk) #objective{min-height:0;padding:6px 8px;font-size:11.5px;line-height:1.35;gap:6px}
+#app.paint.world:not(.desk) #bHistory{font-size:9.5px;min-height:34px;padding:2px 7px}
+#app.paint.world:not(.desk) #bottom{position:absolute;z-index:5;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-height:0;border:0;padding:0 max(8px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 10px) calc(max(12px,env(safe-area-inset-left)) + var(--pad) + 10px);pointer-events:none}
+#app.paint.world:not(.desk) #log{order:0;pointer-events:auto;width:min(290px,100%);max-height:76px;min-height:0;padding:6px 9px;background:var(--plate);border:1px solid rgba(197,158,105,.46);border-radius:2px;font-size:11.5px;line-height:1.4;opacity:.95}
+#app.paint.world:not(.desk) #controls{order:1;pointer-events:none;display:block;padding:0;width:min(220px,100%);position:static;zoom:1}
+#app.paint.world:not(.desk) #pad{position:absolute;z-index:6;left:max(12px,env(safe-area-inset-left));bottom:calc(env(safe-area-inset-bottom) + 16px);width:var(--pad);height:var(--pad);aspect-ratio:auto;pointer-events:auto;background:radial-gradient(circle,rgba(10,11,24,.16),rgba(10,11,24,.34) 60%,rgba(10,11,24,.08) 74%,transparent 76%);border:1px solid rgba(237,186,118,.4);box-shadow:inset 0 0 15px rgba(16,16,32,.3)}
+#app.paint.world:not(.desk) #pad::before,#app.paint.world:not(.desk) #pad::after{opacity:.28}
+#app.paint.world:not(.desk) #stick{width:42%;height:42%;background:radial-gradient(circle at 35% 30%,rgba(249,207,148,.5),rgba(120,90,55,.36));border-color:rgba(249,207,148,.75);box-shadow:none}
+#app.paint.world:not(.desk) #pad .dir{opacity:.55}
+#app.paint.world:not(.desk) #acts{pointer-events:auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#app.paint.world:not(.desk) #acts button{min-height:42px;font-size:11.5px;padding:3px 4px;background:rgba(7,8,12,.88);border:1px solid rgba(197,158,105,.5);border-radius:2px}
+#app.paint.world:not(.desk) #acts #bA{min-height:44px;font-size:13px}
+#app.paint.world:not(.desk) #acts #bDirectMap{grid-column:1/3;min-height:38px!important;font-size:10.5px}
+#app.paint.world:not(.desk) #acts #near button{min-height:34px;font-size:11px}
+#app.paint.world:not(.desk) #dlg{position:absolute;z-index:7;left:50%;bottom:calc(env(safe-area-inset-bottom) + 8px);transform:translateX(-50%);width:min(720px,calc(100vw - 16px));max-height:min(72dvh,calc(100dvh - 24px));display:none;flex-direction:column;min-height:0;padding:10px 12px;background:var(--plate);border:1px solid rgba(197,158,105,.46);border-radius:2px;pointer-events:auto;zoom:1}
+#app.paint.world:not(.desk) #dlg.on{display:flex}
+#app.paint.world:not(.desk) #dlgHead{align-items:center;gap:8px}
+#app.paint.world:not(.desk) #portrait{width:56px;height:56px;font-size:27px;border-radius:3px}
+#app.paint.world:not(.desk) #portrait img{width:100%;height:100%}
+#app.paint.world:not(.desk) #dlgWho{font:600 16px/1.15 var(--serif)}
+#app.paint.world:not(.desk) #dlgRole{font-size:11px}
+#app.paint.world:not(.desk) #dlgText{font-size:14px;line-height:1.42;margin:5px 0;max-height:34dvh;flex:none}
+#app.paint.world:not(.desk) #dlgOpts{display:flex;flex-direction:column;gap:5px;overflow-y:auto;flex:1;min-height:0;padding-bottom:2px}
+#app.paint.world:not(.desk) #dlgOpts button{min-height:42px;padding:7px 10px;font-size:13px}
+#app.paint.world:not(.desk) #bDlgDiary,#app.paint.world:not(.desk) #bAccuse,#app.paint.world:not(.desk) #bDlgClose{min-height:40px;padding:4px 8px;font-size:11.5px}
+
+@media (orientation:landscape) and (max-height:560px){
+ #app.paint.world:not(.desk) #top{width:min(420px,calc(100vw - 250px));gap:4px;top:calc(env(safe-area-inset-top) + 6px)}
+ #app.paint.world:not(.desk) #hud{padding:5px 8px;font-size:10.5px;line-height:1.3}
+ #app.paint.world:not(.desk) #objective{padding:4px 7px;font-size:10.5px}
+ #app.paint.world:not(.desk) #bHistory{min-height:30px;font-size:9px}
+ #app.paint.world:not(.desk) #bottom{padding-bottom:calc(env(safe-area-inset-bottom) + 6px);gap:4px;padding-left:calc(max(10px,env(safe-area-inset-left)) + var(--pad) + 8px)}
+ #app.paint.world:not(.desk) #log{max-height:38px;font-size:10px;padding:3px 6px}
+ #app.paint.world:not(.desk) #pad{bottom:calc(env(safe-area-inset-bottom) + 10px);left:max(10px,env(safe-area-inset-left))}
+ #app.paint.world:not(.desk) #controls{width:min(210px,100%)}
+ #app.paint.world:not(.desk) #acts{gap:4px}
+ #app.paint.world:not(.desk) #acts button{min-height:34px;font-size:10px;padding:2px 3px}
+ #app.paint.world:not(.desk) #acts #bA{min-height:36px;font-size:11.5px}
+ #app.paint.world:not(.desk) #acts #bDirectMap{min-height:32px!important;font-size:9.5px}
+ #app.paint.world:not(.desk) #dlg{width:min(760px,calc(100vw - 14px));max-height:calc(100dvh - 12px);padding:7px 10px;bottom:calc(env(safe-area-inset-bottom) + 5px)}
+ #app.paint.world:not(.desk) #portrait{width:44px;height:44px;font-size:22px}
+ #app.paint.world:not(.desk) #dlgWho{font-size:14px}
+ #app.paint.world:not(.desk) #dlgRole{display:none}
+ #app.paint.world:not(.desk) #dlgText{font-size:12.5px;line-height:1.35;max-height:21dvh;margin:3px 0 4px}
+ #app.paint.world:not(.desk) #dlgOpts{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;gap:4px;align-content:start}
+ #app.paint.world:not(.desk) #dlgOpts .row{grid-column:1/3}
+ #app.paint.world:not(.desk) #dlgOpts button{min-height:34px;padding:4px 8px;font-size:11.5px}
+ #app.paint.world:not(.desk) #bDlgDiary,#app.paint.world:not(.desk) #bAccuse,#app.paint.world:not(.desk) #bDlgClose{min-height:32px;padding:3px 6px;font-size:10.5px}
+ #app.paint.world:not(.desk) .briefCard{padding:11px 14px 6px}
+ #app.paint .briefCard h2{font-size:19px;margin-bottom:6px}
+ #app.paint #briefDesc{font-size:13px;margin-bottom:8px}
+ #app.paint #briefLeadText{font-size:13.5px}
+ #app.paint #bBriefOk{min-height:42px;font-size:14px}
+}
+/* During exploration the transcript is one touch away. Never put a scrolling stack over the actor. */
+#app.paint.world:not(.desk) #log:not(.fresh){display:none}
+#app.paint.world:not(.desk) #log p:not(:last-child){display:none}
+@media (orientation:portrait){
+ #app.paint.world:not(.desk) #top{width:calc(100% - 16px)}
+ #app.paint.world:not(.desk) #log{position:fixed;top:calc(env(safe-area-inset-top) + 226px);right:8px;width:calc(100% - 16px);max-height:70px}
+ #app.paint.world:not(.desk) #objective{font-size:13px}
+ #app.paint.world:not(.desk) #controls{width:min(212px,100%)}
+}
+/* Phones: the tour card under the objective (beside it when sideways), and a dialogue over the plaques of the top. */
+#app.paint.world:not(.desk) #coach{position:absolute;z-index:8;left:8px;right:8px;top:calc(env(safe-area-inset-top) + 204px)}
+#app.paint.world:not(.desk):has(#dlg.on) #bottom{z-index:8}
+#app.paint.world:not(.desk) #log{pointer-events:none}
+@media (orientation:landscape){#app.paint.world:not(.desk) #coach{left:auto;width:min(380px,46vw);top:calc(env(safe-area-inset-top) + 8px);right:calc(env(safe-area-inset-right) + 8px)}}
+
+/* A lean page: one narrow plaque (clock, place, three bars), the goal and the news as plain text over the
+ * picture, and one main action. The other actions and the bag open above it. */
+#app.paint{--lean:rgba(7,8,12,.84);--line:rgba(197,158,105,.42);--ink:0 0 3px #000,0 0 3px #000,0 1px 5px #000,0 0 10px #000}
+#app.paint #zoomBtn{display:none}
+#app.paint:is(.desk,.world) #top{width:auto;max-width:none;right:auto;display:flex;flex-direction:row;align-items:flex-start;gap:14px;pointer-events:none}
+#app.paint:is(.desk,.world) #hud{position:relative;flex:none;width:228px;padding:9px 11px;background:var(--lean);border:1px solid var(--line);outline:0;border-radius:8px;pointer-events:auto}
+#app.paint #hud .hudBtns{position:absolute;right:5px;top:5px}
+#app.paint.world:not(.desk) #hud .hudBtns{top:1px}
+#app.paint:is(.desk,.world) #menuBtn{position:relative;width:30px;height:30px;min-height:0;padding:0;line-height:1;border:0;background:none;font-size:17px}
+#app.paint #menuBtn::after{content:'';position:absolute;inset:-7px}
+.pWhen{display:flex;gap:8px;align-items:center;padding-right:28px;margin-bottom:5px}
+.pWhen b{flex:none;font:600 18px/1.2 var(--serif);color:var(--g3)}
+.pName{flex:1;min-width:0;overflow:hidden;white-space:nowrap;font-size:12.5px;line-height:1.3;color:#f4ede0}
+.pName i{display:inline-block;font-style:normal}
+.pName i.slides{animation:nameSlides 8s ease-in-out infinite}
+@keyframes nameSlides{0%,28%{transform:none}50%,78%{transform:translateX(var(--over))}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.pName{white-space:normal}.pName i.slides{animation:none}}
+.pBar{display:grid;grid-template-columns:14px 1fr 24px;gap:7px;align-items:center;font-size:11.5px;line-height:1.45;color:#e9dfcc}
+.pBar svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pBar span{text-align:right}
+.pBar u{height:5px;border-radius:3px;background:rgba(255,255,255,.13);overflow:hidden;text-decoration:none}
+.pBar u i{display:block;height:100%;background:currentColor;border-radius:3px;transition:width .4s}
+.pBar.hp :is(svg,u){color:#d47a60}.pBar.san :is(svg,u){color:#8ab4c8}.pBar.en :is(svg,u){color:#dba943}
+.pBar.low span{color:#ff8a70;font-weight:700}
+.pLamps{display:flex;gap:7px;padding:5px 0 1px 1px}
+.pLamps i{width:7px;height:7px;border-radius:50%;background:#ffd28a;box-shadow:0 0 6px #ffb95c}
+.pLamps i.out{background:#1b1e26;box-shadow:inset 0 0 0 1px #8b8577}
+#app.paint:is(.desk,.world) #objective{display:block;width:min(300px,30vw);padding:3px 0;background:none;border:0;outline:0;color:#f6efe2;font-size:14px;line-height:1.4;text-shadow:var(--ink)}
+#app.paint #objective .objLabel{display:block;padding:0;font:600 12.5px/1.4 var(--font);letter-spacing:0;text-transform:none;color:#f3c886}
+#app.paint:is(.desk,.world) #log{background:none;border:0;outline:0;opacity:1;text-shadow:var(--ink)}
+#app.paint.desk #log:hover{background:var(--lean);border-radius:8px}
+#app.paint:is(.desk,.world) #controls{padding:0;background:none;border:0;outline:0}
+#app.paint:is(.desk,.world) #acts{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:262px;padding:7px;background:var(--lean);border:1px solid var(--line);border-radius:8px}
+#app.paint:is(.desk,.world) #acts button{height:auto;min-height:38px;border-radius:6px;background:rgba(237,186,118,.05);border:1px solid rgba(197,158,105,.3);font-size:12.5px;letter-spacing:0}
+#app.paint:is(.desk,.world) #acts #bA{grid-column:1/-1;order:5;min-height:42px;border-color:var(--g3);color:var(--g3);font-size:13px}
+#app.paint #acts :is(#bMore,#bKit){order:6}
+#app.paint #acts button[hidden]{display:none}
+#app.paint #acts #bMore[hidden]+#bKit{grid-column:1/-1}
+#app.paint #acts :is(#bMore,#bKit)[aria-expanded=true]{background:rgba(237,186,118,.2)!important;color:var(--g3)}
+#app.paint #acts #bKit.ready{border-color:var(--g3);color:var(--g3)}
+#app.paint #acts :is(#near,#kit){display:none;grid-column:1/-1;max-height:calc(100dvh - 210px);overflow-y:auto}
+#app.paint #acts :is(#near,#kit).open{display:grid;gap:5px}
+#app.paint #acts #kit.open{grid-template-columns:1fr 1fr}
+#app.paint #kitNote{grid-column:1/-1;margin:0;padding:2px 3px;font-size:12px;color:var(--g1)}
+#app.paint #acts #kit #bDirectMap{grid-column:1/-1;font-size:12.5px}
+#app.paint #acts #bDog .note,#app.paint #acts #bDog br{display:none}
+#app.paint:is(.desk,.world) #dlg{background:var(--lean);border:1px solid var(--line);outline:0;border-radius:10px}
+#app.paint #dlg button{border-radius:6px}
+#app.paint.desk #dlgOpts>.hot:first-child{grid-column:auto}
+
+#app.paint.world:not(.desk) #hud{position:relative;width:190px;padding:7px 9px;background:var(--lean);border:1px solid var(--line);border-radius:8px}
+#app.paint.world:not(.desk) #top{gap:10px;right:8px}
+#app.paint.world:not(.desk) #objective{flex:1;width:auto;max-width:300px;font-size:13px}
+#app.paint.world:not(.desk) #controls{width:216px}
+#app.paint.world:not(.desk) #acts{width:216px}
+#app.paint.world:not(.desk) #acts :is(button,#near button,#bDirectMap,#bA){min-height:44px!important}
+#app.paint.world:not(.desk) #log{font-size:13px;line-height:1.4;padding:0;max-height:none;background:none;border:0;opacity:1}
+#app.paint.world:not(.desk) #dlg :is(#dlgOpts button,#bDlgDiary,#bAccuse,#bDlgClose){min-height:44px}
+#app.paint.world:not(.desk) #bDlgClose{min-width:44px}
+/* Leave room for names beside the portrait even when both actions are available. */
+@media (orientation:portrait) and (max-width:440px), (orientation:landscape) and (max-height:560px) and (max-width:1000px){
+ #app.paint.world:not(.desk) #dlgHead{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr)) auto;gap:4px 8px;flex:none;overflow-wrap:anywhere}
+ #app.paint.world:not(.desk) .whoBlock{grid-column:2/4}
+ #app.paint.world:not(.desk) #bDlgClose{grid-column:4;grid-row:1}
+ #app.paint.world:not(.desk) #bDlgDiary{grid-column:1/3}
+ #app.paint.world.story:not(.desk) #bDlgDiary{grid-column:1/-1}
+ #app.paint.world:not(.desk) #bAccuse{grid-column:3/5}
+}
+#app.paint #ovIntro #leadCards button{height:auto}
+@media (orientation:portrait){
+ #app.paint.world:not(.desk) #log{top:calc(env(safe-area-inset-top) + var(--top-height,96px) + 16px);left:14px;right:14px;width:auto}
+ #app.paint.world:not(.desk) #coach{top:calc(env(safe-area-inset-top) + var(--top-height,96px) + 16px)}
+ #app.paint.world.touring:not(.desk) #log{top:auto;bottom:calc(env(safe-area-inset-bottom) + 250px)}
+}
+@media (orientation:landscape) and (max-height:560px){
+ #app.paint.world:not(.desk) #objective{font-size:13px;padding:2px 0}
+ #app.paint.world:not(.desk) #log{position:absolute;left:calc(max(10px,env(safe-area-inset-left)) + var(--pad) + 20px);right:calc(max(8px,env(safe-area-inset-right)) + 232px);bottom:calc(env(safe-area-inset-bottom) + 14px);width:auto;font-size:13px}
+ #app.paint #acts :is(#near,#kit){max-height:calc(100dvh - 130px)}
+ /* A conversation is a column: whoever talks stays in sight beside it (square.gd moves the picture). */
+ #app.paint.world:not(.desk) #dlg{position:fixed;left:auto;right:0;top:0;bottom:0;transform:none;width:calc(min(38vw,360px) + env(safe-area-inset-right));max-height:none;padding:8px calc(10px + env(safe-area-inset-right)) 8px 11px;border-width:0 0 0 1px;border-radius:0}
+ #app.paint.world:not(.desk) #dlgText{max-height:min(44dvh,calc(100dvh - 176px));font-size:13.5px;line-height:1.42}
+ #app.paint.world:not(.desk) #dlgOpts{display:flex}
+ #app.paint.world:not(.desk) #dlgOpts button{flex:none;font-size:13px}
+ #app.paint.world:not(.desk):has(#dlg.on) #objective{display:none}
+ /* The tour card keeps clear of the column. */
+ #app.paint.world:not(.desk):has(#dlg.on) #coach{left:8px;right:auto;top:auto;bottom:8px;width:calc(100vw - min(38vw,360px) - env(safe-area-inset-right) - 24px);padding:8px 12px;font-size:13px}
+ #app.paint:not(.desk) #ovIntro{overflow-y:auto}
+ #app.paint:not(.desk) #ovIntro #title{font-size:30px;margin:2px 0 4px}
+ #app.paint:not(.desk) #ovIntro .foot{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+ #app.paint:not(.desk) #ovIntro #bContinue{grid-column:1/-1}
+}
+
+/* The joystick is as large as the buttons beside it allow, and takes a touch a little outside its ring. */
+#app.paint.world:not(.desk){--pad:clamp(136px,40vw,176px)}
+#app.paint.world:not(.desk) #pad .reach{position:absolute;inset:-14px;border-radius:50%}
+#app.paint.world:not(.desk) #pad.run{border-color:var(--g3);box-shadow:0 0 0 3px rgba(237,186,118,.35),inset 0 0 18px rgba(237,186,118,.3)}
+#app.paint.world:not(.desk) #pad .dir{font-size:15px}
+#app.paint.world:not(.desk) :is(#controls,#acts){width:min(216px,calc(100vw - var(--pad) - 32px))}
+#app.paint #bTurn{min-height:44px;margin:6px 0}
+#app.paint #loadNote{text-align:center;font-size:14px;color:var(--g3);white-space:pre-line}#app.paint #loadNote.bad{color:#ff9d80}
+@media (orientation:landscape) and (max-height:560px){#app.paint.world:not(.desk){--pad:clamp(124px,40vh,160px)}}
+
+/* The title screen on a computer. A window that is not tall, as beside others or on an enlarged screen, takes two columns. */
+#app.paint.desk #ovIntro{overflow-y:auto;justify-content:safe center}
+#app.paint.desk #ovIntro #title{align-self:center;width:max-content;max-width:94vw}
+#app.paint.desk #soundNote{position:absolute;right:16px;top:12px;margin:0;font-size:13px;color:var(--g3)}
+@media (max-height:780px){
+ #app.paint.desk #ovIntro #title{flex:none;font-size:clamp(30px,6.4vh,46px);margin:4px 0}
+ #app.paint.desk #ovIntro .body{width:min(820px,92vw);max-height:none;margin:8px auto;font-size:15px;line-height:1.5}
+ #app.paint.desk #ovIntro .foot{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;align-items:center;width:min(820px,92vw)}
+ #app.paint.desk #ovIntro #bContinue{grid-column:1/-1}
+}
+/* What a discovery means is read whole, also in a low window. */
+#app.paint.desk #dlg:has(.learn) #dlgText{max-height:max(21vh,calc(170px / var(--ts)))}

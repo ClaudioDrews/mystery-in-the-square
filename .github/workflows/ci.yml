@@ -1,0 +1,19 @@
+name: Test and verify build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: npm ci
+        working-directory: world
+      - run: npm run build
+        working-directory: world
+      - run: npm run build
+      - run: git diff --exit-code -- world/dist/world.js index.html

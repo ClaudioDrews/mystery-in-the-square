@@ -1,0 +1,335 @@
+/* The campaigns, in this language: each of the ten cases played to the end many times, as either of the two,
+ * by somebody who reasons from what the texts say. Run by tests/run.js. */
+const assert = require('node:assert/strict');
+const Localization = require('../src/localization.js');
+const E = require('../src/engine.js');
+const { nm } = require('../src/game.js');
+const Stories = require('../src/stories.js');
+const Campaigns = require('../src/campaigns.js');
+const { NPCS, NODES } = E, { CASES, COMMON, HATCHES, CORNERS, WAYS, RACKS } = Campaigns;
+
+const far = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)), ok = t => assert.ok(t && !/undefined|\{\w+\}|NaN|null|\[object/.test(t), t);
+const page = () => { const ui = { logs: [], papers: 0, open: null, log(t) { ok(t); ui.logs.push(t); }, update() {}, closeDialog() { ui.open = null; }, paper(p) { ok(p.title); ok(p.text); ui.papers++; },
+    dialog(d) { ok(d.text); if (d.who) ok(nm(d.who)); d.options.forEach(o => { ok(o.label); assert.ok(!(Localization.lead === 'lu' ? /\bLu\b/ : /Cláudio/).test(o.label), 'the player speaks of themselves by name: ' + o.label); }); assert.ok(d.options.length <= 12, String(d.options.length)); assert.equal(new Set(d.options.map(o => o.label)).size, d.options.length, d.options.map(o => o.label).join(' / ')); ui.open = d; },
+    end(r) { ok(r.title); assert.ok(r.text.length); r.text.forEach(ok); ok(nm(r.face)); ui.ended = r; }, overlay() {}, arrow: () => '→' }; return new Proxy(ui, { get: (o, k) => k in o ? o[k] : () => {} }); };
+
+/** One step after another until it is near; the world moves meanwhile. */
+function walk(g, near) {
+    for (let guard = 0; guard < 250 && !g.over && !near(g.p); guard++) {
+        let end = null, seen;
+        for (const last of [false, true]) {
+            const taken = g.occupied(true), blocked = last ? new Set([...taken].filter(k => !g.shutsTheWay(...k.split(',').map(Number)))) : taken;
+            const queue = [g.p];
+            seen = new Map([[g.k(g.p), null]]);
+            for (const c of queue) {
+                if (near(c)) { end = c; break; }
+                for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+                    const n = { x: c.x + dx, y: c.y + dy }, k = g.k(n);
+                    if (E.walkable(n.x, n.y) && !blocked.has(k) && !seen.has(k)) { seen.set(k, c); queue.push(n); }
+                }
+            }
+            if (end) break;
+        }
+        assert.ok(end, 'no way');
+        while (seen.get(g.k(end)) && seen.get(g.k(end)) !== g.p) end = seen.get(g.k(end));
+        g.move(end.x - g.p.x, end.y - g.p.y);
+        if (guard % 2) g.idle();
+    }
+}
+const who = (g, x) => g.guests[x] || g.ent[x];
+const inside = n => p => { const [x0, y0, x1, y1] = NODES[n].zone; return p.x >= x0 && p.x <= x1 && p.y >= y0 && p.y <= y1; };
+const labels = g => g.ui.open?.options.map(o => o.label) || [];
+const pick = (g, label) => { const o = g.ui.open?.options.find(o => o.label === label); assert.ok(o, `${label} | ${labels(g).join(' / ')}`); o.fn(); return g.ui.open?.text; };
+const has = (g, label) => labels(g).includes(label);
+/** Walks to somebody and opens the conversation. */
+function meet(g, x) {
+    for (let n = 0; n < 6 && !g.over; n++) {
+        if (g.p && who(g, x).here === false) return false;
+        walk(g, p => who(g, x).here === false || far(p, who(g, x)) <= 1);
+        if (!g.over && far(g.p, who(g, x)) <= 1) { g.guests[x] ? g.talkGuest(x) : g.talk(x); return !!g.ui.open; }
+    }
+    return false;
+}
+const act = (g, label) => { const t = g.things().find(t => t.label === label); assert.ok(t, `${label} | ${g.things().map(t => t.label).join(' / ')}`); t.fn(); };
+const sure = (g, label) => { pick(g, label); pick(g, g.X('sure_yes')); };
+/** Picks up everything there is, asking and sniffing for what is buried. */
+function gather(g, want = i => true) {
+    for (let guard = 0; guard < 40 && !g.over; guard++) {
+        const left = g.items.filter(i => i.clue && !i.found && i.x != null && want(i)).sort((a, b) => far(g.p, a) - far(g.p, b));
+        if (!left.length) return;
+        const item = left[0];
+        walk(g, p => item.found || far(p, item) <= 1);
+        if (g.over || item.found) continue;
+        if (item.how === 'dig') { assert.ok(g.itemNear !== item, 'the buried one shows'); for (let n = 0; n < 4 && !item.found && !g.over; n++) g.sniff(); }
+        else g.take(item);
+        assert.ok(item.found || g.over);
+        if (g.ui.open) g.bot?.(g);
+    }
+}
+const nearest = (g, all) => [...all].sort((a, b) => far(g.p, who(g, a)) - far(g.p, who(g, b)))[0];
+const each = (g, all, fn) => { const left = new Set(all); while (left.size && !g.over) { const x = nearest(g, left); left.delete(x); if (meet(g, x)) fn(x); } };
+
+const BOTS = {
+    sapos(g) {
+        const help = () => {
+            if (Localization.lead !== 'lu' || !g.story.invite || g.over) return;
+            const says = g.c.invites[g.story.invite.i].says;
+            walk(g, p => !g.story.invite || far(p, g.ent.lu) <= 1);
+            if (g.over || !g.story.invite) return;
+            g.talkLu();
+            pick(g, says[0]);
+        };
+        // What undoes a claim is whatever is of the same matter: the texts below share it.
+        const proof = { letter: /fung|cigar/i, dye: /verde|green/i, toy: /escuta|listen/i, glitter: /pele|skin/i };
+        for (let guard = 0; guard < 30 && !g.over && g.step !== 'truth'; guard++) {
+            help();
+            if (g.over) return;
+            const claim = g.c.claims[g.claim], right = Object.keys(proof).find(k => proof[k].test(claim.slice(0, 45)));
+            assert.ok(right, claim);
+            if (!g.holds(right)) { gather(g, i => i.clue === right); continue; }
+            if (meet(g, 'samman')) pick(g, g.X('show', { name: g.c.clues[right][0] }));
+        }
+        if (g.over || !meet(g, 'samman')) return;
+        pick(g, g.X('last_toad'));
+        pick(g, g.X(g.w.seed % 2 ? 'last_laugh' : 'last_coffee'));
+    },
+    amarelo(g) {
+        g.bot = () => { if (has(g, g.X('act2_not'))) pick(g, g.X('act2_not')); };
+        gather(g, i => i.clue.startsWith('act1'));
+        const said = {}, clock = {};
+        each(g, NPCS, x => { said[x] = pick(g, g.c.t['npc.hour'][0]); clock[x] = g.clock; if (!g.over) pick(g, g.c.t['npc.play'][0]); });
+        if (g.over) return;
+        // Whoever neither recites nor knows the time.
+        const odd = NPCS.filter(x => !g.c.lines.includes(said[x]) && said[x] !== g.c.hour[x].replace('{clock}', clock[x]));
+        assert.deepEqual(odd, [g.story.stranger]);
+        if (!meet(g, odd[0])) return;
+        sure(g, g.X('accuse'));
+        walk(g, inside('teatro'));
+        if (g.over) return;
+        act(g, g.X('stage'));
+        pick(g, g.X('stage_clap'));
+    },
+    quarta(g) {
+        while (g.story.came < 3 && !g.over) { gather(g); if (!g.over && g.story.came < 3) g.pay('wait'); }
+        gather(g);
+        const said = {};
+        each(g, g.cast6, x => { said[x] = g.c.questions[x].map(a => g.over ? '' : pick(g, a)); });
+        if (g.over) return;
+        const fit = g.cast6.filter(x => g.c.a[x].every(([yes], i) => said[x][i] === yes));
+        assert.equal(fit.length, 1);
+        if (meet(g, fit[0])) sure(g, g.X('accuse'));
+    },
+    joia(g) {
+        gather(g);
+        if (!meet(g, 'doceira')) return;
+        pick(g, g.c.t['doceira.deck'][0]);
+        let liar = null;
+        each(g, NPCS, x => {
+            if (liar) return;
+            const seen = pick(g, g.c.t['npc.saw'][0]), wrong = [0, 1, 2].filter(i => seen.includes(g.c.marks[i][1]));
+            assert.ok(wrong.length);
+            for (const i of wrong) {
+                if (g.over) return;
+                const text = pick(g, g.X('show', { name: g.c.clues[['shoe', 'earring', 'deck'][i]][0] }));
+                if (text === g.c.recant[x]) return;
+                assert.equal(text, g.c.adapts[i]);
+            }
+            liar = x;
+        });
+        if (g.over) return;
+        assert.ok(liar);
+        if (g.ui.open?.who !== liar && !meet(g, liar)) return;
+        sure(g, g.X('accuse'));
+    },
+    favores(g) {
+        for (let guard = 0; guard < 20 && g.step === 'favour' && !g.over; guard++) {
+            if (!g.story.on) { if (meet(g, 'carmen')) pick(g, g.X(g.w.seed % 3 ? 'accept' : 'refuse')); continue; }
+            const x = g.target;
+            if (meet(g, x) && g.story.on) pick(g, g.c.favours[g.story.done][1]);
+        }
+        const free = {};
+        each(g, NPCS, x => { const t = pick(g, g.c.t['npc.post'][0]), post = Object.keys(NODES).find(n => n !== 'teatro' && n !== 'monu' && t.includes(NODES[n].locationPhrase)); free[post] = g.c.excuses.some(e => t.endsWith(e)); });
+        if (g.over) return;
+        const open = Object.keys(WAYS).filter(e => WAYS[e].every(p => free[p]));
+        assert.deepEqual(open, [g.story.exit]);
+        walk(g, p => far(p, CORNERS[open[0]]) <= 1);
+        if (!g.over) act(g, g.X('wait_here'));
+    },
+    tenda(g) {
+        const tell = place => { if (!meet(g, nearest(g, NPCS))) return; pick(g, g.X('announce')); pick(g, NODES[place(g.node)].name); };
+        const other = n => Object.keys(NODES).filter(x => x !== 'teatro' && x !== n && x !== g.node);
+        for (let guard = 0; guard < 30 && g.step === 'say' && !g.over; guard++) {
+            const n = g.story.cards;
+            if (n === 0) { let said; tell(here => said = other(here)[0]); if (g.over) return; const to = other(said).find(x => x !== g.node); walk(g, p => g.story.cards > n || inside(to)(p)); }
+            else if (n === 1) { let said; tell(here => said = other(here)[1]); if (g.over) return; walk(g, p => g.story.cards > n || inside(said)(p)); }
+            else { g.sniff(); const to = g.story.dog; if (to) walk(g, p => g.story.cards > n || inside(to)(p)); }
+        }
+        if (g.over) return;
+        each(g, NPCS, x => pick(g, g.c.t['npc.her'][0]));
+        if (meet(g, 'carmen')) pick(g, g.X('which_all'));
+    },
+    mestre(g) {
+        const best = { page1: 'stop', page2: 'breathe', page3: 'watch' };
+        g.bot = () => { const k = Object.keys(best).find(k => g.ui.open.text === g.X('test_' + k)), n = labels(g).find(l => l === g.X('skill_' + best[k], { n: g.story.skills[best[k]] })); pick(g, n); };
+        gather(g);
+        const said = {};
+        each(g, NPCS, x => { said[x] = g.c.questions[x].map(a => g.over ? '' : pick(g, a)); });
+        if (g.over) return;
+        let fit = NPCS.filter(x => said[x].every((t, i) => t === g.c.a[x][i][0] || t === g.c.dodge[x]));
+        assert.ok(fit.length === 2 && fit.includes(g.story.culprit), fit.join());
+        if (!meet(g, 'emi')) return;
+        const x = fit[0], i = said[x].indexOf(g.c.dodge[x]), text = pick(g, g.X('emi_asks', { who: nm(x) }));
+        if (g.over) return;
+        fit = text.includes(g.c.a[x][i][0]) ? [x] : [fit[1]];
+        if (!meet(g, fit[0])) return;
+        sure(g, g.X('accuse'));
+        walk(g, inside('monu'));
+        if (g.over) return;
+        act(g, g.X('finish'));
+        pick(g, g.X('fin_dinner'));
+    },
+    jarras(g) {
+        const lu = Localization.lead === 'lu', until = (what, limit) => { for (let n = 0; n < 200 && !g.over && !what(); n++) { assert.ok(g.min < limit, 'waited too long: ' + g.clock + ' ' + g.hint); g.idle(); if (n % 5 === 4) g.pay('wait'); } };
+        // They stroll over by themselves, and he falls for her in front of whoever plays.
+        until(() => g.step === 'pitch', 3);
+        assert.ok(far(g.p, g.guests.osiris) <= 5 && far(g.p, g.guests.hensen) <= 5 && g.omen.smitten);
+        assert.ok(!has(g, g.X('flowers')) && !g.guests.rosa.here && !g.guests.emi.here);
+        for (const [x, k] of [['osiris', 'plan'], ['osiris', 'watts'], ['hensen', 'chips'], ['hensen', 'love']]) if (meet(g, x)) pick(g, g.asks(`${x}.${k}`)[0]);
+        g.ui.closeDialog();
+        until(() => g.step === 'plan', 12);
+        // Gone, by mistake and in sight; nobody is in a jar yet, so nobody talks of jars.
+        assert.ok(g.over || !g.guests.hensen.here && !g.guests.rosa.here && g.omen.flight.who === 'hensen' && g.omen.jars.length === 0);
+        until(() => g.guests.emi.here, 16);
+        if (g.over) return;
+        if (meet(g, 'emi')) { assert.ok(!labels(g).includes(g.c.t['emi.self'][0]) && !labels(g).includes(g.c.t['emi.test'][0]) || g.guests.rosa.here); pick(g, g.c.t['emi.who'][0]); }
+        g.ui.closeDialog();
+        walk(g, p => far(p, RACKS) <= 3);
+        if (g.over) return;
+        act(g, g.X('screen'));
+        assert.ok(g.over || g.knows('place'));
+        if (g.over) return;
+        g.sniff();
+        assert.ok(g.over || g.knows('net'));
+        until(() => g.guests.rosa.here, 20);
+        if (g.over) return;
+        assert.ok(far(g.guests.rosa, g.dear) <= 3);
+        // The flowers are for Lu, and only for her.
+        if (!lu) {
+            if (meet(g, 'rosa')) { assert.ok(!has(g, g.X('flowers'))); pick(g, g.X('for_her')); }
+            for (let n = 0; n < 12 && !g.over && !g.knows('contract'); n++) { walk(g, p => far(p, g.ent.lu) <= 1); if (g.over) return; g.talkLu(); if (has(g, g.X('flowers'))) pick(g, g.X('flowers')); else { g.ui.closeDialog(); g.idle(); } }
+        }
+        else if (meet(g, 'rosa')) pick(g, g.X('flowers'));
+        assert.ok(g.over || g.knows('contract'));
+        // With three answers out of four there is nothing to tell him yet.
+        if (g.over) return;
+        assert.equal(g.proofs.length, 3);
+        if (meet(g, 'osiris')) assert.ok(!has(g, g.X('accuse_him')));
+        g.ui.closeDialog();
+        until(() => g.story.jars.length, 30);
+        if (g.over) return;
+        if (!meet(g, nearest(g, g.story.jars.filter(x => g.ent[x].here !== false)))) return;
+        pick(g, g.X('say_word'));
+        pick(g, `“${g.c.words[1]}”`);
+        if (g.over) return;
+        walk(g, p => far(p, RACKS) <= 3);
+        if (g.over) return;
+        act(g, g.X('screen'));
+        if (g.over) return;
+        assert.ok(g.ui.open.text.includes(g.c.words[1]) && g.proofs.length === 4);
+        if (!meet(g, 'osiris')) return;
+        pick(g, g.X('accuse_him'));
+        for (const { pick: [right] } of g.c.charge) pick(g, right);
+        assert.equal(g.step, 'loop');
+        walk(g, p => far(p, RACKS) <= 3);
+        if (g.over) return;
+        act(g, g.X('loop'));
+        for (let n = 0; n < 3 && !g.over; n++) pick(g, g.X('feed_own'));
+    },
+    firma(g) {
+        gather(g);
+        each(g, NPCS, x => { if (g.known.length < 3) pick(g, g.c.t['npc.men'][0]); });
+        if (g.over) return;
+        // From the diary alone: the fourth outing starts where the third ends and closes the round.
+        const legs = [0, 1, 2].map(k => g.fact('leg' + k).match(/\d/g).map(Number)), end = [1, 2, 3, 4].find(n => n === legs[0][0]);
+        assert.ok(legs[0][1] === legs[1][0] && legs[1][1] === legs[2][0]);
+        walk(g, p => far(p, HATCHES[end - 1]) <= 1);
+        if (!g.over) act(g, g.X('ambush', { n: end }));
+    },
+    maranhao(g) {
+        for (let n = 0; n < 60 && g.step === 'before' && !g.over; n++) { const t = [1, 0, -1][n % 3]; walk(g, p => far(p, g.ent.lu) > 1); g.pay('wait'); }
+        assert.ok(g.over || g.taken);
+        g.bot = () => { if (has(g, g.X('who_mafia'))) { pick(g, g.X('who_carmen')); pick(g, g.X('who_mafia')); } };
+        gather(g);
+        if (g.over) return;
+        assert.equal(g.step, 'deal');
+        each(g, ['fiscal', 'tereza', 'menendez'], x => pick(g, g.c.t[Object.keys(g.c.t).find(k => k.startsWith(x + '.'))][0]));
+        if (g.over || !meet(g, 'estagiario')) return;
+        pick(g, g.c.t['estagiario.error'][0]);
+        if (!meet(g, 'notarial')) return;
+        const arm = { soul: 'expired', silence: 'tab', square: 'error', dog: 'dance' };
+        for (const k of g.story.clauses) {
+            if (g.over) return;
+            pick(g, g.c.clauses[k][0]);
+            pick(g, g.X('small_print'));
+            if (!g.over) pick(g, arm[k] ? g.X('strike', { arm: g.X('arm_' + arm[k]) }) : g.X('accept_clause'));
+        }
+        if (!g.over) pick(g, g.X('sign'));
+        assert.ok(g.over && !g.taken);
+    },
+};
+/** Somebody who takes any option there is, and is never left without a way. */
+function wander(g, dice) {
+    for (let n = 0; n < 90 && !g.over; n++) {
+        const people = [...NPCS, ...Object.keys(g.guests)].filter(x => who(g, x).here !== false), x = dice.pick(people), item = g.items.find(i => i.clue && !i.found && i.x != null && i.how !== 'dig');
+        if (n % 3 === 0 && item) { walk(g, p => item.found || far(p, item) <= 1); if (!g.over && !item.found) g.take(item); }
+        else if (n % 7 === 5) { const spot = dice.pick([...HATCHES, RACKS, ...Object.values(CORNERS)]); walk(g, p => far(p, spot) <= 2); }
+        else meet(g, x);
+        for (let k = 0; k < 4 && g.ui.open && !g.over; k++) {
+            const o = dice.pick(g.ui.open.options.filter(o => o.label !== Localization.t('game.free_conversation_1377')));
+            o.fn();
+        }
+        if (!g.over && !g.ui.open) { const t = g.things().filter(t => t.fn); if (t.length) dice.pick(t).fn(); }
+        if (!g.over) { ok(g.goal); ok(g.nextLead()); ok(g.luNextText()); ok(g.progress.text); g.diary().forEach(p => p.lines.forEach(([a, b]) => { ok(a); ok(b); })); JSON.stringify(g.omen); g.idle(); g.ui.closeDialog(); g.pay('wait'); }
+    }
+}
+const ids = Object.keys(CASES), tally = {};
+assert.deepEqual(Object.keys(BOTS), ids);
+assert.equal(ids.length, 10);
+const SEEDS = +process.env.SEEDS || 12;
+for (const id of ids.filter(id => !process.env.ONLY || id === process.env.ONLY)) {
+    assert.ok(Stories.STORIES.some(s => s.id === id));
+    const t = tally[id] = { won: 0, played: 0, minutes: 0, san: 0, lost: {}, wild: {} };
+    for (let seed = 1; seed <= SEEDS; seed++) for (const lead of ['claudio', 'lu']) for (const wild of [false, true]) {
+        Localization.lead = lead;
+        const ui = page();
+        let g = Stories.create(id, ui);
+        g.start(seed * 104729 + 7);
+        g.goLive(null, [0, 1, 2]);
+        const at = `${id} ${seed} ${lead} ${wild}`;
+        try {
+            for (const k of ['context', 'open', 'open_hint', 'title']) ok(g.text(k));
+            assert.equal(NPCS.filter(x => g.ent[x]).length, 5);
+            const cells = [...g.items.filter(i => i.clue && (i.x != null || i.lands)).map(i => i.lands || i), ...NPCS.map(x => g.ent[x]), ...Object.values(g.guests).filter(o => o.here !== false)];
+            assert.equal(new Set(cells.map(o => g.k(o))).size, cells.length, 'two things on one cell: ' + JSON.stringify([g.items, g.ent, g.guests]));
+            const s = g.save();
+            assert.ok(s);
+            g = Stories.restore(id, ui, s);
+            assert.equal(g.tale, id);
+            if (wild) wander(g, E.RNG(seed * 31 + 5)); else BOTS[id](g);
+            if (!g.over) { const again = Stories.restore(id, page(), g.save()); ok(again.goal); again.diary(); }
+        } catch (e) { e.message = `${at}: ${e.message}`; throw e; }
+        if (!g.over && !wild && process.env.TALLY) console.log(at, 'stopped at', g.clock, g.step, g.hint, JSON.stringify(g.guests), labels(g).join(' / '), JSON.stringify(g.p), g.story.jars);
+        const why = g.over ? `${ui.ended.win ? '+' : '-'}${ui.ended.why}` : 'open';
+        if (wild) { t.wild[why] = (t.wild[why] || 0) + 1; continue; }
+        t.played++;
+        if (ui.ended?.win) { t.won++; t.minutes += g.min; t.san += g.san; if (CASES[id].sheet) ok(ui.ended.sheet.title); }
+        else t.lost[why] = (t.lost[why] || 0) + 1;
+    }
+    if (process.env.TALLY) console.log(id, `${t.won}/${t.played}`, 'min', Math.round(t.minutes / t.won), 'san', Math.round(t.san / t.won), JSON.stringify(t.lost), 'wild', JSON.stringify(t.wild));
+    assert.ok(t.won >= t.played * .8, `${id}: ${t.won}/${t.played} ${JSON.stringify(t.lost)}`);
+}
+// Every text of every case is used by the rules, and none is missing.
+const code = require('node:fs').readFileSync(require.resolve('../src/campaigns.js'), 'utf8');
+for (const [, key] of code.matchAll(/this\.(?:X|raw)\('(\w+[a-z0-9])'[,)]/g))
+    assert.ok(COMMON.x[key] || Object.values(CASES).some(c => c.x[key]), key);
+console.log(`PASS campaigns (${Localization.language}): ${Object.entries(tally).map(([id, t]) => `${id} ${t.won}/${t.played}`).join(', ')}`);

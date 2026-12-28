@@ -1,0 +1,215 @@
+/* Optional browser regressions on the actual offline build. See docs/DEVELOPMENT.md. */
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const { chromium } = require('playwright');
+
+function withoutWebGL() {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
+        return kind.startsWith('webgl') ? null : original.call(this, kind, ...args);
+    };
+}
+
+async function fallback(browser) {
+    const page = await browser.newPage({ isMobile: true, hasTouch: true, viewport: { width: 360, height: 675 } });
+    await page.route(/^https?:/, route => route.abort());
+    await page.addInitScript(withoutWebGL);
+    await page.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href + '#pt-BR');
+    await page.tap('#bTour');
+    await page.tap('#bBriefOk');
+    assert.equal(await page.locator('#mapwrap canvas').count(), 0);
+    for (const [width, height] of [[360, 675], [844, 390], [320, 568]]) {
+        await page.setViewportSize({ width, height });
+        await page.waitForFunction(() => document.getElementById('app').classList.contains('split') === (innerWidth > innerHeight));
+        const coach = await page.locator('#coach').boundingBox();
+        const controls = await page.locator('#controls').boundingBox();
+        assert.ok(coach.y + coach.height <= controls.y, 'tutorial overlaps controls');
+        assert.ok(controls.y + controls.height <= height, 'controls outside viewport');
+    }
+    await page.tap('#coachLeave');
+    await page.close();
+    console.log('PASS: WebGL fallback and touch controls');
+}
+
+async function check(browser, language) {
+    const page = await browser.newPage();
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.route(/^https?:/, route => route.abort());
+    const url = pathToFileURL(path.resolve(__dirname, '../index.html')).href;
+    await page.goto(url + '#' + language);
+    const click = id => page.locator('#' + id).click();
+    const start = async code => {
+        await click('bCfg1');
+        await page.fill('#cSeed', code);
+        await click('cNew');
+        await click('bBriefOk');
+    };
+    const title = async () => {
+        await click('menuBtn');
+        await click('cTitle');
+    };
+    await start('P1-sundial-N-L-53');
+    assert.equal(await page.locator('.wmarker.guest').count(), 2);
+    assert.equal(await page.locator('.wmarker.landmark').count(), 1);
+    // Three numbers, the verse and at most one collectible. The buried number stays hidden.
+    const items = await page.locator('.wmarker.item').count();
+    assert.ok(items === 4 || items === 5);
+    await page.keyboard.press('v');
+    await title();
+    const saved = () => page.evaluate(() => localStorage.getItem('mp_save_' + Localization.language));
+    const original = await saved();
+    assert.equal(JSON.parse(original).lead, 'lu');
+    await click('bTour');
+    await click('bBriefOk');
+    await click('coachLeave');
+    assert.equal(await saved(), original);
+    await click('bContinue');
+    await page.keyboard.press('v');
+    assert.equal(await page.locator('.wmarker.item').count(), items);
+    // Enter on Wait must not also perform the first action on the map.
+    await page.focus('#bWait');
+    await page.keyboard.press('Enter');
+    await title();
+    const minute = text => page.evaluate(s => Stories.restore('sundial', {}, JSON.parse(s).text).min, text);
+    assert.equal(await minute(await saved()), (await minute(original)) + 1);
+    await start('P1-balao-N-C-21');
+    // A blackout in this story has a Godot animation. The web game must
+    // go straight to its ending instead of locking input for 26 seconds.
+    const ended = await page.evaluate(() => {
+        for (let i = 0; i < 180 && !document.querySelector('.ov.on'); i++)
+            document.getElementById('bWait').click();
+        return document.getElementById('ovEnd').classList.contains('on');
+    });
+    assert.ok(ended);
+    assert.equal(await saved(), null);
+    assert.deepEqual(errors, []);
+    await page.close();
+    console.log('PASS: browser map, tutorial, resume and ending (' + language + ')');
+}
+
+/** The clear crime by its buttons: the tutorial, which rules people out by itself, and then a night where the player does. */
+async function clearCrime(browser, language) {
+    const page = await browser.newPage({ viewport: { width: 1024, height: 542 } }), errors = [], shots = process.env.SHOTS;
+    page.on('pageerror', error => errors.push(error.message));
+    if (!process.env.PAGE) await page.route(/^https?:/, route => route.abort());
+    if (!shots) await page.addInitScript(withoutWebGL);
+    await page.goto(process.env.PAGE ? process.env.PAGE + '#' + language : pathToFileURL(path.resolve(__dirname, '../index.html')).href + '#' + language);
+    await page.waitForSelector('#bTour', { state: 'visible' });
+    // Playing as the other one loads the texts again, and this with them.
+    await page.evaluate(() => { let make = Stories.create; Object.defineProperty(Stories, 'create', { set: f => { make = f; }, get: () => (...args) => window.playing = make(...args) }); });
+    let shot = 0;
+    const look = async () => { if (shots) { await page.waitForTimeout(500); await page.screenshot({ path: `${shots}/${language}_${String(++shot).padStart(2, '0')}.png` }); } };
+    const go = x => page.evaluate(x => {
+        const g = playing, at = x ? g.ent[x] : g.landmark, c = (x ? [[1, 0], [-1, 0], [0, 1], [0, -1]] : [[0, 0]]).map(([a, b]) => ({ x: at.x + a, y: at.y + b })).find(c => Engine.walkable(c.x, c.y) && c.x + ',' + c.y !== g.k(g.ent.lu));
+        g.p = c; g.hp = g.san = g.en = 100; g.ui.update();
+    }, x);
+    const step = async () => (await page.locator('#coachHead').textContent()).match(/\d/)[0];
+    const option = i => page.locator('#dlgOpts button').nth(i).click();
+    const gather = async taught => {
+        // The thing left in the square is seen by some: one of them tells where, and it is picked up from the ground.
+        assert.ok(await page.evaluate(() => playing.searching && !playing.landmark)); await look();
+        const saw = await page.evaluate(() => playing.witnesses[0]);
+        await go(saw); await page.evaluate(x => playing.talk(x), saw); await look(); await option(0); await look();
+        await page.evaluate(() => playing.ui.closeDialog()); if (taught) assert.equal(await step(), '2');
+        await page.evaluate(() => { const g = playing, i = g.items[0]; g.p = { x: i.x, y: i.y }; g.ui.update(); }); await look();
+        await page.evaluate(() => playing.take(playing.items[0])); await look(); await option(0); if (taught) assert.equal(await step(), '3');
+        await go();
+        await page.evaluate(() => playing.examine(playing.truth.scene)); await option(0); if (taught) assert.equal(await step(), '4');
+        await page.evaluate(() => playing.sniff('ground')); await option(0); if (taught) assert.equal(await step(), '5'); await look();
+        for (const x of ['bento', 'fiscal', 'tereza', 'guri', 'leitor']) {
+            await go(x); await page.evaluate(x => playing.talk(x), x); await option(0); await option(0); if (x === 'tereza') await look();
+            await page.evaluate(() => playing.ui.closeDialog());
+        }
+    };
+    const accuse = async () => {
+        const k = await page.evaluate(() => playing.truth.killer);
+        await page.click(`#five [data-who=${k}]`); await look(); await page.click(`[data-accuse=${k}]`); await look();
+        await option(await page.evaluate(k => Engine.NPCS.filter(y => y !== k).findIndex(y => Clear.conflict(playing.truth, k, y)), k));
+        await page.waitForSelector('#ovEnd.on'); await look();
+    };
+    if (language === 'en') await page.click('#ovIntro [data-lead=lu]');
+    await page.click('#bTour'); await look();
+    assert.equal(await page.evaluate(() => Localization.lead), language === 'en' ? 'lu' : 'claudio'); await page.click('#bBriefOk'); assert.equal(await step(), '1'); await look();
+    await gather(true); assert.equal(await step(), '7'); await look();
+    const smelt = await page.evaluate(() => playing.possible.find(x => x !== playing.truth.killer));
+    await go(smelt); await page.evaluate(x => playing.sniff(x), smelt); await look(); await option(0);
+    assert.equal(await step(), '8'); await look();
+    assert.equal(await page.locator('#five .out').count(), 4);
+    await accuse();
+    assert.equal(await page.evaluate(() => localStorage.getItem('mp_save_' + Localization.language)), null);
+    // The way on from the tutorial is the same crime, another night, with nobody ruled out by the game.
+    await page.click('#eNew'); await page.click('#bBriefOk'); assert.ok(await page.locator('#coach').isHidden());
+    await gather(false); assert.equal(await page.locator('#five .out').count(), 0); await look();
+    const k = await page.evaluate(() => playing.truth.killer);
+    await page.click(`#five [data-who=${k}]`); await look();
+    const before = await page.evaluate(() => playing.min);
+    await page.click('[data-reason=shoe]'); assert.ok(await page.locator('.verdict:not(.ok)').isVisible()); await look();
+    assert.equal(await page.evaluate(() => playing.min), before + 5);
+    await page.click('#dClose');
+    for (let n = 1; n <= 4; n++) {
+        const find = () => page.evaluate(() => { const g = playing; for (const x of g.possible) for (const r of g.reasons(x)) if (!g.weigh(x, r.id).no) return [x, r.id]; return null; });
+        let found = await find();
+        if (!found) {
+            const x = await page.evaluate(() => playing.possible.find(x => x !== playing.truth.killer));
+            await go(x); await page.evaluate(x => playing.sniff(x), x); await option(0); found = await find();
+        }
+        await page.click(`#five [data-who=${found[0]}]`); await page.click(`[data-reason=${found[1]}]`);
+        assert.ok(await page.locator('.verdict.ok').isVisible()); if (n < 3) await look();
+        await page.click('#dClose'); assert.equal(await page.locator('#five .out').count(), n);
+    }
+    await accuse();
+    assert.deepEqual(errors, []);
+    await page.close();
+    console.log('PASS: clear crime, taught and played by hand (' + language + ')');
+}
+
+/** The library by sections, and a campaign that goes on, waits and is resumed by itself. */
+async function library(browser, language) {
+    const page = await browser.newPage(), errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.route(/^https?:/, route => route.abort());
+    await page.addInitScript(withoutWebGL); // only the menus matter here, and drawing is slow without a graphics card
+    await page.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href + '#' + language);
+    await page.evaluate(() => { const create = Stories.create; Stories.create = (...a) => window.played = create(...a); });
+    const begun = async (id, win) => {
+        assert.equal(await page.evaluate(() => played.story.id), id);
+        await page.click('#bBriefOk');
+        await page.evaluate(win => { played.over = true; played.ui.end({ story: played.story.id, win, title: '-', text: ['-', '-'], face: 'lu', clock: '22:00' }); }, win);
+        await page.waitForSelector('#ovEnd.on');
+    };
+    await page.click('#bLibrary');
+    assert.equal(await page.locator('#libList [data-section]').count(), 4);
+    assert.equal(await page.locator('#libList .card').count(), 0);
+    await page.click('[data-section=crimes]');
+    assert.equal(await page.locator('#libList [data-case]').count(), await page.evaluate(() => Engine.CASES.length));
+    await page.click('#libClose');
+    await page.click('[data-section=campaigns]');
+    assert.equal(await page.locator('#libList [data-case]').count(), 0);
+    await page.click('[data-campaign=notary]');
+    await begun('firma', false);
+    await page.click('#eNew');
+    await begun('firma', true);
+    await page.click('#eNew');
+    await begun('maranhao', false);
+    await page.click('#bLibraryEnd');
+    await page.click('[data-campaign=notary]:not([data-over])');
+    await begun('maranhao', true);
+    await page.click('#eNew');
+    await page.click('[data-campaign=notary]');
+    assert.equal(await page.evaluate(() => played.story.id), 'firma');
+    assert.deepEqual(errors, []);
+    await page.close();
+    console.log('PASS: library and campaigns (' + language + ')');
+}
+
+(async () => {
+    const browser = await chromium.launch({ executablePath: process.env.CHROMIUM });
+    try {
+        await fallback(browser);
+        await Promise.all(['pt-BR', 'en'].flatMap(language => [check(browser, language), library(browser, language), clearCrime(browser, language)]));
+    } finally {
+        await browser.close();
+    }
+})().catch(error => { console.error(error); process.exitCode = 1; });

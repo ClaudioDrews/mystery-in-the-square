@@ -1,0 +1,131 @@
+/* The bench of Simões Lopes Neto: a passage in every case, and the nights of 1912 and 1913, which are only
+ * solved with him. Played to the end by a simulated player, in this language. Run by tests/run.js. */
+const assert = require('node:assert/strict');
+const E = require('../src/engine.js');
+const { Game, STATUE, nm } = require('../src/game.js');
+const Stories = require('../src/stories.js');
+const { language, tale, simoes, t } = require('../src/localization.js');
+const pt = require('../locales/pt-BR.json').simoes;
+
+const far = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)), ok = t => assert.ok(t && !/undefined|\{\w+\}|NaN/.test(t), t);
+const page = () => { const ui = { reads: new Set(), log: ok, update() {}, closeDialog() { ui.open = null; }, dialog(d) { ok(d.text); d.options.forEach(o => ok(o.label)); ui.open = d; }, end(r) { ui.result = r; }, read(id) { assert.ok(simoes.passages[id], id); ui.reads.add(id); }, found() {}, freeAsk() {}, paper() {} }; return ui; };
+/** Walks to within one cell of a place, a step at a time. */
+function walk(g, to) {
+    // Somebody who shuts the only way changes places with the player; anybody else is walked around.
+    for (let guard = 0; guard < 200 && !g.over && far(g.p, to()) > 1; guard++) {
+        let end = null, seen;
+        for (const way of [() => g.occupied(true), () => new Set([...g.occupied(true)].filter(k => !g.shutsTheWay(...k.split(',').map(Number))))]) {
+            const blocked = way(); // the second only when the first has no way through
+            const queue = [g.p];
+            seen = new Map([[g.k(g.p), null]]);
+            for (const c of queue) {
+                if (far(c, to()) <= 1) { end = c; break; }
+                for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+                    const n = { x: c.x + dx, y: c.y + dy }, k = g.k(n);
+                    if (E.walkable(n.x, n.y) && !blocked.has(k) && !seen.has(k)) { seen.set(k, c); queue.push(n); }
+                }
+            }
+            if (end) break;
+        }
+        assert.ok(end, 'no way');
+        while (seen.get(g.k(end)) && seen.get(g.k(end)) !== g.p) end = seen.get(g.k(end));
+        g.move(end.x - g.p.x, end.y - g.p.y);
+        if (guard % 2) g.idle();
+    }
+}
+const choose = (g, label) => { const o = g.ui.open?.options.find(o => o.label === label); assert.ok(o, label + ' | ' + g.ui.open?.options.map(o => o.label).join(' / ')); o.fn(); };
+
+// The same passages in both languages; a translation keeps the original beside it.
+for (const [id, p] of Object.entries(simoes.passages)) {
+    assert.ok(p.work && p.text && /\((1912|1913)\)$/.test(p.book), id);
+    if (language === 'en') assert.equal(p.original, pt.passages[id].text);
+}
+assert.ok(E.walkable(STATUE.x, STATUE.y));
+const own = [...E.CASES.map(c => c.id), 'sundial'].map(id => simoes.cases[id].passage);
+assert.equal(new Set(own).size, own.length, 'each case has a passage of its own');
+for (const c of E.CASES) {
+    const ui = page(), g = new Game(ui);
+    g.start(500, 'mvp', null, c.id);
+    assert.ok(!g.things().length || !g.statueNear, 'only in the live game');
+    g.goLive(null, []);
+    walk(g, () => STATUE);
+    g.things().find(t => t.label === tale('statue.sit')).fn();
+    g.san = 50;
+    choose(g, tale('statue.listen'));
+    assert.ok(ui.open.text.includes(simoes.passages[simoes.cases[c.id].passage].text) && ui.open.text.includes(simoes.cases[c.id].says));
+    assert.ok(g.san > 50 && g.san <= 58);
+    const heard = new Set(ui.reads);
+    for (let i = 0; i < 6; i++) { g.san = g.hp = 100; choose(g, tale('statue.more')); }
+    assert.equal(ui.reads.size, heard.size + 6, 'a passage came twice');
+}
+
+let won = 0, played = 0; const why = {}; const minutes = [], culprits = {};
+const chosen = Object.keys(Stories.PERIOD).filter(id => !process.env.ONLY || id === process.env.ONLY);
+assert.ok(chosen.length);
+for (const id of chosen) for (let seed = 1; seed <= 24; seed++) for (const sure of [true, false]) {
+    const ui = page(), c = Stories.PERIOD[id];
+    let g = Stories.create(id, ui);
+    g.start(seed * 7919);
+    g.goLive(null, [0, 1, 2]);
+    const again = () => { const s = g.save(); assert.ok(s); g = Stories.restore(id, ui, s); }, P = (k, v) => g.P(k, v);
+    ok(g.text('context')); ok(g.text('open')); ok(g.text('open_hint'));
+    assert.ok(g.cast.every(x => !g.guests[x].here) && nm(g.cast[0]) === c.people[g.cast[0]].name);
+    walk(g, () => STATUE);
+    g.things().find(t => t.label === tale('statue.sit')).fn();
+    assert.equal(new Set([...g.items, ...Object.values(g.ent), ...g.cast.map(x => g.guests[x])].map(o => g.k(o))).size, g.items.length + 6 + 4, 'two things on one cell');
+    assert.ok(g.cast.every(x => g.guests[x].here) && ui.open.text.includes(c.open));
+    assert.ok(!ui.open.options.some(o => o.label === P('accuse')));
+    again();
+    for (let i = 0; g.have.length < 3 && !g.over && i < 12; i++) {
+        const left = g.hunted.filter(x => !x.found).sort((a, b) => g.steps(a) - g.steps(b))[0];
+        if (seed % 2 && !g.story.told[left.witness]) { walk(g, () => g.ent[left.witness]); if (g.over) break; g.talk(left.witness); choose(g, t('field.witness_' + left.witness)); ui.closeDialog(); }
+        walk(g, () => left);
+        if (g.over) break;
+        if (left.how === 'dig') g.sniff(); else g.take(left);
+        ok(g.luNextText()); ok(g.goal);
+    }
+    // Without the statue there is nothing to ask.
+    if (!g.over) { const x = g.cast[0]; g.p = { ...g.guests[x] }; g.talkGuest(x); assert.ok(!c.clues.some(q => ui.open.options.some(o => o.label === q.ask))); ui.closeDialog(); }
+    walk(g, () => STATUE);
+    for (const i of g.over ? [] : [0, 1, 2]) { g.menuStatue(); choose(g, P('show', { name: c.clues[i].name })); if (g.over) break; assert.ok(ui.open.text.includes(c.clues[i].reading)); }
+    if (!g.over) again();
+    for (const x of g.cast) {
+        if (g.over) break;
+        walk(g, () => g.guests[x]);
+        if (g.over) break;
+        g.talkGuest(x);
+        for (const q of c.clues) if (!g.over) choose(g, q.ask);
+        if (!g.over) { choose(g, P('about')); }
+        if (!g.over) { choose(g, P('who')); ui.closeDialog(); }
+    }
+    played++;
+    if (g.over) { why[ui.result.why] = (why[ui.result.why] || 0) + 1; ok(ui.result.title); ui.result.text.forEach(ok); continue; }
+    // From the answers alone exactly one person fits, and with any clue missing more than one does.
+    const said = x => [0, 1, 2].map(i => c.people[x].a[i].indexOf(g.story.answers[x][i]) === 0);
+    const fit = g.cast.filter(x => said(x).every(Boolean));
+    assert.equal(fit.length, 1);
+    for (const skip of [0, 1, 2]) assert.ok(g.cast.filter(x => said(x).every((v, i) => v || i === skip)).length === 2);
+    g.diary().forEach(s => { ok(s.title); s.lines.forEach(l => ok(l[1])); });
+    walk(g, () => STATUE);
+    if (g.over) continue;
+    if (!sure) {
+        const wrong = g.cast.filter(x => x !== fit[0]);
+        g.san = 90; g.menuStatue(); choose(g, P('accuse')); choose(g, `${nm(wrong[0])} · ${g.roleOf(wrong[0])}`);
+        if (g.over) continue;
+        assert.equal(g.san, 65);
+        choose(g, P('accuse')); assert.equal(ui.open.options.length, 4);
+        if (seed % 3 === 0) { choose(g, `${nm(wrong[1])} · ${g.roleOf(wrong[1])}`); assert.ok(g.over && !ui.result.win); ui.result.text.forEach(ok); continue; }
+        ui.closeDialog();
+    }
+    g.menuStatue(); choose(g, P('accuse')); choose(g, `${nm(fit[0])} · ${g.roleOf(fit[0])}`);
+    assert.ok(g.over && ui.result.win && ui.result.story === id && ui.result.face === fit[0]);
+    ok(ui.result.title); ui.result.text.forEach(ok);
+    assert.ok(ui.reads.size >= 5);
+    won++; minutes.push(g.min); (culprits[id] ||= new Set()).add(fit[0]);
+}
+for (const id of chosen) assert.equal(culprits[id].size, 4, id + ': anyone may have done it');
+// In another case the figures have their usual names back.
+{ const g = new Game(page()); g.start(3, 'mvp', null, 'enterro'); g.goLive(); assert.equal(nm('gauderio'), tale('name.gauderio')); }
+minutes.sort((a, b) => a - b);
+console.log(`PASS: Simões Lopes Neto (${language}): ${Object.keys(simoes.passages).length} passages, one for each case; ${chosen.join(' and ')} solved in ${won} of ${played} games, ${Math.round(minutes[0])} to ${Math.round(minutes.at(-1))} minutes.`);
+if (process.env.WHY) console.log(why);

@@ -1,0 +1,13 @@
+{
+  "name": "mystery-in-the-square-world",
+  "private": true,
+  "type": "module",
+  "description": "The pixel-art Praça Coronel Pedro Osório the game is played in, on the Noxe Pixel Engine (MIT, see NOXE-LICENSE)",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.170.0"
+  }
+}

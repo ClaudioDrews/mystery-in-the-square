@@ -1,0 +1,195 @@
+/* The nights of the cult and of the saucer, in this language: played to the end by somebody who only knows
+ * what the texts say, and checked for a single answer. Run by tests/run.js. */
+const assert = require('node:assert/strict');
+const E = require('../src/engine.js');
+const { nm } = require('../src/game.js');
+const Stories = require('../src/stories.js');
+const Strange = require('../src/strange.js');
+const { language, tale, t: translate } = require('../src/localization.js');
+const { NPCS } = E;
+
+const far = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)), ok = t => assert.ok(t && !/undefined|\{\w+\}|NaN|null/.test(t), t);
+const page = () => { const ui = { logs: [], log(t) { ok(t); ui.logs.push(t); }, update() {}, closeDialog() { ui.open = null; }, dialog(d) { ok(d.text); d.options.forEach(o => ok(o.label)); assert.ok(d.options.length <= 10); ui.open = d; }, end(r) { ui.result = r; }, read() {}, found() {}, freeAsk() {}, paper(p) { ok(p.title); ok(p.text); ui.sheet = p; } }; return ui; };
+function walk(g, near) {
+    for (let guard = 0; guard < 250 && !g.over && !near(g.p); guard++) {
+        let end = null, seen;
+        for (const way of [() => g.occupied(true), () => new Set([...g.occupied(true)].filter(k => !g.shutsTheWay(...k.split(',').map(Number))))]) {
+            const blocked = way(); // the second only when the first has no way through
+            const queue = [g.p];
+            seen = new Map([[g.k(g.p), null]]);
+            for (const c of queue) {
+                if (near(c)) { end = c; break; }
+                for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+                    const n = { x: c.x + dx, y: c.y + dy }, k = g.k(n);
+                    if (E.walkable(n.x, n.y) && !blocked.has(k) && !seen.has(k)) { seen.set(k, c); queue.push(n); }
+                }
+            }
+            if (end) break;
+        }
+        assert.ok(end, 'no way');
+        while (seen.get(g.k(end)) && seen.get(g.k(end)) !== g.p) end = seen.get(g.k(end));
+        g.move(end.x - g.p.x, end.y - g.p.y);
+        if (guard % 2) g.idle();
+    }
+}
+const to = (g, at) => walk(g, p => at().x == null || far(p, at()) <= 1);
+const choose = (g, label) => { const o = g.ui.open?.options.find(o => o.label === label); assert.ok(o, label + ' | ' + g.ui.open?.options.map(o => o.label).join(' / ')); o.fn(); };
+const closest = (g, all, at) => all.sort((a, b) => far(g.p, at(a)) - far(g.p, at(b)))[0];
+/** Who it must be, from the answers alone. */
+function deduce(g) {
+    const c = g.c, said = x => g.heard[x];
+    if (c.play === 'dream') {
+        // The same detail in the mouth of five people: whoever differs twice.
+        const odd = Object.fromEntries(NPCS.map(x => [x, 0]));
+        c.details.forEach((d, i) => { const other = NPCS.filter(x => said(x)[i].toLowerCase().includes(d.odd)), most = NPCS.filter(x => said(x)[i].toLowerCase().includes(d.common)); assert.deepEqual([other.length, most.length], [1, 4], d.ask); odd[other[0]]++; });
+        return NPCS.filter(x => odd[x] > 1);
+    }
+    if (c.play === 'signs')
+        return NPCS.filter(x => said(x).every((t, i) => t === c.a[x][i][0]));
+    if (c.play === 'local') {
+        const slips = x => said(x).filter((t, i) => t === c.a[x][i][1]).length;
+        assert.ok(NPCS.filter(x => slips(x) > 1).length === 1);
+        return NPCS.filter(x => slips(x) >= 3);
+    }
+    if (c.play === 'rite') {
+        const all = Strange.readings(g.story.said);
+        assert.equal(all.length, 1);
+        assert.deepEqual(all[0].order, g.story.order);
+        return [all[0].liar];
+    }
+    const left = Strange.candidates(Object.values(c.words), g.word, g.letters);
+    assert.equal(left.length, 1);
+    return NPCS.filter(x => c.words[x] === left[0]);
+}
+
+const ids = Object.keys(Strange.NIGHTS), tally = {};
+assert.equal(ids.length, 6);
+const chosen = ids.filter(id => !process.env.ONLY || id === process.env.ONLY);
+assert.ok(chosen.length);
+for (const [id, c] of Object.entries(Strange.NIGHTS).filter(([id]) => chosen.includes(id))) {
+    assert.ok(Stories.STORIES.some(s => s.id === id) && !E.CASES.some(s => s.id === id));
+    assert.deepEqual(Object.keys(c.reveal), NPCS);
+    assert.deepEqual(Object.keys(c.a), NPCS);
+    const t = tally[id] = { won: 0, played: 0, dark: 0, minutes: [], who: new Set() };
+    for (let seed = 1; seed <= 20; seed++) for (const sure of [true, false]) {
+        const ui = page();
+        let g = Stories.create(id, ui);
+        g.heard = {};
+        g.start(seed * 104729 + 7);
+        g.goLive(null, [0, 1, 2]);
+        const again = () => { g.ui.closeDialog(); const s = g.save(); assert.ok(s); g = Stories.restore(id, ui, s); }, P = (k, v) => g.P(k, v);
+        for (const k of ['context', 'open', 'open_hint', 'title']) ok(g.text(k));
+        assert.equal(g.weather, c.kind === 'cult' ? 'fog' : 'clear');
+        assert.ok(g.omen.kind === c.kind && g.omen.deep === 0);
+        const cells = [...g.items.map(i => i.lands || i), ...NPCS.map(x => g.ent[x]), ...Object.values(g.guests).filter(o => o.here)];
+        assert.equal(new Set(cells.map(o => g.k(o))).size, cells.length, 'two things on one cell');
+        t.played++;
+        if (c.kind === 'saucer') {
+            to(g, () => Strange.DISC);
+            assert.equal(g.questions('bento').length, 0);
+            g.act(P('disc'));
+            assert.equal(g.story.step, 'gather');
+            if (c.sheet) assert.equal(ui.sheet.title, c.sheet.title);
+        }
+        again();
+        // Things first when they are close, people as they come.
+        for (let guard = 0; guard < 60 && !g.over; guard++) {
+            ok(g.goal); ok(g.luNextText()); ok(g.progress.text);
+            const things = g.hunted.filter(i => !i.found && i.x != null), men = g.hunted.find(i => !i.found && i.how === 'men'), who = g.silent;
+            if (!things.length && !men && !who.length) {
+                if (g.complete) break;
+                g.pay('wait');
+                continue;
+            }
+            if (things.length) {
+                const item = closest(g, things, i => i);
+                to(g, () => item);
+                if (g.over || item.found || item.x == null) continue;
+                if (item.how === 'dig') { assert.ok(g.itemNear !== item, 'the buried one shows'); for (let n = 0; n < 3 && !item.found && !g.over; n++) g.sniff(); } else g.take(item);
+                assert.ok(item.found || g.over || item.how === 'men', JSON.stringify([id, seed, item, g.p]));
+            }
+            else if (men) {
+                to(g, () => g.guests.preto);
+                if (g.over) break;
+                g.talkGuest('preto');
+                choose(g, P(seed % 2 && g.monster ? 'men_can' : 'men_sign'));
+                assert.ok(men.found || g.over);
+            }
+            else {
+                const x = closest(g, who, x => g.ent[x]);
+                to(g, () => g.ent[x]);
+                if (g.over) break;
+                g.talk(x);
+                if (g.story.forgot?.[x]) { assert.ok(!c.clues.some(q => ui.open.options.some(o => o.label === q.ask))); choose(g, P(g.news ? 'show_news' : 'insist')); }
+                g.heard[x] = g.heard[x] || [];
+                for (const { i, ask } of g.left(x)) if (!g.over) { choose(g, ask); g.heard[x][i] = ui.open?.text; }
+                if (!g.over && seed % 4 === 0 && ui.open.options.some(o => o.label === translate('field.witness_' + x))) choose(g, translate('field.witness_' + x));
+            }
+            if (c.emi && seed % 3 === 0 && !g.over && g.guests.emi.here && !g.story.emi) {
+                // Dr. Emi: what he vouches for is true, he is asked each thing once, and he does some good.
+                assert.ok(g.story.friend !== g.story.culprit && !/\{/.test(g.callOf('emi')) && g.callOf('emi').length < 120);
+                to(g, () => g.guests.emi);
+                if (g.over) break;
+                g.talkGuest('emi');
+                for (const [ask] of c.emi.asks) if (!g.over) { choose(g, ask); assert.ok(!ui.open.options.some(o => o.label === ask)); }
+                if (g.over) break;
+                g.san = 40;
+                choose(g, c.emi.calm[0]);
+                assert.ok(g.over || g.san > 45, 'he calms nobody: ' + g.san);
+                if (g.over) break;
+                assert.equal(ui.open.options.some(o => o.label === c.emi.dark[0]), g.litCount() < 3);
+                assert.ok(g.diary().some(d => d.lines.some(l => l[0] === nm('emi'))));
+                t.emi = (t.emi || 0) + 1;
+                again();
+                assert.ok(g.guests.emi.here && g.story.emi.length === 5);
+            }
+            if (!g.over && guard % 5 === 0) again(), g.heard = g.heard || {};
+            if (!g.over && g.en < 14 && g.monster) g.useItem('monster');
+        }
+        if (g.over) { t.dark++; ok(ui.result.title); ui.result.text.forEach(ok); continue; }
+        const who = deduce(g);
+        assert.deepEqual(who, [g.story.culprit]);
+        g.diary().forEach(s => { ok(s.title); s.lines.forEach(l => ok(l[1])); });
+        const say = x => {
+            if (c.play === 'rite') return choose(g, nm(x)), choose(g, P('sure_yes'));
+            to(g, () => g.ent[x]);
+            if (g.over) return;
+            g.talk(x);
+            if (g.story.forgot?.[x]) choose(g, P('insist'));
+            if (!g.over) choose(g, P(c.play === 'cipher' ? 'give' : 'accuse')), choose(g, P('sure_yes'));
+        };
+        if (c.play === 'rite') {
+            walk(g, p => p.x >= 14 && p.x <= 19 && p.y >= 11 && p.y <= 15);
+            if (g.over) { t.dark++; continue; }
+            const read = order => { g.act(P('rite')); const names = c.pages; for (const i of order) choose(g, g.capital(names[i])); };
+            if (!sure) { const san = g.san = 90; read([...g.story.order].reverse()); if (g.over) { t.dark++; continue; } assert.ok(g.san <= san - 15 && g.story.step === 'gather'); ui.closeDialog(); }
+            read(g.story.order);
+            if (g.over) { t.dark++; continue; }
+            assert.equal(g.story.step, 'name');
+        }
+        if (!sure) {
+            const wrong = NPCS.filter(x => x !== who[0]);
+            g.san = 90;
+            say(wrong[0]);
+            if (g.over) { t.dark++; continue; }
+            assert.ok(g.san <= 65 && g.story.cleared.length === 1);
+            if (seed % 2) { if (c.play === 'rite') g.act(P('rite_name')); say(wrong[1]); assert.ok(g.over && !ui.result.win); ui.result.text.forEach(ok); t.lost = (t.lost || 0) + 1; continue; }
+            if (c.play === 'rite') g.act(P('rite_name'));
+        }
+        say(who[0]);
+        if (g.over && !ui.result.win) { t.dark++; continue; }
+        assert.ok(g.over && ui.result.win && ui.result.vision && ui.result.face === who[0]);
+        if (id === 'sinais') assert.equal(ui.result.text.at(-1), c.coda[who[0]]);
+        ok(ui.result.title); ui.result.text.forEach(ok);
+        t.won++; t.minutes.push(g.min); t.who.add(who[0]);
+    }
+    // Nothing done at all: the last lamp goes out, and the square shows it.
+    const ui = page(), g = Stories.create(id, ui);
+    g.start(5); g.goLive();
+    for (let i = 0; i < 300 && !g.over; i++) { g.san = g.hp = 100; g.pay('wait'); }
+    assert.ok(g.over && ui.result.why === 'blackout' && ui.result.text[0].length > 100 && g.omen.end === (c.kind === 'cult' ? 'rise' : 'without'));
+    for (const why of ['wrong', 'sanity', 'health']) { g.story.last = 'bento'; ok(g.ending(false, why).text[0]); }
+}
+if (process.env.WHY) console.log(tally);
+for (const [id, t] of Object.entries(tally)) assert.ok(t.who.size === 5 && t.won >= 22, `${id}: ${JSON.stringify({ ...t, who: [...t.who] })}`);
+console.log(`PASS: strange nights (${language}): ${chosen.length} of ${ids.length} stories, one answer each; ` + Object.entries(tally).map(([id, t]) => `${id} ${t.won}/${t.played - (t.lost || 0)} in ${Math.round(Math.min(...t.minutes))}-${Math.round(Math.max(...t.minutes))} min`).join(', ') + '.');

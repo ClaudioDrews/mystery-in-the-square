@@ -1,0 +1,546 @@
+/* The strange nights: a cult that calls something up out of the water, and a saucer on the lawn. In each
+ * of them one of the five regulars is not what they seem. Every story is another puzzle with a single
+ * answer: compare dreams, match three signs, put pages in order, spot who is not from here, read a word in
+ * signs. Texts are in the "strange" part of the locales. The page and Godot learn from "omen" how it looks. */
+(function(root) {
+    'use strict';
+    const node = typeof module !== 'undefined' && module.exports;
+    const Localization = node ? require('./localization.js') : root.Localization;
+    const E = node ? require('./engine.js') : root.Engine;
+    const { nights: NIGHTS, greet: GREET } = Localization.strange;
+    // Where the saucer lies: the lawn by the bust of Dr. Urbano, seen from the path next to it.
+    const DISC = { x: 23, y: 17 };
+    // The basin of the Fountain of the Nereids.
+    const BASIN = { x0: 15, y0: 12, x1: 18, y1: 14 };
+    const SIGNS = [...'◇◆○●□■△▲▽▼◁◀▷▶☆★⊕⊗♠♣'];
+
+    /** Every order of a list. */
+    const orders = list => list.length < 2 ? [list] : list.flatMap((x, i) => orders([...list.slice(0, i), ...list.slice(i + 1)]).map(rest => [x, ...rest]));
+    const RULES = {
+        before: (at, a, b) => at(a) < at(b), next: (at, a, b) => at(b) === at(a) + 1,
+        first: (at, a) => at(a) === 0, last: (at, a) => at(a) === 3, notfirst: (at, a) => at(a) !== 0, notlast: (at, a) => at(a) !== 3
+    };
+    const holds = (order, { rule, a, b }) => RULES[rule](x => order.indexOf(x), a, b);
+    /** The orders in which exactly one of these statements is false, each with who made it. */
+    function readings(said) {
+        return orders([0, 1, 2, 3]).map(order => ({ order, liars: Object.keys(said).filter(x => !holds(order, said[x])) })).filter(r => r.liars.length === 1).map(r => ({ order: r.order, liar: r.liars[0] }));
+    }
+    /** Five statements about the order of four pages, one of them false, that leave one order and one liar. */
+    function riddle(dice, cast, liar) {
+        const all = Object.keys(RULES).flatMap(rule => [0, 1, 2, 3].flatMap(a => rule === 'before' || rule === 'next' ? [0, 1, 2, 3].filter(b => b !== a).map(b => ({ rule, a, b })) : [{ rule, a }]));
+        for (;;) {
+            const order = dice.shuffle([0, 1, 2, 3]), yes = dice.shuffle(all.filter(s => holds(order, s))), no = dice.shuffle(all.filter(s => !holds(order, s)));
+            const said = Object.fromEntries(cast.map(x => [x, x === liar ? no.pop() : yes.pop()])), found = readings(said);
+            // Nobody gives the whole answer away: the ends of the order are named at most twice.
+            if (found.length === 1 && Object.values(said).filter(s => s.rule === 'first' || s.rule === 'last').length < 3)
+                return { order, said };
+        }
+    }
+    /** Which of the words a coded one can be, for somebody who knows these letters. */
+    function candidates(words, word, known) {
+        return words.filter(w => w.length === word.length && [...w].every((c, i) => known.has(word[i]) || known.has(c) ? c === word[i] : [...w].every((d, j) => (d === c) === (word[j] === word[i]))));
+    }
+    /** Three translated words that together, and no two of them alone, leave a single reading. */
+    function scraps(dice, words, word, pool) {
+        const reads = list => candidates(words, word, new Set(list.join(''))).length;
+        for (let n = 0; ; n++) {
+            const three = dice.shuffle(pool).slice(0, 3);
+            if (reads(three) === 1 && (n > 400 || three.every(x => three.some(y => y !== x) && reads(three.filter(y => y !== x)) > 1)))
+                return three;
+        }
+    }
+
+    /** The classes, one for each story, on top of what all tales share. */
+    function kinds(Tale, { nm, T, fill, far, topicOf, NPCS, NODES, NODE_IDS, S }) {
+        const PLACES = NODE_IDS.filter(n => n !== 'teatro');
+        // How much longer than usual the lamps last.
+        const LAMPS = { dream: 1.1, signs: 1.3, rite: 1, local: 1.1, cipher: 1 };
+        const EMI_COMES = 3, EMI_CALMS = 12;
+        const MEN = ['preto', 'preto2'], MEN_COME = [8, 15, 22], MEN_TAKE = 11, TIDE = 7;
+
+        class Night extends Tale {
+            constructor(ui, id) { super(ui); if (id) this.tale = id; }
+            get c() { return NIGHTS[this.tale]; }
+            get cult() { return this.c.kind === 'cult'; }
+            P(key, values) { return fill(T('strange.' + key), { me: nm('me'), lu: nm('lu'), title: this.c.title, ...values }); }
+            /** A text that differs between the cult and the saucer. */
+            K(key, values) { return this.P(`${key}_${this.c.kind}`, values); }
+            text(key) { return key === 'context' ? this.c.blurb : key === 'title' ? this.c.title : key === 'open' ? fill(this.c.lead, { me: nm('me'), lu: nm('lu') }) : key === 'open_hint' ? this.c.hint : this.P(key); }
+            get landmark() { return this.cult ? { x: 17, y: 11, name: NODES.monu.name } : { ...DISC, name: this.P('disc_name') }; }
+            get progress() {
+                const { play } = this.c, all = this.hunted.length;
+                const text = play === 'dream' || play === 'local' ? `${NPCS.filter(x => !this.left(x).length).length}/5` : play === 'cipher' ? `${this.known.length}/5` : `${this.have.length}/${all}`;
+                return { label: this.P('hud_' + play), text };
+            }
+            start(seed) {
+                const c = this.c, scenario = { id: this.tale, title: c.title, victim: '', context: c.blurb, sound: '', objects: [''], secrets: ['', '', '', '', ''], lu: [], motive: '' };
+                const w = Object.assign(E.generate(seed >>> 0, { scenario }), { mode: 'mvp', start: 1 });
+                w.blackout = Object.fromEntries(Object.entries(w.blackout).map(([q, at]) => [q, Math.round(at * LAMPS[c.play])]));
+                this.initWorld(w, 'mvp');
+                this.found = { obj: true, peg: true, frg: true, odr: true };
+                const dice = this.dice = E.RNG((w.seed ^ 0x1947) >>> 0), [culprit, ...others] = dice.shuffle(NPCS);
+                this.story = { id: this.tale, step: this.cult ? 'gather' : 'look', notes: [], told: {}, witnessAware: {}, tries: 0, culprit, answers: {}, cleared: [], ...this.plot(dice, culprit, others) };
+                const occ = this.occupied(), places = dice.shuffle(PLACES), witness = dice.shuffle(NPCS), clues = this.clues, dig = dice.int(0, clues.length - 1);
+                occ.add(this.k(this.p));
+                for (let y = DISC.y - 1; y <= DISC.y + 1; y++)
+                    for (let x = DISC.x - 1; x <= DISC.x + 1; x++)
+                        occ.add(x + ',' + y);
+                this.items = clues.map((clue, i) => ({ id: 'clue' + i, clue: i, quest: true, kind: clue.kind === 'odd' ? 'quest' : clue.kind, how: i === dig && !clue.tide ? 'dig' : 'ground', found: false, node: places[i], witness: witness[i], ...this.cellIn(places[i], occ) }));
+                // What the water brings is not there yet.
+                clues.forEach((clue, i) => { if (clue.tide) { const { x, y } = this.items[i]; Object.assign(this.items[i], { x: null, y: null, lands: { x, y } }); } });
+                if (c.emi) {
+                    // He comes a little later; what he knows is true: one who has nothing to do with it.
+                    this.guests = { emi: { x: 0, y: 0, here: false } };
+                    this.story.friend = others[0];
+                }
+                if (c.men) {
+                    this.items.push({ id: 'news', kind: 'paper', quest: true, how: 'ground', found: false, node: places.at(-1), ...this.cellIn(places.at(-1), occ) });
+                    this.guests = Object.fromEntries(MEN.map((x, i) => [x, { ...this.placeIn(i ? 'farm' : 'monu', occ), here: true }]));
+                }
+                return w;
+            }
+            /** What this night decides by lot. */
+            plot(dice, culprit, others) {
+                const { play } = this.c;
+                if (play === 'dream') {
+                    // In each detail one person differs: twice the one who did not dream, once two of the others.
+                    const d = dice.shuffle([0, 1, 2, 3]);
+                    return { odd: { [culprit]: [d[0], d[1]], [others[0]]: [d[2]], [others[1]]: [d[3]] } };
+                }
+                if (play === 'signs') {
+                    // Whoever it is fits all three; each of the others fails exactly one.
+                    const fails = dice.shuffle([0, 1, 2]);
+                    return { odd: Object.fromEntries(others.map((x, i) => [x, [fails[i] ?? dice.int(0, 2)]])), forgot: {}, visits: 0, visited: dice.shuffle(NPCS) };
+                }
+                if (play === 'local') {
+                    const slips = dice.shuffle([0, 1, 2, 3]);
+                    return { odd: { [culprit]: slips.slice(0, 3), [others[0]]: [dice.int(0, 3)], [others[1]]: [dice.int(0, 3)] } };
+                }
+                if (play === 'rite')
+                    return riddle(dice, NPCS, culprit);
+                const words = Object.values(this.c.words), pool = this.c.pool.split(' '), word = this.c.words[culprit], letters = [...new Set([...words, ...pool].join(''))], signs = dice.shuffle(SIGNS);
+                return { code: Object.fromEntries(letters.map((l, i) => [l, signs[i]])), scraps: scraps(dice, words, word, pool) };
+            }
+            get clues() {
+                const { play, clues, scrap } = this.c;
+                if (play === 'cipher')
+                    return [0, 1, 2].map(() => ({ kind: 'paper', name: scrap }));
+                return (clues || []).map((clue, i) => ({ ...clue, tide: this.tale === 'mare' && i > 0 }));
+            }
+            signs(word) { return [...word].map(l => this.story.code[l]).join(' '); }
+            /** The word on the hull as far as it can be read: letters where they are known, signs elsewhere. */
+            get word() { return this.c.words[this.story.culprit]; }
+            get letters() { return new Set(this.have.map(i => this.story.scraps[i.clue]).join('')); }
+            get known() { return [...this.word].filter(l => this.letters.has(l)); }
+            get reading() { return [...this.word].map(l => this.letters.has(l) ? l : this.story.code[l]).join(' '); }
+            get hunted() { return this.items.filter(i => i.clue != null); }
+            get have() { return this.hunted.filter(i => i.found); }
+            get news() { return this.items.some(i => i.id === 'news' && i.found); }
+            // --- the sky of these nights
+            drawSky() {
+                this.soaked = false;
+                this.setSky(this.cult ? 'fog' : 'clear');
+                this.forecast = [];
+            }
+            /** Nothing else is dropped where the water will leave something. */
+            scatter(...args) {
+                const wet = this.items.filter(i => i.lands);
+                wet.forEach(i => Object.assign(i, i.lands));
+                super.scatter(...args);
+                wet.forEach(i => Object.assign(i, { x: null, y: null }));
+            }
+            /** What the page and the square show of it. */
+            get omen() {
+                const { kind, play } = this.c;
+                return { kind, deep: 4 - this.litCount(), end: this.last || '', code: play === 'cipher' };
+            }
+            // --- what can be asked of each of the five
+            questions(x) {
+                const { play, details, topics, ask } = this.c, found = i => this.items.some(o => o.clue === i && o.found);
+                if (this.story.step === 'look')
+                    return [];
+                if (play === 'dream')
+                    return details.map((d, i) => ({ i, ask: d.ask })).filter(({ i }) => i < 2 || this.c.clues.some((clue, n) => clue.opens === i && found(n)));
+                if (play === 'signs')
+                    return this.c.clues.map((clue, i) => ({ i, ask: clue.ask })).filter(({ i }) => found(i));
+                if (play === 'local')
+                    return topics.map((t, i) => ({ i, ask: t.ask }));
+                if (play === 'rite')
+                    return this.have.length ? [{ i: 0, ask }] : [];
+                return [{ i: 0, ask }];
+            }
+            answer(x, i) {
+                const { play, a, details, pages, say } = this.c, odd = !!this.story.odd?.[x]?.includes(i);
+                if (play === 'dream')
+                    return this.capital(fill(a[x][i], { v: details[i][odd ? 'odd' : 'common'] }));
+                if (play === 'rite') {
+                    const { rule, a: p, b } = this.story.said[x];
+                    return this.capital(fill(a[x], { s: fill(say[rule], { a: pages[p], b: pages[b] }) }));
+                }
+                return play === 'cipher' ? a[x] : a[x][i][+odd];
+            }
+            /** A word put into a sentence may come to stand at the start of one. */
+            capital(text) { return text.replace(/(^|[.!?]\s+)(\p{Ll})/gu, (_, before, l) => before + l.toUpperCase()); }
+            left(x) { return this.questions(x).filter(({ i }) => !this.story.answers[x]?.includes(i)); }
+            /** Who still has something to answer. */
+            get silent() { return NPCS.filter(x => !this.story.cleared.includes(x) && this.left(x).length); }
+            get complete() { return !this.hunted.some(i => !i.found); }
+            get goal() { const { step } = this.story; return this.P('goal_' + (step === 'look' ? 'look' : step === 'name' ? 'name' : this.c.play)); }
+            // --- things to do here
+            get atDisc() { return !this.cult && far(this.p, DISC) <= 1; }
+            get atBasin() { const { x, y } = this.p; return this.cult && x >= BASIN.x0 - 1 && x <= BASIN.x1 + 1 && y >= BASIN.y0 - 1 && y <= BASIN.y1 + 1; }
+            things() {
+                const list = super.things();
+                if (this.atDisc)
+                    list.push({ label: this.P('disc'), cost: this.story.step === 'look' ? 'examine' : undefined, fn: () => this.lookAtDisc() });
+                if (this.atBasin && this.c.play === 'rite' && this.complete)
+                    list.unshift({ main: true, label: this.P(this.story.step === 'name' ? 'rite_name' : 'rite'), fn: () => this.story.step === 'name' ? this.askLiar() : this.recite([]) });
+                else if (this.atBasin)
+                    list.push({ label: this.P('water'), cost: 'topic', fn: () => this.lookAtWater() });
+                return list;
+            }
+            lookAtDisc() {
+                const { disc, sheet, play } = this.c, first = this.story.step === 'look', text = play === 'cipher' ? fill(disc, { code: this.signs(this.word) }) : disc;
+                if (first) {
+                    this.pay('examine');
+                    if (this.over)
+                        return;
+                    this.story.step = 'gather';
+                }
+                this.ui.log(text, first ? 'clue' : 'dim');
+                if (first && play === 'cipher')
+                    this.ui.log(this.P('code_got'), 'hint');
+                if (sheet)
+                    this.ui.paper(sheet);
+                this.ui.update();
+            }
+            lookAtWater() {
+                this.pay('topic');
+                if (this.over)
+                    return;
+                this.ui.log(this.P('water_' + Math.min(3, 4 - this.litCount())), 'npc');
+                this.ui.update();
+            }
+            clueText(item) {
+                return `${this.clues[item.clue].name}. ${this.look(item.clue)}`;
+            }
+            take(item) {
+                if (item.clue == null && item.id !== 'news')
+                    return super.take(item);
+                item.found = true;
+                item.x ??= this.p.x;
+                item.y ??= this.p.y;
+                if (item.id === 'news') {
+                    this.ui.log(`${this.P('news_name')}. ${this.P('news_look')}`, 'clue');
+                    this.ui.paper({ title: this.P('news_name'), text: this.P('news_look') }, item);
+                    return this.ui.update();
+                }
+                this.ui.log(this.clueText(item), 'clue');
+                if (this.c.play === 'cipher')
+                    this.ui.log(this.P('code_is', { code: this.reading }), 'hint');
+                this.ui.update();
+            }
+            look(i) {
+                if (this.c.play !== 'cipher')
+                    return this.c.clues[i].look;
+                const word = this.story.scraps[i];
+                return `${this.c.note} ${this.signs(word)} = ${word}`;
+            }
+            // --- the night goes on
+            afterAdvance() {
+                if (this.tale === 'mare')
+                    this.rise();
+                if (this.c.men)
+                    this.menAtWork();
+                if (this.c.emi)
+                    this.emiComes();
+            }
+            /** The water leaves the second thing after a while and the third with the first lamps that go out. */
+            rise() {
+                const due = 1 + (this.min >= TIDE) + (this.litCount() < 4);
+                for (const item of this.hunted.slice(1, due))
+                    if (item.x == null && !item.found) {
+                        Object.assign(item, item.lands);
+                        this.ui.log(this.capital(this.P('tide', { place: NODES[item.node].locationPhrase })), 'warn');
+                    }
+            }
+            /** Dr. Emi, who has loved these myths for twenty years, on the nights they are true. */
+            emiComes() {
+                const { emi } = this.guests || {};
+                if (!emi || emi.here || this.min < EMI_COMES)
+                    return;
+                const occ = this.occupied();
+                occ.add(this.k(this.p));
+                Object.assign(emi, this.beside({ x: BASIN.x0, y: BASIN.y1 + 1 }, occ), { here: true });
+                this.ui.log(this.c.emi.arrives, 'npc');
+            }
+            emiText(text) {
+                const who = Localization.t('game.the_' + this.story.friend);
+                return text.replace(/(^|[.!?]\s|“)?\{who\}/g, (_, start) => start == null ? who : start + who[0].toUpperCase() + who.slice(1));
+            }
+            menuEmi(text, q) {
+                const { emi } = this.c, st = this.story, asked = st.emi = st.emi || [], o = [];
+                const say = (key, ask, answer, more) => asked.includes(key) || o.push({ label: ask, cost: 'topic', fn: () => {
+                        this.pay('topic');
+                        if (this.over)
+                            return;
+                        asked.push(key);
+                        this.menuEmi(answer(), ask);
+                    }, ...more });
+                emi.asks.forEach(([ask, answer], i) => say(i, ask, () => {
+                    const said = this.emiText(answer);
+                    if (i === emi.fact)
+                        this.note('emi', said);
+                    return said;
+                }, { hot: i === emi.fact }));
+                say('calm', emi.calm[0], () => {
+                    const san = Math.min(EMI_CALMS, 100 - Math.ceil(this.san));
+                    this.san += san;
+                    return `${emi.calm[1]} (+${san} ${Localization.t('game.unit_sanity')})`;
+                }, { hot: this.san < 60 });
+                if (this.litCount() < 3)
+                    say('dark', emi.dark[0], () => this.emiText(emi.dark[1]));
+                o.push(this.leaving());
+                this.ui.dialog({ who: 'emi', q, text: text || this.emiText(this.c.emi.call), options: o });
+                this.ui.update();
+            }
+            /** Over his head only the beginning of it. */
+            callOf(x) { return x === 'emi' ? this.emiText(this.c.emi.call).match(/^.*?[.!?](?=\s|$)/)[0] : super.callOf(x); }
+            roleOf(x) { return x === 'emi' ? Localization.campaign.common.role.emi : super.roleOf(x); }
+            /** The men in black make one regular after another forget, and take what is left lying about. */
+            menAtWork() {
+                const st = this.story;
+                // They wait until nobody is with him.
+                if (st.visits < MEN_COME.length && this.min >= MEN_COME[st.visits] && far(this.p, this.ent[st.visited[st.visits]]) > 1) {
+                    const x = st.visited[st.visits++], occ = this.occupied();
+                    st.forgot[x] = true;
+                    occ.add(this.k(this.p));
+                    for (const man of MEN)
+                        Object.assign(this.guests[man], this.beside(this.ent[x], occ));
+                    this.ui.log(this.P('men_in', { who: nm(x) }), 'warn');
+                }
+                if (!st.took && this.min >= MEN_TAKE) {
+                    const item = this.hunted.find(i => !i.found);
+                    st.took = true;
+                    if (item) {
+                        Object.assign(item, { x: null, y: null, how: 'men' });
+                        this.ui.log(this.P('men_took', { name: this.clues[item.clue].name }), 'warn');
+                    }
+                }
+            }
+            /** The closest free cell to somebody. */
+            beside(at, occ) {
+                for (let r = 1; r < 9; r++)
+                    for (let y = at.y - r; y <= at.y + r; y++)
+                        for (let x = at.x - r; x <= at.x + r; x++)
+                            if (E.walkable(x, y) && !occ.has(x + ',' + y)) {
+                                occ.add(x + ',' + y);
+                                return { x, y };
+                            }
+                return { x: at.x, y: at.y };
+            }
+            blackout(q) {
+                super.blackout(q);
+                const deep = 4 - this.litCount();
+                if (this.cult && this.socialWorld && !this.over && deep < 4)
+                    this.ui.log(this.P('omen_' + deep), 'warn');
+            }
+            move(dx, dy) {
+                super.move(dx, dy);
+                const q = this.quadAt(this.p), been = this.story.been = this.story.been || {};
+                if (this.cult && !this.over && this.isDark(q) && !been[q]) {
+                    been[q] = true;
+                    this.ui.log(this.P('dark_step') + this.haunt(2), 'warn');
+                    this.ui.update();
+                }
+            }
+            get darkling() { return undefined; }
+            // --- the men in black, up close
+            menuGuest(x, text, q) {
+                if (x === 'emi')
+                    return this.menuEmi(text, q);
+                const item = this.hunted.find(i => i.how === 'men' && !i.found), o = [];
+                const give = (key, answer, pay) => ({ label: this.P(key), cost: 'trade', hot: true, fn: () => {
+                        this.pay('trade');
+                        if (this.over)
+                            return;
+                        pay();
+                        this.take(item);
+                        this.menuGuest(x, this.P(answer), this.P(key));
+                    } });
+                if (item) {
+                    o.push(give('men_sign', 'men_signed', () => this.haunt(8)));
+                    if (this.monster)
+                        o.push(give('men_can', 'men_canned', () => { this.monster--; }));
+                }
+                o.push({ label: this.P('men_talk'), cost: 'topic', fn: () => {
+                        this.pay('topic');
+                        if (!this.over)
+                            this.menuGuest(x, this.next(x, T('chat.' + x)), this.P('men_talk'));
+                    } }, this.leaving());
+                this.ui.dialog({ who: x, q, text: text || T('call.' + x), options: o });
+            }
+            // --- the five
+            greeting(x) {
+                const lines = GREET[this.c.kind][x];
+                return lines && !this.story.told['hi ' + x] ? (this.story.told['hi ' + x] = true, lines[(this.w.seed + NPCS.indexOf(x)) % lines.length]) : super.greeting(x);
+            }
+            talk(x) { this.menuNPC(x, null); }
+            menuNPC(x, text, q) {
+                if (this.over)
+                    return;
+                const st = this.story, blank = st.forgot?.[x], o = [], asked = st.answers[x] = st.answers[x] || [];
+                if (blank && this.questions(x).length) {
+                    const back = (key, cost) => ({ label: this.P(key), cost, hot: true, fn: () => {
+                            this.pay(cost);
+                            if (this.over)
+                                return;
+                            st.forgot[x] = false;
+                            this.menuNPC(x, this.P('recall', { who: nm(x) }), this.P(key));
+                        } });
+                    if (this.news)
+                        o.push(back('show_news', 'topic'));
+                    o.push(back('insist', 'insist'));
+                }
+                else
+                    for (const { i, ask } of this.questions(x)) {
+                        if (asked.includes(i))
+                            continue;
+                        o.push({ label: ask, cost: 'topic', hot: true, fn: () => {
+                                if (!asked.includes(i))
+                                    this.pay('topic');
+                                if (this.over)
+                                    return;
+                                if (!asked.includes(i))
+                                    asked.push(i);
+                                this.menuNPC(x, this.answer(x, i), ask);
+                            } });
+                    }
+                const seenItem = this.hunted.find(i => i.witness === x && i.x != null && !i.found);
+                o.push(...this.followWitness(x));
+                if (seenItem && (!st.told[x] || (st.witnessAware || {})[x] !== seenItem.id))
+                    o.push({ label: Localization.t('field.witness_' + x), cost: 'topic', fn: () => {
+                            if (!st.told[x] || (seenItem && (st.witnessAware || {})[x] !== seenItem.id))
+                                this.pay('topic');
+                            if (!this.over)
+                                this.menuNPC(x, this.witnessed(x), Localization.t('field.witness_' + x));
+                        } });
+                o.push({ label: Localization.t('game.free_conversation_1377'), cost: 'free', fn: () => this.ui.freeAsk(x) });
+                if (this.c.play !== 'rite' && asked.length && !blank && !st.cleared.includes(x))
+                    o.push({ label: this.P(this.c.play === 'cipher' ? 'give' : 'accuse'), fn: () => this.confirm(x) });
+                o.push(this.leaving());
+                this.ui.dialog({ who: x, q, text: text || (blank ? this.P('forgot') : this.opening(x)), options: o });
+            }
+            witnessed(x) {
+                const item = this.hunted.find(i => i.witness === x && i.x != null);
+                this.story.told[x] = true;
+                (this.story.witnessAware = this.story.witnessAware || {})[x] = item && !item.found ? item.id : null;
+                if (!item || item.found)
+                    return this.P(item ? 'saw_found' : 'saw_none');
+                const saw = this.P('saw.' + x, { place: NODES[item.node].locationPhrase });
+                this.note(x, saw);
+                return saw;
+            }
+            reply(x, q) {
+                if (x === 'lu')
+                    return this.luNextText();
+                const topic = topicOf(x, q, '');
+                return this.smallTalk(x, topic === 'victim' || !topic ? 'unknown' : topic);
+            }
+            // --- saying who it is
+            confirm(x) {
+                this.ui.dialog({ who: x, text: this.P(this.c.play === 'cipher' ? 'sure_give' : 'sure', { who: nm(x) }), options: [
+                        { label: this.P('sure_yes'), hot: true, fn: () => this.nameOne(x) },
+                        { label: this.P('sure_no'), fn: () => this.c.play === 'rite' ? this.askLiar() : this.menuNPC(x, null) }
+                    ] });
+            }
+            nameOne(x) {
+                const st = this.story;
+                if (this.over || st.cleared.includes(x))
+                    return;
+                if (x === st.culprit) {
+                    st.step = 'done';
+                    return this.win('named');
+                }
+                st.tries++;
+                st.cleared.push(x);
+                st.last = x;
+                if (st.tries > 1)
+                    return this.lose('wrong');
+                this.san = Math.max(1, this.san - 25);
+                const text = this.K('wrong', { who: nm(x) }), lit = E.QUADS.filter(q => !this.isDark(q)), q = lit.find(q => q !== this.quadAt(this.p));
+                this.ui.log(text, 'warn');
+                this.ui.dialog({ who: x, text, options: [this.leaving()] });
+                if (q && lit.length > 1)
+                    this.blackout(q);
+                this.ui.update();
+            }
+            // --- the rite: four pages, one after another
+            recite(done) {
+                if (this.over || !this.atBasin)
+                    return this.ui.closeDialog();
+                const { pages } = this.c, left = [0, 1, 2, 3].filter(i => !done.includes(i));
+                if (!left.length)
+                    return this.recited(done);
+                this.ui.dialog({ who: 'me', text: this.P('rite_pick', { done: done.length ? this.capital(done.map(i => pages[i]).join(', ')) + '.' : this.P('rite_start'), n: done.length + 1 }), options: [
+                        ...left.map(i => ({ label: this.capital(pages[i]), fn: () => this.recite([...done, i]) })), this.leaving()
+                    ] });
+            }
+            recited(done) {
+                this.pay('examine');
+                if (this.over)
+                    return;
+                if (done.some((p, i) => p !== this.story.order[i])) {
+                    const text = this.P('rite_wrong');
+                    this.san = Math.max(1, this.san - 15);
+                    this.ui.log(text, 'warn');
+                    this.ui.dialog({ who: 'me', text, options: [this.leaving()] });
+                    return this.ui.update();
+                }
+                this.story.step = 'name';
+                this.ui.log(this.P('rite_right'), 'clue');
+                this.askLiar();
+                this.ui.update();
+            }
+            askLiar() {
+                this.ui.dialog({ who: 'me', text: this.P('rite_right'), options: [...NPCS.filter(x => !this.story.cleared.includes(x)).map(x => ({ label: nm(x), fn: () => this.confirm(x) })), this.leaving()] });
+            }
+            // --- the companion, who knows where the search stands
+            luGreeting() { return this.lu.trust < 45 ? super.luGreeting() : this.luNextText(); }
+            luNextText() {
+                const { step } = this.story, [who] = this.silent, missing = this.hunted.filter(i => !i.found);
+                const key = step === 'look' ? 'lu_look' : step === 'name' ? 'lu_name' : missing.some(i => i.how === 'men') ? 'lu_men' : missing.some(i => i.x != null) ? 'lu_find' : who ? 'lu_ask' : missing.length ? 'lu_tide' : this.c.play === 'rite' ? 'lu_rite' : 'lu_say';
+                return (key === 'lu_find' && this.witnessHint()) || this.P(key, { who: who && nm(who) });
+            }
+            benchSays() { return [this.luNextText().replace(/^"|"$/g, '')]; }
+            diary() {
+                const list = [{ title: this.P('d_clues'), lines: this.have.map(({ clue: i }) => [this.clues[i].name, this.look(i)]) }];
+                if (this.c.play === 'cipher' && this.story.step !== 'look')
+                    list.unshift({ title: this.P('d_code'), lines: [[this.P('disc_name'), this.reading]] });
+                if (this.news)
+                    list[0].lines.push([this.P('news_name'), this.P('news_look')]);
+                const asks = new Map(NPCS.flatMap(x => this.questions(x)).map(({ i, ask }) => [i, ask]));
+                list.push({ title: this.P('d_said'), lines: [...asks].flatMap(([i, ask]) => NPCS.filter(x => this.story.answers[x]?.includes(i)).map((x, n) => [nm(x), this.answer(x, i), n ? '' : ask])) });
+                list.push({ title: S('d_notes'), lines: this.story.notes.map(n => [nm(n.x), n.text]) });
+                return list;
+            }
+            finish(win, why) {
+                // How the square looks behind the last page.
+                if (!this.over)
+                    this.last = win ? this.cult ? 'calm' : 'leave' : !this.cult ? 'without' : why === 'blackout' || why === 'wrong' ? 'rise' : '';
+                super.finish(win, why);
+            }
+            ending(win, why) {
+                const { culprit, last } = this.story, { reveal, end, coda } = this.c, who = nm(culprit), names = { who, lu: nm('lu'), me: nm('me') };
+                return { face: win ? culprit : 'lu', vision: this.last, title: win ? this.P('end_title', { who }) : this.K('lost_title'),
+                    text: win ? [`${who}: ${reveal[culprit]}`, fill(end, names), fill(typeof coda === 'string' ? coda : coda[culprit], names)] : [this.K('lost_' + why, { who: last && nm(last) })] };
+            }
+        }
+        return Object.fromEntries(Object.keys(NIGHTS).map(id => [id, Night]));
+    }
+    const api = { load: () => load(root), NIGHTS, DISC, kinds, readings, candidates };
+    if (node)
+        module.exports = api;
+    else
+        root.Strange = api;
+})(typeof window !== 'undefined' ? window : globalThis);
