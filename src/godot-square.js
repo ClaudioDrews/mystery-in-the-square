@@ -1,13 +1,11 @@
-/* The square drawn by Godot, in place of the three.js one (world/src/api.js) and with the same
- * interface. Godot runs in an iframe (square/index.html, made by the square project's tools/web.sh)
+/* The square drawn by Godot. Godot runs in an iframe (square/index.html, made by the square project's tools/web.sh)
  * and pulls from window.PracaHost once per frame: the keys held, the state to draw and the clicks.
  * The game stays the authority. Cláudio walks freely there, lawns included; when he enters another
  * cell, step() walks the game's Cláudio to the closest cell its rules allow, one paid step at a time. */
 (function(root) {
     'use strict';
-    // A page opened from disk may not load WebAssembly; the other square is used there.
-    if (!/^(https?|app):$/.test(root.location.protocol))
-        return;
+    // A page opened from disk may not load WebAssembly: the player is told so.
+    const served = /^(https?|app):$/.test(root.location.protocol);
     const SIDES = [[1, 0], [-1, 0], [0, 1], [0, -1]];
     // A cell on the ground of the square, in pixels of its map.
     const CELL = [128, 115.2];
@@ -55,7 +53,7 @@
         // Tell how the loading goes: on a phone it is a long download, and it may fail.
         let alive = false, full = 0;
         const watch = setInterval(() => {
-            if (alive || !box.isConnected)
+            if (alive || !served || !box.isConnected)
                 return clearInterval(watch);
             let share = 0, notice = '';
             try {
@@ -152,17 +150,14 @@
         };
         // Putting the square together stops the page for a while: the music, which is small, goes first.
         const asked = Date.now(), load = () => {
+            if (!served)
+                return onStatus('disk', '', text => { cover.textContent = text; });
             if (!ready() && Date.now() - asked < 1500)
                 return setTimeout(load, 50);
             frame.src = 'square/index.html';
         };
         load();
         const api = {
-            canvas: box,
-            visions: true,
-            stepTime: 660,
-            // The joystick holds a direction here, as the arrow keys do.
-            free: true,
             sync(s) {
                 if (s.game !== state?.game) {
                     click = null;
@@ -172,9 +167,6 @@
                 state = JSON.parse(JSON.stringify(s));
                 revision++;
             },
-            resize() {},
-            // Godot finds the cell under a click and answers through onCell.
-            pick: () => null,
             hold(dir, on) { if (on) { map = false; held.add(dir); } else held.delete(dir); },
             /** The map of the square over the picture; walking puts it away. */
             map(on = !map) { map = on; return map; },
@@ -182,7 +174,6 @@
             steer(x, y, run) { map = false; lead = { x: +x.toFixed(3), y: +y.toFixed(3), run: !!run }; },
             release() { held.clear(); lead = null; },
             zoom(delta) { zoom = Math.max(0, Math.min(3, zoom - delta)); },
-            show(on) { box.style.display = on ? 'block' : 'none'; },
             destroy() { box.remove(); delete root.PracaHost; },
         };
         return api;

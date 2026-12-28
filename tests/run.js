@@ -59,7 +59,7 @@ for(const who of ['bento','fiscal','tereza','guri','leitor','lu','me'])for(const
 // The credits: every heading and note has its text, and what a licence asks for is there.
 const credits=require('../src/credits.js');
 for(const s of credits)for(const key of [s.key,s.note,...s.names.map(n=>Array.isArray(n)?n[1]:null)].filter(Boolean))assert.ok(en.messages['credits.'+key]&&pt.messages['credits.'+key],key);
-for(const who of ['Pablo H Capovilla','Douglas','Eugenio Hansen','Scheridon','Godot','Noxe','three.js'])assert.ok(JSON.stringify(credits).includes(who),who);
+for(const who of ['Pablo H Capovilla','Douglas','Eugenio Hansen','Scheridon','Godot'])assert.ok(JSON.stringify(credits).includes(who),who);
 for(const f of ['engine','game','ai','prompts','ui']){
  const code=fs.readFileSync(path.join(root,'src',f+'.js'),'utf8');
  for(const [,key] of code.matchAll(/\bL\(["']([^"']+)["']\)/g))assert.ok(Object.hasOwn(en.messages,key),key);

@@ -4,10 +4,9 @@
   "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "description": "A procedural bilingual detective game set in Pelotas, Brazil.",
-  "scripts": { "build": "node scripts/build.js", "test": "node tests/run.js",
+  "scripts": { "test": "node tests/run.js",
     "build:godot": "node scripts/build-godot.js", "play:godot": "node scripts/serve-godot.js",
     "install:app": "node scripts/install-app.js", "remove:app": "node scripts/install-app.js --remove",
-    "build:itch": "node scripts/build-itch.js", "build:linux": "node scripts/build-linux.js",
-    "build:vibes": "node scripts/build-vibes.js", "install:vibes": "node scripts/build-vibes.js --install" },
+    "build:itch": "node scripts/build-itch.js", "build:linux": "node scripts/build-linux.js" },
   "engines": { "node": ">=20" }
 }

@@ -4,15 +4,15 @@ Both languages share the same engine and case logic. Keep localization and build
 
 ## Local setup
 
-The offline tests and standalone HTML build require Node.js 20 or later. They use the committed square bundle and need no npm packages.
+The offline tests and the page of the game require Node.js 20 or later and no npm packages. The square also needs Godot (see [The Godot square](#the-godot-square)).
 
 ```sh
 npm test
-npm run build
-python3 -m http.server 8000
+npm run build:godot   # writes godot/
+npm run play:godot    # serves it on this computer and opens the browser
 ```
 
-Open `http://localhost:8000/#en` or `http://localhost:8000/#pt-BR`. Python is only needed for this optional local HTTP server.
+The game does not run from a page opened from disk, because browsers do not load WebAssembly there. It then says so.
 
 ## Project structure
 
@@ -25,47 +25,25 @@ src/
   campaigns.js       Carmen, the notaries and the four special nights
   clear.js           Every crime of the library: one question, one rule, five faces ruled out with a reason, and an accusation that must be explained. The case itself (HERE says whose victim died in the square) decides whether it begins at a known place or with a thing to be found
   stroll.js          Mystery 0, the walk: no crime, real clock, only talk; what Antônio says of each monument, the Coronel to everybody, Zé Pilintra to Lu, and Miss Orlanda to Cláudio. Everybody else talks from the trees in `walk` of the locales (docs/walk-dialogues/README.md)
-  godot-square.js    Bridge to the Godot renderer
+  godot-square.js    Bridge to the square drawn by Godot
   ai.js              OpenRouter requests and their retry
   prompts.js         What the model is told: characters, ways of speaking, allowed facts
   ui.js              Interface and persistence
   localization.js    Locale loading and formatting
-  vibes.js           Omarchy Game Vibes palette and the way back to its list
   layout.html        Interface structure
-  style.css          Visual design
+  style.css          Shapes of the interface
+  painted.css        Its look, loaded after style.css
 locales/
   en.json            English messages and language rules
   pt-BR.json         Brazilian Portuguese messages and language rules
 square/                 Godot project of the painted square
-scripts/build.js     Standalone HTML builder
-scripts/build-vibes.js  Omarchy Game Vibes build (writes vibes/, not committed)
-scripts/vibes-icon.svg  Game Vibes icon
+scripts/build.js     Builder of the page, godot/index.html
+scripts/build-godot.js  The page and the Godot export together
 tests/               Engine and localization regression tests
-index.html           Generated playable build
+godot/               The built game (not kept in Git)
 ```
 
-The walk (`stroll.js`) is offered only in the build with the painted square, because Godot moves the people who cross it (`parade` in `square/bank.gd`).
-
-The standalone web edition is distributed as a single HTML file. Edit the source modules and locale catalogs, then rebuild `index.html` and commit it with the sources. CI checks the tests and build consistency.
-
-## Omarchy Game Vibes
-
-On [Omarchy](https://omarchy.org), Game Vibes lists the games in `~/Games/vibes/<name>/`: an `index.html` opened from disk and an `icon.svg`.
-
-```sh
-npm run build           # index.html, which the Game Vibes version is made from
-npm run build:vibes     # vibes/index.html and vibes/icon.svg
-npm run install:vibes   # the same, then copies both to ~/Games/vibes/mystery-in-the-square/
-```
-
-`node scripts/build-vibes.js --out <dir>` copies the build to another folder, such as a clone of the repository Omarchy users install the game from. The Game Vibes build has the title and description shown in the Game Vibes list, and drops the web font so nothing is fetched.
-
-`src/vibes.js` switches on only when Game Vibes opens the page with `#palette=…`. Opened any other way, the page behaves as on the web. In Game Vibes:
-
-- The interface takes its colours from the desktop theme, dark or light. Scanlines and glow are off in light themes.
-- The language comes from the `lang` parameter, else the language chosen last, else the system's.
-- Esc or P pauses: the menu is the pause screen. Q on that screen goes back to the list. Esc on the title or end screen also goes back.
-- Accusing moves from Q to X. Enter or Space starts a game.
+CI runs the tests and builds the page; `.github/workflows/pages.yml` builds and publishes the whole game.
 
 ## Gameplay and localization conventions
 
@@ -107,12 +85,12 @@ To run a single story, use `ONLY=jarras GAME_LANGUAGE=en node tests/campaigns.te
 
 ### Optional browser tests
 
-Run `npm run build` first. With the `playwright` package and Chromium available, run
+Run `npm run build:godot` first. With the `playwright` package and Chromium available, run
 `node tests/browser.test.js`. Set `CHROMIUM` to an installed browser executable to use it
-instead of Playwright's bundled browser. The map checks need WebGL 2.
+instead of Playwright's bundled browser. The check of the square itself needs WebGL 2.
 
-The tests use fresh profiles and block external requests. They check the map, the tutorial,
-saved games, a story ending, touch controls and the fallback when WebGL is unavailable.
+The tests use fresh profiles and a local server. They check that Godot starts, the notice of a page
+opened from disk, the tutorial, saved games, a story ending, the library and touch controls.
 Live model calls and performance on physical phones require separate testing.
 
 ## Future development
@@ -144,7 +122,7 @@ npm run build:itch    # packs godot/ into a ZIP for itch.io in ~/Downloads; it p
 
 - `app/mystery-in-the-square` is the launcher (Python, no Node): a server on port 8217 and a Chromium window with its own profile in `~/.local/share/mystery-in-the-square`. Extensions are off there, since some open a page over the game in a new profile. Run `install:app` again after each build.
 - `desktop/main.js` is the program inside the Linux packages: an Electron window that serves the game as `app://game/`. Its saves are in `~/.config/mystery-in-the-square-reloaded`. The version and checksum of Electron are at the top of `scripts/build-linux.js`; move them forward now and then, for its security fixes.
-- `src/painted.css` and `src/portraits/` are only in this build; `square/tools/portraits.gd` draws those of the regulars.
+- `square/tools/portraits.gd` draws the portraits of the regulars in `src/portraits/`.
 - A game in progress is saved after each action (`Game.save`, `Game.load`). Raise `SAVE` in `src/game.js` when the shape of the state or its rules change.
 - The library shows sections. `CAMPAIGNS`, `SECTIONS` and `DRAWN` in `src/stories.js` say where each story belongs; a new story needs a place in one of the first two. Episodes of a campaign are never in the draw. How far each campaign has come is kept in `mp_story` (`camp`).
 - `Game.goLive()` starts what only happens with a player: Lu walks, steps and questions take less time and the lamps last longer (`NIGHT` and `stretch`). After the first blackout, `pace()` slows the lamps down for as long as nothing new is found out (`trail`), so a beginner has a longer night than somebody who goes straight to the point. Tests and baselines do not call it, except the live ones.
@@ -154,7 +132,7 @@ npm run build:itch    # packs godot/ into a ZIP for itch.io in ~/Downloads; it p
 - `Game.replay()` gives the end screen where everybody was in each five minutes and what the killer said. The map behind it is `src/replay-map.webp`, a picture of the whole square; draw it again if the square changes. `onMap` turns a grid cell into a point of it.
 - The first button answers the goal at the top. `Game.nearby()` asks `aims()` which of the things at hand do so; the others go under "more actions". Usually it is whatever the arrow of `nextLead()` points to (`bearing()` notes it) or a thing marked `main`. A clear crime says it in `plan()`, together with the words of the goal: keep the two in one place.
 - A crime has the life of the square around it: a guest with an interview, a ghost, papers, a torn note, finds, passers-by and talk (`dress()`, `menuMore()`, `askFree()` in `src/clear.js`). None of it is evidence. The texts must keep it so: guests came after the crime, no regular says they were at the scene or denies the crime, and nobody describes the thing to be found. The model, if there is one, gets no facts; questions of the case typed in free words get the written answer (`asksFact()`). The tutorial has none of this.
-- QUIT GAME on the title screen shows only when the launcher (`app/mystery-in-the-square`) answers `GET /quit`, or in Game Vibes. `POST /quit` closes the window.
+- QUIT GAME on the title screen shows only when the launcher (`app/mystery-in-the-square`) answers `GET /quit`. `POST /quit` closes the window.
 - The tutorial is a clear crime (`src/clear.js`) on a fixed night, with `story.lesson` set: the game rules people out and says why. In every other night the player does it, by choosing a face and a reason (`rule()`); a reason or a proof that does not hold costs `MISTAKE` minutes, which the waiting lamps do not give back. Its steps are `TOUR` in `src/ui.js`: each has a condition read from the game and a text. `game.guided` marks such a game, which is never saved and leaves an existing save alone.
 - `PracaHost.event('ghost:<name>')` tells which ghost the player is next to (empty when none), and `event('speak')` is a click on it. `Game.ghostNear()` and `talkGhost()` charge the sanity. `event('watch:1')` and `event('watch:0')` say whether the player stands under the haunted window; `Game.watch()` and `idle()` charge that.
 - `Game.pack()` trades Lu's cigarettes for cans in live games only, so the verified routes keep the same pockets.
@@ -162,20 +140,7 @@ npm run build:itch    # packs godot/ into a ZIP for itch.io in ~/Downloads; it p
 - `square/tools/cache.js` keeps `index.pck` and `index.wasm` in the browser's Cache Storage, so only the first visit downloads them. `web.sh` writes its keys, which change with the files. It is off on `localhost` and `127.0.0.1`; use a name such as `game.localhost` to try it.
 - Check the title screen also in a window that is wide but not tall (983x519): there the page is still the one for computers (`.desk`), and phone rules must say `:not(.desk)`.
 - `PracaHost.rate()` says how many frames per second are worth drawing.
-- `src/godot-square.js` offers the same `PracaWorld.mount` interface as `world/src/api.js`. Godot runs in an iframe and asks `window.PracaHost` once per frame for the keys, the state and the clicks; `link.gd` is its side.
+- `src/godot-square.js` offers `PracaWorld.mount`, and `src/ui.js` passes the state to its `sync()`. Godot runs in an iframe and asks `window.PracaHost` once per frame for the keys, the state and the clicks; `link.gd` is its side.
 - Cláudio walks freely, lawns and street included. On entering another cell, the game's Cláudio takes the steps to the closest cell its grid allows, each at its usual cost.
-- Browsers do not load WebAssembly from a page opened from disk, so this build needs the local server. The regular `index.html` and the Game Vibes build still use the three.js square.
-
-### The three.js square
-
-`world/` holds the square the game is drawn in: Praça Coronel Pedro Osório in pixel art, on a copy of the Noxe Pixel Engine (MIT, `world/NOXE-LICENSE`) and three.js. It is built apart, and its bundle is committed so the game itself still needs no npm dependencies:
-
-```sh
-cd world && npm ci && npm run build   # writes world/dist/world.js
-cd .. && npm run build                      # inlines it into index.html
-```
-
-- `world/src/scenes/layout.js` is the plan of the square and the blocks around it (from OpenStreetMap and the Street View captures); edit it to move buildings, monuments or the pond.
-- The game keeps its grid and rules. `world/src/api.js` (`PracaWorld.mount`) draws the state that `src/ui.js` passes to `sync()`; V switches back to the text map.
-- The walking grid inside the square (`PLAN` in `src/engine.js`) is derived from the plan with `node world/tools/grid.mjs`. Grid changes affect generated worlds. Check both sets of verified routes and preserve the historical fixtures as described above.
+- `PLAN` in `src/engine.js` is the walking grid inside the square. Changes to it affect generated worlds: check both sets of verified routes and preserve the historical fixtures as described above.
 - In the square, the arrows walk Cláudio continuously; the game is told of a step each time he crosses into another cell.

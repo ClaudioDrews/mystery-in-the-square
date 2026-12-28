@@ -145,33 +145,17 @@
         const rect = (x0, y0, x1, y1, t) => { for (let y = y0; y <= y1; y++)
             for (let x = x0; x <= x1; x++)
                 T[y][x] = t; };
-        const label = (x, y, s) => [...s].forEach((ch, i) => { T[y][x + i] = 'w'; G[y][x + i] = ch; });
         rect(0, 0, W - 1, 2, 'w');
         rect(0, 24, W - 1, 26, 'w');
         rect(0, 3, W - 1, 3, 's');
         rect(0, 23, W - 1, 23, 's');
-        for (let x = 0; x < W; x++) {
-            G[0][x] = '▄';
-            G[2][x] = '▀';
-            G[24][x] = '▄';
-            G[26][x] = '▀';
-            G[1][x] = G[25][x] = '█';
-        }
-        label(2, 1, L("engine.theatro_sete_de_abril_318"));
-        label(25, 1, ' ▒ ▒ ▒ ');
-        G[2][9] = '▐';
-        G[2][10] = '▌';
-        label(1, 25, L("engine.library_322"));
-        label(15, 25, L("engine.farm_cia_central_323"));
-        G[24][24] = '▐';
-        G[24][25] = '▌';
-        // inside the square, the plan derived from the pixel-art square (world/tools/grid.mjs):
+        // inside the square, the plan of the real one:
         // g paved, c flower beds and lawn, m monuments and the fountain, ~ the turtle pond
         PLAN.forEach((row, i) => [...row].forEach((ch, x) => {
             const y = 4 + i;
             T[y][x] = ch === '~' ? 'm' : ch;
-            if (ch === 'm' || ch === '~')
-                G[y][x] = ch === '~' ? '~' : '▲';
+            if (ch === '~')
+                G[y][x] = '~';
         }));
         // paved cells cut off from the rest (a corner between the pond and a bed) become bed
         const seen = new Set([START.x + ',' + START.y]), q = [[START.x, START.y]];

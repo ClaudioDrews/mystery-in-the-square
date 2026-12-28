@@ -12,7 +12,11 @@ const load = protocol => {
     vm.runInNewContext(code, { window, document: { createElement: element }, setTimeout, setInterval: () => 0, clearInterval() {} });
     return window;
 };
-assert.equal(load('file:').PracaWorld, undefined, 'opened from disk, the other square is used');
+{
+    const said = [];
+    load('file:').PracaWorld.mount({ append() {} }, { onStatus: what => said.push(what) });
+    assert.deepEqual(said, ['disk'], 'opened from disk, the player is told that the square needs a server');
+}
 const window = load('http:'), { route, mount } = window.PracaWorld;
 const canEnter = (x, y) => E.walkable(x, y), grid = { W: E.W, H: E.H, canEnter };
 for (let gy = 3; gy <= 23; gy++)

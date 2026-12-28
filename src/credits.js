@@ -18,7 +18,7 @@
         { key: 'recordings', names: [['Pablo H Capovilla', 'cowbirds'], ['Douglas (douglas-u-oliveira)', 'cowbirds'], ['National Park Service', 'thunder']] },
         { key: 'photo', names: [['Eugenio Hansen, OFS', 'sundial'], ['Scheridon', 'theatro']] },
         { key: 'sculpture', names: [['Antônio Caringi', 'caringi'], ['Leo Santana', 'simoes_statue'], ['Hildegardo Leão Veloso', 'veloso'], ['Antonio Campins', 'campins'], ['Sylvio Barbedo', 'barbedo'], ['Fundição Durenne', 'durenne']] },
-        { key: 'technology', names: [['Godot Engine', 'godot'], ['Noxe Pixel Engine', 'noxe'], ['three.js', 'three']] },
+        { key: 'technology', names: [['Godot Engine', 'godot']] },
         { key: 'sources', note: 'sources_note', small: true, names: ['Universidade Federal de Pelotas (UFPel)', 'Prefeitura de Pelotas', 'Instituto do Patrimônio Histórico e Artístico Nacional (IPHAN)', 'Instituto Brasileiro de Geografia e Estatística (IBGE)', 'Fundação Biblioteca Nacional', 'Universidade Federal do Rio Grande (FURG)', 'Universidade Federal de Minas Gerais (UFMG)', 'Associação Nacional de História (ANPUH)', 'A Casa Senhorial', 'ipatrimônio', 'Wikipédia', 'Wikisource', 'A Hora do Sul', 'GZH', 'G1', 'Pelotas Turismo', 'Pelotas de Ontem'] },
     ];
     if (typeof module !== 'undefined' && module.exports)

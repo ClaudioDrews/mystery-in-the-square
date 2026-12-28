@@ -11,9 +11,4 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
-      - run: npm ci
-        working-directory: world
-      - run: npm run build
-        working-directory: world
-      - run: npm run build
-      - run: git diff --exit-code -- world/dist/world.js index.html
+      - run: npm run build:godot -- --page

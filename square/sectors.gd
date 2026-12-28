@@ -53,7 +53,7 @@ func draw_order():
         order.remove_at(0)
         order.insert(randi_range(1,3),CENTER)
 
-# From the map to the grid of the game, as world/src/api.js does it.
+# From the map to the grid of the game.
 func cell(at: Vector2) -> Vector2:
     var plan := (origin-at)/unit
     return Vector2((plan.x+33.)/2.,(plan.y+36.)/3.6+3.).clamp(Vector2.ZERO,Vector2(33,26))

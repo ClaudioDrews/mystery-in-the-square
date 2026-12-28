@@ -5,19 +5,8 @@
     const catalogs = isNode ? {
         'pt-BR': require('../locales/pt-BR.json'), en: require('../locales/en.json')
     } : root.GameLocales;
-    function browserLanguage() {
-        const hash = root.location.hash.slice(1);
-        if (!hash.includes('='))
-            return hash;
-        let chosen = new URLSearchParams(hash).get('lang');
-        try {
-            chosen = chosen || root.localStorage.getItem('mp_lang');
-        } catch {}
-        return chosen || (/^pt\b/i.test(root.navigator.language || '') ? 'pt-BR' : 'en');
-    }
-    // A bare hash (#en) picks the language, as on the web. A hash of parameters, as Game Vibes
-    // opens the game with (#palette=…), takes lang=, else the language chosen last, else the system's.
-    const requested = isNode ? process.env.GAME_LANGUAGE : browserLanguage();
+    // The hash (#en) picks the language.
+    const requested = isNode ? process.env.GAME_LANGUAGE : root.location.hash.slice(1);
     const language = requested === 'en' ? 'en' : 'pt-BR';
     const catalog = catalogs[language];
     // Who the player is: 'claudio', or 'lu', whose texts differ where people speak to her or of her.

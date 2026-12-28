@@ -5,8 +5,5 @@ node_modules/
 .DS_Store
 local-backups/
 
-# Game Vibes build (npm run build:vibes)
-/vibes/
-
-# The game with the Godot square (npm run build:godot)
+# The built game (npm run build:godot)
 /godot/

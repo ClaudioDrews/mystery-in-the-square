@@ -68,7 +68,7 @@ Keywords=detective;mystery;noir;detetive;mistério;praça;Pelotas;
 `);
 fs.mkdirSync(path.join(tree, 'usr/bin'), { recursive: true });
 fs.symlinkSync(`/opt/${name}/${name}`, path.join(tree, 'usr/bin', name));
-const licenses = { LICENSE: 'LICENSE', 'LICENSE-CODE': 'LICENSE-CODE', 'LICENSE-CONTENT.md': 'LICENSE-CONTENT.md', 'NOXE-LICENSE': 'world/NOXE-LICENSE', 'RECORDINGS.md': 'src/sounds/README.md' };
+const licenses = { LICENSE: 'LICENSE', 'LICENSE-CODE': 'LICENSE-CODE', 'LICENSE-CONTENT.md': 'LICENSE-CONTENT.md', 'RECORDINGS.md': 'src/sounds/README.md' };
 for (const [as, from] of Object.entries(licenses))
     put(`opt/${name}/licenses/${as}`, fs.readFileSync(path.join(root, from)));
 run('chmod', ['-R', 'u=rwX,go=rX', tree]);

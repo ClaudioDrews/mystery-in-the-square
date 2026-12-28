@@ -11,18 +11,15 @@
 <meta content="black" name="apple-mobile-web-app-status-bar-style"/>
 <title>{{layout.mystery_in_the_square_0}}</title>
 
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style id="style-placeholder"></style>
 </head>
 <body>
-<div id="app">
+<div class="paint world" id="app">
 <div id="top">
-<div id="hud"><div class="l" id="hudText"></div><div class="hudBtns"><button aria-label="{{layout.menu_58}}" id="menuBtn">≡</button><button aria-label="{{layout.toggle_map_zoom_59}}" id="zoomBtn">⤢</button></div></div>
+<div id="hud"><div class="l" id="hudText"></div><div class="hudBtns"><button aria-label="{{layout.menu_58}}" id="menuBtn">≡</button></div></div>
 <div aria-label="{{layout.objective_label}}" id="objective" role="region"><span class="objLabel">{{layout.objective}}</span><span id="objText"></span><span hidden="" id="five"></span><button aria-keyshortcuts="H" aria-label="{{layout.open_history}}" id="bHistory" title="{{layout.open_history}}" type="button">{{layout.history_short}}</button></div>
 </div>
-<div id="mapwrap"><div aria-label="{{layout.map_of_the_square_with_emoji_characters_60}}" id="map" role="img"></div></div>
+<div id="mapwrap"></div>
 <div id="bottom">
 <div aria-live="polite" id="log"></div>
 <div id="dlg">
@@ -38,7 +35,7 @@
 <div id="kit"><p id="kitNote"></p>
 <button data-key="F" id="bDog">{{layout.dog_3}}<br/><span class="note">{{layout.sniff_4}}</span></button>
 <button data-key="I" id="bItems">{{layout.items_5}}</button>
-<button data-key="J" id="bDiary">{{layout.diary_6}}</button><button aria-label="{{layout.wait_one_minute_62}}" data-key="Z" id="bWait">{{layout.wait_7}}</button><button data-key="V" hidden="" id="bMap">{{layout.map_button}}</button><button data-key="Q" id="bDirectMap">{{layout.accuse_now_8}}</button>
+<button data-key="J" id="bDiary">{{layout.diary_6}}</button><button aria-label="{{layout.wait_one_minute_62}}" data-key="Z" id="bWait">{{layout.wait_7}}</button><button data-key="V" id="bMap">{{layout.map_button}}</button><button data-key="Q" id="bDirectMap">{{layout.accuse_now_8}}</button>
 </div>
 <button aria-controls="near" aria-expanded="false" data-key="G" hidden="" id="bMore" type="button"></button>
 <button aria-controls="kit" aria-expanded="false" data-key="B" hidden="" id="bKit" type="button">{{layout.bag}}</button>
@@ -52,7 +49,6 @@
 <p class="note" hidden="" id="loadNote" role="status"></p>
 <p class="note" hidden="" id="soundNote">{{ui.sound_waits}}</p>
 <p class="note" hidden="" id="keysHelp"></p>
-<p class="note vibesLeave" hidden="">{{layout.vibes_esc_leaves}}</p>
 <div class="foot" style="flex-direction:column"><nav aria-label="Language / Idioma" class="language-switch"><a data-language="pt-BR" href="#pt-BR">Português</a><a data-language="en" href="#en">English</a></nav>
 <div id="leadCards" role="group" aria-label="{{layout.play_as}}"><button data-lead="claudio"></button><button data-lead="lu"></button></div>
 <button hidden="" id="bContinue"></button>
@@ -80,7 +76,7 @@
 <div class="volume" id="soundRow"><label for="soundVolume">{{layout.sound_volume}}</label><input id="soundVolume" max="100" min="0" step="1" type="range"/><output id="soundVolumeNow"></output></div>
 <div class="volume" hidden="" id="musicRow"><label for="musicVolume">{{layout.music_volume}}</label><input id="musicVolume" max="100" min="0" step="1" type="range"/><output id="musicVolumeNow"></output></div>
 <button hidden="" id="bTurn" style="width:100%" type="button">{{layout.turn_screen}}</button><p class="note" hidden="" id="turnNote">{{layout.turn_refused}}</p>
-<div hidden="" id="sizeRow"><p><b>{{layout.text_size}}</b></p><div class="chips"><button data-size="0.88">A−</button><button data-size="1">A</button><button data-size="1.15">A+</button><button data-size="1.32">A++</button></div></div>
+<div id="sizeRow"><p><b>{{layout.text_size}}</b></p><div class="chips"><button data-size="0.88">A−</button><button data-size="1">A</button><button data-size="1.15">A+</button><button data-size="1.32">A++</button></div></div>
 <hr style="border:0;border-top:1px solid var(--g0)"/>
 <p><b>{{layout.play_as}}</b></p><div class="chips"><button data-lead="claudio"></button><button data-lead="lu"></button></div><p class="note">{{layout.lead_next_game}}</p>
 <p><b>{{layout.game_33}}</b></p><button id="bLibraryCfg" style="width:100%">{{layout.library_53}}</button>
@@ -97,7 +93,6 @@
 <div class="legend" id="legend"></div>
 <p class="note">{{layout.sound_credits}}</p>
 </div>
-<p class="note vibesLeave" hidden="" style="text-align:center">{{layout.vibes_q_leaves}}</p>
 <div class="foot"><button id="cClose">{{layout.return_to_game_38}}</button><button id="cTitle" title="{{ui.to_title_note}}">{{ui.leave_case}}</button><button id="bDirectCfg">{{layout.accuse_now_8}}</button></div>
 </div>
 
@@ -123,7 +118,6 @@
 <h2 id="eTitle"></h2>
 <div class="body" id="eBody"></div>
 <div class="chips" style="justify-content:center"><button data-lead="claudio"></button><button data-lead="lu"></button></div><div class="foot"><button id="bLibraryEnd">{{layout.library_53}}</button><button id="eSame">{{layout.same_seed_54}}</button><button id="eTitleScreen">{{ui.to_title}}</button><button id="eNew">{{layout.new_game_55}}</button></div>
-<p class="note vibesLeave" hidden="" style="text-align:center">{{layout.vibes_esc_leaves}}</p>
 </div>
 <div aria-labelledby="rTitle" aria-modal="true" class="ov" id="ovReplay" role="dialog">
 <h2 id="rTitle">{{ui.replay_title}} · <span id="rClock"></span></h2>
@@ -165,5 +159,4 @@
 </div>
 <div aria-live="polite" hidden id="coach"><b id="coachHead"></b><p id="coachText"></p><div><button id="coachLeave">{{ui.tour_leave}}</button></div></div>
 </div>
-<div id="rot">{{layout.rotate_your_device_56}}<br/>{{layout.this_terminal_works_in_portrait_mode_only_57}}</div>
 </body></html>

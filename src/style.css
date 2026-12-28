@@ -1,8 +1,6 @@
-/* Mobile-first terminal interface, preserving v15 styling. */
-
-
+/* The shapes of the interface; painted.css, loaded after it, gives them their look. */
 :root{--bg:#000;--g0:#0b3a18;--g1:#17702f;--g2:#2fd35a;--g3:#9dffb0;--glow:0 0 4px rgba(60,255,110,.55);
-  --font:'IBM Plex Mono',ui-monospace,'DejaVu Sans Mono',Menlo,Consolas,monospace}
+  --font:ui-monospace,'DejaVu Sans Mono',Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#000;color:var(--g2);font-family:var(--font);overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 body{display:flex;justify-content:center}
@@ -22,20 +20,8 @@ input:focus{outline:1px solid var(--g3)}
 .d3{color:var(--g0)}.d2{color:var(--g1)}.n{color:var(--g2)}.b{color:var(--g3);font-weight:600}
 .blink{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:.2}}
 
-.e{font-weight:600}
-.e-me{color:#ffffff;text-shadow:0 0 6px #fff}
-.e-dog{color:#e0b070;text-shadow:0 0 5px #e0b07088}
-.e-lu{color:#ff5a5a;text-shadow:0 0 6px #ff5a5a99}
-.e-bento{color:#55dcff;text-shadow:0 0 6px #55dcff99}
-.e-fiscal{color:#ffe14a;text-shadow:0 0 6px #ffe14a99}
-.e-tereza{color:#ff8ae0;text-shadow:0 0 6px #ff8ae099}
-.e-guri{color:#ffa04a;text-shadow:0 0 6px #ffa04a99}
-.e-leitor{color:#bba4ff;text-shadow:0 0 6px #bba4ff99}
-.e.dk{opacity:.6}
-.e.sus{animation:blink 1s steps(2) infinite;text-decoration:underline}
 .cq{color:var(--g1);font-size:13px;margin-bottom:4px}
 #log .me{color:var(--g1)}
-#zoomBtn{border:1px solid var(--g1);width:44px;height:44px;align-self:center;flex:none;font-size:15px}
 
 
 #hud{font-size:12.5px;line-height:1.35;padding:4px 2px 3px;border-bottom:1px solid var(--g0);white-space:pre;overflow:hidden;display:flex;justify-content:space-between;gap:6px}
@@ -50,7 +36,6 @@ input:focus{outline:1px solid var(--g3)}
 #bHistory:focus-visible{outline:2px solid var(--g3)}
 
 #mapwrap{flex:none;display:flex;justify-content:center;padding:4px 0}
-#map{margin:0;line-height:1.02;white-space:pre;letter-spacing:0}
 
 #bottom{flex:1;display:flex;flex-direction:column;min-height:0;border-top:1px solid var(--g0)}
 #log{flex:1;overflow-y:auto;font-size:13px;line-height:1.4;padding:4px 2px;min-height:40px}
@@ -102,15 +87,10 @@ input:focus{outline:1px solid var(--g3)}
 #title{white-space:pre;font-size:min(3.1vw,13px);line-height:1.05;color:var(--g3);margin:8px 0 10px;overflow:hidden}
 .legend{white-space:pre;font-size:12.5px;line-height:1.45}
 .res{white-space:pre-wrap}
-#rot{display:none!important}
 .note{color:var(--g1);font-size:12px}
 
 #app{max-width:560px;padding-left:8px;padding-right:8px}
 #mapwrap{width:100%;overflow:hidden;padding:3px 0}
-#map{display:block;white-space:normal;line-height:1;--cell:11px;--cellh:14px}
-.maprow{display:flex;height:var(--cellh);white-space:nowrap}
-.mapcell{display:inline-flex;flex:0 0 var(--cell);width:var(--cell);height:var(--cellh);align-items:center;justify-content:center;position:relative;overflow:visible;font-family:var(--font);font-weight:400;line-height:1}
-.mapcell.e{z-index:2;font-family:Arial,'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif;font-size:calc(var(--cellh)*1.05);text-shadow:none}
 #bottom{width:100%;min-width:0}
 #log{width:100%;min-height:100px;padding:7px 7px;overflow-wrap:anywhere;border:1px solid var(--g0);font-size:13.5px;line-height:1.45;overscroll-behavior:contain}
 #log p{margin-bottom:5px;white-space:pre-wrap}
@@ -159,11 +139,9 @@ input:focus{outline:1px solid var(--g3)}
 #app.desk{max-width:1500px;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,440px);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"map top" "map bottom";column-gap:14px;padding-left:14px;padding-right:14px}
 #app.desk #top{grid-area:top;min-height:0}
 #app.world #mapwrap{position:relative;width:100%;padding:0;overflow:hidden}
-#app.world #map{display:none}
 #app.desk #mapwrap{grid-area:map;height:100%;min-height:0;align-items:center;justify-content:center;border-right:1px solid var(--g0);padding:8px 0}
-#app.desk #map{width:max-content;cursor:pointer}
 #app.desk #bottom{grid-area:bottom;min-height:0;border-top:0}
-#app.desk #pad,#app.desk #zoomBtn{display:none}
+#app.desk #pad{display:none}
 #app.desk #controls{grid-template-columns:1fr}
 #app.desk #acts{grid-template-columns:repeat(3,1fr)}
 #app.desk #acts #bA{grid-column:1/4}
@@ -173,15 +151,6 @@ input:focus{outline:1px solid var(--g3)}
 #app.desk #dlgText{max-height:40%}
 #keysHelp{text-align:center;margin:4px 0 0}
 #app.desk.world #mapwrap{padding:0;border-right:0}
-.wlabel{font-size:12px;line-height:1;padding:2px 4px;color:var(--g2);background:rgba(0,0,0,.55);border:1px solid var(--g0);text-shadow:none}
-.wlabel.near{color:var(--g3);border-color:var(--g2)}
-.wlabel.sus{color:var(--g3);text-decoration:underline;border-color:var(--g3)}
-.wmarker{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;pointer-events:auto;cursor:pointer;font-size:12px;line-height:1.4;background:var(--bg);color:var(--g3);border:1px solid var(--g2);padding:2px 4px;text-shadow:none}
-.wmarker.item{transform:translate(-50%,-50%);border-radius:50%;font-size:16px;line-height:20px;width:24px;text-align:center;padding:1px}
-.wmarker.landmark{transform:translate(-50%,0);border-style:dashed}
-.wmarker:hover{color:var(--bg);background:var(--g3)}
-.wplayer{position:absolute;transform:translate(-50%,-100%);border:7px solid transparent;border-bottom:none;border-top:10px solid var(--g3);filter:drop-shadow(0 1px 2px #000)}
-.vibes-light .wlabel{background:var(--bg)}
 /* what an action costs, the same everywhere */
 .price{display:inline-block;margin-left:.7em;font-size:.82em;font-weight:400;letter-spacing:0;text-transform:none;white-space:nowrap;color:var(--g1);opacity:.95}
 .price.low{color:#ff8a70}
@@ -199,16 +168,6 @@ button[data-lead]{display:inline-flex;align-items:center;gap:8px}
 #rText{min-height:4.2em;margin:10px 0 0}#rFoot{align-items:center}#rFoot button{flex:0 0 auto;min-width:52px}#rFoot input{flex:1;min-width:80px}
 @media (prefers-reduced-motion:reduce){.rWho{transition:none}}
 #coach{border:1px solid var(--g3);padding:9px 12px;margin:4px 0;background:#000d}#coach b{color:var(--g3)}#coach p{margin:4px 0 8px}#coach div{display:flex;gap:6px}#coach button{min-height:32px;padding:3px 10px;font-size:12px}
-/* Give the tutorial its own space above the controls, including on short phones. */
-#app:not(.paint) #coach{background:var(--bg);font-size:13px;line-height:1.35;overflow:auto;flex:none;max-height:44%}
-#app:not(.paint) #bottom{overflow:auto}
-#app:not(.paint,.desk) #bDog .price{display:block;white-space:normal;margin:0}
-#app:not(.paint,.desk,.split) #controls{grid-template-columns:clamp(88px,29vw,130px) minmax(0,1fr)}
-#app.touring:not(.paint,.desk) #log,#app.touring:not(.paint) #bottom:has(#dlg.on) #coach{display:none}
-#app.touring:not(.paint,.desk) #coach{flex:1;max-height:none;min-height:74px}
-#app.split{max-width:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr);column-gap:8px}
-#app.split #mapwrap{grid-area:2/1;align-items:center;min-height:0}
-#app.split #bottom{grid-area:1/2/3/3}
 /* The tales: chapters, papers and the sundial. There is nobody to accuse in them. */
 #app.stroll :is(#bItems,#bWait,.pBar){display:none!important}
 #app.story :is(#bDirectMap,#bAccuse,#bDirectItems,#bDirectCfg,#bDirectDiary,#dTabs){display:none!important}
@@ -272,15 +231,6 @@ button[data-lead]{display:inline-flex;align-items:center;gap:8px}
 
 /* Short, wide screens (phones in landscape): the same panels, tightened so nothing overlaps. */
 @media (orientation:landscape) and (max-height:560px){
- #app:not(.paint) #top{gap:2px}
- #app:not(.paint) #objective{min-height:0;font-size:10.5px;padding:2px 4px}
- #app:not(.paint) #bHistory{min-height:28px;font-size:9.5px}
- #app:not(.paint) #log{min-height:48px;font-size:11.5px;padding:4px 5px}
- #app:not(.paint) #controls{gap:6px;padding:3px 0 2px;grid-template-columns:minmax(84px,96px) minmax(0,1fr)}
- #app:not(.paint) #acts{gap:4px}
- #app:not(.paint) #acts button{min-height:38px;font-size:11px}
- #app:not(.paint) #acts #bA{min-height:40px;font-size:12px}
- #app:not(.paint) #mapwrap{padding:1px 0}
  #ovBrief{padding:8px}
  .briefCard{padding:12px 14px 6px}
  .briefCard h2{font-size:17px;margin-bottom:6px}
@@ -308,5 +258,3 @@ button[data-lead]{display:inline-flex;align-items:center;gap:8px}
 .suspect p{margin:.25em 0}.suspect .state{font-size:11px;letter-spacing:.08em;color:var(--g3)}.suspect.out{border-color:var(--g0);opacity:.72}.suspect.out img{filter:grayscale(1) brightness(.6)}.suspect .why{color:#ff8a70}.suspect button{min-height:40px;padding:4px 14px}
 .suspect.on{outline:2px solid var(--g3)}.suspect.picking{grid-column:1/-1}.suspect button{margin:6px 6px 0 0}.pick{margin:8px 0 2px}.pick>b{display:block;color:var(--g3)}.suspect .pick button{display:block;width:100%;margin:6px 0 0;padding:8px 12px;text-align:left;text-transform:none;letter-spacing:0;border-color:var(--g3);background:rgba(237,186,118,.12)}
 .suspect .verdict{color:#ff8a70;border-left:3px solid #ff8a70;padding:4px 10px;margin:.5em 0}.suspect .verdict.ok{color:var(--g3);border-color:var(--g3)}
-#app:not(.paint) #objective:has(#five:not([hidden])){position:relative;flex-wrap:wrap;gap:0;padding-right:52px}#app:not(.paint) #objective:has(#five:not([hidden]))>:is(.objLabel,#objText){flex:1 0 100%}#app:not(.paint) #objective:has(#five:not([hidden]))>button{position:absolute;right:3px;top:3px}
-#app:not(.paint) #five{margin:0;gap:2px}#app:not(.paint) #five button{width:30px;height:26px;font-size:18px}

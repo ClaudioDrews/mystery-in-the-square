@@ -26,7 +26,7 @@ In this repository, the content is mainly in:
 | `square/bank/`, `square/paintings/`, `square/scenes/`, `square/strange/`, `square/things/`, `square/world/` | Art |
 | `src/music/*.ogg` | Music |
 
-The same holds for copies of this content in built files, such as `index.html` and the published game.
+The same holds for copies of this content in built files, such as `godot/index.html` and the published game.
 
 ## What you may do
 
@@ -59,8 +59,7 @@ These terms do not cover the following, which keeps its own:
   Antonio Campins, Sylvio Barbedo and the Durenne foundry. The rights in them stay with their authors and heirs.
 - **Literature:** quotations from João Simões Lopes Neto and Robert W. Chambers (“The King in Yellow”, 1895), and
   ideas from H. P. Lovecraft, are in the public domain.
-- **Noxe Pixel Engine**, **three.js** and **Godot Engine:** MIT License, from their authors. See
-  [world/NOXE-LICENSE](world/NOXE-LICENSE) and the credits of the game.
+- **Godot Engine:** MIT License, from its authors. See the credits of the game.
 
 ---
 
@@ -80,7 +79,7 @@ aqui.
 - **Título:** os nomes "Mystery in the Square", "Mystery in the Square Reloaded", "Mistério na Praça" e "Mistério na
   Praça Recarregado", e o seu letreiro, como identidade deste jogo.
 
-A tabela acima mostra onde está o conteúdo. O mesmo vale para as cópias dele em arquivos gerados, como `index.html` e o
+A tabela acima mostra onde está o conteúdo. O mesmo vale para as cópias dele em arquivos gerados, como `godot/index.html` e o
 jogo publicado.
 
 ## O que você pode fazer
@@ -115,5 +114,4 @@ Estes termos não cobrem o que segue, que mantém os seus:
   Campins, Sylvio Barbedo e da fundição Durenne. Os direitos sobre elas continuam com os autores e herdeiros.
 - **Literatura:** as citações de João Simões Lopes Neto e de Robert W. Chambers (“O Rei de Amarelo”, 1895) e as ideias
   de H. P. Lovecraft estão em domínio público.
-- **Noxe Pixel Engine**, **three.js** e **Godot Engine:** licença MIT, dos seus autores. Veja
-  [world/NOXE-LICENSE](world/NOXE-LICENSE) e os créditos do jogo.
+- **Godot Engine:** licença MIT, dos seus autores. Veja os créditos do jogo.

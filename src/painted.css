@@ -150,7 +150,6 @@ body:has(#app.paint){background:#05060a}
  * left corner belongs to the transparent joystick. Portrait and landscape use the same pieces. */
 #app.paint.world:not(.desk){display:block;position:relative;max-width:none;width:100%;height:100dvh;padding:0;overflow:hidden}
 #app.paint.world:not(.desk) #mapwrap{position:absolute;inset:0;width:100%;height:auto!important;padding:0;border:0;z-index:0;overflow:hidden;background:#05060a}
-#app.paint.world:not(.desk) #map{display:none}
 #app.paint.world:not(.desk) #top{position:absolute;z-index:6;left:max(8px,env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + 8px);width:min(300px,calc(100vw - 96px));max-width:calc(100% - 16px);gap:6px}
 #app.paint.world:not(.desk) #hud{position:static;width:auto;padding:8px 10px;background:var(--plate);border:1px solid rgba(197,158,105,.46);border-radius:2px;font-size:12px;line-height:1.35}
 #app.paint.world:not(.desk) #objective{min-height:0;padding:6px 8px;font-size:11.5px;line-height:1.35;gap:6px}
@@ -225,7 +224,6 @@ body:has(#app.paint){background:#05060a}
 /* A lean page: one narrow plaque (clock, place, three bars), the goal and the news as plain text over the
  * picture, and one main action. The other actions and the bag open above it. */
 #app.paint{--lean:rgba(7,8,12,.84);--line:rgba(197,158,105,.42);--ink:0 0 3px #000,0 0 3px #000,0 1px 5px #000,0 0 10px #000}
-#app.paint #zoomBtn{display:none}
 #app.paint:is(.desk,.world) #top{width:auto;max-width:none;right:auto;display:flex;flex-direction:row;align-items:flex-start;gap:14px;pointer-events:none}
 #app.paint:is(.desk,.world) #hud{position:relative;flex:none;width:228px;padding:9px 11px;background:var(--lean);border:1px solid var(--line);outline:0;border-radius:8px;pointer-events:auto}
 #app.paint #hud .hudBtns{position:absolute;right:5px;top:5px}

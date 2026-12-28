@@ -19,25 +19,12 @@
             localStorage.removeItem(k);
         }
         catch (e) { } } };
-    const TITLE = L("ui.title_art");
-    const PORTRAIT = {
-        bento: [' _______ ', '|_______|', ' (o   o) ', '  \\ ~ /  ', ' ~|||||~ '],
-        fiscal: ['  .---.  ', ' ( o o ) ', '  \\ - /  ', ' [|###|] ', '  |_|_|  '],
-        tereza: ['  .~~~.  ', ' ( ^ ^ ) ', '  \\ o /  ', '  /|T|\\  ', '  _/ \\_  '],
-        guri: ['   ___   ', '  (* *)  ', '  ( - )  ', '  /|U|\\~ ', '   / \\   '],
-        leitor: ['  _____  ', ' [o]-[o] ', '   \\_/   ', ' |=NEWS=|', ' |______|'],
-        lu: ['  ,~~~,  ', ' ((o o)) ', '  )\\-/(  ', ' /=|=|=\\ ', '  ~ ~ ~  '],
-        null: ['   ___   ', '  /   \\  ', ' |  ?  | ', '  \\___/  ', '         '],
-    };
-    const EMOJI = { me: '🕵️', dog: '🐕', orlanda: '👸🏻', lu: '🕵️‍♀️', fiscal: '👮', bento: '👴🏾', tereza: '👵🏻', guri: '👦🏻', leitor: '👳‍♂️', tipografo: '👨🏻‍🦳', catador: '🧔🏽', acendedor: '🕯️', jornaleiro: '📰', irma: '👵🏻', bacharel: '🎓', rimadora: '🎤', momo: '👑', doceira: '🍮', gauderio: '🧉', herdeiro: '🎩', vigia: '🔦', ramiro: '🎸', soprano: '🎭', poeta: '🪶', barqueiro: '🛶', vedete: '🚩', simoes: '📖', antonio: '🗿', coronel: '🌾', preto: '🕴️', preto2: '🕶️', samman: '👩🏻‍⚕️', sapo: '🐸', carmen: '🔮', emi: '👨🏻‍🔬', osiris: '🧑🏻‍💻', hensen: '👨🏼‍💼', rosa: '🧴', rei: '🟡', notarial: '🖋️', capanga: '🕴🏻', estagiario: '📎', menendez: '👨🏻‍🍳', terminal: '🖥️', noemia: '👵🏿', flavio: '⚖️' };
     let game, cfg = { key: store.get('mp_key') || '', model: store.get('mp_model') || 'openrouter/free' };
-    // Portraits come with the page of the painted square, which has its own look (src/painted.css).
-    const FACES = window.PORTRAITS || null;
-    $('app').classList.toggle('paint', !!FACES);
+    const FACES = window.PORTRAITS;
     // In the game's code the player is 'me' and the companion 'lu'; with Lu as the player their looks change places.
     const looks = x => window.Localization.lead === 'lu' && { me: 'lu', lu: 'me' }[x] || x;
     const smokes = () => window.Localization.lead !== 'lu';
-    const face = x => FACES ? `<img alt="${esc(nm(x))}" src="${FACES[looks(x)]}">` : EMOJI[looks(x)];
+    const face = x => `<img alt="${esc(nm(x))}" src="${FACES[looks(x)]}">`;
     let mode = 'mvp', curSeed = null, aiState = 'off', logLines = [];
     const HISTORY_CAP = 400;
     /** Lines said within a second of each other are one beat; the desktop box shows the last beat only. */
@@ -51,12 +38,11 @@
         talking: () => $('dlg').classList.contains('on') ? dlgWhoCur || 'me' : null,
         active: g => game === g && !$('ovIntro').classList.contains('on'),
         closeDialog() { const was = $('dlg').classList.contains('on'); $('dlg').classList.remove('on'); $('log').style.display = ''; $('controls').style.display = ''; if (was) {
-            fitMap();
             render();
             renderLog();
         } },
         update() { render(); saveSoon(); },
-        end(r) { if (!game.guided) dropSave(); r.vision ||= r.reveal?.vision; if (r.vision && worldOn() && world3d.visions) behold(r); else showEnd(r); },
+        end(r) { if (!game.guided) dropSave(); r.vision ||= r.reveal?.vision; if (r.vision) behold(r); else showEnd(r); },
         freeAsk(x) { freeAsk(x); },
         paper(p, item) { openPaper(p, item && window.Things.of(game, item)); },
         table() { openTable(); },
@@ -96,9 +82,8 @@
         replayMap = {};
     replayMap = Object.fromEntries(Object.entries(replayMap).map(([key,id]) => [key.replace(/^avancado:/,'advanced:'), id]));
     // One list for the library and for the draw, whatever way each case is played.
-    // The walk needs the people who cross the painted square, which only Godot draws.
     /** One of the crimes has a way of its own. */
-    const allCases = () => [...(FACES ? [Stories.STROLL] : []), ...E.CASES, ...Stories.STORIES];
+    const allCases = () => [Stories.STROLL, ...E.CASES, ...Stories.STORIES];
     const getCase = id => allCases().find(c => c.id === id) || null;
     function rememberReplay(w) { const key = w.mode + ':' + w.seed; delete replayMap[key]; replayMap[key] = w.scenario.id; const entries = Object.entries(replayMap).slice(-300); replayMap = Object.fromEntries(entries); store.set(REPLAY_KEY, JSON.stringify(replayMap)); }
     let libStatus = '';
@@ -175,7 +160,7 @@
             renderFinds();
             const { CAMPAIGNS } = Stories, shelf = (id, progress) => `<button class="shelf" data-section="${id}" type="button"><b>${esc(T(`library.${id}`))}</b><span>${esc(T(`library.${id}_about`))}</span>${progress ? `<small>${esc(progress)}</small>` : ''}</button>`;
             // The walk stays on top.
-            $('libList').innerHTML = (FACES ? `<button class="shelf" data-case="${Stories.STROLL.id}" type="button"><b>${esc(Stories.STROLL.title)}</b><span>${esc(Stories.STROLL.context)}</span></button>` : '') +
+            $('libList').innerHTML = `<button class="shelf" data-case="${Stories.STROLL.id}" type="button"><b>${esc(Stories.STROLL.title)}</b><span>${esc(Stories.STROLL.context)}</span></button>` +
                 shelf('crimes', solved(cases.crimes)) +
                 shelf('campaigns', fillIn(T('library.finished'), { n: CAMPAIGNS.filter(c => reached(c) >= c.cases.length).length, all: CAMPAIGNS.length })) +
                 shelf('period', solved(cases.period)) + shelf('special', solved(cases.special));
@@ -360,58 +345,6 @@
         }
     }
     const hash = (x, y) => ((x * 73856093) ^ (y * 19349663)) >>> 0;
-    function baseCell(x, y, dark) {
-        const t = MAP.T[y][x], g = MAP.G[y][x];
-        let ch, c;
-        switch (t) {
-            case 'g':
-                ch = hash(x, y) % 4 === 0 ? '.' : ' ';
-                c = 'd2';
-                break;
-            case 's':
-                ch = hash(x, y) % 3 === 0 ? '░' : ' ';
-                c = 'd3';
-                break;
-            case 'w':
-                ch = g || '█';
-                c = /[A-ZÃÁÉÍÓÚÇ+]/.test(ch) ? 'n' : 'd2';
-                break;
-            case 'c':
-                ch = hash(x, y) % 3 === 0 ? ',' : '"';
-                c = 'd2';
-                break;
-            case 't':
-                ch = '♣';
-                c = 'n';
-                break;
-            case 'b':
-                ch = '=';
-                c = 'n';
-                break;
-            case 'm':
-                ch = g;
-                c = 'n';
-                break;
-            case 'l':
-                ch = '¤';
-                c = 'n';
-                break;
-            case 'p': {
-                const pole = E.POLES.find(p => p.x === x && p.y === y);
-                const off = game.isDark(pole.q);
-                const soon = !off && game.w.blackout[pole.q] - game.min < 1.5;
-                ch = off ? '¡' : '¥';
-                c = off ? 'd3' : (soon && Math.random() < 0.5 ? 'd2' : 'b');
-                return [ch, c];
-            }
-            default:
-                ch = '?';
-                c = 'n';
-        }
-        if (dark)
-            c = c === 'b' || c === 'n' ? 'd2' : 'd3';
-        return [ch, c];
-    }
     function comparisonPairs(cards) {
         const cs = cards.filter(c => c.k === 'claim'), out = [];
         for (let i = 0; i < cs.length; i++)
@@ -449,46 +382,31 @@
             ui.log(L("ui.there_is_enough_information_to_support_an_accusation_s_2159"), 'hint');
         }
     }
-    // The square in pixel art (world/dist/world.js), drawn in place of the text map when the build
-    // carries it. The game keeps its grid and rules; the world only draws the state it is given.
-    // V switches between the two views.
-    let world3d = null, worldWanted = !!FACES || store.get('mp_world') !== '0';
-    const worldOn = () => !!world3d && worldWanted;
+    // The square is drawn by Godot (src/godot-square.js). The game keeps its grid and rules; the square
+    // only draws the state it is given.
+    let world3d = null;
     function setupWorld() {
-        if (!world3d && worldWanted && window.PracaWorld) {
-            try {
-                world3d = window.PracaWorld.mount($('mapwrap'), {
-                    W, H, top: 3, bottom: 23, language,
-                    quadAt: (x, y) => MAP.Q[y][x],
-                    canMove: () => canWalk(),
-                    canEnter: (x, y) => canWalkThrough(x, y, game.occupied(true), true),
-                    onStep(dx, dy) {
-                        if (!canWalk()) return null;
-                        game.move(dx, dy);
-                        return { x: game.p.x, y: game.p.y };
-                    },
-                    talking: ui.talking,
-                    side() {
-                        const d = $('dlg');
-                        return sideQuery.matches && !isDesk() && d.classList.contains('on') ? d.offsetWidth / window.innerWidth : 0;
-                    },
-                    covered: () => !!document.querySelector('.ov.on:not(#ovScene)'),
-                    ready: () => !music || music.settled,
-                    onStatus: squareStatus,
-                    tune: () => music?.state.place === 'ze' && music.state.playing ? music.state.at : -1,
-                    onCell: c => clickCell(c, false),
-                    onEvent: squareEvent,
-                });
-                world3d.canvas.addEventListener('click', e => { const c = world3d.pick(e.clientX, e.clientY); if (c) clickCell(c, true); });
-            }
-            catch (err) {
-                console.warn('pixel world unavailable', err);
-                world3d = null;
-                worldWanted = false;
-            }
-        }
-        if (world3d) world3d.show(worldWanted);
-        $('app').classList.toggle('world', worldOn());
+        world3d = window.PracaWorld.mount($('mapwrap'), {
+            W, H, language,
+            canMove: () => canWalk(),
+            canEnter: (x, y) => canWalkThrough(x, y, game.occupied(true), true),
+            onStep(dx, dy) {
+                if (!canWalk()) return null;
+                game.move(dx, dy);
+                return { x: game.p.x, y: game.p.y };
+            },
+            talking: ui.talking,
+            side() {
+                const d = $('dlg');
+                return sideQuery.matches && !isDesk() && d.classList.contains('on') ? d.offsetWidth / window.innerWidth : 0;
+            },
+            covered: () => !!document.querySelector('.ov.on:not(#ovScene)'),
+            ready: () => !music || music.settled,
+            onStatus: squareStatus,
+            tune: () => music?.state.place === 'ze' && music.state.playing ? music.state.at : -1,
+            onCell: clickCell,
+            onEvent: squareEvent,
+        });
     }
     function squareEvent(what) {
         if (what === 'away') return beheld?.();
@@ -527,7 +445,7 @@
         const el = $('loadNote'), text = what === 'ready' ? '' : fillIn(L('ui.square_' + what), { n: detail });
         el.hidden = !text;
         el.textContent = text;
-        el.classList.toggle('bad', what === 'failed');
+        el.classList.toggle('bad', what === 'failed' || what === 'disk');
         show?.(text);
     }
     const WORLD_DIR = { arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down', arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right' };
@@ -537,24 +455,13 @@
         if (WORLD_DIR[k]) world3d.hold(WORLD_DIR[k], false);
         if (k === 'shift') world3d.hold('run', false);
     });
-    window.addEventListener('blur', () => world3d && world3d.release());
-    function toggleWorld() {
-        // The painted square has no text map: its names and sides are those of the picture.
-        if (FACES)
-            return world3d?.map();
-        if (!window.PracaWorld) return;
-        worldWanted = !worldWanted;
-        store.set('mp_world', worldWanted ? '1' : '0');
-        setupWorld();
-        fitMap();
-        render();
-    }
+    window.addEventListener('blur', () => world3d?.release());
     const SIGNS = {
         hp: '<path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.500a4 4 0 0 1 7 2.500c0 5.500-7 10-7 10z"/>',
         san: '<path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.500"/>',
         en: '<path d="M13 2 5 14h6l-1 8 8-12h-6z"/>',
     };
-    /** Clock, place and how the player holds up, for the page of the painted square. The lamps show once one is out. */
+    /** Clock, place and how the player holds up, for the plaque. The lamps show once one is out. */
     function paintedHud(g) {
         const el = $('hudText');
         if (!el.querySelector('.pName'))
@@ -600,7 +507,7 @@
         if (Date.now() < sampling)
             sound.set({ sky: 'clear', roost: { far: 99, side: 0, dark: false }, quiet: false });
         else
-            sound.set(roost && { sky: { cult: 'deep', saucer: 'hum', yellow: 'deep', migo: 'hum' }[g.omen?.kind] || g.weather || (g.rainOn ? 'drizzle' : 'clear'), roost: { ...roost, side: FACES ? -roost.side : roost.side }, quiet: !!document.querySelector('.ov.on') });
+            sound.set(roost && { sky: { cult: 'deep', saucer: 'hum', yellow: 'deep', migo: 'hum' }[g.omen?.kind] || g.weather || (g.rainOn ? 'drizzle' : 'clear'), roost: { ...roost, side: -roost.side }, quiet: !!document.querySelector('.ov.on') });
         if (!music)
             return;
         // Browsers keep a page silent until it is touched.
@@ -642,82 +549,31 @@
         hear();
         if (!game || !game.w)
             return;
-        if (worldWanted && !world3d) setupWorld();
-        const g = game, rows = [];
-        // Only the square drawn by Godot shows what people say over their heads.
-        g.overhead = !!world3d?.free && worldOn();
-        const ents = {};
-        const dk = p => g.isDark(g.quadAt(p)) ? ' dk' : '';
-        for (const x of NPCS)
-            if (g.visible(x))
-                ents[g.k(g.ent[x])] = [EMOJI[x], `e e-${x}${dk(g.ent[x])}${g.board.suspect === x ? ' sus' : ''}`];
-        if (g.visible('lu'))
-            ents[g.k(g.ent.lu)] = [EMOJI[looks('lu')], 'e e-lu' + dk(g.ent.lu)];
+        if (!world3d) setupWorld();
+        const g = game;
+        g.overhead = true;
         const lying = g.items.filter(i => g.inSight(i) && (!g.isDark(g.quadAt(i)) || Math.max(Math.abs(i.x - g.p.x), Math.abs(i.y - g.p.y)) <= 2));
-        for (const i of lying)
-            ents[g.k(i)] = ents[g.k(i)] || ['◆', 'b' + (g.story ? ' blink' : '')];
-        for (const [x, at] of Object.entries(g.guests || {}))
-            if (at.here && g.visible(x))
-                ents[g.k(at)] = [EMOJI[x], 'e' + dk(at)];
-        ents[g.k(g.dog)] = [EMOJI.dog, 'e e-dog' + dk(g.dog)];
-        ents[g.k(g.p)] = [EMOJI[looks('me')], 'e e-me' + (g.min < g.emberUntil ? ' blink' : '')];
-        if (worldOn()) {
-            const adjNow = g.adjacentAll();
-            world3d.sync({
-                game: gameCount, lead: window.Localization.lead,
-                me: g.p, dog: g.dog, minutes: g.min, rain: g.rainOn, weather: g.weather || (g.rainOn ? 'drizzle' : 'clear'), ember: g.min < g.emberUntil,
-                ents: Object.fromEntries([...NPCS, 'lu'].map(x => [x, g.ent[x] && { x: g.ent[x].x, y: g.ent[x].y, vis: g.visible(x), name: nm(x), near: adjNow.includes(x), suspect: g.board.suspect === x }])),
-                dark: Object.fromEntries(QUADS.map(q => [q, g.isDark(q)])), failing: g.failing,
-                anyDark: g.isDark(g.quadAt(g.p)),
-                chatter: g.chatter, hints: g.hints,
-                items: [...lying.map(i => ({ x: i.x, y: i.y, art: window.Things.of(g, i) })), ...proof(g)],
-                guests: Object.fromEntries(Object.entries(g.guests || {}).filter(([x, at]) => at.here && (FACES || g.visible(x))).map(([x, at]) => [x, { x: at.x, y: at.y, name: nm(x), icon: EMOJI[x] || '●', ghost: !!(at.ghost || at.shade) }])),
-                landmark: !FACES && g.story ? g.landmark : null,
-                bait: g.lookout || null, screening: g.screening || null, omen: g.omen, company: g.quiet ? [] : g.company, stroll: !!g.stroll, escort: !!g.escort, guide: g.guide, coronel: g.coronel, ze: g.ze, miss: g.miss, names: g.names,
-                scene: g.story ? g.landmark : { x: NODES[g.w.S].c[0], y: NODES[g.w.S].c[1], name: L("ui.map_scene") },
-            });
-        }
-        else {
-        const cam = rowsVis < H;
-        const r0 = cam ? Math.max(0, Math.min(H - rowsVis, g.p.y - Math.floor(rowsVis / 2))) : 0, r1 = cam ? r0 + rowsVis : H;
-        const c0 = colsVis < W ? Math.max(0, Math.min(W - colsVis, g.p.x - Math.floor(colsVis / 2))) : 0, c1 = c0 + colsVis;
-        mapOrigin = { x: c0, y: r0 };
-        for (let y = r0; y < r1; y++) {
-            let row = '';
-            for (let x = c0; x < c1; x++) {
-                const dark = g.isDark(MAP.Q[y][x]) && Math.max(Math.abs(x - g.p.x), Math.abs(y - g.p.y)) > 2;
-                let [ch, c] = ents[x + ',' + y] || baseCell(x, y, dark);
-                if (g.rainOn && !ents[x + ',' + y] && E.walkable(x, y) && Math.random() < .035) {
-                    ch = Math.random() < .5 ? "'" : ',';
-                    c = 'd2';
-                }
-                row += `<span class="mapcell ${c}">${esc(ch)}</span>`;
-            }
-            rows.push(`<div class="maprow">${row}</div>`);
-        }
-        $('map').innerHTML = rows.join('');
-        }
-        const bar = (v, n = 8) => { const f = Math.max(0, Math.round(v / 100 * n)); return '█'.repeat(f) + '░'.repeat(n - f); };
-        const streetlights = QUADS.map(q => QUAD_NAMES[q][0] + (g.isDark(q) ? '·' : '¥')).join(' ');
-        const here = L("ui.pra_a_cel_pedro_os_rio_2193") + (g.node ? ' › ' + NODES[g.node].shortName : '');
-        const ai = cfg.key ? (aiState === 'fallback' ? L("ui.ai_local_2197") : aiState === 'on' ? L("ui.ai_on_2199") : L("ui.ai_ready_2200")) : L("ui.ai_off_2201");
+        const adjNow = g.adjacentAll();
+        world3d.sync({
+            game: gameCount, lead: window.Localization.lead,
+            me: g.p, dog: g.dog, minutes: g.min, rain: g.rainOn, weather: g.weather || (g.rainOn ? 'drizzle' : 'clear'), ember: g.min < g.emberUntil,
+            ents: Object.fromEntries([...NPCS, 'lu'].map(x => [x, g.ent[x] && { x: g.ent[x].x, y: g.ent[x].y, vis: g.visible(x), name: nm(x), near: adjNow.includes(x), suspect: g.board.suspect === x }])),
+            dark: Object.fromEntries(QUADS.map(q => [q, g.isDark(q)])), failing: g.failing,
+            anyDark: g.isDark(g.quadAt(g.p)),
+            chatter: g.chatter, hints: g.hints,
+            items: [...lying.map(i => ({ x: i.x, y: i.y, art: window.Things.of(g, i) })), ...proof(g)],
+            guests: Object.fromEntries(Object.entries(g.guests || {}).filter(([, at]) => at.here).map(([x, at]) => [x, { x: at.x, y: at.y, name: nm(x), ghost: !!(at.ghost || at.shade) }])),
+            bait: g.lookout || null, screening: g.screening || null, omen: g.omen, company: g.quiet ? [] : g.company, stroll: !!g.stroll, escort: !!g.escort, guide: g.guide, coronel: g.coronel, ze: g.ze, miss: g.miss, names: g.names,
+            scene: g.story ? g.landmark : { x: NODES[g.w.S].c[0], y: NODES[g.w.S].c[1], name: L("ui.map_scene") },
+        });
         updateObjective(g);
-        if (FACES)
-            paintedHud(g);
-        else
-            $('hudText').innerHTML =
-            `<span class="b">${g.clock}${L("ui.fri_20_11_2204")}${g.sky.name}  ${streetlights}\n` +
-                `HP <span class="${g.hp < 30 ? 'b blink' : 'n'}">${bar(g.hp)}</span>${String(Math.round(g.hp)).padStart(4)}  SAN <span class="${g.san < 35 ? 'b blink' : 'n'}">${bar(g.san)}</span>${String(Math.round(g.san)).padStart(4)}\n` +
-                `EN <span class="${g.en < 10 ? 'b blink' : 'n'}">${bar(g.en)}</span>${String(Math.round(g.en)).padStart(4)}  M×${g.monster}${smokes() ? ` C×${g.cig}` : ''} <span class="d2"${aiState === 'fallback' && lastAIError ? ` title="${esc(lastAIError)}"` : ''}>${ai}</span>\n` +
-                `<span class="d2">@ ${esc(here)}${g.node && g.isDark(NODES[g.node].q) ? L("ui.dark_2231") : ''}${g.board.locked ? L("ui.board_2234") + esc(nm(g.board.suspect)) : ''}</span>`;
+        paintedHud(g);
         renderNear();
         setPrice($('bDog'), 'sniff');
         setPrice($('bWait'), 'wait');
         updateAccusationNotice();
     }
-    let zoom = store.get('mp_zoom') !== '0', rowsVis = H, colsVis = W, mapOrigin = { x: 0, y: 0 };
-    // Desktop layout: a mouse (or touchpad) and a wide window. The map then sits on the left at full
-    // size, and the HUD, the log or dialog and a keyboard toolbar sit on the right.
+    // Desktop layout: a mouse (or touchpad) and a wide window.
     const deskQuery = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)');
     // On a phone held sideways a conversation is a column at the right (painted.css).
     const sideQuery = window.matchMedia('(orientation: landscape) and (max-height: 560px)');
@@ -726,60 +582,10 @@
         $('app').classList.toggle('desk', deskQuery.matches);
         $('keysHelp').hidden = !deskQuery.matches;
         if (game && game.w) {
-            fitMap();
             render();
         }
     }
     deskQuery.addEventListener('change', applyLayout);
-    function fitMap() {
-        const split = !FACES && !isDesk() && sideQuery.matches && window.innerWidth >= 568;
-        $('app').classList.toggle('split', split);
-        if (worldOn()) {
-            if (!isDesk() && !FACES && !split) {
-                const app = $('app'), inDlg = $('dlg').classList.contains('on'), h = app.clientHeight || window.innerHeight;
-                const floor = h < 560 ? 72 : 100;
-                $('mapwrap').style.height = Math.max(floor, h - $('top').offsetHeight - (inDlg ? Math.max(220, h * .62) : $('controls').offsetHeight + Math.max(48, h * .24)) - 12) + 'px';
-            }
-            else $('mapwrap').style.height = '';
-            world3d.resize();
-            return;
-        }
-        $('mapwrap').style.height = '';
-        if (isDesk()) {
-            const wrap = $('mapwrap'), cell = Math.max(8, Math.min((wrap.clientWidth - 16) / W, (wrap.clientHeight - 16) / H / 1.25, 30));
-            colsVis = W;
-            rowsVis = H;
-            $('map').style.setProperty('--cell', cell + 'px');
-            $('map').style.setProperty('--cellh', cell * 1.25 + 'px');
-            $('map').style.fontSize = (cell * 1.5) + 'px';
-            return;
-        }
-        const app = $('app'), inDlg = $('dlg').classList.contains('on');
-        const h = app.clientHeight || window.innerHeight, w = $('mapwrap').clientWidth - 4;
-        const hAvail = split ? $('mapwrap').clientHeight - 6 : Math.max(h < 560 ? 60 : 100, h - $('top').offsetHeight - (inDlg ? Math.max(220, h * .62) : $('controls').offsetHeight + Math.max(48, h * .24)) - 12);
-        const fullCell = Math.min(w / W, hAvail / H / 1.25);
-        let cell = zoom || inDlg ? Math.min(w / W, 18) : fullCell;
-        colsVis = W;
-        // On narrow screens the width already caps the cell size, so zoom enlarges the cells and
-        // follows Cláudio horizontally as well.
-        if (zoom && !inDlg && w / W < 14) {
-            cell = 16;
-            // Leave room for the emoji in the last column, which is wider than its cell.
-            colsVis = Math.max(12, Math.floor((w - 8) / cell));
-        }
-        const ch = cell * 1.25;
-        rowsVis = zoom || inDlg ? Math.max(4, Math.min(H, Math.floor(hAvail / ch))) : H;
-        $('map').style.setProperty('--cell', cell + 'px');
-        $('map').style.setProperty('--cellh', ch + 'px');
-        $('map').style.fontSize = (cell * 1.5) + 'px';
-    }
-    $('zoomBtn').onclick = () => {
-        zoom = !zoom;
-        store.set('mp_zoom', zoom ? '1' : '0');
-        if (worldOn()) world3d.zoom(zoom ? -1 : 1);
-        fitMap();
-        render();
-    };
     // The log follows new lines unless the player has scrolled up to reread something.
     let logHold = false, logAuto = false;
     $('log').addEventListener('scroll', () => {
@@ -801,7 +607,7 @@
     function renderLog() {
         const el = $('log');
         const last = logLines.slice(-60);
-        if (FACES && !isDesk() && last.length && !document.querySelector('.ov.on, #dlg.on')) {
+        if (!isDesk() && last.length && !document.querySelector('.ov.on, #dlg.on')) {
             clearTimeout(noticeTimer);
             el.classList.add('fresh');
             noticeTimer = setTimeout(() => el.classList.remove('fresh'), 6400);
@@ -896,7 +702,7 @@
         showFaces(g);
         if (g.question)
             document.querySelector('#objective .objLabel').textContent = g.question;
-        else if (FACES)
+        else
             document.querySelector('#objective .objLabel').textContent = [L("layout.objective")[0] + L("layout.objective").slice(1).toLowerCase(), g.story && `${g.progress.label} ${g.progress.text}`, g.board?.locked && `${L("ui.board_name")}: ${nm(g.board.suspect)}`].filter(Boolean).join(' · ');
     }
     const briefOpen = () => $('ovBrief').classList.contains('on');
@@ -935,7 +741,6 @@
         }
         catch (e) { }
         if (game?.w) {
-            fitMap();
             render();
             saveSoon();
         }
@@ -949,7 +754,7 @@
         const [line] = game.pagesToRead;
         const colon = line.indexOf(': ');
         const prefix = colon > 0 && colon < 30 ? line.slice(0, colon) : '';
-        const who = prefix && Object.keys(EMOJI).find(x => x !== 'dog' && nm(x) === prefix), pic = $('sceneFace');
+        const who = prefix && Object.keys(FACES).find(x => x !== 'jarra' && nm(x) === prefix), pic = $('sceneFace');
         const speaker = who ? prefix : '';
         pic.hidden = !who;
         if (who)
@@ -1003,7 +808,7 @@
     }
     /** One button for each thing at hand, so that nobody stands in the way of anything: E does the first, 2 to 9 the others. */
     let nearShown = '', fold = null;
-    /** On the painted page only the main action is in sight; the others and the bag open above it, one at a time. */
+    /** Only the main action is in sight; the others and the bag open above it, one at a time. */
     function openFold(which) {
         fold = which;
         for (const [button, id] of [['bMore', 'near'], ['bKit', 'kit']]) {
@@ -1011,18 +816,16 @@
             $(button).setAttribute('aria-expanded', fold === id);
         }
     }
-    if (FACES) {
-        $('bKit').hidden = false;
-        $('bHistory').textContent = L("layout.history");
-        $('bHistory').dataset.key = 'H';
-        $('kit').insertBefore($('bHistory'), $('bDirectMap'));
-        $('bMore').onclick = () => openFold(fold === 'near' ? null : 'near');
-        $('bKit').onclick = () => openFold(fold === 'kit' ? null : 'kit');
-        // Whatever is chosen there closes it, and so does a touch anywhere else.
-        document.addEventListener('click', e => { if (fold && !e.target.closest('#bMore, #bKit, #kitNote')) openFold(null); });
-        new ResizeObserver(slideName).observe($('hudText'));
-        new ResizeObserver(() => $('app').style.setProperty('--top-height', $('top').offsetHeight + 'px')).observe($('top'));
-    }
+    $('bKit').hidden = false;
+    $('bHistory').textContent = L("layout.history");
+    $('bHistory').dataset.key = 'H';
+    $('kit').insertBefore($('bHistory'), $('bDirectMap'));
+    $('bMore').onclick = () => openFold(fold === 'near' ? null : 'near');
+    $('bKit').onclick = () => openFold(fold === 'kit' ? null : 'kit');
+    // Whatever is chosen there closes it, and so does a touch anywhere else.
+    document.addEventListener('click', e => { if (fold && !e.target.closest('#bMore, #bKit, #kitNote')) openFold(null); });
+    new ResizeObserver(slideName).observe($('hudText'));
+    new ResizeObserver(() => $('app').style.setProperty('--top-height', $('top').offsetHeight + 'px')).observe($('top'));
     function renderNear() {
         const all = game.nearby().slice(0, 9), shown = !!game.stroll + JSON.stringify(all.map(o => [o.id, o.label, o.cost && game.price(o.cost), o.cost && game.affords(o.cost)]));
         if (shown === nearShown)
@@ -1031,9 +834,9 @@
         const [first, ...others] = all;
         $('bA').textContent = first ? first.label.toUpperCase() : game.stroll ? 'CHRISTOPHER' : L("ui.examine_2242");
         setPrice($('bA'), first?.cost);
-        const rows = $('near').children.length, n = others.length;
+        const n = others.length;
         $('bMore').textContent = n === 1 ? L("ui.more_action") : fillIn(L("ui.more_actions"), { n });
-        $('bMore').hidden = !FACES || !n;
+        $('bMore').hidden = !n;
         if (!n && fold === 'near')
             openFold(null);
         $('near').replaceChildren(...others.map((o, i) => {
@@ -1045,8 +848,6 @@
             b.onclick = () => { b.blur(); game.act(o.id); };
             return b;
         }));
-        if (!isDesk() && rows !== others.length)
-            fitMap();
     }
     let dlgModal = false, dlgWhoCur = null;
     function openDialog(d) {
@@ -1055,18 +856,13 @@
         $('log').style.display = 'none';
         $('controls').style.display = 'none';
         $('dlg').classList.add('on');
-        if (!was) {
-            fitMap();
+        if (!was)
             render();
-        }
         const who = d.who;
-        if (FACES)
-            $('portrait').innerHTML = `<img alt="" src="${game.omen?.jars?.includes(who) ? FACES.jarra : FACES[looks(who)] || FACES[looks('me')]}">`;
-        else
-            $('portrait').textContent = EMOJI[looks(who)] || EMOJI[looks('me')];
+        $('portrait').innerHTML = `<img alt="" src="${game.omen?.jars?.includes(who) ? FACES.jarra : FACES[looks(who)] || FACES[looks('me')]}">`;
         updateObjective(game);
         $('dlgWho').textContent = nm(who || 'me');
-        const COL = VB.on ? VB.npcColors : { bento: '#55dcff', fiscal: '#ffe14a', tereza: '#ff8ae0', guri: '#ffa04a', leitor: '#bba4ff', lu: '#ff5a5a' };
+        const COL = { bento: '#55dcff', fiscal: '#ffe14a', tereza: '#ff8ae0', guri: '#ffa04a', leitor: '#bba4ff', lu: '#ff5a5a' };
         $('dlgWho').style.color = $('portrait').style.color = (who && COL[who]) || '';
         $('dlgRole').textContent = NPCS.includes(who) ? (game.social.mood(who) || game.hpMood()) : window.GameAPI.GHOSTS[who] || game.guests?.[who]?.ghost ? L("game.ghost_role") : who && who !== 'lu' ? game.roleOf(who) : '';
         const ab = $('bAccuse');
@@ -1450,14 +1246,9 @@
     function startMove(dx, dy) { if (!canWalk())
         return;
         // The Godot square is seen from the other side of the grid, so it is told the way on screen.
-        if (worldOn() && world3d.free) {
-            world3d.release();
-            world3d.hold(dx ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up', true);
-            return;
-        }
-        game.move(dx, dy); }
-    function stopMove() { stopWalk(); if (worldOn())
-        world3d.release(); if (rep)
+        world3d.release();
+        world3d.hold(dx ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up', true); }
+    function stopMove() { stopWalk(); world3d?.release(); if (rep)
         clearInterval(rep); rep = null; direction = null; stickPointer = null; $('pad').classList.remove('run'); $('stick').style.transform = 'translate(-50%,-50%)'; }
     const padEl = $('pad');
     function steer(e) {
@@ -1466,26 +1257,17 @@
         const r = padEl.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, dist = Math.hypot(dx, dy), limit = r.width * .32, scale = dist > limit ? limit / dist : 1;
         $('stick').style.transform = `translate(calc(-50% + ${dx * scale}px),calc(-50% + ${dy * scale}px))`;
         const still = dist < r.width * .1;
-        // The Godot square takes any angle; pushed to the edge, he runs, and a little slack keeps it from flickering.
-        if (worldOn() && world3d.steer) {
-            const run = !still && dist > r.width * (direction?.run ? .36 : .42);
-            padEl.classList.toggle('run', run);
-            direction = still ? null : { x: dx / dist, y: dy / dist, run };
-            return pushOn();
-        }
-        const next = still ? null : (Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)]);
-        if (String(next) !== String(direction)) {
-            direction = next;
-            pushOn();
-        }
+        // Any angle; pushed to the edge, he runs, and a little slack keeps it from flickering.
+        const run = !still && dist > r.width * (direction?.run ? .36 : .42);
+        padEl.classList.toggle('run', run);
+        direction = still ? null : { x: dx / dist, y: dy / dist, run };
+        pushOn();
     }
     /** Goes on in the direction the stick is held, also after something has made him stop. */
     function pushOn() {
         if (!direction)
-            return worldOn() && world3d.release();
-        if (Array.isArray(direction))
-            startMove(...direction);
-        else if (canWalk()) {
+            return world3d.release();
+        if (canWalk()) {
             stopWalk();
             world3d.steer(direction.x, direction.y, direction.run);
         }
@@ -1692,31 +1474,20 @@
             if (game.k(game.p) === before)
                 stopWalk();
         };
-        // in the 3D square each step is walked, not jumped
-        walkTimer = setInterval(step, worldOn() ? world3d.stepTime || 560 : 110);
+        // Each step is walked, not jumped.
+        walkTimer = setInterval(step, 660);
         step();
-    }
-    function mapCellAt(e) {
-        const row = $('map').querySelector('.maprow');
-        if (!row)
-            return null;
-        const r = row.getBoundingClientRect(), cw = r.width / row.children.length, chh = r.height;
-        const x = mapOrigin.x + Math.floor((e.clientX - r.left) / cw), y = mapOrigin.y + Math.floor((e.clientY - r.top) / chh);
-        return x >= 0 && y >= 0 && x < W && y < H ? { x, y } : null;
     }
     const everybody = () => [...NPCS, 'lu', ...Object.keys(game.guests || {})];
     function personAt(c) { return everybody().find(x => game.visible(x) && game.at(x).x === c.x && game.at(x).y === c.y) || null; }
-    // in the 3D view a click lands on a figure's feet or body, so a regular one cell off counts
-    const personNear = c => personAt(c) || everybody().find(x => game.visible(x) && Math.abs(game.at(x).x - c.x) <= 1 && Math.abs(game.at(x).y - c.y) <= 1) || null;
-    $('map').addEventListener('click', e => clickCell(mapCellAt(e), false));
-    function clickCell(c, loose) {
+    function clickCell(c) {
         if (!c || !canWalk())
             return;
         // A marker identifies the object even when a character stands on its cell.
-        const who = c.item || c.art ? null : loose ? personNear(c) : personAt(c);
+        const who = c.item || c.art ? null : personAt(c);
         if (who)
             return walkTo(c.x, c.y, who);
-        const thing = game.items.find(i => game.inSight(i) && Math.max(Math.abs(i.x - c.x), Math.abs(i.y - c.y)) <= (loose ? 1 : 0));
+        const thing = game.items.find(i => game.inSight(i) && i.x === c.x && i.y === c.y);
         if (thing)
             return walkTo(thing.x, thing.y, null, () => { if (game.inSight(thing)) game.take(thing); });
         if (c.x === game.p.x && c.y === game.p.y)
@@ -1725,22 +1496,10 @@
             return game.sniff();
         walkTo(c.x, c.y, null);
     }
-    $('map').addEventListener('mousemove', e => {
-        const c = game && game.w && mapCellAt(e), who = c && personAt(c);
-        const title = who ? nm(who) : c && c.x === game.p.x && c.y === game.p.y ? nm('me') : c && c.x === game.dog.x && c.y === game.dog.y ? 'Christopher' : '';
-        if ($('map').title !== title)
-            $('map').title = title;
-    });
-    $('bMap').hidden = !FACES;
-    $('bMap').onclick = () => { stopMove(); toggleWorld(); };
+    $('bMap').onclick = () => { stopMove(); world3d.map(); };
     $('bWait').onclick = () => { if (game.stroll) return; game.pay('wait'); ui.log(game.sky.wait, 'dim'); };
     $('bA').onclick = () => { $('bA').blur(); game.act(); };
     $('bDog').onclick = () => game.sniff();
-    // In Game Vibes, Esc or P pauses (the menu is the pause screen), Q there goes back to the
-    // Game Vibes list, and Esc on the title or end screen goes back too. Accusing moves to X.
-    const VB = window.Vibes, ACCUSE_KEY = VB.on ? 'x' : 'q';
-    if (VB.on)
-        $('bDirectMap').dataset.key = 'X';
     document.addEventListener('keydown', e => {
         if (!game || (document.activeElement.tagName === 'INPUT' && e.key !== 'Escape'))
             return;
@@ -1766,29 +1525,6 @@
             if (e.key === 'Home') card.scrollTop = 0;
             if (e.key === 'End') card.scrollTop = card.scrollHeight;
             return;
-        }
-        if (VB.on) {
-            const open = [...document.querySelectorAll('.ov.on')].map(o => o.id), top = open.filter(id => id !== 'ovIntro' && id !== 'ovEnd');
-            if (e.key === 'Escape' && open.length && !top.length && VB.leave()) {
-                e.preventDefault();
-                return;
-            }
-            // Enter or Space starts a game from the title screen and a new one from the end screen.
-            if ((e.key === 'Enter' || e.key === ' ') && open.length && !top.length && document.activeElement.tagName !== 'BUTTON') {
-                e.preventDefault();
-                $(open.includes('ovEnd') ? 'eNew' : 'bStart').click();
-                return;
-            }
-            if (e.key.toLowerCase() === 'q' && top.length === 1 && top[0] === 'ovCfg' && document.activeElement.tagName !== 'INPUT' && VB.leave()) {
-                e.preventDefault();
-                return;
-            }
-            if ((e.key === 'Escape' || e.key.toLowerCase() === 'p') && !open.length && !$('dlg').classList.contains('on')) {
-                e.preventDefault();
-                stopWalk();
-                openCfg();
-                return;
-            }
         }
         if (e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && !e.altKey && !$('dlg').classList.contains('on') && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))
             return mute();
@@ -1825,10 +1561,10 @@
         stopWalk();
         if (e.key === 'Escape' && fold)
             openFold(null);
-        if (e.key === 'Escape' && FACES)
-            world3d?.map(false);
+        if (e.key === 'Escape')
+            world3d.map(false);
         const k = e.key.toLowerCase(), inDlg = $('dlg').classList.contains('on');
-        if (k === ACCUSE_KEY) {
+        if (k === 'q') {
             e.preventDefault();
             if (!(inDlg && dlgModal))
                 openDirectAccuse(inDlg && NPCS.includes(dlgWhoCur) ? dlgWhoCur : null);
@@ -1856,16 +1592,11 @@
             }
             return;
         }
-        const mv = { arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1], arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0] }[k];
-        if (mv) {
+        if (WORLD_DIR[k]) {
             e.preventDefault();
-            // in the 3D square the arrows are held, and the world walks him (see world/src/api.js)
-            if (worldOn()) {
-                world3d.hold(WORLD_DIR[k], true);
-                world3d.hold('run', e.shiftKey);
-            }
-            else
-                game.move(...mv);
+            // The arrows are held, and the square walks him.
+            world3d.hold(WORLD_DIR[k], true);
+            world3d.hold('run', e.shiftKey);
         }
         else if (k === 'e' || k === 'enter') {
             // Enter activates a focused button natively. Never also charge a map action.
@@ -1888,12 +1619,10 @@
         else if (k === 'm')
             openCfg();
         else if (k === 'v')
-            toggleWorld();
-        else if ((k === '+' || k === '=' || k === '-') && worldOn())
+            world3d.map();
+        else if (k === '+' || k === '=' || k === '-')
             world3d.zoom(k === '-' ? 1 : -1);
     });
-    for (const el of document.querySelectorAll('.vibesLeave'))
-        el.hidden = !VB.canLeave();
     function openCfg() {
         stopMove();
         $('cKey').value = cfg.key;
@@ -1970,24 +1699,18 @@
     document.querySelectorAll('button[data-m]').forEach(b => b.onclick = () => { mode = b.dataset.m; document.querySelectorAll('button[data-m]').forEach(x => x.classList.toggle('on', x.dataset.m === mode)); });
     /** The texts of the title screen and the menu that name the player. */
     function introduce() {
-        const keys = FACES ? L("ui.keys_painted") : VB.on ? L("ui.keys_legend_vibes") : L("ui.keys_legend");
-        $('legend').innerHTML = (FACES ? '' : L("ui.legend_cl_udio_christopher_lu_seu_bento_fiscal_dona_te_2738") + '\n\n') + esc(keys);
+        const keys = L("ui.keys_painted");
+        $('legend').textContent = keys;
         $('keysHelp').textContent = keys;
-        if (FACES) {
-            $('title').innerHTML = `${esc(L("layout.mystery_in_the_square_0"))}<small>${esc(L("ui.painted_subtitle"))}</small>`;
-            $('introText').innerHTML = `${L("ui.painted_intro")}<details><summary>${L("ui.how_to_play")}</summary>${L("ui.painted_how")}<p class="note">${esc(L(deskQuery.matches ? "ui.keys_painted" : "ui.touch_painted"))}</p></details>`;
-        }
-        else {
-            $('title').textContent = TITLE;
-            $('introText').innerHTML = L("ui.friday_november_20_2026_21_43_fine_drizzle_in_pra_a_co_2802");
-        }
+        $('title').innerHTML = `${esc(L("layout.mystery_in_the_square_0"))}<small>${esc(L("ui.painted_subtitle"))}</small>`;
+        $('introText').innerHTML = `${L("ui.painted_intro")}<details><summary>${L("ui.how_to_play")}</summary>${L("ui.painted_how")}<p class="note">${esc(L(deskQuery.matches ? "ui.keys_painted" : "ui.touch_painted"))}</p></details>`;
     }
     // Who the player is: Cláudio or Lu. The other one comes along. A game keeps the choice it began with.
     let chosenLead = store.get('mp_lead') === 'lu' ? 'lu' : 'claudio';
     const leads = document.querySelectorAll('button[data-lead]');
     for (const b of leads) {
         const who = b.dataset.lead, name = who === 'lu' ? 'Lu' : 'Cláudio', part = who === 'lu' ? 'lu' : 'me';
-        b.innerHTML = `${FACES ? `<img alt="" src="${FACES[part]}">` : EMOJI[part]}<span><b>${name}</b>${b.closest('#leadCards') ? `<small>${esc(L("ui.lead_" + who))}</small>` : ''}</span>`;
+        b.innerHTML = `<img alt="" src="${FACES[part]}"><span><b>${name}</b>${b.closest('#leadCards') ? `<small>${esc(L("ui.lead_" + who))}</small>` : ''}</span>`;
         b.onclick = () => chooseLead(who);
     }
     function markLead() { leads.forEach(b => { const on = b.dataset.lead === chosenLead; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
@@ -2023,9 +1746,8 @@
     const setSize = v => { $('app').style.setProperty('--ts', v); store.set('mp_text', v); sizes.forEach(b => b.classList.toggle('on', b.dataset.size === v)); };
     sizes.forEach(b => b.onclick = () => setSize(b.dataset.size));
     setSize([...sizes].some(b => b.dataset.size === store.get('mp_text')) ? store.get('mp_text') : '1');
-    $('sizeRow').hidden = !FACES;
     // Some phones, and some pages around the game, do not turn it: this asks for the whole screen and turns it.
-    $('bTurn').hidden = !FACES || deskQuery.matches || !document.documentElement.requestFullscreen || !window.screen.orientation?.lock;
+    $('bTurn').hidden = deskQuery.matches || !document.documentElement.requestFullscreen || !window.screen.orientation?.lock;
     $('bTurn').onclick = async () => {
         const to = window.innerWidth > window.innerHeight ? 'portrait' : 'landscape';
         try {
@@ -2113,7 +1835,6 @@
         }
         ui.log(L("ui.save_back"), 'dim');
         showScene();
-        fitMap();
         render();
     };
     const TOUR_SEED = 4292, TOUR_CASE = 'relogio';
@@ -2193,7 +1914,6 @@
         ui.log(S('open_hint'), 'hint');
         logHold = false;
         scrollLog();
-        fitMap();
         render();
         saveNow();
         openBriefing(game);
@@ -2269,7 +1989,7 @@
         beheld = r.vision === 'leave' || r.vision === 'without' ? go : null;
         stopMove();
         ui.closeDialog();
-        world3d.map?.(false);
+        world3d.map(false);
         render();
         $('app').classList.add('beholding');
     }
@@ -2294,8 +2014,7 @@
             escape: `${L("ui.the_killer_disappears_into_the_shadows_in_the_darkness_2852")}${r.victim}.`,
         }[r.why];
         $('eTitle').textContent = r.win ? L("ui.case_closed_2857") : r.why === "wrong_accusation" ? L("ui.wrong_accusation_2859") : L("ui.the_square_went_dark_2860");
-        if (FACES)
-            $('eTitle').textContent = $('eTitle').textContent.replace(/[<>]/g, '').trim();
+        $('eTitle').textContent = $('eTitle').textContent.replace(/[<>]/g, '').trim();
         const g = game, as = window.GameAPI.as, put = (key, values) => esc(L(key).replace(/\{(\w+)\}/g, (_, k) => values[k]));
         const result = !r.win ? whyTxt : r.how === "accusation" ? `${L("ui.correct_accusation_2863")}${v.killer}${as(v.who, L("ui.was_the_killer_case_closed_at_2864"))}${r.clock}.` : `${v.killer}${L("ui.confesses_at_2867")}${r.clock}${L("ui.the_remaining_lights_flicker_but_hold_2868")}`;
         const mood = r.win ? (g.lu.trust >= 50 ? L("ui.lu_allows_herself_a_tired_smile_christopher_shakes_his_2885") : L("ui.cl_udio_remains_thoughtful_the_case_is_solved_but_the__2886")) : (r.victim === nm('lu') || r.victim === nm('me') ? L("ui.the_drizzle_continues_the_silence_left_behind_is_heavi_2889") : L("ui.the_tension_does_not_disappear_with_the_end_of_the_inv_2890"));
@@ -2325,7 +2044,7 @@
     const fillIn = (text, values) => text.replace(/\{(\w+)\}/g, (_, k) => values[k]);
     /** On the painted map the grid runs from right to left and from bottom to top. */
     function arrowTo(dx, dy) {
-        const turn = FACES ? -1 : 1, a = Math.round(Math.atan2(turn * dy, turn * dx) / (Math.PI / 4));
+        const a = Math.round(Math.atan2(-dy, -dx) / (Math.PI / 4));
         return '→↘↓↙←↖↑↗'[(a + 8) % 8];
     }
     /** Where something is from the player, as an arrow on the screen and a number of steps. */
@@ -2364,7 +2083,6 @@
         if ($('coachText').textContent !== full)
             $('coachText').textContent = full;
     }
-    if (!FACES) $('bottom').prepend($('coach'));
     /** Leaves the game for the title screen. A case still open is saved first and can be continued from there. */
     function toTitle() {
         stopMove();
@@ -2384,13 +2102,10 @@
         document.activeElement?.blur();
     }
     $('coachLeave').onclick = $('cTitle').onclick = $('eTitleScreen').onclick = toTitle;
-    // Only the installed game can close its own window: its launcher answers here. Game Vibes goes back to its list.
-    if (VB.on)
-        $('bQuit').hidden = !VB.canLeave();
-    else if (FACES && (location.origin === 'http://127.0.0.1:8217' || location.protocol === 'app:'))
+    // Only the installed game can close its own window: its launcher answers here.
+    if (location.origin === 'http://127.0.0.1:8217' || location.protocol === 'app:')
         fetch('quit').then(r => { $('bQuit').hidden = r.status !== 204; }).catch(() => {});
     $('bQuit').onclick = () => {
-        if (VB.on) return VB.leave();
         fetch('quit', { method: 'POST', headers: { 'X-Mystery': 'quit' } }).catch(() => {});
     };
     const startTour = () => { mode = 'mvp'; playStory(TOUR_CASE, TOUR_SEED, true); };
@@ -2453,7 +2168,7 @@
     $('bStart').onclick = () => newGame();
     $('eSame').onclick = () => game.guided ? startTour() : game.story ? playStory(game.story.id) : newGame(curSeed, game.w.scenario);
     $('eNew').onclick = () => afterEnd ? afterEnd() : newGame();
-    window.addEventListener('resize', () => { fitMap(); render(); });
+    window.addEventListener('resize', render);
     // The walk goes by the real clock, which stands still behind a menu or in a hidden page.
     let ticked = Date.now();
     setInterval(() => {
@@ -2465,9 +2180,6 @@
     setInterval(() => { hear(); if (game && game.w && !game.over && !document.querySelector('.ov.on')) {
         if (!$('dlg').classList.contains('on'))
             game.idle();
-        // The drops of the text map; the drawn square moves by itself.
-        if (game.rainOn && !worldOn() && !$('dlg').classList.contains('on'))
-            render();
     } }, 700);
     applyLayout();
     {
@@ -2477,6 +2189,5 @@
     }
     markLead();
     castLead(chosenLead);
-    fitMap();
     offerSave();
 }
