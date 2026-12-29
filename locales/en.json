@@ -5398,7 +5398,7 @@
           "look": "A gold coin with a hole in the middle. It weighs more than it seems, and it is warm.",
           "passage": "alma",
           "reading": "In the cave a hot wind puts out the lamp. In the store the lamp went out too, blown from inside, with the door already locked. Abílio did not close up alone: there were still people in there, some at the counter, some at the back. Whoever killed him was one of them.",
-          "ask": "Did you stay in the store until closing time?"
+          "ask": "Were you in the store when Abílio locked the door?"
         }
       ],
       "people": {
@@ -5409,16 +5409,16 @@
           "about": "Abílio asked me to engrave his name on the coin. The coin would not let me. He paid me for trying and left almost happy. I think he wanted to know whether it belonged to him, or the other way round.",
           "a": [
             [
-              "I did. Gold leaf is dear, and customers pay in compliments.",
-              "No. He was the one who owed me, for a nameplate. The bill is pinned up in my workshop to this day."
+              "I did. I bought gold leaf on credit, and my customers pay in compliments.",
+              "No. It was the other way round: he owed me, for a nameplate."
             ],
             [
-              "He did. He brought me the coin so I could see the hole up close.",
+              "He did. He brought the coin, showed me the hole and explained what it did.",
               "No. I tried to engrave the coin without knowing what it was. I asked, and he answered: “Better for you not to know.” And I never did."
             ],
             [
-              "I did. He locked the door and we went on talking. What about, I remember as far as the lamp. After the lamp, no.",
-              "No. I left at five, in daylight. An engraver is no use without light."
+              "I was. He locked the door and we went on talking inside, until the lamp went out. After the lamp, I don’t remember.",
+              "No. I left at five, still in daylight, and left the door open. An engraver is no use without light."
             ]
           ],
           "end": "Those scrape marks… My palette knife. I remember wiping the blade and forgetting the hammer there by his head. Abílio had laughed when I said I could copy the coin. I scraped out my name and cast the gold I owed in a mould made from memory. A perfect copy. It bought nothing."
@@ -5427,18 +5427,18 @@
           "name": "Ezequiel",
           "role": "Pedlar, 1913",
           "call": "Needles, thread, looking glasses? The glasses are faulty: they don’t show me.",
-          "about": "Whatever Abílio paid me in gold, I had lost by Saturday. One day he tried to pay me with a hen, and I took it as an insult. It was kindness. I only understood on the Monday, with no gold and no hen.",
+          "about": "Whatever Abílio paid me in gold, I had lost by Saturday. One day he tried to pay me with a hen, and I took it as an insult. On the Monday, with no gold and an empty stomach, I thought it had been kindness.",
           "a": [
             [
               "I did. My whole case was on credit, down to the handle.",
-              "No. A pedlar pays in cash, or he can’t come by twice. I have the receipts in my case."
+              "No. A pedlar pays in cash, or he can’t come by twice. I never bought on credit there."
             ],
             [
-              "He did, one night over cane spirit. I thought it was the spirit talking.",
+              "He did, one night over cane spirit. I thought it was the spirit talking, until I saw the coin go back to his pocket.",
               "No. He said it was an inheritance, and I believed him. That there was a secret I only hear now, from you."
             ],
             [
-              "I did. It was raining, and he locked the door with me inside, leaning on the counter. I don’t remember the rest. The next thing I knew I was a long way off, walking.",
+              "I was. It was raining, and he locked the door with me inside, leaning on the counter. I don’t remember the rest. The next thing I knew I was a long way off, walking.",
               "No. I left in broad daylight for a customer’s house across the square. I had supper there, with the whole family."
             ]
           ],
@@ -5451,16 +5451,16 @@
           "about": "Abílio threw me coins on stage, one for each aria. Never two. I always waited for the second. It took me a season to see that he was the one waiting: for me to sing without it.",
           "a": [
             [
-              "I did. The gowns, the hotel and the tenor.",
-              "No. My manager paid for everything in advance, every Monday. Abílio even showed me my page in the book: blank."
+              "I did. He advanced me the gowns, the hotel and the tenor, and I never paid for so much as the tenor.",
+              "No. My manager paid my bills in advance. In Abílio’s book, my page is blank."
             ],
             [
               "He did, in my dressing room, on his knees. Men tell everything on their knees.",
               "No. I asked three times. He said it was a secret, which is very rude, and died without telling me."
             ],
             [
-              "I did. I sang to him, with the door locked. I have the whole aria in my head, all but the ending.",
-              "No. I had a performance at eight. When he shut the door I was on stage, with a theatre full of witnesses."
+              "I was. I sang to him right there, with the door already locked. I have the whole aria in my head, all but the ending.",
+              "No. I had a performance at eight. When he locked the door I was on stage, with a theatre full of witnesses."
             ]
           ],
           "end": "The end of the aria… I can hear the piano stop now and my voice carry on alone. I held the high note until he fell. He was sailing without me. I scraped my name out with a hairpin and took the exact sum from the safe. Gowns, hotel, tenor. Not a penny for the fare. That second coin stayed in his hand."
@@ -5472,16 +5472,16 @@
           "about": "I wrote a sonnet about Abílio’s coin. He paid me with that very coin, and the next day I lost the sonnet. He told me he was sorry. I asked what for, and he moved the bottle to another shelf.",
           "a": [
             [
-              "I did. Twenty-two drinks and a notebook.",
+              "I did. Twenty-two drinks and a notebook, all on credit.",
               "No. I paid it all the day before, with the money from a sonnet. I asked for a receipt and had it framed."
             ],
             [
               "He did. He wanted me to make a poem of it, and nobody to understand.",
-              "No. I asked him to tell me. He filled my glass, said it was no matter for verse and went to serve a customer."
+              "No. I asked him to tell me. He filled my glass and changed the subject. I kept the drink and never got the secret."
             ],
             [
-              "I did. I was always the last to leave, and I was inside when he locked the door. From there on, I remember nothing.",
-              "No. That night I was thrown out early, over an eleven-syllable line. From a long way off I heard him lock the door."
+              "I was. I was always the last to leave, and he locked the door with me inside. From there on, I remember nothing.",
+              "No. That night I was thrown out early, over an eleven-syllable line. When he locked the door, I was already outside."
             ]
           ],
           "end": "It was me. I thought he was going to strike my name from his book and from his life. I only managed to scratch it from the book. I took the sum I owed out of the safe, as if that way it had never existed, and threw it in the canal. Under my name he had written “no hurry”. A poet, and I did not read to the end."
