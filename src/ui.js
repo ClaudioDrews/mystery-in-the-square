@@ -1310,6 +1310,8 @@
         const V = window.Localization.campaign.visitors.noemia, all = g.counsels;
         return all.length ? `<h3>${esc(V.diary)}</h3>` + all.map(c => `<p>${esc(c.text)}${c.met ? ` <i>${esc(V.now)}</i>` : ''}</p>`).join('') : '';
     }
+    /** A text of the diary with its mistaken parts marked: yellow for a slip, red for a lie. */
+    const marked = (text, { parts = [], lie } = {}) => parts.reduce((html, part) => html.replace(esc(part), m => `<mark class="${lie ? 'lie' : 'slip'}">${m}</mark>`), esc(text));
     function tellStory(g, body) {
         const S = Stories.text, h = t => `<h3>${esc(t)}</h3>`;
         $('bClose').hidden = $('bGoConfront').hidden = true;
@@ -1321,7 +1323,7 @@
         const goal = h(g.stroll ? g.text('hud') : S('d_goal')) + `<p>${esc(g.goal)}</p><p class="note">${esc(g.text('open_hint'))}</p>`;
         if (g.diary) {
             body.innerHTML = goal + g.diary().map(({ title, lines }) => h(title) +
-                (lines.map(([who, text, ask]) => (ask ? `<p class="note">${esc(ask)}</p>` : '') + `<p><b>${esc(who)}${/[?!]$/.test(who) ? "" : ":"}</b> ${esc(text)}</p>`).join('') || '<p>—</p>')).join('');
+                (lines.map(([who, text, ask, mistakes]) => (ask ? `<p class="note">${esc(ask)}</p>` : '') + `<p><b>${esc(who)}${/[?!]$/.test(who) ? "" : ":"}</b> ${marked(text, mistakes)}</p>`).join('') || '<p>—</p>')).join('');
             return;
         }
         body.innerHTML = goal +

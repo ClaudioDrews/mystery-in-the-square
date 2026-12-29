@@ -778,6 +778,11 @@
             }
             get tally() { return `${this.story.back.length}/4`; }
             account(x) { return fill(this.c.saw[x], Object.fromEntries([0, 1, 2].map(i => ['d' + i, this.c.marks[i][+this.story.wrong[x].includes(i)]]))); }
+            /** What a witness got wrong, as far as the details are known: for the diary to mark. All three is a lie. */
+            mistakes(x) {
+                const parts = this.story.wrong[x].filter(i => this.certain(i)).map(i => this.c.marks[i][1]);
+                return { parts, lie: parts.length === Jewel.MARKS.length };
+            }
             /** A detail is known from the thing itself or from somebody who was there. */
             certain(i) { return this.holds(Jewel.MARKS[i]) || this.knows('mark' + i); }
             subjects(x) {
@@ -863,7 +868,7 @@
             get goal() { return this.X('goal_' + this.hint); }
             pages() {
                 const { heard, asked } = this.story;
-                return [{ title: this.X('d_said'), lines: heard.flatMap(x => [[nm(x), this.account(x)], ...(asked['source.' + x] ? [[nm(x), fill(this.c.t['source.' + x][1], this.names)]] : [])]) }];
+                return [{ title: this.X('d_said'), lines: heard.flatMap(x => [[nm(x), this.account(x), '', this.mistakes(x)], ...(asked['source.' + x] ? [[nm(x), fill(this.c.t['source.' + x][1], this.names)]] : [])]) }];
             }
             get ends() { return { who: nm(this.story.liar), why: this.c.reveal[this.story.liar] }; }
             face(win) { return win ? 'carmen' : this.story.liar; }

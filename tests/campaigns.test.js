@@ -138,6 +138,16 @@ const BOTS = {
         });
         if (g.over) return;
         assert.ok(liar);
+        // The diary marks what each one got wrong, and only the liar's three as a lie; nothing before the details are known.
+        for (const x of g.story.heard) {
+            const { parts, lie } = g.mistakes(x);
+            assert.ok(parts.every(p => g.account(x).includes(p)));
+            assert.equal(parts.length, x === liar ? 3 : 1);
+            assert.equal(lie, x === liar);
+        }
+        g.certain = () => false;
+        assert.deepEqual(g.mistakes(liar), { parts: [], lie: false });
+        delete g.certain;
         if (g.ui.open?.who !== liar && !meet(g, liar)) return;
         sure(g, g.X('accuse'));
     },
