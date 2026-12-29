@@ -95,6 +95,8 @@ const BOTS = {
     },
     amarelo(g) {
         g.bot = () => { if (has(g, g.X('act2_not'))) pick(g, g.X('act2_not')); };
+        // Nobody is asked the time, or accused, before the leaf that says why.
+        if (meet(g, nearest(g, NPCS))) assert.ok(!has(g, g.c.t['npc.hour'][0]) && !has(g, g.X('accuse')));
         gather(g, i => i.clue.startsWith('act1'));
         const said = {}, clock = {};
         each(g, NPCS, x => { said[x] = pick(g, g.c.t['npc.hour'][0]); clock[x] = g.clock; if (!g.over) pick(g, g.c.t['npc.play'][0]); });
@@ -102,6 +104,10 @@ const BOTS = {
         // Whoever neither recites nor knows the time.
         const odd = NPCS.filter(x => !g.c.lines.includes(said[x]) && said[x] !== g.c.hour[x].replace('{clock}', clock[x]));
         assert.deepEqual(odd, [g.story.stranger]);
+        // The diary sets the clock beside every answer, and marks nobody.
+        const told = g.pages()[0].lines;
+        assert.equal(told.length, 5);
+        NPCS.forEach(x => assert.ok(told.some(([name, text]) => name === nm(x) && text === `${said[x]} (${g.X('square_clock', { clock: g.story.clocks[x] })})`)));
         if (!meet(g, odd[0])) return;
         sure(g, g.X('accuse'));
         walk(g, inside('teatro'));

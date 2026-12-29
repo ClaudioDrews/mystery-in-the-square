@@ -492,7 +492,7 @@
             get omen() { const { king } = this.story; return { ...super.omen, king: king && !this.over ? king.side : 0 }; }
             setting(dice) {
                 const [stranger, clear, ...taken] = dice.shuffle(NPCS);
-                Object.assign(this.story, { stranger, clear, taken, cold: 0, seen: 0, king: null, next: 4, hours: {}, read: [] });
+                Object.assign(this.story, { stranger, clear, taken, cold: 0, seen: 0, king: null, next: 4, hours: {}, clocks: {}, read: [] });
                 this.strew(['act1_mask', 'act1_hour', 'act1_curtain', 'act2_a', 'act2_b'], { dig: 3 });
             }
             get hunted() { return super.hunted.filter(i => i.clue.startsWith('act1')); }
@@ -594,14 +594,16 @@
             subjects(x) {
                 const st = this.story, cost = st.cold > 2 ? 'insist' : 'topic';
                 return [
-                    { k: 'hour', key: 'npc.hour', askKey: `${x}.hour`, cost, say: () => this.hour(x) },
+                    // The leaf about the hour is what makes it worth asking.
+                    ...(this.holds('act1_hour') ? [{ k: 'hour', key: 'npc.hour', askKey: `${x}.hour`, cost, say: () => this.hour(x) }] : []),
                     { k: 'play', key: 'npc.play', askKey: `${x}.play`, cost, say: () => this.aboutPlay(x) },
                 ];
             }
             hour(x) {
                 const st = this.story, gone = this.lost.includes(x);
                 const text = x === st.stranger ? this.c.still[x] : gone ? this.next('line', this.c.lines) : fill(this.c.hour[x], { clock: this.clock });
-                st.hours[x] = text + (x === st.stranger || gone ? '' : ` (${this.X('right')})`);
+                st.hours[x] = text;
+                st.clocks[x] = this.clock;
                 return text;
             }
             aboutPlay(x) {
@@ -643,12 +645,10 @@
             }
             pages() {
                 const st = this.story;
-                const lines = Object.entries(st.hours).map(([x, t]) => [nm(x), t]);
-                for (const id of st.read) {
-                    const [name, look] = this.c.clues[id];
-                    lines.push([name, fill(look, { ...this.names, direction: this.c.directions[st.stranger] })]);
-                }
-                return [{ title: this.X('d_hours'), lines }];
+                // The clock beside each answer: comparing them is up to whoever plays.
+                const hours = Object.entries(st.hours).map(([x, t]) => [nm(x), `${t} (${this.X('square_clock', { clock: st.clocks[x] })})`]);
+                const acts = st.read.map(id => { const [name, look] = this.c.clues[id]; return [name, fill(look, { ...this.names, direction: this.c.directions[st.stranger] })]; });
+                return [{ title: this.X('d_hours'), lines: hours }, { title: this.X('d_act2'), lines: acts }];
             }
             get ends() {
                 const x = this.story.stranger;

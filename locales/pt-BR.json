@@ -6735,7 +6735,7 @@
         "clues": {
           "act1_mask": [
             "Primeiro ato: a máscara",
-            "“CAMILLA: O senhor deveria tirar a máscara. O ESTRANHO: Eu não uso máscara. CAMILLA (a Cassilda): Não usa? Não usa máscara!” Na margem, a lápis: “Ele se mistura ao público. Fala como todo mundo. NÃO pedir que mostre o rosto.”"
+            "“CAMILLA: O senhor deveria tirar a máscara. O ESTRANHO: Eu não uso máscara. CAMILLA (a Cassilda): Não usa? Não usa máscara!” Na margem, a lápis: “Ele se mistura ao público. Fala como todo mundo e nunca recita: quem recita ainda é gente. NÃO pedir que mostre o rosto.”"
           ],
           "act1_hour": [
             "Primeiro ato: a hora",
@@ -6788,12 +6788,12 @@
         "x": {
           "hud": "Primeiro ato",
           "lead": "{lu} arranca o cartaz. Há outro igual por baixo. “{me}, a bilheteria do Sete de Abril está fechada desde março. Tu compraste isto?” É um ingresso de hoje. Fila A. Ainda tem o calor de uma mão.",
-          "hint": "O Estranho da peça já está entre os cinco. O primeiro ato ensina a achá-lo e a baixar o pano. O segundo ajuda muito, e cobra caro. E se vires alguma coisa amarela no canto do olho: não vai para aquele lado.",
+          "hint": "O Estranho da peça está entre os cinco. As três folhas do primeiro ato dizem como reconhecê-lo e como baixar o pano. Acusa o Estranho e encerra a peça na frente do Theatro. O segundo ato ajuda muito, e cobra caro. E se vires alguma coisa amarela no canto do olho: não vai para aquele lado.",
           "king_first": "No canto da tua vista, alguém alto, de coroa, que não estava ali. Não olha. Anda para o outro lado.",
           "king_again": "No canto da vista, ele aparece outra vez. Mantém distância. O amarelo chega até ti; ele, não. Vai para o outro lado.",
           "king_gone": "Andaste para o lado oposto, sem olhar. Ele sai de vista; o amarelo demora um pouco mais. Depois um banco recupera devagar a cor da madeira.",
-          "looked": "Olhaste. Ele também. (−3 sanidade) As pessoas da praça se afastam um passo de ti, sem saber por quê.",
-          "looked_cold": "Olhaste de novo. (−3 sanidade) Agora ninguém te responde de boa vontade: falar com eles cansa mais.",
+          "looked": "Olhaste. Ele também. (−2 sanidade) As pessoas da praça se afastam um passo de ti, sem saber por quê.",
+          "looked_cold": "Olhaste de novo. (−2 sanidade) Agora ninguém te responde de boa vontade: falar com eles cansa mais.",
           "cold": "Um passo para trás, sem perceber. “O que foi que o senhor viu? Está nos seus olhos.”",
           "cold_lu": "Um passo para trás, sem perceber. “O que foi que a senhora viu? Está nos seus olhos.”",
           "omen_1": "Os postes da Praça Coronel Pedro Osório ardem num amarelo velho. A água da fonte das Nereidas ficou preta e, lá no fundo, uma estrela pisca.",
@@ -6803,7 +6803,6 @@
           "act2_offer": "Ler ajuda. Todo mundo que leu disse isso, antes de não dizer mais nada. (Ler custa 18 de sanidade.)",
           "act2_read": "Ler a folha do segundo ato",
           "act2_not": "Guardar sem ler",
-          "right": "a hora está certa",
           "stranger_play": "Peça? Ouvi dizer que é muito boa. O senhor devia ficar até o fim. Todos ficam.",
           "stranger_play_lu": "Peça? Ouvi dizer que é muito boa. A senhora devia ficar até o fim. Todos ficam.",
           "clear_play": "Eu não li, e não leio. Mas vi uma folha rolar {place}. Pega tu, que tens cachorro.",
@@ -6828,9 +6827,11 @@
           "d_hours": "Que horas são, segundo cada um",
           "f_stranger": "O Estranho é {who}. Espera na frente do Sete de Abril.",
           "compare_hours": "Compara as horas no diário. Fala com quem ficou preso no começo da peça.",
-          "escape": "Afasta-te do Rei {arrow} · {n}/3 passos",
+          "escape": "Afasta-te do Rei {arrow} · {n}/3 passos. Ficar parado também custa sanidade.",
           "king_turn": "O fantasma amarelo ganha peso: os pés afundam na grama. A coroa estala e abre em galhos; tudo em volta escurece sob o brilho dele.",
-          "king_again_solid": "Na margem do que tu vês, ele aparece outra vez, já sólido e coroado de galhos. Mantém distância. O amarelo chega até ti; ele, não. Vai para o outro lado."
+          "king_again_solid": "Na margem do que tu vês, ele aparece outra vez, já sólido e coroado de galhos. Mantém distância. O amarelo chega até ti; ele, não. Vai para o outro lado.",
+          "square_clock": "relógio da praça: {clock}",
+          "d_act2": "O segundo ato"
         },
         "end": {
           "win": [

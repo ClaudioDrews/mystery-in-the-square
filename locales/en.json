@@ -6783,7 +6783,7 @@
         "clues": {
           "act1_mask": [
             "First act: the mask",
-            "“CAMILLA: You, sir, should unmask. STRANGER: I wear no mask. CAMILLA (to Cassilda): No mask? No mask!” In the margin, in pencil: “He mingles with the audience. He talks like anybody. Do NOT ask him to show his face.”"
+            "“CAMILLA: You, sir, should unmask. STRANGER: I wear no mask. CAMILLA (to Cassilda): No mask? No mask!” In the margin, in pencil: “He mingles with the audience. He talks like anybody and never recites: whoever recites is still human. Do NOT ask him to show his face.”"
           ],
           "act1_hour": [
             "First act: the hour",
@@ -6836,12 +6836,12 @@
         "x": {
           "hud": "First act",
           "lead": "{lu} tears off the poster. There’s an identical one underneath. “{me}, the Sete de Abril box office has been closed since March. Did you buy this?” A ticket for tonight. Row A. Still warm from somebody’s hand.",
-          "hint": "The Stranger of the play is already among the five. The first act teaches how to find him and how to bring the curtain down. The second helps a great deal, and charges dearly. And if you see something yellow in the corner of your eye: do not go that way.",
+          "hint": "The Stranger of the play is among the five. The three leaves of the first act tell how to know him and how to bring the curtain down. Accuse the Stranger and end the play in front of the Theatro. The second act helps a great deal, and charges dearly. And if you see something yellow in the corner of your eye: do not go that way.",
           "king_first": "In the corner of your eye, somebody tall, with a crown, who was not there. Do not look. Walk the other way.",
           "king_again": "In the corner of your eye he appears again. He keeps his distance. The yellow reaches you; he does not. Walk the other way.",
           "king_gone": "You walked the other way, without looking. He goes out of sight; the yellow takes a little longer. Then a bench slowly gets back the colour of its wood.",
-          "looked": "You looked. So did he. (−3 sanity) The people in the square step back from you, without knowing why.",
-          "looked_cold": "You looked again. (−3 sanity) Now nobody answers you gladly: talking to them wears you out.",
+          "looked": "You looked. So did he. (−2 sanity) The people in the square step back from you, without knowing why.",
+          "looked_cold": "You looked again. (−2 sanity) Now nobody answers you gladly: talking to them wears you out.",
           "cold": "A step back, without noticing. “What did you see? It is in your eyes.”",
           "cold_lu": "A step back, without noticing. “What did you see? It is in your eyes.”",
           "omen_1": "The lamps of Praça Coronel Pedro Osório burn an old yellow. The water of the Nereids' fountain has turned black and, deep down, a star blinks.",
@@ -6851,7 +6851,6 @@
           "act2_offer": "Reading helps. Everybody who read it said so, before saying nothing else. (Reading costs 18 sanity.)",
           "act2_read": "Read the leaf of the second act",
           "act2_not": "Keep it unread",
-          "right": "the time is right",
           "stranger_play": "A play? I hear it is very good. You should stay to the end. Everybody does.",
           "stranger_play_lu": "A play? I hear it is very good. You should stay to the end. Everybody does.",
           "clear_play": "I have not read it, and I will not. But I saw a leaf blow {place}. You take it, you have a dog.",
@@ -6876,9 +6875,11 @@
           "d_hours": "What time it is, according to each",
           "f_stranger": "The Stranger is {who}. Waiting in front of Sete de Abril.",
           "compare_hours": "Compare the times in the diary. Speak to whoever is stuck at curtain time.",
-          "escape": "Move away from the King {arrow} · {n}/3 steps",
+          "escape": "Move away from the King {arrow} · {n}/3 steps. Standing still costs sanity too.",
           "king_turn": "The yellow ghost takes on weight: his feet sink into the grass. The crown cracks and opens into branches; everything around him darkens under his glow.",
-          "king_again_solid": "At the edge of what you can see he appears again, solid now and crowned with branches. He keeps his distance. The yellow reaches you; he does not. Walk the other way."
+          "king_again_solid": "At the edge of what you can see he appears again, solid now and crowned with branches. He keeps his distance. The yellow reaches you; he does not. Walk the other way.",
+          "square_clock": "clock in the square: {clock}",
+          "d_act2": "The second act"
         },
         "end": {
           "win": [
