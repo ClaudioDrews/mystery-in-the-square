@@ -1442,7 +1442,7 @@
     "field.show_statue": "Mostra a pista a Simões Lopes Neto, no banco.",
     "field.tell_statue": "Volta ao banco e diz a Simões quem reúne os três indícios.",
     "field.hour": "Pede que {who} confira as horas.",
-    "field.post": "Pergunta a {who} quem vigiava a passagem.",
+    "field.post": "Pergunta a {who} onde estava.",
     "field.patrol": "Pergunta a {who} por onde passou o capanga.",
     "field.argument": "Procura um argumento com {who}.",
     "field.negotiate": "Leva os argumentos a {who}. Pede as letras miúdas.",
@@ -7320,12 +7320,39 @@
             "Perguntar: “Você ainda sabe dançar?”"
           ]
         ],
+        "takes": {
+          "bento": [
+            "Torneira? Eu fechei. Acho que fechei.",
+            "Para mim? Tem certeza do nome?",
+            "Dançar? Faz trinta anos que ninguém me pergunta isso."
+          ],
+          "fiscal": [
+            "Água correndo sem fiscalização? Isso exige providências.",
+            "Uma flor sem remetente. Isso exige averiguação.",
+            "Dançar não consta nas minhas atribuições. Já constou."
+          ],
+          "tereza": [
+            "A minha torneira, meu bem? E eu aqui, de costas para o dilúvio.",
+            "Uma flor, e sem cartão? Isso é coisa de gente de teatro.",
+            "Se eu ainda sei? Meu bem… com licença."
+          ],
+          "guri": [
+            "Bah, boss, a torneira! Vão me matar lá em casa.",
+            "Sério, boss? Para mim?",
+            "Dançar, boss? Eu só sei um passo. Mas é bom."
+          ],
+          "leitor": [
+            "Torneira aberta não sai no jornal. Sai na conta. Com sua licença.",
+            "Uma flor sem assinatura, como as boas notícias. Com sua licença.",
+            "Eu sabia. Faz muito tempo que não confiro. Com sua licença."
+          ]
+        },
         "goes": {
-          "bento": "Hoje? Agora? (Bento larga o posto, {place}, e sai sem pedir licença. A chave fica girando na fechadura; ele não olha para trás.)",
-          "fiscal": "Isso exige providências. (Ele abandona o ponto de fiscalização, {place}, sem preencher a justificativa. Vai depressa, com a pasta apertada contra o peito.)",
-          "tereza": "Meu bem… com licença. (Tereza deixa o posto {place}, o leque fechado e os olhos baixos.)",
-          "guri": "Sério, boss? Para mim? (O Guri some, {place}, sem uma frase pronta, e deixa a cuia guardando o lugar. Ainda está quente.)",
-          "leitor": "Com sua licença. (O Leitor fecha o jornal no meio de uma frase, coisa que nunca fez. Ninguém mais vigia nada {place}.)"
+          "bento": "(Bento larga o posto {place} e sai sem pedir licença. A chave fica girando na fechadura; ele não olha para trás.)",
+          "fiscal": "(O Fiscal abandona o ponto {place} sem preencher a justificativa. Vai depressa, com a pasta apertada contra o peito.)",
+          "tereza": "(Tereza deixa o posto {place}, o leque fechado e os olhos baixos.)",
+          "guri": "(O Guri larga o ponto {place} sem uma frase pronta e deixa a cuia guardando o lugar. Ainda está quente.)",
+          "leitor": "(O Leitor fecha o jornal no meio de uma frase, coisa que nunca fez. Ninguém mais vigia nada {place}.)"
         },
         "prizes": [
           "Na tua mão fica um prego torto, com pó de reboco na ponta.",
@@ -7333,10 +7360,10 @@
           "Um pedacinho de papel dourado. Por baixo da tinta, na letra de Carmen, a mesma maiúscula ensaiada várias vezes."
         ],
         "corners": {
-          "nw": "Esquina do Theatro com o leitor",
-          "ne": "Esquina do Theatro com o lago",
-          "se": "Esquina do Grande Hotel com o lago",
-          "sw": "Esquina do Grande Hotel com as lixeiras"
+          "nw": "Esquina do Theatro, do lado do monumento",
+          "ne": "Esquina do Theatro, do lado do lago",
+          "se": "Esquina do Grande Hotel, do lado do lago",
+          "sw": "Esquina do Grande Hotel, do lado do monumento"
         },
         "t": {
           "npc.post": [
@@ -7358,7 +7385,7 @@
           "accepted": "“Para {who}: {what}. Só isso. Está vendo como eu sou barata?”",
           "refused": "“Não faz mal.” Ela mesma vai, e volta sorrindo. {who} já não está onde estava.",
           "herself": "Cansada de esperar, Carmen foi falar com {who} por conta própria. Voltou sorrindo.",
-          "theft": "Um grito de alarme, pequeno e educado, vem do Museu do Doce: sumiu um retrato da parede. A prataria ficou. E Carmen já não está na borda da fonte. Quem ficou de vigia no posto vazio já sabe: o retrato some, e a conta vai cair no nome dele. Só há uma saída por onde ninguém olhava.",
+          "theft": "Um grito de alarme, pequeno e educado, vem do Museu do Doce: sumiu um retrato da parede. A prataria ficou. E Carmen já não está na borda da fonte.",
           "left_post": "Eu? Eu estava {place}, até me chamarem. Depois não vi mais nada. Era um assunto pessoal; fazia tempo que eu não tinha um. Se perguntarem, eu digo que fui ao banheiro. Mas o posto vazio é meu, e alguém vai pagar a conta.",
           "kept_post": "Não arredei pé: {place}, o tempo todo. Por mim ela não passou.",
           "wait_here": "Esperar por Carmen nesta esquina",
@@ -7378,7 +7405,13 @@
           "f_favour1": "A flor tirou {who} do lugar ({by}).",
           "f_favour2": "A pergunta tirou {who} do lugar ({by}).",
           "by_you": "por tua mão",
-          "by_her": "pela mão dela"
+          "by_her": "pela mão dela",
+          "theft_plan": "Os três favores eram para isto: cada um tirou um vigia do posto. Para sair da praça com o retrato, Carmen precisa de uma esquina com os dois postos vazios. Pergunta a cada um onde estava, descobre qual é a esquina e espera por ela lá.",
+          "caller_you": "você",
+          "caller_her": "a Carmen",
+          "look_diary": "Olhe o seu diário.",
+          "go_corner": "Vá até a esquina em vermelho e espere por Carmen.",
+          "d_colors": "Amarelo: posto vazio. Vermelho: os dois postos vazios, é por ali que Carmen vai sair."
         },
         "end": {
           "win": [
@@ -7406,11 +7439,11 @@
           ]
         },
         "left": {
-          "bento": "Eu estava {place}. Deixei as chaves penduradas e saí. Se alguém perguntar, quem me rendeu foi o senhor Ninguém.",
-          "fiscal": "Estava {place}. Há um intervalo no meu relatório. A princípio escrevi “diligência”. Risquei.",
-          "tereza": "Saí de perto da ronda {place}. Me chamaram e por uma vez eu fui sem perguntar pra quê.",
-          "guri": "Meu ponto era {place}. Deixei a térmica lá, fui só até a esquina. Na volta já tinham servido três mates.",
-          "leitor": "Tinha acabado de abrir o jornal {place}. Pela primeira vez em vinte anos deixei o banco sem marcar a página."
+          "bento": "Eu estava {place}, até {caller} vir falar comigo. Deixei as chaves penduradas e saí. Não ficou ninguém no meu lugar.",
+          "fiscal": "Eu estava {place}, até {caller} me interromper. Há um intervalo no meu relatório. A princípio escrevi “diligência”. Risquei.",
+          "tereza": "Eu fazia a ronda {place}, meu bem, até {caller} me chamar. Por uma vez, eu fui sem perguntar pra quê.",
+          "guri": "Meu ponto era {place}, até {caller} aparecer. Larguei a térmica lá e fui. Na volta já tinham servido três mates.",
+          "leitor": "Eu tinha acabado de abrir o jornal {place} quando {caller} me interrompeu. Pela primeira vez em vinte anos, deixei o banco sem marcar a página."
         },
         "stayed": {
           "bento": "O tempo todo {place}. Nem pra ir ao banheiro veio alguém me render.",

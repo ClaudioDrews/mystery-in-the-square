@@ -1442,7 +1442,7 @@
     "field.show_statue": "Show the clue to Simões Lopes Neto on the bench.",
     "field.tell_statue": "Return to the bench and tell Simões who fits all three clues.",
     "field.hour": "Ask {who} for the time.",
-    "field.post": "Ask {who} about the watch.",
+    "field.post": "Ask {who} where they were.",
     "field.patrol": "Ask {who} about the henchman’s route.",
     "field.argument": "Ask {who} for help with the contract.",
     "field.negotiate": "Take your arguments to {who}. Ask for the fine print.",
@@ -7368,12 +7368,39 @@
             "Ask: “Do you still know how to dance?”"
           ]
         ],
+        "takes": {
+          "bento": [
+            "The tap? I turned it off. I think I turned it off.",
+            "For me? Are you sure of the name?",
+            "Dance? Nobody has asked me that in thirty years."
+          ],
+          "fiscal": [
+            "Water running without inspection? This calls for measures.",
+            "A flower with no sender. This calls for an inquiry.",
+            "Dancing is not among my duties. It used to be."
+          ],
+          "tereza": [
+            "My tap, my dear? And here I am, with my back to the flood.",
+            "A flower, and no card? That is theatre people for you.",
+            "Do I still know how? My dear… excuse me."
+          ],
+          "guri": [
+            "Oh no, boss, the tap! They'll kill me at home.",
+            "For real, boss? For me?",
+            "Dance, boss? I only know one step. It's a good one, though."
+          ],
+          "leitor": [
+            "A running tap never makes the paper. It makes the bill. If you will excuse me.",
+            "A flower with no signature, like all good news. If you will excuse me.",
+            "I used to. I have not checked in a long time. If you will excuse me."
+          ]
+        },
         "goes": {
-          "bento": "Tonight? Now? (Bento leaves his post, {place}, and goes without asking leave. The key stays turning in the lock; he does not look back.)",
-          "fiscal": "This calls for measures. (He abandons his inspection point, {place}, without filling in the excuse form. He walks fast, the folder pressed to his chest.)",
-          "tereza": "My dear… excuse me. (Tereza leaves her post {place}, fan closed and eyes down.)",
-          "guri": "For real, boss? For me? (Guri disappears, {place}, without a single slogan, leaving the gourd to keep the place. It's still warm.)",
-          "leitor": "If you will excuse me. (The Reader folds the paper in the middle of a sentence, which he never does. Nobody is watching anything {place} now.)"
+          "bento": "(Bento leaves his post {place} and goes without asking leave. The key stays turning in the lock; he does not look back.)",
+          "fiscal": "(The Inspector abandons his point {place} without filling in the excuse form. He walks fast, the folder pressed to his chest.)",
+          "tereza": "(Tereza leaves her post {place}, fan closed and eyes down.)",
+          "guri": "(Guri leaves his pitch {place} without a single slogan and lets the gourd keep the place. It's still warm.)",
+          "leitor": "(The Reader folds the paper in the middle of a sentence, which he never does. Nobody is watching anything {place} now.)"
         },
         "prizes": [
           "A bent nail in your palm. Plaster dust on its tip.",
@@ -7381,10 +7408,10 @@
           "A scrap of gold paper. Under the paint Carmen has practised the same capital letter over and over."
         ],
         "corners": {
-          "nw": "Corner by the Theatro, on the reading side",
+          "nw": "Corner by the Theatro, on the monument side",
           "ne": "Corner by the Theatro, on the pond side",
           "se": "Corner by the Grande Hotel, on the pond side",
-          "sw": "Corner by the Grande Hotel, on the bins side"
+          "sw": "Corner by the Grande Hotel, on the monument side"
         },
         "t": {
           "npc.post": [
@@ -7406,7 +7433,7 @@
           "accepted": "“For {who}: {what}. That is all. You see how cheap I am?”",
           "refused": "“No matter.” She goes herself, and comes back smiling. {who} is no longer where they were.",
           "herself": "Tired of waiting, Carmen went to talk to {who} herself. She came back smiling.",
-          "theft": "A small, polite alarm goes off at the Sweets Museum: a portrait is gone from the wall. The silver was left. And Carmen is no longer on the rim of the fountain. Whoever was left at the empty post already knows: the portrait is gone, and the blame will land on their name. There is only one way out that nobody was watching.",
+          "theft": "A small, polite alarm goes off at the Sweets Museum: a portrait is gone from the wall. The silver was left. And Carmen is no longer on the rim of the fountain.",
           "left_post": "Me? I was {place}, until I was called away. After that I saw nothing. It was a personal matter; I had not had one in a long time. If they ask, I'll say I went to the lavatory. But the empty post is mine, and somebody will pay the bill.",
           "kept_post": "I did not move an inch: {place}, the whole time. She did not get past me.",
           "wait_here": "Wait for Carmen at this corner",
@@ -7426,7 +7453,13 @@
           "f_favour1": "The flower drew {who} away ({by}).",
           "f_favour2": "The question drew {who} away ({by}).",
           "by_you": "by your hand",
-          "by_her": "by her own"
+          "by_her": "by her own",
+          "theft_plan": "This is what the three favours were for: each one drew a guard away from a post. To leave the square with the portrait, Carmen needs a corner with both posts empty. Ask each of them where they were, find out which corner it is and wait for her there.",
+          "caller_you": "you",
+          "caller_her": "Carmen",
+          "look_diary": "Look at your diary.",
+          "go_corner": "Go to the corner in red and wait for Carmen.",
+          "d_colors": "Yellow: an empty post. Red: both posts empty, that is the way Carmen will leave."
         },
         "end": {
           "win": [
@@ -7454,11 +7487,11 @@
           ]
         },
         "left": {
-          "bento": "I was {place}. Left the keys hanging and walked off. If anyone asks, Mr Nobody relieved me.",
-          "fiscal": "I was {place}. There is a gap in my report. At first I wrote “on duty elsewhere”. Crossed it out.",
-          "tereza": "I left my watch {place}. Somebody called and for once I went without asking why.",
-          "guri": "My pitch was {place}. Left the flask there, just went to the corner. They’d poured three rounds of mate by the time I got back.",
-          "leitor": "I’d just opened my paper {place}. First time in twenty years I left the bench without marking my page."
+          "bento": "I was {place} until {caller} came to talk to me. I left the keys hanging and walked off. Nobody took my place.",
+          "fiscal": "I was {place} until {caller} interrupted me. There is a gap in my report. At first I wrote “on duty elsewhere”. Crossed it out.",
+          "tereza": "I was on my watch {place}, my dear, until {caller} called me. For once I went without asking why.",
+          "guri": "My pitch was {place} until {caller} showed up. I left the flask there and went. They’d poured three rounds of mate by the time I got back.",
+          "leitor": "I’d just opened my paper {place} when {caller} interrupted me. First time in twenty years I left the bench without marking my page."
         },
         "stayed": {
           "bento": "I was {place} throughout. Couldn’t even get cover for a bathroom break.",

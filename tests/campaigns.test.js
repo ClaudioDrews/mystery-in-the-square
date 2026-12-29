@@ -140,10 +140,10 @@ const BOTS = {
         assert.ok(liar);
         // The diary marks what each one got wrong, and only the liar's three as a lie; nothing before the details are known.
         for (const x of g.story.heard) {
-            const { parts, lie } = g.mistakes(x);
+            const { parts, all } = g.mistakes(x);
             assert.ok(parts.every(p => g.account(x).includes(p)));
             assert.equal(parts.length, x === liar ? 3 : 1);
-            assert.equal(lie, x === liar);
+            assert.equal(all, x === liar);
         }
         assert.equal(g.nextLead(), g.X('look_diary'));
         g.diaryRead();
@@ -154,7 +154,7 @@ const BOTS = {
         assert.ok(g.extras(liar).some(o => o.label === g.X('accuse')));
         Object.assign(g.story, { heard, shown });
         g.certain = () => false;
-        assert.deepEqual(g.mistakes(liar), { parts: [], lie: false });
+        assert.deepEqual(g.mistakes(liar), { parts: [], all: false });
         assert.ok(![g.X('look_diary'), g.X('name_liar')].includes(g.nextLead()));
         delete g.certain;
         if (g.ui.open?.who !== liar && !meet(g, liar)) return;
@@ -166,11 +166,23 @@ const BOTS = {
             const x = g.target;
             if (meet(g, x) && g.story.on) pick(g, g.c.favours[g.story.done][1]);
         }
+        if (g.over) return;
+        // The theft is told, and nothing is marked before anybody has spoken.
+        assert.deepEqual(g.ui.logs.slice(-2), [g.X('theft'), g.X('theft_plan')]);
+        const red = () => g.pages()[0].lines.filter(l => l[3].all).map(l => l[0]);
+        assert.ok(g.pages()[0].lines.every(l => !l[3].parts.length));
+        assert.ok(![g.X('look_diary'), g.X('go_corner')].some(t => g.nextLead().startsWith(t)));
         const free = {};
         each(g, NPCS, x => { const t = pick(g, g.c.t['npc.post'][0]), post = Object.keys(NODES).find(n => n !== 'teatro' && n !== 'monu' && t.includes(NODES[n].locationPhrase)); free[post] = g.c.excuses.some(e => t.endsWith(e)); });
         if (g.over) return;
         const open = Object.keys(WAYS).filter(e => WAYS[e].every(p => free[p]));
         assert.deepEqual(open, [g.story.exit]);
+        // The diary marks that corner alone in red, and the screen sends the player there after the diary.
+        assert.deepEqual(red(), [g.c.corners[open[0]]]);
+        for (const [i, x] of g.story.who.entries()) assert.ok(g.account(x).includes(g.X(g.story.mine[i] ? 'caller_you' : 'caller_her')));
+        assert.equal(g.nextLead(), g.X('look_diary'));
+        g.diaryRead();
+        assert.ok(g.nextLead().startsWith(g.X('go_corner')));
         walk(g, p => far(p, CORNERS[open[0]]) <= 1);
         if (!g.over) act(g, g.X('wait_here'));
     },
