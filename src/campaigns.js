@@ -20,9 +20,7 @@
     const RACKS = { x: 30, y: 10 };
     const POSTER = { x: 9, y: 4 };
     const CORNERS = { nw: { x: 0, y: 4 }, ne: { x: 33, y: 4 }, se: { x: 33, y: 22 }, sw: { x: 0, y: 22 } };
-    /** Which two posts somebody must pass to leave by each corner. */
-    const WAYS = { nw: ['bnorte', 'leitorb'], sw: ['leitorb', 'lixo'], se: ['farm', 'gurib'], ne: ['bnorte', 'gurib'] };
-    const POSTS = ['bnorte', 'leitorb', 'lixo', 'gurib', 'farm'];
+    const FOUNTAIN = { x: 17, y: 15 };
 
     function kinds(Tale, { nm, T, fill, far, topicOf, NPCS, NODES, NODE_IDS, S }) {
         const PLACES = NODE_IDS.filter(n => n !== 'teatro');
@@ -883,25 +881,87 @@
             get ends() { return { who: nm(this.story.liar), why: this.c.reveal[this.story.liar] }; }
             face(win) { return win ? 'carmen' : this.story.liar; }
         }
-        /** Three small favours, and what they were for. */
+        /** Three small favours, and what they were for. Four of the five watch a corner each and the fifth is the
+         *  reserve. Each favour draws a guard away; when the portrait goes, one of them is back, the reserve
+         *  covers for another, and nobody is at the third corner. */
         class Favours extends Fortune {
+            static load(ui, text) {
+                const g = super.load(ui, text);
+                if (!g.story.posts)
+                    throw Error('save of the old rules');
+                return g;
+            }
             get lamps() { return 1.6; }
             setting(dice) {
-                const exit = dice.pick(Object.keys(WAYS)), posts = dice.shuffle(POSTS), guards = Object.fromEntries(NPCS.map((x, i) => [x, posts[i]]));
-                const decoy = dice.pick(POSTS.filter(p => !WAYS[exit].includes(p) && Object.entries(WAYS).every(([e, w]) => e === exit || !w.every(q => q === p || WAYS[exit].includes(q)))));
-                const freed = dice.shuffle([...WAYS[exit], decoy]), who = freed.map(p => NPCS.find(x => guards[x] === p));
-                Object.assign(this.story, { step: 'favour', exit, guards, who, mine: [], done: 0, on: false, told: {}, heard: [], missed: [] });
+                const [reserve, ...guards] = dice.shuffle(NPCS), corners = dice.shuffle(Object.keys(CORNERS));
+                const posts = Object.fromEntries(guards.map((x, i) => [x, corners[i]])), who = dice.shuffle(guards).slice(0, 3), [back, covered, gone] = dice.shuffle(who);
+                Object.assign(this.story, { step: 'favour', posts, reserve, who, back, covered, exit: posts[gone], mine: [], done: 0, since: 0, on: false, told: {}, heard: [], seen: [], missed: [] });
+                for (const x of guards)
+                    this.stand(x, CORNERS[posts[x]]);
+                this.stand(reserve, FOUNTAIN);
                 this.bring('carmen', 'monu');
             }
+            /** Puts one of the five on the free cell nearest to a place. */
+            stand(x, at) {
+                const taken = this.occupied(), { table } = this.story, cells = [];
+                taken.delete(this.k(this.ent[x]));
+                taken.add(this.k(this.p));
+                if (table)
+                    taken.add(this.k(table));
+                for (let y = 0; y < E.H; y++)
+                    for (let x0 = 0; x0 < E.W; x0++)
+                        if (E.walkable(x0, y) && !taken.has(x0 + ',' + y))
+                            cells.push({ x: x0, y, d: Math.hypot(x0 - at.x, y - at.y) });
+                const { x: cx, y: cy } = cells.reduce((a, b) => b.d < a.d ? b : a), node = NODE_IDS.reduce((a, b) => Math.hypot(NODES[b].c[0] - cx, NODES[b].c[1] - cy) < Math.hypot(NODES[a].c[0] - cx, NODES[a].c[1] - cy) ? b : a);
+                this.occ?.delete(this.k(this.ent[x]));
+                this.ent[x] = { x: cx, y: cy };
+                this.npcNode[x] = node;
+                this.occ?.add(this.k(this.ent[x]));
+            }
+            /** The dark sends people elsewhere, but tonight they are on watch: for that moment they count as far from it. */
+            blackout(q) {
+                const nodes = { ...this.npcNode }, away = NODE_IDS.find(n => NODES[n].q !== q);
+                for (const x of NPCS)
+                    this.npcNode[x] = away;
+                super.blackout(q);
+                for (const x of NPCS)
+                    this.npcNode[x] = nodes[x];
+            }
             get hunted() { return []; }
-            /** The favours done, and after the theft how many of the three who left their posts have been heard. */
+            /** The favours done, and after the theft how many of the three watched corners are known. */
             get progress() {
-                const { who, heard, done } = this.story;
-                return this.step === 'favour' ? { label: this.X('hud'), text: `${done}/3` } : { label: this.X('hud_hunt'), text: `${who.filter(x => heard.includes(x)).length}/3` };
+                return this.step === 'favour' ? { label: this.X('hud'), text: `${this.story.done}/3` } : { label: this.X('hud_hunt'), text: `${this.sure}/3` };
             }
             get target() { return this.story.who[this.story.done]; }
             get landmark() { const { x, y } = this.guests.carmen; return this.guests.carmen.here ? { x, y, name: nm('carmen') } : { x: 33, y: 11, name: this.X('museum') }; }
             hail0(x) { return x === 'carmen' && this.step === 'favour' ? this.raw(this.story.on ? 'waiting' : 'favour_' + this.story.done) : super.hail0(x); }
+            /** Whose corner it was at the start, and who is there now, if anybody. */
+            owner(k) { return Object.keys(this.story.posts).find(x => this.story.posts[x] === k); }
+            left(x) { return this.story.who.indexOf(x) >= 0 && this.story.who.indexOf(x) < this.story.done; }
+            guard(k) {
+                const { back, covered, reserve } = this.story, x = this.owner(k);
+                return !this.left(x) || this.step === 'hunt' && x === back ? x : this.step === 'hunt' && x === covered ? reserve : null;
+            }
+            /** Whether the player knows, from hearing or from seeing, that a corner is watched. */
+            known(k) { return this.step === 'hunt' && !!this.guard(k) && (this.story.seen.includes(k) || this.story.heard.includes(this.guard(k))); }
+            get sure() { return Object.keys(CORNERS).filter(k => this.known(k)).length; }
+            /** Going by a corner is enough to see who is there. */
+            look() {
+                if (this.over || this.step !== 'hunt')
+                    return;
+                for (const k of Object.keys(CORNERS)) {
+                    const x = this.guard(k);
+                    if (!x || this.known(k) || !this.visible(x) || far(this.p, this.ent[x]) > 4)
+                        continue;
+                    this.story.seen.push(k);
+                    this.ui.log(this.X('seen', { who: nm(x), place: this.c.spots[k] }), 'clue');
+                    this.ui.update();
+                }
+            }
+            move(dx, dy) {
+                super.move(dx, dy);
+                this.look();
+            }
             extras(x) {
                 const st = this.story;
                 if (this.step !== 'favour')
@@ -912,46 +972,51 @@
                         { label: this.X('accept'), hot: true, fn: () => { st.on = true; this.menuGuest(x, this.X('accepted_' + st.done, { who: nm(this.target), what: this.c.favours[st.done][0] }), this.X('accept')); this.ui.update(); } },
                         this.option(this.X('refuse'), () => {
                             // The minute spent answering may have made Carmen do it herself.
-                            const who = st.who[offered];
-                            const text = this.X('refused', { who: nm(who) });
+                            const text = this.X('refused', { who: nm(st.who[offered]) });
                             if (st.done === offered) this.did(false, text);
                             if (!this.over && this.step === 'favour') this.menuGuest(x, text, this.X('refuse'));
                         }, { cost: 'topic' }),
                     ];
                 }
                 if (st.on && x === this.target)
-                    return [this.option(this.c.favours[st.done][1], () => {
-                            const n = st.done, text = this.c.takes[x][n] + ' ' + fill(this.c.goes[x], { place: place(st.guards[x]) });
-                            st.on = false;
-                            this.did(true, `${nm(x)}: ${text}`);
-                            if (!this.over && this.step === 'favour')
-                                this.menuNPC(x, text, this.c.favours[n][1]);
-                        }, { cost: 'topic', hot: true })];
+                    return [this.option(this.c.favours[st.done][1], () =>
+                            this.did(true, `${nm(x)}: ${this.c.takes[x][st.done]} ${fill(this.c.goes[x], { place: this.c.spots[st.posts[x]] })}`), { cost: 'topic', hot: true })];
                 return [];
             }
-            /** Done by the player or by her: either way somebody leaves a post. The third time the theft is told
-             *  as a scene, after the last words: in the log alone it went by under the conversation. */
-            did(mine, last) {
-                const st = this.story, n = st.done++, who = nm(st.who[n]);
+            /** Done by the player or by her: either way somebody leaves a corner. What the player sees of it is a
+             *  scene, and so is the theft: in the log alone it went by under the conversation. */
+            did(mine, text) {
+                const st = this.story, n = st.done++, x = st.who[n];
                 st.on = false;
-                (st.mine ||= [])[n] = mine;
+                st.since = this.min;
+                st.mine[n] = mine;
                 st.helped = (st.helped || 0) + mine;
-                this.learn('favour' + n, { who, by: this.X(mine ? 'by_you' : 'by_her') });
-                if (mine)
-                    this.ui.log(this.next('prize', this.c.prizes), 'npc');
-                if (st.done < 3)
-                    return this.ui.update();
-                st.step = 'hunt';
-                Object.assign(this.guests.carmen, { here: false });
-                this.ui.closeDialog();
-                this.sceneLines([last, this.X('theft'), this.X('theft_plan')]);
+                this.learn('favour' + n, { who: nm(x), by: this.X(mine ? 'by_you' : 'by_her') });
+                this.stand(x, FOUNTAIN);
+                const pages = mine ? [text, this.next('prize', this.c.prizes)] : [];
+                if (st.done === 3) {
+                    if (!mine)
+                        pages.push(text);
+                    pages.push(this.X('theft'), this.X('theft_plan'));
+                    st.step = 'hunt';
+                    Object.assign(this.guests.carmen, { here: false });
+                    this.stand(st.back, CORNERS[st.posts[st.back]]);
+                    this.stand(st.reserve, CORNERS[st.posts[st.covered]]);
+                }
+                if (pages.length) {
+                    this.ui.closeDialog();
+                    this.sceneLines(pages);
+                }
                 this.ui.update();
             }
             afterAdvance() {
-                if (this.step === 'favour' && !this.story.on && this.min > 10 * (this.story.done + 1)) {
-                    this.ui.log(this.X('herself', { who: nm(this.target) }), 'dim');
-                    this.did(false);
+                if (this.step === 'favour' && !this.story.on && this.min > this.story.since + 12) {
+                    const text = this.X('herself', { who: nm(this.target) });
+                    if (this.story.done < 2)
+                        this.ui.log(text, 'dim');
+                    this.did(false, text);
                 }
+                this.look();
             }
             subjects(x) {
                 if (this.step !== 'hunt' || x === 'carmen')
@@ -963,21 +1028,17 @@
                             return this.account(x);
                         } }];
             }
+            /** Whoever left for good does not know whether somebody took the place: only the reserve can tell. */
             account(x) {
-                const st = this.story, n = st.who.indexOf(x);
-                const line = n < 0 ? this.c.stayed[x] : this.c.left[x] + ' ' + this.c.excuses[n];
-                return fill(line, { place: place(st.guards[x]), caller: this.X(st.mine?.[n] === false ? 'caller_her' : 'caller_you') });
+                const { who, mine, posts, reserve, covered, back } = this.story, n = who.indexOf(x), caller = this.X(mine[n] === false ? 'caller_her' : 'caller_you');
+                if (x === reserve)
+                    return fill(this.c.cover[x], { place: this.c.spots[posts[covered]], who: nm(covered) });
+                const place = this.c.spots[posts[x]];
+                return n < 0 ? fill(this.c.stayed[x], { place }) : fill(this.c[x === back ? 'back' : 'away'][x], { place, caller }) + ' ' + this.c.excuses[n];
             }
             nextLead() {
-                if (this.step === 'favour')
-                    return this.story.on ? this.leadTo(this.target, 'deliver') : this.leadTo('carmen');
-                if (this.exposed)
-                    return this.story.read ? this.X('go_corner') + this.bearing(CORNERS[this.story.exit]) : this.X('look_diary');
-                return this.leadTo(this.story.who.find(x => !this.story.heard.includes(x)), 'post');
+                return this.step === 'favour' ? this.story.on ? this.leadTo(this.target, 'deliver') : this.leadTo('carmen') : this.goal;
             }
-            /** Whether the post is known to have been left: somebody has said so. */
-            empty(p) { const { who, guards, heard } = this.story; return who.some(x => guards[x] === p && heard.includes(x)); }
-            get exposed() { return this.step === 'hunt' && WAYS[this.story.exit].every(p => this.empty(p)); }
             get corner() { return Object.keys(CORNERS).find(k => far(this.p, CORNERS[k]) <= 1); }
             things() {
                 const list = super.things(), at = this.corner;
@@ -988,18 +1049,24 @@
                                 return;
                             if (at === this.story.exit)
                                 return this.win('win');
+                            const who = this.guard(at);
                             this.story.missed.push(at);
-                            this.slip('gone', this.X('nobody'));
+                            if (!this.story.seen.includes(at))
+                                this.story.seen.push(at);
+                            this.slip('gone', this.X('nobody', { who: nm(who) }), { who });
                         } });
                 return list;
             }
-            get hint() { return this.step === 'favour' ? this.story.on ? 'deliver' : 'favour' : this.exposed ? 'corner' : 'hunt'; }
+            get hint() { return this.step === 'favour' ? this.story.on ? 'deliver' : 'favour' : this.sure < 3 ? 'hunt' : 'corner'; }
             get hintValues() { return { who: nm(this.target || 'bento') }; }
             pages() {
-                const { heard } = this.story;
-                const gone = (...posts) => { const parts = posts.filter(p => this.empty(p)).map(place); return { parts, all: parts.length > 1 }; };
-                return this.step === 'favour' ? [] : [{ title: this.X('d_ways'), note: this.X('d_colors'), lines: Object.entries(WAYS).map(([e, w]) => [this.c.corners[e], this.X('d_way', { a: place(w[0]), b: place(w[1]) }), '', gone(...w)]) },
-                    { title: this.X('d_posts'), lines: heard.map(x => [nm(x), this.account(x), '', gone(this.story.guards[x])]) }];
+                const { heard, reserve } = this.story, hunt = this.step === 'hunt';
+                const corners = Object.keys(CORNERS).map(k => {
+                    const x = this.owner(k), sure = this.known(k), text = this.X(sure ? 'd_known' : this.left(x) ? 'd_left' : 'd_guard', { who: nm(sure ? this.guard(k) : x) });
+                    return [this.c.corners[k], text, '', { parts: sure ? [text] : [] }];
+                });
+                return [{ title: this.X('d_ways'), note: hunt ? this.X('d_colors') : '', lines: hunt ? corners : [...corners, [nm(reserve), this.X('d_reserve')]] },
+                    { title: this.X('d_posts'), lines: heard.map(x => [nm(x), this.account(x)]) }];
             }
             get ends() { return { corner: this.c.corners[this.story.exit], helped: this.X(this.story.helped ? 'you_helped' : 'you_did_not') }; }
             face() { return 'carmen'; }
@@ -2053,7 +2120,7 @@
         }
         return { sapos: Toads, amarelo: Yellow, quarta: Fourth, joia: Jewel, favores: Favours, tenda: Tent, mestre: Table, jarras: Jars, firma: Routine, maranhao: Contract };
     }
-    const api = { load: () => load(root), CASES, COMMON, LAWNS, HATCHES, RACKS, CORNERS, WAYS, kinds };
+    const api = { load: () => load(root), CASES, COMMON, LAWNS, HATCHES, RACKS, CORNERS, kinds };
     if (node)
         module.exports = api;
     else

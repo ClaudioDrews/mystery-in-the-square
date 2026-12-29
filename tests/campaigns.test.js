@@ -6,7 +6,7 @@ const E = require('../src/engine.js');
 const { nm } = require('../src/game.js');
 const Stories = require('../src/stories.js');
 const Campaigns = require('../src/campaigns.js');
-const { NPCS, NODES } = E, { CASES, COMMON, HATCHES, CORNERS, WAYS, RACKS } = Campaigns;
+const { NPCS, NODES } = E, { CASES, COMMON, HATCHES, CORNERS, RACKS } = Campaigns;
 
 const far = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)), ok = t => assert.ok(t && !/undefined|\{\w+\}|NaN|null|\[object/.test(t), t);
 const page = () => { const ui = { logs: [], papers: 0, open: null, log(t) { ok(t); ui.logs.push(t); }, update() {}, closeDialog() { ui.open = null; }, paper(p) { ok(p.title); ok(p.text); ui.papers++; },
@@ -161,37 +161,32 @@ const BOTS = {
         sure(g, g.X('accuse'));
     },
     favores(g) {
+        const st = g.story, at = k => NPCS.filter(x => far(g.ent[x], CORNERS[k]) <= 2), corners = Object.keys(CORNERS);
+        // At the start there is somebody at each corner, and one to spare.
+        assert.ok(corners.every(k => at(k).length === 1));
         for (let guard = 0; guard < 20 && g.step === 'favour' && !g.over; guard++) {
-            if (!g.story.on) { if (meet(g, 'carmen')) pick(g, g.X(g.w.seed % 3 ? 'accept' : 'refuse')); continue; }
-            const x = g.target;
-            if (meet(g, x) && g.story.on) pick(g, g.c.favours[g.story.done][1]);
+            assert.equal(g.progress.text, st.done + '/3');
+            if (!st.on) { if (meet(g, 'carmen') && !st.on && has(g, g.X('accept'))) pick(g, g.X(g.w.seed % 3 ? 'accept' : 'refuse')); continue; }
+            const x = g.target, n = st.done;
+            if (meet(g, x) && st.on) { pick(g, g.c.favours[n][1]); if (g.over) return; assert.equal(st.done, n + 1); if (g.step === 'favour') assert.equal(at(st.posts[x]).length, 0); }
         }
         if (g.over) return;
-        // The theft is told, and nothing is marked before anybody has spoken.
-        assert.deepEqual(g.ui.logs.slice(-2), [g.X('theft'), g.X('theft_plan')]);
-        const red = () => g.pages()[0].lines.filter(l => l[3].all).map(l => l[0]);
-        assert.ok(g.pages()[0].lines.every(l => !l[3].parts.length));
-        assert.ok(![g.X('look_diary'), g.X('go_corner')].some(t => g.nextLead().startsWith(t)));
-        // Only the three who left are counted and suggested, until the corner is known.
-        const { heard: before } = g.story;
-        for (let n = 0; !g.exposed; n++) {
-            assert.equal(g.progress.text, n + '/3');
-            const next = g.story.who.find(x => !g.story.heard.includes(x));
-            assert.ok(g.nextLead().includes(nm(next)));
-            g.story.heard = [...g.story.heard, next];
-        }
-        g.story.heard = before;
-        const free = {};
-        each(g, NPCS, x => { const t = pick(g, g.c.t['npc.post'][0]), post = Object.keys(NODES).find(n => n !== 'teatro' && n !== 'monu' && t.includes(NODES[n].locationPhrase)); free[post] = g.c.excuses.some(e => t.endsWith(e)); });
+        // After the theft one corner alone is empty, whatever lamps go out.
+        assert.ok(g.ui.logs.includes(g.X('theft')) && g.ui.logs.includes(g.X('theft_plan')));
+        assert.deepEqual(corners.filter(k => !at(k).length), [st.exit]);
+        assert.equal(g.nextLead(), g.X('goal_hunt'));
+        // Reasoning only from what the five say: who is at a corner says so, and the corner nobody claims is hers.
+        const said = {};
+        each(g, NPCS, x => { said[x] = pick(g, g.c.t['npc.post'][0]); });
         if (g.over) return;
-        const open = Object.keys(WAYS).filter(e => WAYS[e].every(p => free[p]));
-        assert.deepEqual(open, [g.story.exit]);
-        // The diary marks that corner alone in red, and the screen sends the player there after the diary.
-        assert.deepEqual(red(), [g.c.corners[open[0]]]);
-        for (const [i, x] of g.story.who.entries()) assert.ok(g.account(x).includes(g.X(g.story.mine[i] ? 'caller_you' : 'caller_her')));
-        assert.equal(g.nextLead(), g.X('look_diary'));
-        g.diaryRead();
-        assert.ok(g.nextLead().startsWith(g.X('go_corner')));
+        const claimed = corners.filter(k => NPCS.some(x => said[x].includes(g.c.spots[k]) && ![g.c.away[x].split('{place}')[0]].some(t => said[x].startsWith(t) && said[x].includes(g.c.away[x].split('{caller}').at(-1)))));
+        assert.equal(claimed.length, 3);
+        const open = corners.filter(k => !claimed.includes(k));
+        assert.deepEqual(open, [st.exit]);
+        assert.equal(g.progress.text, '3/3');
+        // The diary marks the three that are watched and leaves the fourth to the player.
+        assert.deepEqual(g.pages()[0].lines.filter(l => !l[3].parts.length).map(l => l[0]), [g.c.corners[open[0]]]);
+        for (const [i, x] of st.who.entries()) assert.ok(g.account(x).includes(g.X(st.mine[i] ? 'caller_you' : 'caller_her')));
         walk(g, p => far(p, CORNERS[open[0]]) <= 1);
         if (!g.over) act(g, g.X('wait_here'));
     },

@@ -1442,7 +1442,6 @@
     "field.show_statue": "Mostra a pista a Simões Lopes Neto, no banco.",
     "field.tell_statue": "Volta ao banco e diz a Simões quem reúne os três indícios.",
     "field.hour": "Pede que {who} confira as horas.",
-    "field.post": "Pergunta a {who} onde estava.",
     "field.patrol": "Pergunta a {who} por onde passou o capanga.",
     "field.argument": "Procura um argumento com {who}.",
     "field.negotiate": "Leva os argumentos a {who}. Pede as letras miúdas.",
@@ -7304,7 +7303,7 @@
       },
       "favores": {
         "title": "O preço da pista",
-        "blurb": "Hoje Carmen está gentil, e isso devia ter bastado. Pede três favores pequenos, bobos, quase carinhosos, e paga cada um com uma informação. Só depois se percebe quem não estava olhando para onde.",
+        "blurb": "O Museu do Doce recebeu um bilhete: “Hoje à noite, o retrato volta para a família.” O museu só tem um vigia e pediu ajuda: quatro frequentadores guardam as esquinas da praça, e o quinto fica de reserva, para cobrir quem precisar sair. E Carmen, justo hoje, está gentil demais.",
         "clues": {},
         "favours": [
           [
@@ -7348,11 +7347,11 @@
           ]
         },
         "goes": {
-          "bento": "(Bento larga o posto {place} e sai sem pedir licença. A chave fica girando na fechadura; ele não olha para trás.)",
-          "fiscal": "(O Fiscal abandona o ponto {place} sem preencher a justificativa. Vai depressa, com a pasta apertada contra o peito.)",
-          "tereza": "(Tereza deixa o posto {place}, o leque fechado e os olhos baixos.)",
-          "guri": "(O Guri larga o ponto {place} sem uma frase pronta e deixa a cuia guardando o lugar. Ainda está quente.)",
-          "leitor": "(O Leitor fecha o jornal no meio de uma frase, coisa que nunca fez. Ninguém mais vigia nada {place}.)"
+          "bento": "(Bento larga o posto {place}, e sai sem pedir licença. A chave fica girando na fechadura; ele não olha para trás.)",
+          "fiscal": "(O Fiscal abandona o ponto {place}, sem preencher a justificativa. Vai depressa, com a pasta apertada contra o peito.)",
+          "tereza": "(Tereza deixa o posto {place}, com o leque fechado e os olhos baixos.)",
+          "guri": "(O Guri larga o ponto {place}, sem uma frase pronta, e deixa a cuia guardando o lugar. Ainda está quente.)",
+          "leitor": "(O Leitor fecha o jornal no meio de uma frase, coisa que nunca fez, e deixa o posto {place}.)"
         },
         "prizes": [
           "Na tua mão fica um prego torto, com pó de reboco na ponta.",
@@ -7365,17 +7364,23 @@
           "se": "Esquina do Grande Hotel, do lado do lago",
           "sw": "Esquina do Grande Hotel, do lado do monumento"
         },
+        "spots": {
+          "nw": "na esquina do Theatro, do lado do monumento",
+          "ne": "na esquina do Theatro, do lado do lago",
+          "se": "na esquina do Grande Hotel, do lado do lago",
+          "sw": "na esquina do Grande Hotel, do lado do monumento"
+        },
         "t": {
           "npc.post": [
-            "Onde você estava quando ela sumiu?",
+            "Você está vigiando alguma esquina?",
             ""
           ]
         },
         "x": {
           "hud": "Favores",
-          "hud_hunt": "Quem saiu do posto",
+          "hud_hunt": "Esquinas vigiadas",
           "lead": "“Chega mais, meu destino. Hoje eu não leio mão. Hoje eu peço.” Carmen enumera nos dedos: três favores, nenhum crime. {lu} te puxa pela manga: \"Ela disse nenhum crime sem ninguém perguntar.\"",
-          "hint": "Para sair por uma esquina é preciso passar por dois pontos vigiados. Os cinco se revezam nesses pontos. Quando a hora chegar, espera na única esquina que ficou sem ninguém olhando.",
+          "hint": "Quatro vigias, quatro esquinas e um reserva. Depois do roubo, uma esquina fica sem ninguém. Conversa com os cinco, ou passa pelas esquinas e olha. O diário marca as vigiadas; espera por Carmen na que sobrar.",
           "museum": "Museu do Doce",
           "favour_0": "“O primeiro é um recadinho. Coisa de vizinha.”",
           "favour_1": "“O segundo é uma flor. Não diz que fui eu. Deixa a pessoa sonhar.”",
@@ -7389,38 +7394,38 @@
           "refused": "“Não faz mal.” Ela mesma vai, e volta sorrindo. {who} já não está onde estava.",
           "herself": "Cansada de esperar, Carmen foi falar com {who} por conta própria. Voltou sorrindo.",
           "theft": "Um grito de alarme, pequeno e educado, vem do Museu do Doce: sumiu um retrato da parede. A prataria ficou. E Carmen já não está na borda da fonte.",
-          "left_post": "Eu? Eu estava {place}, até me chamarem. Depois não vi mais nada. Era um assunto pessoal; fazia tempo que eu não tinha um. Se perguntarem, eu digo que fui ao banheiro. Mas o posto vazio é meu, e alguém vai pagar a conta.",
-          "kept_post": "Não arredei pé: {place}, o tempo todo. Por mim ela não passou.",
           "wait_here": "Esperar por Carmen nesta esquina",
-          "nobody": "Esperas. Passa um gato, com álibi. Do outro lado da praça, saltos se afastam sem pressa; no Museu do Doce, uma vidraça range, e o vigia que devia estar no posto olha para o chão. (−25 sanidade) Há mais uma chance.",
-          "goal_favour": "Ouvir os pedidos de Carmen e reparar em quem cada um tira do lugar.",
-          "goal_hunt": "Perguntar aos três que saíram do posto onde estavam e esperar na esquina que ficou sem vigia.",
+          "nobody": "{who} está de vigia ali e nem se mexe. “Por aqui ela não passou.” Do outro lado da praça, saltos se afastam sem pressa. (−25 sanidade) Há mais uma chance.",
+          "goal_favour": "Ouvir os pedidos de Carmen e reparar em quem cada um tira da esquina.",
+          "goal_hunt": "Quatro esquinas, uma sem vigia. Por onde Carmen vai fugir?",
           "lu_favour": "\"Vai lá ver o que ela quer agora. Eu fico de olho no movimento.\"",
           "lu_deliver": "\"É para {who}. Entrega e volta; não fica de conversa.\"",
-          "lu_hunt": "\"Pergunta aos três que saíram onde estavam. Depois me conta o que cada um disse.\"",
-          "lu_corner": "\"O diário já tem as esquinas e quem vigiava cada caminho. Vai para a que sobrou e espera.\"",
+          "lu_hunt": "\"Três saíram, mas nem toda esquina ficou vazia. Fala com eles, ou passa lá e olha.\"",
+          "lu_corner": "\"Já sabes quem está em três esquinas. Falta uma.\"",
           "you_helped": "“Tu me ajudaste, meu destino. Não faças essa cara. Hoje três pessoas se sentiram lembradas. Isso também fui eu que roubei?”",
           "you_did_not": "“Não quiseste ajudar. Reparei. Por isso é que eu esperava que fosses tu.”",
-          "d_ways": "Para sair por cada esquina",
-          "d_way": "é preciso passar {a} e {b}",
-          "d_posts": "Quem vigiava o quê",
+          "d_ways": "As quatro esquinas",
+          "d_posts": "O que cada um disse",
           "f_favour0": "O recado tirou {who} do lugar ({by}).",
           "f_favour1": "A flor tirou {who} do lugar ({by}).",
           "f_favour2": "A pergunta tirou {who} do lugar ({by}).",
           "by_you": "por tua mão",
           "by_her": "pela mão dela",
-          "theft_plan": "Os três favores eram para isto: cada um tirou um vigia do posto. Para sair da praça com o retrato, Carmen precisa de uma esquina com os dois postos vazios. Pergunta aos três que saíram onde estavam, descobre qual é a esquina e espera por ela lá.",
+          "theft_plan": "Os três favores eram para isto: tirar três vigias das esquinas. Um deles já voltou, o reserva cobriu outro, e uma esquina ficou sem ninguém. É por ali que Carmen vai fugir com o retrato. Conversa com os cinco, ou passa pelas esquinas e olha quem está lá. Depois, espera por ela na que ficou vazia.",
           "caller_you": "você",
           "caller_her": "a Carmen",
-          "look_diary": "Olhe o seu diário.",
-          "go_corner": "Vá até a esquina em vermelho e espere por Carmen.",
-          "d_colors": "Amarelo: posto vazio. Vermelho: os dois postos vazios, é por ali que Carmen vai sair."
+          "d_colors": "Amarelo: esquina vigiada. Carmen não passa por ali.",
+          "d_guard": "o vigia é {who}.",
+          "d_left": "{who} saiu. Será que alguém ficou no lugar?",
+          "d_known": "{who} está lá.",
+          "d_reserve": "de reserva, perto da fonte.",
+          "seen": "{who} está de vigia {place}."
         },
         "end": {
           "win": [
             "Autora desconhecida",
             "Ela dobra a esquina com o retrato debaixo do braço, e tu já estás lá. “Demoraste”, diz Carmen. {helped}",
-            "No quadro há uma mulher de lenço, em 1890, com um tacho de cobre. Na plaquinha: “Tipo popular. Autora dos doces: desconhecida.” Os olhos são os de Carmen. “Tem nome”, ela diz. “É Rosário. Era minha bisavó. Eu escrevi ao museu onze vezes. Responderam uma, agradecendo o interesse.”",
+            "No quadro há uma mulher de lenço, em 1890, com um tacho de cobre. Na plaquinha: “Tipo popular. Autora dos doces: desconhecida.” Os olhos são os de Carmen. “Tem nome”, ela diz. “É Rosário. Era minha bisavó. Eu escrevi ao museu onze vezes. Responderam uma, agradecendo o interesse. O bilhete de hoje foi a décima segunda.”",
             "O retrato volta para a parede na mesma noite. {lu} leva a caneta, e Carmen soletra, embora sejam só sete letras. De manhã a plaquinha é outra, e nenhum funcionário admite ter visto quem trocou. Um deles deixou um quindim embaixo."
           ],
           "gone": [
@@ -7441,12 +7446,26 @@
             "Alguém te deitou num banco e pôs um lenço dobrado debaixo da tua cabeça. O lenço cheira a cravo. O retrato já vai longe."
           ]
         },
-        "left": {
-          "bento": "Eu estava {place}, até {caller} vir falar comigo. Deixei as chaves penduradas e saí. Não ficou ninguém no meu lugar.",
-          "fiscal": "Eu estava {place}, até {caller} me interromper. Há um intervalo no meu relatório. A princípio escrevi “diligência”. Risquei.",
-          "tereza": "Eu fazia a ronda {place}, meu bem, até {caller} me chamar. Por uma vez, eu fui sem perguntar pra quê.",
-          "guri": "Meu ponto era {place}, até {caller} aparecer. Larguei a térmica lá e fui. Na volta já tinham servido três mates.",
-          "leitor": "Eu tinha acabado de abrir o jornal {place} quando {caller} me interrompeu. Pela primeira vez em vinte anos, deixei o banco sem marcar a página."
+        "away": {
+          "bento": "Eu estava {place}, até {caller} vir falar comigo. Deixei as chaves penduradas e saí. Alguém deve ter ficado no meu lugar.",
+          "fiscal": "Eu estava {place}, até {caller} me interromper. Há um intervalo no meu relatório. Presumo que alguém tenha assumido o posto.",
+          "tereza": "Eu estava {place}, meu bem, até {caller} me chamar. Fui sem perguntar pra quê. Alguém deve ter ficado lá por mim.",
+          "guri": "Meu ponto era {place}, até {caller} aparecer. Larguei a térmica lá e fui. Acho que alguém ficou cuidando, boss.",
+          "leitor": "Eu tinha acabado de abrir o jornal {place}, quando {caller} me interrompeu. Suponho que alguém tenha ficado no meu lugar."
+        },
+        "back": {
+          "bento": "Saí quando {caller} veio falar comigo, mas já voltei. Estou {place}, e daqui não arredo mais o pé.",
+          "fiscal": "Ausentei-me quando {caller} me interrompeu. Já retomei o posto {place}. O intervalo consta do relatório.",
+          "tereza": "Fui, sim, meu bem, quando {caller} me chamou. Mas já voltei. Estou {place}, e ninguém passou.",
+          "guri": "Dei uma saída quando {caller} apareceu, boss. Já voltei: estou {place}, com o mate e tudo.",
+          "leitor": "Levantei quando {caller} me interrompeu. Já estou de volta {place}, na mesma página."
+        },
+        "cover": {
+          "bento": "Eu era o reserva. {who} saiu, e eu vim cobrir. Estou {place}. Por aqui ela não passou.",
+          "fiscal": "Na qualidade de reserva, assumi o posto {place}, quando {who} saiu. Está tudo anotado.",
+          "tereza": "Reserva, eu, meu bem! Mas entrei em cena: {who} saiu, e agora a guarda {place} é minha.",
+          "guri": "Eu era o reserva, boss. {who} saiu, e eu assumi {place}. Ninguém passou.",
+          "leitor": "Eu era o reserva. Quando {who} saiu, trouxe o jornal e me instalei {place}. Ninguém passou."
         },
         "stayed": {
           "bento": "O tempo todo {place}. Nem pra ir ao banheiro veio alguém me render.",

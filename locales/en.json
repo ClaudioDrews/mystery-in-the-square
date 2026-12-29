@@ -1442,7 +1442,6 @@
     "field.show_statue": "Show the clue to Simões Lopes Neto on the bench.",
     "field.tell_statue": "Return to the bench and tell Simões who fits all three clues.",
     "field.hour": "Ask {who} for the time.",
-    "field.post": "Ask {who} where they were.",
     "field.patrol": "Ask {who} about the henchman’s route.",
     "field.argument": "Ask {who} for help with the contract.",
     "field.negotiate": "Take your arguments to {who}. Ask for the fine print.",
@@ -7352,7 +7351,7 @@
       },
       "favores": {
         "title": "The Price of a Clue",
-        "blurb": "Tonight Carmen is kind, and that should have been enough. She asks for three small favours, silly, almost tender, and pays for each with information. Only later does one notice who was not looking where.",
+        "blurb": "The Sweets Museum has received a note: “Tonight the portrait goes back to the family.” The museum has only one guard and asked for help: four regulars are watching the corners of the square, and the fifth is the reserve, to cover for whoever has to leave. And Carmen, tonight of all nights, is far too kind.",
         "clues": {},
         "favours": [
           [
@@ -7396,11 +7395,11 @@
           ]
         },
         "goes": {
-          "bento": "(Bento leaves his post {place} and goes without asking leave. The key stays turning in the lock; he does not look back.)",
-          "fiscal": "(The Inspector abandons his point {place} without filling in the excuse form. He walks fast, the folder pressed to his chest.)",
+          "bento": "(Bento leaves his post {place}, and goes without asking leave. The key stays turning in the lock; he does not look back.)",
+          "fiscal": "(The Inspector abandons his point {place}, without filling in the excuse form. He walks fast, the folder pressed to his chest.)",
           "tereza": "(Tereza leaves her post {place}, fan closed and eyes down.)",
-          "guri": "(Guri leaves his pitch {place} without a single slogan and lets the gourd keep the place. It's still warm.)",
-          "leitor": "(The Reader folds the paper in the middle of a sentence, which he never does. Nobody is watching anything {place} now.)"
+          "guri": "(Guri leaves his pitch {place}, without a single slogan, and lets the gourd keep the place. It's still warm.)",
+          "leitor": "(The Reader folds the paper in the middle of a sentence, which he never does, and leaves his post {place}.)"
         },
         "prizes": [
           "A bent nail in your palm. Plaster dust on its tip.",
@@ -7413,17 +7412,23 @@
           "se": "Corner by the Grande Hotel, on the pond side",
           "sw": "Corner by the Grande Hotel, on the monument side"
         },
+        "spots": {
+          "nw": "at the corner by the Theatro, on the monument side",
+          "ne": "at the corner by the Theatro, on the pond side",
+          "se": "at the corner by the Grande Hotel, on the pond side",
+          "sw": "at the corner by the Grande Hotel, on the monument side"
+        },
         "t": {
           "npc.post": [
-            "Where were you when she disappeared?",
+            "Are you watching a corner?",
             ""
           ]
         },
         "x": {
           "hud": "Favours",
-          "hud_hunt": "Left their posts",
+          "hud_hunt": "Corners watched",
           "lead": "“Come closer, my destiny. Tonight I read no palms. Tonight I ask.” Carmen counts on her fingers: three favours, no crime. {lu} tugs at your sleeve: \"She said no crime, and nobody had asked.\"",
-          "hint": "To leave by any corner one must pass two watched points. The five take turns at those points. When the time comes, wait at the only corner nobody was watching.",
+          "hint": "Four guards, four corners and one reserve. After the theft, one corner has nobody. Talk to the five, or go by the corners and look. The diary marks the ones that are watched; wait for Carmen at the one left over.",
           "museum": "Sweets Museum",
           "favour_0": "“The first is just a message. Neighbourly.”",
           "favour_1": "“The second is a flower. Do not say it was me. Let them dream.”",
@@ -7437,38 +7442,38 @@
           "refused": "“No matter.” She goes herself, and comes back smiling. {who} is no longer where they were.",
           "herself": "Tired of waiting, Carmen went to talk to {who} herself. She came back smiling.",
           "theft": "A small, polite alarm goes off at the Sweets Museum: a portrait is gone from the wall. The silver was left. And Carmen is no longer on the rim of the fountain.",
-          "left_post": "Me? I was {place}, until I was called away. After that I saw nothing. It was a personal matter; I had not had one in a long time. If they ask, I'll say I went to the lavatory. But the empty post is mine, and somebody will pay the bill.",
-          "kept_post": "I did not move an inch: {place}, the whole time. She did not get past me.",
           "wait_here": "Wait for Carmen at this corner",
-          "nobody": "You wait. A cat goes by, with an alibi. On the far side of the square, heels walk off unhurried; at the Sweets Museum, a pane creaks, and the guard who should have been at his post looks at the floor. (−25 sanity) There is one more chance.",
-          "goal_favour": "Hear Carmen's requests and notice whom each one draws away from their place.",
-          "goal_hunt": "Ask the three who left their posts where they were and wait at the corner left unwatched.",
+          "nobody": "{who} is on watch there and does not move. “She did not come this way.” On the far side of the square, heels walk off unhurried. (−25 sanity) There is one more chance.",
+          "goal_favour": "Hear Carmen's requests and notice whom each one draws away from a corner.",
+          "goal_hunt": "Four corners, one unwatched. Which way will Carmen leave?",
           "lu_favour": "\"Go and see what she wants now. I'll keep an eye on the movement.\"",
           "lu_deliver": "\"It's for {who}. Hand it over and come back; no standing about chatting.\"",
-          "lu_hunt": "\"Ask the three who left where they were. Then tell me what each one said.\"",
-          "lu_corner": "\"The diary already has the corners and who was watching each path. Go to the one left over and wait.\"",
+          "lu_hunt": "\"Three of them left, but not every corner is empty. Talk to them, or go by and look.\"",
+          "lu_corner": "\"You know who is at three of the corners. One is left.\"",
           "you_helped": "“You helped me, my destiny. Do not pull that face. Tonight three people felt remembered. Did I steal that as well?”",
           "you_did_not": "“You would not help. I noticed. That is why I hoped it would be you.”",
-          "d_ways": "To leave by each corner",
-          "d_way": "one must pass {a} and {b}",
-          "d_posts": "Who was watching what",
+          "d_ways": "The four corners",
+          "d_posts": "What each one said",
           "f_favour0": "The message drew {who} away ({by}).",
           "f_favour1": "The flower drew {who} away ({by}).",
           "f_favour2": "The question drew {who} away ({by}).",
           "by_you": "by your hand",
           "by_her": "by her own",
-          "theft_plan": "This is what the three favours were for: each one drew a guard away from a post. To leave the square with the portrait, Carmen needs a corner with both posts empty. Ask the three who left where they were, find out which corner it is and wait for her there.",
+          "theft_plan": "This is what the three favours were for: to draw three guards away from the corners. One of them is already back, the reserve covered for another, and one corner has nobody. That is the way Carmen will leave with the portrait. Talk to the five, or go by the corners and see who is there. Then wait for her at the empty one.",
           "caller_you": "you",
           "caller_her": "Carmen",
-          "look_diary": "Look at your diary.",
-          "go_corner": "Go to the corner in red and wait for Carmen.",
-          "d_colors": "Yellow: an empty post. Red: both posts empty, that is the way Carmen will leave."
+          "d_colors": "Yellow: a corner that is watched. Carmen will not go that way.",
+          "d_guard": "the guard is {who}.",
+          "d_left": "{who} left. Did anybody take the place?",
+          "d_known": "{who} is there.",
+          "d_reserve": "the reserve, near the fountain.",
+          "seen": "{who} is on watch {place}."
         },
         "end": {
           "win": [
             "Author unknown",
             "She turns the corner with the portrait under her arm, and there you are. “You took your time,” says Carmen. {helped}",
-            "In the picture is a woman in a headscarf, in 1890, with a copper pan. On the plaque: “Popular type. Maker of the sweets: unknown.” The eyes are Carmen's. “She has a name,” she says. “Rosário. She was my great-grandmother. I wrote to the museum eleven times. They answered once, to thank me for my interest.”",
+            "In the picture is a woman in a headscarf, in 1890, with a copper pan. On the plaque: “Popular type. Maker of the sweets: unknown.” The eyes are Carmen's. “She has a name,” she says. “Rosário. She was my great-grandmother. I wrote to the museum eleven times. They answered once, to thank me for my interest. Tonight's note was the twelfth.”",
             "The portrait goes back on the wall that same night. {lu} brings the pen, and Carmen spells it out, though it is only seven letters. In the morning the plaque is a different one, and no member of staff admits having seen who changed it. One of them left a quindim underneath."
           ],
           "gone": [
@@ -7489,18 +7494,32 @@
             "Somebody laid you on a bench and folded a scarf under your head. The scarf smells of cloves. The portrait is far away by now."
           ]
         },
-        "left": {
-          "bento": "I was {place} until {caller} came to talk to me. I left the keys hanging and walked off. Nobody took my place.",
-          "fiscal": "I was {place} until {caller} interrupted me. There is a gap in my report. At first I wrote “on duty elsewhere”. Crossed it out.",
-          "tereza": "I was on my watch {place}, my dear, until {caller} called me. For once I went without asking why.",
-          "guri": "My pitch was {place} until {caller} showed up. I left the flask there and went. They’d poured three rounds of mate by the time I got back.",
-          "leitor": "I’d just opened my paper {place} when {caller} interrupted me. First time in twenty years I left the bench without marking my page."
+        "away": {
+          "bento": "I was {place}, until {caller} came to talk to me. I left the keys hanging and walked off. Somebody must have taken my place.",
+          "fiscal": "I was {place}, until {caller} interrupted me. There is a gap in my report. I presume somebody took over the post.",
+          "tereza": "I was {place}, my dear, until {caller} called me. I went without asking why. Somebody must have stood in for me.",
+          "guri": "My pitch was {place}, until {caller} showed up. I left the flask there and went. I guess somebody's minding it, boss.",
+          "leitor": "I had just opened my paper {place}, when {caller} interrupted me. I suppose somebody took my place."
+        },
+        "back": {
+          "bento": "I left when {caller} came to talk to me, but I am back. I am {place}, and I am not budging again.",
+          "fiscal": "I absented myself when {caller} interrupted me. I have resumed my post {place}. The gap is in the report.",
+          "tereza": "I did go, my dear, when {caller} called me. But I am back. I am {place}, and nobody has gone by.",
+          "guri": "I stepped out when {caller} showed up, boss. I'm back: I'm {place}, mate and all.",
+          "leitor": "I got up when {caller} interrupted me. I am back {place}, on the same page."
+        },
+        "cover": {
+          "bento": "I was the reserve. {who} left, and I came to cover. I am {place}. She did not come this way.",
+          "fiscal": "In my capacity as reserve, I took over the post {place}, when {who} left. It is all written down.",
+          "tereza": "A reserve, me, my dear! But I got my entrance: {who} left, and now the watch {place} is mine.",
+          "guri": "I was the reserve, boss. {who} left, and I took over {place}. Nobody's gone by.",
+          "leitor": "I was the reserve. When {who} left, I brought my paper and settled {place}. Nobody has gone by."
         },
         "stayed": {
-          "bento": "I was {place} throughout. Couldn’t even get cover for a bathroom break.",
+          "bento": "I was {place}, the whole time. Couldn’t even get cover for a bathroom break.",
           "fiscal": "I stayed {place}. Thirty-two crossings, counting my shadow both ways.",
-          "tereza": "I spent the night {place} watching the path. Carmen would have had to walk right over me.",
-          "guri": "Stayed {place}. Who’s going to heat the water if I leave?",
+          "tereza": "I spent the night {place}, watching the path. Carmen would have had to walk right over me.",
+          "guri": "I stayed {place}. Who’s going to heat the water if I leave?",
           "leitor": "I spent the night {place}. I could see the path over the classifieds."
         },
         "excuses": [
