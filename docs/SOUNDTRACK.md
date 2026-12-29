@@ -8,17 +8,17 @@ Noir jazz for a square that is losing its lights. Click a title to listen in you
 
 | # | Track | Título | Length | Where it plays |
 |---|---|---|---|---|
-| 1 | [▶ Mystery in the Square](https://claudiodrews.github.io/mystery-in-the-square-black/music/theme.ogg) | Mistério na Praça | 2:34 | Title screen |
-| 2 | [▶ Rain in Pelotas](https://claudiodrews.github.io/mystery-in-the-square-black/music/rain-in-pelotas.ogg) | Chuva em Pelotas | 2:16 | In the game |
-| 3 | [▶ Fatal Midnight](https://claudiodrews.github.io/mystery-in-the-square-black/music/fatal-midnight.ogg) | Meia-noite Fatal | 2:55 | In the game |
-| 4 | [▶ Fog over the Paving](https://claudiodrews.github.io/mystery-in-the-square-black/music/fog-over-the-paving.ogg) | Neblina sobre o Calçamento | 2:37 | In the game |
-| 5 | [▶ Grey Christopher](https://claudiodrews.github.io/mystery-in-the-square-black/music/grey-christopher.ogg) | Christopher Cinza | 2:50 | In the game |
-| 6 | [▶ Interrogation in the Shadows](https://claudiodrews.github.io/mystery-in-the-square-black/music/interrogation-in-the-shadows.ogg) | Interrogatório nas Sombras | 3:31 | In the game |
-| 7 | [▶ Night Investigations](https://claudiodrews.github.io/mystery-in-the-square-black/music/night-investigations.ogg) | Investigações Noturnas | 2:01 | In the game |
-| 8 | [▶ Sinister Moss](https://claudiodrews.github.io/mystery-in-the-square-black/music/sinister-moss.ogg) | Musgos Sinistros | 3:00 | In the game |
-| 9 | [▶ The Step](https://claudiodrews.github.io/mystery-in-the-square-black/music/the-step.ogg) | O Passo | 2:55 | In the game |
-| 10 | [▶ Zé Midnight Fever](https://claudiodrews.github.io/mystery-in-the-square-black/music/ze-midnight-fever.ogg) | Zé Midnight Fever | 3:00 | On the walk, when Zé Pilintra dances |
-| 11 | [▶ Shadows on the Asphalt](https://claudiodrews.github.io/mystery-in-the-square-black/music/credits.ogg) | Sombras no Asfalto | 2:58 | Credits |
+| 1 | [▶ Mystery in the Square](https://claudiodrews.github.io/mystery-in-the-square/music/theme.ogg) | Mistério na Praça | 2:34 | Title screen |
+| 2 | [▶ Rain in Pelotas](https://claudiodrews.github.io/mystery-in-the-square/music/rain-in-pelotas.ogg) | Chuva em Pelotas | 2:16 | In the game |
+| 3 | [▶ Fatal Midnight](https://claudiodrews.github.io/mystery-in-the-square/music/fatal-midnight.ogg) | Meia-noite Fatal | 2:55 | In the game |
+| 4 | [▶ Fog over the Paving](https://claudiodrews.github.io/mystery-in-the-square/music/fog-over-the-paving.ogg) | Neblina sobre o Calçamento | 2:37 | In the game |
+| 5 | [▶ Grey Christopher](https://claudiodrews.github.io/mystery-in-the-square/music/grey-christopher.ogg) | Christopher Cinza | 2:50 | In the game |
+| 6 | [▶ Interrogation in the Shadows](https://claudiodrews.github.io/mystery-in-the-square/music/interrogation-in-the-shadows.ogg) | Interrogatório nas Sombras | 3:31 | In the game |
+| 7 | [▶ Night Investigations](https://claudiodrews.github.io/mystery-in-the-square/music/night-investigations.ogg) | Investigações Noturnas | 2:01 | In the game |
+| 8 | [▶ Sinister Moss](https://claudiodrews.github.io/mystery-in-the-square/music/sinister-moss.ogg) | Musgos Sinistros | 3:00 | In the game |
+| 9 | [▶ The Step](https://claudiodrews.github.io/mystery-in-the-square/music/the-step.ogg) | O Passo | 2:55 | In the game |
+| 10 | [▶ Zé Midnight Fever](https://claudiodrews.github.io/mystery-in-the-square/music/ze-midnight-fever.ogg) | Zé Midnight Fever | 3:00 | On the walk, when Zé Pilintra dances |
+| 11 | [▶ Shadows on the Asphalt](https://claudiodrews.github.io/mystery-in-the-square/music/credits.ogg) | Sombras no Asfalto | 2:58 | Credits |
 
 The files are in [`src/music`](../src/music), with notes on how they were made.
 

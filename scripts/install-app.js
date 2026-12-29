@@ -33,8 +33,8 @@ else {
     fs.writeFileSync(entry, `[Desktop Entry]
 Version=1.0
 Type=Application
-Name=Mystery in the Square - Definitive Edition
-Name[pt_BR]=Mistério na Praça - Edição Definitiva
+Name=Mystery in the Square
+Name[pt_BR]=Mistério na Praça
 Comment=A detective game in Praça Coronel Pedro Osório, Pelotas
 Comment[pt_BR]=Um jogo de detetive na Praça Coronel Pedro Osório, em Pelotas
 Exec=${bin}

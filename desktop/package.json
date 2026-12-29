@@ -1,7 +1,7 @@
 {
-  "name": "mystery-in-the-square-black",
-  "productName": "Mystery in the Square - Definitive Edition",
-  "desktopName": "mystery-in-the-square-black.desktop",
+  "name": "mystery-in-the-square",
+  "productName": "Mystery in the Square",
+  "desktopName": "mystery-in-the-square.desktop",
   "private": true,
   "main": "main.js"
 }

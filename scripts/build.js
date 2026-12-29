@@ -19,7 +19,7 @@ const music = { title: 'music/theme.ogg', credits: 'music/credits.ogg', ze: 'mus
 const [head, rest] = read('src/layout.html').split('<body>');
 const body = rest.split('</body>')[0];
 const css = read('src/style.css');
-const shell = head.replace('{{language}}', 'pt-BR').replace(/<title>.*?<\/title>/s,'<title>Mistério na Praça - Edição Definitiva / Mystery in the Square - Definitive Edition</title>').replace(/<style[^>]*><\/style>/, `<style>\n${css}\n${read('src/painted.css')}\nhtml[lang=en] .card.key .m::after{content:" ★ trade"}\n</style>`);
+const shell = head.replace('{{language}}', 'pt-BR').replace(/<title>.*?<\/title>/s,'<title>Mistério na Praça / Mystery in the Square</title>').replace(/<style[^>]*><\/style>/, `<style>\n${css}\n${read('src/painted.css')}\nhtml[lang=en] .card.key .m::after{content:" ★ trade"}\n</style>`);
 const boot = `const {language,t}=window.Localization;\n`+
 `document.documentElement.lang=language;document.title=t('layout.mystery_in_the_square_0');\n`+
 `const escapeHTML=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));\n`+

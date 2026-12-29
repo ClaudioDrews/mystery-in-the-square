@@ -11,7 +11,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 let win = null;
 
 // The saved games stay here even if the title of the game changes.
-app.setPath('userData', path.join(app.getPath('appData'), 'mystery-in-the-square-black'));
+app.setPath('userData', path.join(app.getPath('appData'), 'mystery-in-the-square'));
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } }]);
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required'); // the theme plays as the game opens
 app.commandLine.appendSwitch('password-store', 'basic'); // never asks for the keyring of the system
@@ -60,7 +60,7 @@ function place() {
 function open() {
     const { width, height, maximized, full } = place();
     win = new BrowserWindow({ width, height, minWidth: 640, minHeight: 400, show: false, fullscreen: full, backgroundColor: '#05060a',
-        title: 'Mystery in the Square - Definitive Edition', icon: path.join(__dirname, 'icon.png'),
+        title: 'Mystery in the Square', icon: path.join(__dirname, 'icon.png'),
         webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false } });
     win.once('ready-to-show', () => { if (maximized && !full) win.maximize(); win.show(); });
     win.on('close', () => {

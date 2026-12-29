@@ -1,12 +1,12 @@
-# Mystery in the Square - Definitive Edition
+# Mystery in the Square
 
 ![Mystery in the Square: the regulars of the square in the rain, a Mi-Go carrying a jar above them and Christopher the dog in front](docs/banner.en.jpg)
 
-### ▶ [Play now in your browser](https://claudiodrews.github.io/mystery-in-the-square-black/#en)
+### ▶ [Play now in your browser](https://claudiodrews.github.io/mystery-in-the-square/#en)
 
 **No installation. No account. No API key required.** Desktop and phone.
 
-[Jogar em português](https://claudiodrews.github.io/mystery-in-the-square-black/#pt-BR) · [README em português](README.pt-BR.md) · [Soundtrack](docs/SOUNDTRACK.md)
+[Jogar em português](https://claudiodrews.github.io/mystery-in-the-square/#pt-BR) · [README em português](README.pt-BR.md) · [Soundtrack](docs/SOUNDTRACK.md)
 
 A noir night in a real square in southern Brazil: rain, fog, jazz, and a crime nobody wants to talk about. Praça Coronel Pedro Osório, in Pelotas, is drawn here in pixel art, and its streetlights are going out one by one.
 
@@ -43,18 +43,18 @@ New here? Choose **Tutorial** on the title screen.
 
 ## Play
 
-**[Open the game in your browser](https://claudiodrews.github.io/mystery-in-the-square-black/#en).** The first visit downloads about 100 MB, so use Wi-Fi on a phone. It is in English and Brazilian Portuguese, with keyboard, mouse and touch controls.
+**[Open the game in your browser](https://claudiodrews.github.io/mystery-in-the-square/#en).** The first visit downloads about 100 MB, so use Wi-Fi on a phone. It is in English and Brazilian Portuguese, with keyboard, mouse and touch controls.
 
 ### Install it on Linux
 
-The installed game has a window of its own, opens without downloading anything, plays its music from the first moment and needs no connection. Get the package for your system from the [latest release](https://github.com/ClaudioDrews/mystery-in-the-square-black/releases/latest) (64-bit Intel or AMD, about 190 MB):
+The installed game has a window of its own, opens without downloading anything, plays its music from the first moment and needs no connection. Get the package for your system from the [latest release](https://github.com/ClaudioDrews/mystery-in-the-square/releases/latest) (64-bit Intel or AMD, about 190 MB):
 
 | System | File | Install, from the folder of the download |
 |---|---|---|
-| [Omarchy](https://omarchy.org), Arch | `.pkg.tar.zst` | `sudo pacman -U ./mystery-in-the-square-black-*.pkg.tar.zst` |
-| Debian, Ubuntu, Mint | `.deb` | `sudo apt install ./mystery-in-the-square-black_*.deb` |
+| [Omarchy](https://omarchy.org), Arch | `.pkg.tar.zst` | `sudo pacman -U ./mystery-in-the-square-*.pkg.tar.zst` |
+| Debian, Ubuntu, Mint | `.deb` | `sudo apt install ./mystery-in-the-square_*.deb` |
 
-Then open **Mystery in the Square - Definitive Edition** from the application menu. F11 fills the screen.
+Then open **Mystery in the Square** from the application menu. F11 fills the screen.
 
 Curious about where it began? The [original game](https://github.com/ClaudioDrews/mystery-in-the-square), in green terminal style, is still there to play.
 
