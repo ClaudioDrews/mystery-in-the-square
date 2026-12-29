@@ -309,7 +309,7 @@ body:has(#app.paint){background:#05060a}
  #app.paint:not(.desk) #ovIntro{overflow-y:auto}
  #app.paint:not(.desk) #ovIntro #title{font-size:30px;margin:2px 0 4px}
  #app.paint:not(.desk) #ovIntro .foot{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
- #app.paint:not(.desk) #ovIntro #bContinue{grid-column:1/-1}
+ #app.paint:not(.desk) #ovIntro :is(#bContinue,#lastRow){grid-column:1/-1}
 }
 
 /* The joystick is as large as the buttons beside it allow, and takes a touch a little outside its ring. */
@@ -330,7 +330,7 @@ body:has(#app.paint){background:#05060a}
  #app.paint.desk #ovIntro #title{flex:none;font-size:clamp(30px,6.4vh,46px);margin:4px 0}
  #app.paint.desk #ovIntro .body{width:min(820px,92vw);max-height:none;margin:8px auto;font-size:15px;line-height:1.5}
  #app.paint.desk #ovIntro .foot{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;align-items:center;width:min(820px,92vw)}
- #app.paint.desk #ovIntro #bContinue{grid-column:1/-1}
+ #app.paint.desk #ovIntro :is(#bContinue,#lastRow){grid-column:1/-1}
 }
 /* What a discovery means is read whole, also in a low window. */
 #app.paint.desk #dlg:has(.learn) #dlgText{max-height:max(21vh,calc(170px / var(--ts)))}
