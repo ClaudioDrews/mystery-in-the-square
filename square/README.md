@@ -34,7 +34,7 @@ dialogue and the interface are in JavaScript, in `../src`; `link.gd` is the side
 | `painting.gd` | What the scenes painted over the square share: `cafe.gd` and `finale.gd` |
 | `things/` | Things that lie on the ground |
 | `sectors.gd`, `lantern.gd`, `night.gdshaderinc` | Blackouts, lamps and light |
-| `world/` | The painted ground, buildings and trees, and the mask of where one can walk |
+| `world/` | The painted ground, buildings and trees, and the mask of where one can walk; `corner.webp`, the domed corner of a mansion, is laid over `dusk.webp` |
 
 One plan unit is about 2 m and 64 x 32 pixels. Up is the Grande Hotel, down the Theatro Sete de Abril, left the Museu do
 Doce and right the Prefeitura. The source sheets from which the sprites were cut are not in this repository.

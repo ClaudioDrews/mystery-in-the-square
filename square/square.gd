@@ -3,6 +3,7 @@ extends Node2D
 # One continuous square. The camera follows Cláudio and never turns:
 # Grande Hotel up, Theatro down, Museu do Doce left, Prefeitura right.
 const CORNER = 64 # how far to the side he looks for a way around
+const TOWER = Vector2i(5434,120) # the domed corner of the mansion towards the market, painted over the ground
 const TILE = 1600 # side of a tile of the ground
 const ROUND = Vector2(1,1.9) # the room around somebody, seen from above
 const TROT_STRIDE = 64.
@@ -190,6 +191,10 @@ func _ready():
         push_error("Run tools/assemble.py first")
         get_tree().quit(1)
         return
+    if dusk:
+        var corner := Image.load_from_file("res://world/corner.webp")
+        corner.convert(ground.get_format())
+        ground.blit_rect(corner,Rect2i(Vector2i.ZERO,corner.get_size()),TOWER)
     extent = Vector2(ground.get_size())
     lamp_mat.shader = preload("res://lantern.gdshader")
     rain_mat.shader = preload("res://rain.gdshader")
