@@ -1,9 +1,8 @@
-extends CanvasLayer
+extends "res://painting.gd"
 
 # The end of "The croaking" (Toads in src/campaigns.js) when Cláudio goes with the doctor, or she accepts his
 # coffee: the two of them at a small table by the Mercado, green and shiny. "end" is "cafe" in the omen.
 # Two pictures, one for tall screens and one for wide ones, each with a second one of the couple as they drink.
-const DIR = "res://cafe/"
 const SHOTS = {
     "tall": {"size":Vector2(756,1344), "couple":Rect2(160,770,460,290), "focus":Vector2(378,1010), "cups":[Vector2(356,966),Vector2(425,966)], "dot":3.},
     "wide": {"size":Vector2(1344,756), "couple":Rect2(510,435,280,205), "focus":Vector2(656,560), "cups":[Vector2(643,545),Vector2(681,545)], "dot":2.},
@@ -17,52 +16,28 @@ const EVERY = 5.2
 const SIP = 1.7
 const LONG = 14. # then the last page comes over it
 
-var square: Node
-var clock := -1. # below zero, there is no scene
 var beat := 0.
-var art := {}
-var shot := {}
 var hearts := []
-var ground := ColorRect.new()
-var picture := Sprite2D.new()
 var couple := Sprite2D.new()
-var air := Node2D.new() # steam and hearts
-var mat := ShaderMaterial.new()
 
 func setup(where: Node):
-    square = where
-    layer = 5 # over the names and signs, as the film of the Theatro
-    visible = false
+    super(where)
     mat.shader = preload("res://cafe.gdshader")
-    ground.color = Color("#0c1f1f")
-    air.draw.connect(paint_air)
-    for sprite in [picture,couple]:
-        sprite.centered = false
-        sprite.material = mat
-        sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+    paint(couple)
     picture.add_child(couple)
-    picture.add_child(air)
-    for node in [ground,picture]: add_child(node)
-
-func on() -> bool: return clock >= 0.
+    picture.move_child(couple,0)
 
 func read(omen: Dictionary):
     var now: bool = omen.get("end","") == "cafe"
     if now == on(): return
-    clock = 0. if now else -1.
     beat = 0.
     hearts = []
-    visible = now
-    if now:
-        # Read only on the nights that need it.
-        if art.is_empty():
-            for id in ["tall","tall_sip","wide","wide_sip"]: art[id] = ImageTexture.create_from_image(Image.load_from_file(DIR+id+".webp"))
-        show_it()
+    if now: start()
+    else: stop()
 
 func advance(delta: float):
     if not on(): return
-    clock += delta
-    if clock >= LONG and clock-delta < LONG and square.link.on(): square.link.host.event("away")
+    tick(delta,LONG)
     beat -= delta
     if clock > 1.4 and beat <= 0.:
         beat = randf_range(.28,.62)
@@ -73,24 +48,13 @@ func advance(delta: float):
 
 func sipping() -> bool: return clock > FIRST and fmod(clock-FIRST,EVERY) < SIP
 
-# The picture covers the view, with the couple as near its middle as the edges allow.
 func show_it():
-    var view: Vector2 = square.view
-    var which := "tall" if view.x < view.y else "wide"
+    var which := "tall" if tall() else "wide"
     shot = SHOTS[which]
-    var k := maxf(view.x/shot.size.x,view.y/shot.size.y)
-    picture.texture = art[which]
-    picture.scale = Vector2(k,k)
-    picture.position = (view*Vector2(.5,.62)-shot.focus*k).clamp(view-shot.size*k,Vector2.ZERO).round()
-    couple.texture = art[which+"_sip"]
+    couple.texture = piece("cafe/"+which+"_sip")
     couple.position = shot.couple.position
     couple.visible = sipping()
-    ground.size = view
-    var come := smoothstep(0.,1.3,clock)
-    ground.color.a = come
-    picture.modulate.a = come
-    mat.set_shader_parameter("time",clock)
-    air.queue_redraw()
+    cover(piece("cafe/"+which))
 
 func paint_air():
     var dot: float = shot.dot

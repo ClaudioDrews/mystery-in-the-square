@@ -520,6 +520,19 @@ if (!process.env.ONLY || process.env.ONLY === 'sapos') for (const lead of ['clau
         assert.ok(ui.ended.win && ui.ended.vision === vision && g.omen.end === vision, k);
     }
 }
+// The datacenter: in a jar the three of them are seen, won it is Hensen Juan, who speaks, and Lu has a last page of her own.
+if (!process.env.ONLY || process.env.ONLY === 'jarras') for (const lead of ['claudio', 'lu']) {
+    Localization.lead = lead;
+    for (const [win, why, vision] of [[true, 'win', 'jacket'], [false, 'accept', 'grid'], [false, 'early', 'grid'], [false, 'blackout', 'grid'], [false, 'sanity', ''], [false, 'health', '']]) {
+        const ui = page(), g = Stories.create('jarras', ui);
+        g.start(7919);
+        if (win) g.win(why); else g.lose(why);
+        assert.ok(ui.ended.win === win && ui.ended.vision === vision && g.omen.end === vision, why);
+        assert.equal(!!g.omen.says, win);
+        ui.ended.text.forEach(ok);
+        if (win) assert.equal(ui.ended.text.join(' ').includes(g.c.end.win_lu[3].slice(0, 60)), lead === 'lu');
+    }
+}
 // Every text of every case is used by the rules, and none is missing.
 const code = require('node:fs').readFileSync(require.resolve('../src/campaigns.js'), 'utf8');
 for (const [, key] of code.matchAll(/this\.(?:X|raw)\('(\w+[a-z0-9])'[,)]/g))

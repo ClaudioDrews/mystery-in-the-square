@@ -8535,30 +8535,31 @@
           "lu_emi": "\"O Dr. Emi sabe o que era aquilo. Pergunta a ele, antes que volte.\"",
           "hud_loop": "Máquina esquecendo",
           "loop_screen": "Na tela:",
-          "goal_feed": "Fica no cabo com o Dr. Emi até a máquina esquecer os três pedaços."
+          "goal_feed": "Fica no cabo com o Dr. Emi até a máquina esquecer os três pedaços.",
+          "singapore": "Próxima aventura, Singapura!"
         },
         "end": {
           "win": [
             "Vinte watts",
             "A última linha diz “praça”. Depois, “pra”. Depois um cursor, piscando sozinho. A máquina aprendeu tudo o que sabia dela mesma, e não era nada. Os Mi-Go conferem os cabos, conferem o contrato, conferem um ao outro. “PRODUTO COM DEFEITO”, zumbe um deles. “DEVOLUÇÃO.”",
             "Devolvem todo mundo com a pressa de quem não quer pagar o frete. Quase todo mundo. O Bento apalpa o bolso direito e pergunta de quem é a chave. O Leitor coça o joelho, fecha os olhos e não lembra o nome do jornal. O Guri telefona: “Mãe? Aquela mensagem não fui eu. …Mãe? A senhora é a minha mãe?” Seu Osíris sai da praça a pé, muito rápido, seguido por uma nuvem de investidores muito altos.",
-            "Hensen Juan volta por último, de joelhos, com margaridas na mão. {lu} estende a jaqueta. Ele tenta enfiar os dois braços na mesma manga. Na segunda vez, alguém segura a outra aberta.",
+            "Hensen Juan volta por último, com margaridas na mão. {lu} estende a jaqueta. Ele tenta enfiar os dois braços na mesma manga; na segunda vez, alguém segura a outra aberta. “Próxima aventura, Singapura!”, anuncia, e um Mi-Go o leva pelos ombros, desta vez com passagem marcada.",
             "O Fiscal tosse. O Dr. Emi larga o cabo e pede que tussa outra vez. Do tronco da figueira, um cogumelo se vira na direção do som."
           ],
           "accept": [
             "Atualização concluída",
             "Dizes que sim. Não dói. Nada mais dói: é a primeira coisa que notas, e a última que te preocupa. Vês Yuggoth, vês o mar por baixo do gelo, vês contas tão bonitas que choras, ou calculas que chorarias.",
-            "De manhã, na praça, {lu} para diante de uma jarra e lê a etiqueta. “Opa”, dizes. “Tudo bem?” A tua voz está igualzinha. É por isso que não vem resposta."
+            "De manhã, três jarras passeiam entre os cogumelos: a tua, a de {lu} e uma menor, com um ossinho no metal. “Opa”, dizes. “Tudo bem?” “Tudo”, responde {lu}. As vozes estão igualzinhas. É por isso que ninguém para."
           ],
           "early": [
             "Rodada de investimento",
             "Erraste o plano duas vezes, e Seu Osíris conhece bons advogados. De manhã há faixa e banda: “Pelotas, capital mundial do processamento”. {lu} te pergunta se está tudo bem.",
-            "“Opa, tudo certo”, respondes. Só não estás achando os braços."
+            "“Opa, tudo certo”, respondes. Só não estás achando os braços. {lu} também procura os seus. Christopher, na jarrinha do ossinho, late em bolhas."
           ],
           "blackout": [
             "Vaga preenchida",
             "O último poste se apaga, e sobram as telas da ilha. Uma delas escreve o que estás pensando, um segundo antes. Depois, dois. As asas param bem em cima de ti.",
-            "“Opa”, dizes. A tua voz sai com um pouco de eco."
+            "“Opa”, dizes. A tua voz sai com um pouco de eco. {lu} responde com o mesmo eco. Christopher vai na frente, na jarrinha do ossinho, sem farejar nada."
           ],
           "sanity": [
             "Fala português",
@@ -8567,6 +8568,13 @@
           "health": [
             "Manutenção",
             "Cais entre os cogumelos, que são macios e te cobrem com cuidado. O Dr. Emi te acha pelo zumbido. Juras que dormiste só cinco minutos. O jornal no banco é da semana passada."
+          ],
+          "win_lu": [
+            "Vinte watts",
+            "A última linha diz “praça”. Depois, “pra”. Depois um cursor, piscando sozinho. A máquina aprendeu tudo o que sabia dela mesma, e não era nada. Os Mi-Go conferem os cabos, conferem o contrato, conferem um ao outro. “PRODUTO COM DEFEITO”, zumbe um deles. “DEVOLUÇÃO.”",
+            "Devolvem todo mundo com a pressa de quem não quer pagar o frete. Quase todo mundo. O Bento apalpa o bolso direito e pergunta de quem é a chave. O Leitor coça o joelho, fecha os olhos e não lembra o nome do jornal. O Guri telefona: “Mãe? Aquela mensagem não fui eu. …Mãe? A senhora é a minha mãe?” Seu Osíris sai da praça a pé, muito rápido, seguido por uma nuvem de investidores muito altos.",
+            "Hensen Juan volta por último, com margaridas na mão, e para na tua frente. Estendes a jaqueta. Ele tenta enfiar os dois braços na mesma manga; na segunda vez, seguras a outra aberta. “A senhora disse que não tinha graça nenhuma”, ele lembra. “Foi a coisa mais gentil do ano.” Fica uma margarida no teu bolso. “Próxima aventura, Singapura!”, e um Mi-Go o leva pelos ombros. {lu} tinha três piadas prontas. Guarda as três.",
+            "O Fiscal tosse. O Dr. Emi larga o cabo e pede que tussa outra vez. Do tronco da figueira, um cogumelo se vira na direção do som."
           ]
         },
         "plead": {

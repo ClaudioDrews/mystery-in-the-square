@@ -8583,30 +8583,31 @@
           "lu_emi": "\"Dr. Emi knows what that was. Ask him, before it comes back.\"",
           "hud_loop": "Machine forgetting",
           "loop_screen": "On the screen:",
-          "goal_feed": "Stay at the cable with Dr. Emi until the machine forgets all three pieces."
+          "goal_feed": "Stay at the cable with Dr. Emi until the machine forgets all three pieces.",
+          "singapore": "Next adventure, Singapore!"
         },
         "end": {
           "win": [
             "Twenty watts",
             "The last line says “square”. Then “squ”. Then a cursor, blinking on its own. The machine has learned everything it knew from itself, and it was nothing. The Mi-Go check the cables, check the contract, check one another. “FAULTY GOODS”, buzzes one of them. “RETURN TO SENDER.”",
             "They give everybody back in the hurry of people who do not want to pay for shipping. Almost everybody. Bento pats his right pocket and asks whose key it is. The Reader scratches his knee, shuts his eyes and cannot remember the name of the paper. Guri makes a call: “Mum? That message was not me. …Mum? Are you my mother?” Seu Osíris leaves the square on foot, very fast, followed by a cloud of very tall investors.",
-            "Hensen Juan comes back last, on his knees, daisies in hand. {lu} holds out the jacket. He tries to put both arms through the same sleeve. On his second try someone holds the other one open.",
+            "Hensen Juan comes back last, daisies in hand. {lu} holds out the jacket. He tries to put both arms through the same sleeve; on his second try someone holds the other one open. “Next adventure, Singapore!” he announces, and a Mi-Go carries him off by the shoulders, this time with a booking.",
             "The Inspector coughs. Dr Emi drops the cable and asks him to cough again. On the trunk of the fig tree a mushroom turns towards the sound."
           ],
           "accept": [
             "Upgrade complete",
             "You say yes. It does not hurt. Nothing hurts any more: it is the first thing you notice, and the last that worries you. You see Yuggoth, you see the sea beneath the ice, you see sums so beautiful that you weep, or calculate that you would.",
-            "In the morning, in the square, {lu} stops before a jar and reads the label. “Hey,” you say. “How are you?” Your voice is exactly the same. That is why there is no answer."
+            "In the morning three jars stroll among the mushrooms: yours, {lu}'s, and a smaller one with a little bone on the metal. “Hey,” you say. “All good?” “All good,” answers {lu}. The voices are exactly the same. That is why nobody stops."
           ],
           "early": [
             "Funding round",
             "You got the plan wrong twice, and Seu Osíris knows good lawyers. In the morning there is a banner and a band: “Pelotas, processing capital of the world”. {lu} asks whether everything is all right.",
-            "“Sure, all in order,” you answer. You just cannot seem to find your arms."
+            "“Hey, all good,” you answer. You just cannot find your arms. {lu} is looking for a pair too. Christopher, in the little jar with the bone, barks in bubbles."
           ],
           "blackout": [
             "Position filled",
             "The last lamp goes out, and only the screens on the island are left. One of them writes what you are thinking, a second before you do. Then two. The wings stop right above you.",
-            "“Hey,” you say. Your voice comes out with a slight echo."
+            "“Hey,” you say. Your voice comes out with a slight echo. {lu} answers with the same echo. Christopher walks ahead, in the little jar with the bone, sniffing at nothing."
           ],
           "sanity": [
             "It speaks your language",
@@ -8615,6 +8616,13 @@
           "health": [
             "Maintenance",
             "You fall among the mushrooms, which are soft and cover you with care. Dr. Emi finds you by the buzzing. You are certain you slept five minutes. The newspaper on the bench is a week old."
+          ],
+          "win_lu": [
+            "Twenty watts",
+            "The last line says “square”. Then “squ”. Then a cursor, blinking on its own. The machine has learned everything it knew from itself, and it was nothing. The Mi-Go check the cables, check the contract, check one another. “FAULTY GOODS”, buzzes one of them. “RETURN TO SENDER.”",
+            "They give everybody back in the hurry of people who do not want to pay for shipping. Almost everybody. Bento pats his right pocket and asks whose key it is. The Reader scratches his knee, shuts his eyes and cannot remember the name of the paper. Guri makes a call: “Mum? That message was not me. …Mum? Are you my mother?” Seu Osíris leaves the square on foot, very fast, followed by a cloud of very tall investors.",
+            "Hensen Juan comes back last, daisies in hand, and stops in front of you. You hold out the jacket. He tries to put both arms through the same sleeve; on his second try you hold the other one open. “You said it was not funny at all,” he recalls. “It was the kindest thing I heard all year.” One daisy stays in your pocket. “Next adventure, Singapore!” and a Mi-Go carries him off by the shoulders. {lu} had three jokes ready, and keeps all three.",
+            "The Inspector coughs. Dr Emi drops the cable and asks him to cough again. On the trunk of the fig tree a mushroom turns towards the sound."
           ]
         },
         "plead": {

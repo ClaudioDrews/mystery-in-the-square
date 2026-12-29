@@ -1495,7 +1495,7 @@
                 const st = this.story, jars = st.jars.length;
                 return { ...super.omen, deep: st.hensen === 'man' ? 0 : Math.min(7, 1 + jars + (st.hensen === 'jar') + (this.step === 'loop')), grow: Math.min(12, Math.floor(this.min / 2) + jars),
                     jars: st.jars, dear: this.guests.rosa.here ? Localization.lead === 'lu' ? 'me' : 'lu' : '', smitten: !!st.smitten, flight: st.flight, swarm: this.step === 'loop', haunted: st.hensen !== 'man',
-                    wink: this.sceneBusy && this.pagesToRead[0] === this.lineOf(this.c.scenes.soil.at(-1)) };
+                    wink: this.sceneBusy && this.pagesToRead[0] === this.lineOf(this.c.scenes.soil.at(-1)), says: this.last === 'jacket' ? this.X('singapore') : '' };
             }
             /** Whoever was carried off leaves the place free: nobody bumps into them. */
             occupied(exceptDog) {
@@ -1990,7 +1990,8 @@
                 ];
             }
             diary() { return this.pages().filter(p => p.lines.length); }
-            fall(why) { return why === 'blackout' || why === 'accept' ? 'grid' : ''; }
+            /** In a jar the three of them, or Hensen Juan with his jacket on (finale.gd). */
+            fall(why, win) { return win ? 'jacket' : ['blackout', 'accept', 'early'].includes(why) ? 'grid' : ''; }
             face(win, why) { return win ? 'emi' : why === 'accept' ? 'terminal' : 'osiris'; }
         }
 
