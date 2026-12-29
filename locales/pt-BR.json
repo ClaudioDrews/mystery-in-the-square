@@ -2899,6 +2899,7 @@
     "period.wrong_face": "{who} fecha os olhos, procura, e balança a cabeça. Não foi. Um setor inteiro da praça se apaga. (−25 sanidade) Há mais uma chance.",
     "period.ready_face": "Lidas as três provas, ele não diz mais nada. Pergunta aos quatro, vai até quem combina com as três e acusa.",
     "period.lu_lies": "\"Nem todos vão dizer a verdade. Mas quem mente se entrega na própria resposta: num detalhe que não podia saber, ou no focinho do Christopher. Se nada desmente, acredita.\"",
+    "period.lu_truth": "\"Nenhum deles mente: só esqueceram a última hora. Quem disser “não” a uma das três perguntas está fora. É quem disser “sim” às três.\"",
     "period.goal_face": "Fazer as três perguntas aos quatro e acusar quem combina com as três provas. Nem todos dizem a verdade.",
     "period.lu_say_face": "\"Já ouvimos todo mundo, e nem todos disseram a verdade. Vê no diário quem combina com as três provas, e vamos falar com essa pessoa.\"",
     "period.not_yet": "Ainda não",
@@ -5348,7 +5349,7 @@
           "name": "Onça furada",
           "look": "Uma onça de ouro com um furo no meio. Pesa mais do que parece, e está quente.",
           "passage": "alma",
-          "reading": "Na furna, um vento quente apaga a candeia. No armazém a lamparina também apagou, soprada por dentro, e a porta já estava trancada. Abílio não estava sozinho quando virou a chave.",
+          "reading": "Na furna, um vento quente apaga a candeia. No armazém a lamparina também apagou, soprada por dentro, com a porta já trancada. Abílio não fechou sozinho: ainda havia gente lá, uns no balcão, outros nos fundos. Quem o matou estava entre eles.",
           "ask": "Você ficou no armazém até fechar?"
         }
       ],
@@ -5361,11 +5362,11 @@
           "a": [
             [
               "Devia. Ouro em folha é caro, e freguês paga com elogio.",
-              "Não. Ele é que me devia uma placa."
+              "Não. Ele é que me devia uma placa. A conta está pregada na minha oficina até hoje."
             ],
             [
               "Contou. Trouxe a moeda para eu ver o furo de perto.",
-              "Não. Perguntei, e ele mudou de assunto e de calçada."
+              "Não. Tentei gravar a moeda sem saber o que ela era. Perguntei, e ele respondeu: “Melhor o senhor não saber.” Fiquei sem saber."
             ],
             [
               "Fiquei. Ele trancou a porta e continuamos conversando. Sobre o quê, eu lembro até a lamparina. Depois da lamparina, não.",
@@ -5382,15 +5383,15 @@
           "a": [
             [
               "Devia. A mala inteira era fiada, até a alça.",
-              "Não. Mascate paga à vista, senão não passa duas vezes."
+              "Não. Mascate paga à vista, senão não passa duas vezes. Tenho os recibos na mala."
             ],
             [
               "Contou, numa noite de canha. Achei que era a canha falando.",
-              "Não. Dizia que era herança, e olhava para o lado."
+              "Não. Dizia que era herança, e eu acreditei. Só agora vocês me contam que havia segredo."
             ],
             [
               "Fiquei. Chovia, e ele me deixou dormir no balcão. Dormir, não sei se dormi. Quando dei por mim eu já ia longe, andando.",
-              "Não. Eu tinha freguesa esperando do outro lado da praça."
+              "Não. Saí com dia claro, para a casa de uma freguesa do outro lado da praça. Jantei lá, com a família toda."
             ]
           ],
           "end": "A alça da mala arrebentou na mão dele. Até agora eu só lembrava do puxão. Ele caiu de costas, com a moeda presa na mão. Puxei até cansar. Acabei raspando o meu nome no livro e levando do cofre o preço da mala. No sábado eu já tinha perdido tudo. Ando até hoje."
@@ -5403,36 +5404,36 @@
           "a": [
             [
               "Devia. Os vestidos, o hotel e o tenor.",
-              "Não. Artista não deve, artista é presenteada."
+              "Não. O empresário pagava tudo adiantado, toda segunda-feira. Abílio até me mostrou a minha página do livro: em branco."
             ],
             [
               "Contou, no camarim, de joelhos. Homem conta tudo de joelhos.",
-              "Não. Disse que era segredo, o que é uma grosseria."
+              "Não. Perguntei três vezes. Ele disse que era segredo, o que é uma grosseria, e morreu sem me contar."
             ],
             [
               "Fiquei. Cantei para ele, com a porta trancada. Tenho a ária inteira na cabeça, menos o fim.",
-              "Não. Eu tinha récita às oito, e nunca atrasei uma nota."
+              "Não. Eu tinha récita às oito. Quando ele fechou a porta, eu estava no palco, com o teatro cheio de testemunhas."
             ]
           ],
           "end": "O fim da ária… Agora ouço o piano parar e a minha voz continuar sozinha. Segurei o agudo até ele cair. Ele ia embarcar sem mim. Raspei meu nome com um grampo e tirei do cofre o valor da conta. Vestidos, hotel, tenor. Nem um vintém pra passagem. A segunda moeda ficou na mão dele."
         },
         "poeta": {
           "name": "Valério",
-          "role": "Poeta de fiado, 1913",
+          "role": "Poeta de botequim, 1913",
           "call": "Boa noite. Tem um verso aí? Eu pago com outro.",
           "about": "Escrevi um soneto sobre a moeda de Abílio. Ele pagou com ela mesma, e no outro dia perdi o soneto. Ele me pediu desculpas. Eu perguntei de quê, e ele mudou a garrafa de lugar.",
           "a": [
             [
               "Devia. Vinte e dois tragos e um caderno.",
-              "Não. Ele trocava os meus tragos por rimas para os rótulos."
+              "Não. Paguei tudo na véspera, com o dinheiro de um soneto. Pedi recibo e mandei emoldurar."
             ],
             [
               "Contou. Queria que eu fizesse um poema, e que ninguém entendesse.",
-              "Pedi que contasse. Ele encheu meu copo, esperou eu beber e foi atender um freguês."
+              "Não. Pedi que contasse. Ele encheu meu copo, disse que aquilo não era coisa para verso e foi atender um freguês."
             ],
             [
               "Fiquei. Eu era sempre o último a sair. Dessa vez não me lembro de ter saído.",
-              "Não. Naquela noite me puseram na rua cedo, por causa de um hendecassílabo."
+              "Não. Naquela noite me puseram na rua cedo, por causa de um hendecassílabo. Ouvi de longe ele trancar a porta."
             ]
           ],
           "end": "Fui eu. Pensei que ele ia riscar o meu nome do livro e da vida dele. Só o do livro eu consegui raspar. Tirei do cofre a quantia da conta, como se assim ela nunca tivesse existido, e joguei no canal. Embaixo do meu nome ele tinha escrito “sem pressa”. Poeta, e não li até o fim."

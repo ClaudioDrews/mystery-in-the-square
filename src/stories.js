@@ -508,7 +508,7 @@
         callOf(x) { return this.c.people[x].call; }
         get landmark() { return { ...STATUE, name: T('name.simoes') }; }
         /** In the case of the boitatá the culprit is accused to their face, and turns into it (square/snake.gd). In the
-         *  others the name is said to the statue. There some of the four do not tell the truth, and the companion warns of it. */
+         *  others the name is said to the statue. There some of the four do not tell the truth; the companion says so once the clues are read, and in "onca" that nobody lies. */
         get toFace() { return this.tale === 'boitata'; }
         get omen() { return this.toFace ? { kind: 'snake', who: this.story.step === 'done' ? this.story.culprit : '' } : undefined; }
         get progress() { return { label: this.P('hud'), text: this.readings.length + '/3' }; }
@@ -583,7 +583,7 @@
             const { passage, reading, name } = this.c.clues[item.clue], text = `${this.quote(passage)}\n\n${nm('lu')}: ${reading}`;
             this.readings.push(item.clue);
             this.ui.log(`${name}. ${text}`, 'clue');
-            const warning = this.toFace && this.readings.length === 3 ? `${nm('lu')}: ${this.P('lu_lies')}` : '';
+            const rule = { boitata: 'lu_lies', onca: 'lu_truth' }[this.tale], warning = rule && this.readings.length === 3 ? `${nm('lu')}: ${this.P(rule)}` : '';
             if (warning)
                 this.ui.log(warning, 'hint');
             this.menuStatue(warning ? `${text}\n\n${warning}` : text);

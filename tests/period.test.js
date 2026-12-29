@@ -106,7 +106,7 @@ for (const id of chosen) for (let seed = 1; seed <= 24; seed++) for (const sure 
     walk(g, () => STATUE);
     for (const i of g.over ? [] : [0, 1, 2]) { g.menuStatue(); choose(g, P('show', { name: c.clues[i].name })); if (g.over) break; assert.ok(ui.open.text.includes(c.clues[i].reading)); }
     // Nobody is accused before the three clues are read, and the companion warns that some lie.
-    if (!g.over && g.toFace) assert.ok(ui.open.text.includes(P('lu_lies')));
+    if (!g.over) assert.deepEqual(['lu_lies', 'lu_truth'].filter(k => ui.open.text.includes(P(k))), { boitata: ['lu_lies'], onca: ['lu_truth'] }[id] || []);
     if (!g.over) again();
     for (const x of g.cast) {
         if (g.over) break;

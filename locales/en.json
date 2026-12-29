@@ -2899,6 +2899,7 @@
     "period.wrong_face": "{who} searches, eyes closed, and shakes their head. It was not them. A whole sector of the square goes dark. (−25 sanity) There is one more chance.",
     "period.ready_face": "With the three clues read, he says no more. Question the four, then go to the one who fits all three and accuse them.",
     "period.lu_lies": "\"Not all of them will tell the truth. But a liar is given away by the answer itself: by a detail they could not have known, or by Christopher's nose. If nothing contradicts it, believe it.\"",
+    "period.lu_truth": "\"None of them is lying: they have only forgotten the last hour. Whoever says “no” to one of the three questions is out. It is the one who says “yes” to all three.\"",
     "period.goal_face": "Put the three questions to the four, and accuse the one who fits all three clues. Not everyone tells the truth.",
     "period.lu_say_face": "\"We have heard everyone, and not all of them told the truth. See in the diary who fits all three clues, and let us go and talk to them.\"",
     "period.not_yet": "Not yet",
@@ -5396,7 +5397,7 @@
           "name": "Pierced gold coin",
           "look": "A gold coin with a hole in the middle. It weighs more than it seems, and it is warm.",
           "passage": "alma",
-          "reading": "In the cave a hot wind puts out the lamp. In the store the lamp went out too, blown from inside, and the door was already locked. Abílio was not alone when he turned the key.",
+          "reading": "In the cave a hot wind puts out the lamp. In the store the lamp went out too, blown from inside, with the door already locked. Abílio did not close up alone: there were still people in there, some at the counter, some at the back. Whoever killed him was one of them.",
           "ask": "Did you stay in the store until closing time?"
         }
       ],
@@ -5409,11 +5410,11 @@
           "a": [
             [
               "I did. Gold leaf is dear, and customers pay in compliments.",
-              "No. He was the one who owed me, for a nameplate."
+              "No. He was the one who owed me, for a nameplate. The bill is pinned up in my workshop to this day."
             ],
             [
               "He did. He brought me the coin so I could see the hole up close.",
-              "No. I asked, and he changed the subject and the side of the street."
+              "No. I tried to engrave the coin without knowing what it was. I asked, and he answered: “Better for you not to know.” And I never did."
             ],
             [
               "I did. He locked the door and we went on talking. What about, I remember as far as the lamp. After the lamp, no.",
@@ -5430,15 +5431,15 @@
           "a": [
             [
               "I did. My whole case was on credit, down to the handle.",
-              "No. A pedlar pays in cash, or he can’t come by twice."
+              "No. A pedlar pays in cash, or he can’t come by twice. I have the receipts in my case."
             ],
             [
               "He did, one night over cane spirit. I thought it was the spirit talking.",
-              "No. He said it was an inheritance, and looked away."
+              "No. He said it was an inheritance, and I believed him. That there was a secret I only hear now, from you."
             ],
             [
               "I did. It was raining, and he let me sleep on the counter. Whether I slept, I don’t know. The next thing I knew I was a long way off, walking.",
-              "No. I had a customer waiting across the square."
+              "No. I left in broad daylight for a customer’s house across the square. I had supper there, with the whole family."
             ]
           ],
           "end": "The handle came off my case in his hand. Until now all I could remember was the tug. He fell backwards, still gripping the coin. I pulled till I wore myself out. In the end I scraped my name from the book and took the price of the case from the safe. By Saturday it was all gone. I’m still walking."
@@ -5451,36 +5452,36 @@
           "a": [
             [
               "I did. The gowns, the hotel and the tenor.",
-              "No. An artist does not owe, an artist is given."
+              "No. My manager paid for everything in advance, every Monday. Abílio even showed me my page in the book: blank."
             ],
             [
               "He did, in my dressing room, on his knees. Men tell everything on their knees.",
-              "No. He said it was a secret, which is very rude."
+              "No. I asked three times. He said it was a secret, which is very rude, and died without telling me."
             ],
             [
               "I did. I sang to him, with the door locked. I have the whole aria in my head, all but the ending.",
-              "No. I had a performance at eight, and I have never been late for a note."
+              "No. I had a performance at eight. When he shut the door I was on stage, with a theatre full of witnesses."
             ]
           ],
           "end": "The end of the aria… I can hear the piano stop now and my voice carry on alone. I held the high note until he fell. He was sailing without me. I scraped my name out with a hairpin and took the exact sum from the safe. Gowns, hotel, tenor. Not a penny for the fare. That second coin stayed in his hand."
         },
         "poeta": {
           "name": "Valério",
-          "role": "Poet on credit, 1913",
+          "role": "Tavern poet, 1913",
           "call": "Good evening. Do you have a verse on you? I’ll pay with another.",
           "about": "I wrote a sonnet about Abílio’s coin. He paid me with that very coin, and the next day I lost the sonnet. He told me he was sorry. I asked what for, and he moved the bottle to another shelf.",
           "a": [
             [
               "I did. Twenty-two drinks and a notebook.",
-              "No. He swapped my drinks for rhymes for his labels."
+              "No. I paid it all the day before, with the money from a sonnet. I asked for a receipt and had it framed."
             ],
             [
               "He did. He wanted me to make a poem of it, and nobody to understand.",
-              "I asked him to tell me. He filled my glass, watched me drink and went to serve a customer."
+              "No. I asked him to tell me. He filled my glass, said it was no matter for verse and went to serve a customer."
             ],
             [
               "I did. I was always the last to leave. That time I don’t remember leaving.",
-              "No. That night I was thrown out early, over an eleven-syllable line."
+              "No. That night I was thrown out early, over an eleven-syllable line. From a long way off I heard him lock the door."
             ]
           ],
           "end": "It was me. I thought he was going to strike my name from his book and from his life. I only managed to scratch it from the book. I took the sum I owed out of the safe, as if that way it had never existed, and threw it in the canal. Under my name he had written “no hurry”. A poet, and I did not read to the end."
