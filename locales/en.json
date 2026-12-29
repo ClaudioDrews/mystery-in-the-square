@@ -6459,7 +6459,7 @@
           "lead": "The envelope smells of pond and perfume. “Cláudio, I need a man who knows how to listen. Bring Christopher. Come alone. S. S.” {lu} reads over your shoulder: \"Come alone. Right. And how does she know the dog's name?\"",
           "lead_lu": "You found the envelope in his coat. It smells of pond and perfume. “Cláudio, I need a man who knows how to listen. Come alone. S. S.” Cláudio shrugs: \"Must be work.\" Christopher looks at you. Christopher knows.",
           "hint": "The doctor is going to tell you four stories, one at a time. To win, bring down all four: show her a thing that proves her wrong, or repeat what somebody in the square told you. Follow what she lets slip: it hints at whom to talk to. And careful: her conversation is pleasant, and a charm that fills up takes the whole night.",
-          "hint_lu": "The doctor is going to tell four stories, one at a time. To win, bring down all four: show her a thing that proves her wrong, or repeat what somebody in the square told you. And keep watch: when she invites Cláudio somewhere, talk to either of them and find a reason. A full charm takes Cláudio away.",
+          "hint_lu": "The doctor is going to tell four stories, one at a time. To win, bring down all four: show her a thing that proves her wrong, or repeat what somebody in the square told you. Follow what she lets slip: it hints at whom to talk to. And keep watch: when she invites Cláudio somewhere, talk to either of them and find a reason. A full charm takes Cláudio away.",
           "play": "Play along",
           "play_lu": "Let Cláudio answer",
           "play_0": "You blush. She laughs softly. “All right, I confess: I have an informant. Short, carries a gourd, takes bank transfers.” (The charm grows.)",
@@ -6510,8 +6510,8 @@
           "past_him": "Step round the assistant and talk to the doctor",
           "last_no": "Say no, clearly and without cruelty",
           "last_no_lu": "Let Cláudio say no, in his own time",
-          "goal_listen": "Hear Dr Samantha out. Check her story with someone in the square.",
-          "goal_ask": "Something in that story does not add up. Ask the doctor more, or talk to the regulars. {who} seems to have an opinion.",
+          "goal_listen": "Hear Dr Samantha's story.",
+          "goal_ask": "She let a clue slip, and it is in the diary. Who in the square would know about it?",
           "goal_show": "Go back to Dr Samantha and show her the thing that disproves this story.",
           "goal_invite": "The doctor has invited Cláudio. Talk to either of them and find a reason.",
           "lu_listen": "\"Go and hear the doctor out. I'll stay here, within interrupting distance.\"",
@@ -6522,7 +6522,11 @@
           "f_word1": "Dona Tereza knows the green: cake dye, good for the stage.",
           "f_word2": "The Reader heard three turns of a key before every croak.",
           "f_word3": "The Inspector knows the glitter: it is from a carnival block of 2019.",
-          "goal_tell": "Go back to Dr Samantha and repeat what {who} told you."
+          "goal_tell": "Go back to Dr Samantha and repeat what {who} told you.",
+          "goal_probe": "Ask Dr Samantha more about what she told you. She is bound to let something slip.",
+          "d_slip": "She let slip",
+          "lu_probe": "\"That story is rehearsed, {me}. Ask her something that isn't in the script.\"",
+          "lu_probe_lu": "\"She talks so well that I never asked her anything. You ask, Lu.\""
         },
         "end": {
           "laugh": [
@@ -6599,7 +6603,7 @@
               "“The list.” She bites the word too late. “The language, I meant.” An abyss does not make lists. Whoever makes lists in this square charges for them, and takes calls."
             ],
             "mock": [
-              "“Does the fungus give receipts?”",
+              "“And did the fungus speak Portuguese?”",
               "She smiles without her eyes and closes the case by an inch. “Laughing is what one does before listening.” She is right, which is annoying. (The charm fades. So does her wish to talk.)"
             ]
           },
@@ -6637,7 +6641,7 @@
         "witness": [
           {
             "who": "guri",
-            "ask": "“What did you sell the doctor?”",
+            "ask": "“Do you know anything about a list?”",
             "hold": "Boss, I serve a lot of people. There is such a thing as client confidentiality. (He looks at the doctor, looks at you and hides the gourd behind his back, as if the gourd might talk.)",
             "says": [
               "“Nobody is after you. I only want to know what she already knows.”",

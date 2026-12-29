@@ -125,8 +125,17 @@ for (const {id} of S.STORIES) {
         for (const n of [0, 1, 2, 3]) {
             g.menuGuest('samman');
             assert.equal(ui.last.text, g.c.claims[n]);
-            const { who, ask, says, tell } = g.witness;
+            // Whom to ask comes from what she lets slip, and the goal names nobody.
+            const { who, ask, says, tell } = g.c.witness[n];
+            assert.equal(g.hint, 'probe');
             lead(g);
+            g.talk(who);
+            assert.ok(!ui.last.options.some(o => o.label === ask));
+            g.menuGuest('samman');
+            choose(g.c.probes[n].ask[0]);
+            assert.equal(g.hint, 'ask');
+            assert.equal(g.nextLead(), g.X('goal_ask'));
+            assert.ok(g.pages()[0].lines.some(([name]) => name === g.X('d_slip')));
             g.talk(who);
             choose(ask);
             choose(says[1]);

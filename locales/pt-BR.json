@@ -6411,7 +6411,7 @@
           "lead": "O envelope cheira a lagoa e a perfume. “Cláudio, preciso de um homem que saiba escutar. Traga o Christopher. Venha só. S. S.” {lu} lê por cima do teu ombro: \"Venha só. Sei. E como é que ela sabe o nome do cachorro?\"",
           "lead_lu": "Achaste o envelope no bolso do casaco dele. Cheira a lagoa e a perfume. “Cláudio, preciso de um homem que saiba escutar. Venha só. S. S.” Cláudio dá de ombros: \"Deve ser trabalho.\" Christopher olha para ti. Christopher sabe.",
           "hint": "A doutora vai te contar quatro histórias, uma de cada vez. Para vencer, derruba as quatro: mostra a ela um objeto que a desminta, ou repete o que alguém da praça te contou. Puxa pelo que ela deixa escapar, que ali está a pista de com quem falar. E cuidado: a conversa dela é agradável, e o encanto, quando enche, leva a noite.",
-          "hint_lu": "A doutora vai contar quatro histórias, uma de cada vez. Para vencer, derruba as quatro: mostra a ela um objeto que a desminta, ou repete o que alguém da praça te contou. E fica de olho: quando ela convidar Cláudio para alguma coisa, fala com qualquer um dos dois e arranja um motivo. O encanto cheio leva Cláudio embora.",
+          "hint_lu": "A doutora vai contar quatro histórias, uma de cada vez. Para vencer, derruba as quatro: mostra a ela um objeto que a desminta, ou repete o que alguém da praça te contou. Puxa pelo que ela deixa escapar, que ali está a pista de com quem falar. E fica de olho: quando ela convidar Cláudio para alguma coisa, fala com qualquer um dos dois e arranja um motivo. O encanto cheio leva Cláudio embora.",
           "play": "Dar trela",
           "play_lu": "Deixar Cláudio responder",
           "play_0": "Ficas vermelho. Ela ri baixinho. “Está bem, eu confesso: tenho um informante. Baixinho, de cuia, e aceita Pix.” (O encanto aumenta.)",
@@ -6462,8 +6462,8 @@
           "past_him": "Contornar o assistente e falar com a doutora",
           "last_no": "Dizer não, com clareza e sem crueldade",
           "last_no_lu": "Deixar Cláudio dizer que não, com calma",
-          "goal_listen": "Ouve a Dra. Samantha. Confere a história dela com alguém da praça.",
-          "goal_ask": "Alguma coisa nessa história não fecha. Perguntar mais à doutora, ou conversar com quem frequenta a praça. {who} parece ter opinião.",
+          "goal_listen": "Ouve a história da Dra. Samantha.",
+          "goal_ask": "Ela deixou escapar uma pista, que está no diário. Quem na praça saberia disso?",
           "goal_show": "Volta à Dra. Samantha e mostra o objeto que desmente esta história.",
           "goal_invite": "A doutora convidou Cláudio. Falar com um dos dois e arranjar um motivo.",
           "lu_listen": "\"Vai lá ouvir a doutora. Eu fico aqui, a uma distância de interromper.\"",
@@ -6474,7 +6474,11 @@
           "f_word1": "Dona Tereza reconhece o verde: anilina de bolo, boa para o palco.",
           "f_word2": "O Leitor ouviu três voltas de chave antes de cada coaxar.",
           "f_word3": "O Fiscal conhece o brilho: é de um bloco de carnaval de 2019.",
-          "goal_tell": "Volta à Dra. Samantha e repete o que {who} te contou."
+          "goal_tell": "Volta à Dra. Samantha e repete o que {who} te contou.",
+          "goal_probe": "Puxa conversa com a Dra. Samantha sobre o que ela contou. Alguma coisa ela deixa escapar.",
+          "d_slip": "Ela deixou escapar",
+          "lu_probe": "\"Essa história está ensaiada, {me}. Pergunta alguma coisa que não esteja no texto dela.\"",
+          "lu_probe_lu": "\"Ela fala tão bem que eu nem perguntei nada. Pergunta tu, Lu.\""
         },
         "end": {
           "laugh": [
@@ -6551,7 +6555,7 @@
               "“A lista.” Ela morde a palavra tarde demais. “A linguagem, eu quis dizer.” Abismo não faz lista. Quem faz lista, nesta praça, cobra por ela, e atende pelo celular."
             ],
             "mock": [
-              "“O fungo emite nota fiscal?”",
+              "“E o fungo falou em português?”",
               "Ela sorri sem os olhos e fecha a mala um dedo. “Rir é o que se faz antes de escutar.” Tem razão, o que irrita. (O encanto diminui. A vontade dela de falar, também.)"
             ]
           },
@@ -6589,7 +6593,7 @@
         "witness": [
           {
             "who": "guri",
-            "ask": "“O que tu vendeste à doutora?”",
+            "ask": "“Tu sabes de alguma lista?”",
             "hold": "Boss, eu atendo muita gente. Existe sigilo de cliente. (Ele olha a doutora, olha para ti e esconde a cuia atrás do corpo, como se a cuia fosse falar.)",
             "says": [
               "“Ninguém vai te cobrar. Só quero saber o que ela já sabe.”",

@@ -309,8 +309,10 @@
             /** Which thing answers each claim; the footprint answers none of them. */
             static PROOFS = ['letter', 'dye', 'toy', 'glitter'];
             get claim() { return this.story.claims[this.story.fallen.length]; }
-            /** Whoever knows better about the claim at hand, once it has been heard. */
-            get witness() { return this.step !== 'truth' && this.story.heard.includes(this.claim) && !this.story.words.includes(this.claim) ? this.c.witness[this.claim] : null; }
+            /** Whether she has let slip, about a claim, the word that leads to somebody in the square. */
+            slipped(claim) { return !!this.story.probed[claim]?.includes('ask'); }
+            /** Whoever knows better about the claim at hand, once she has let the word slip. */
+            get witness() { return this.step !== 'truth' && this.slipped(this.claim) && !this.story.words.includes(this.claim) ? this.c.witness[this.claim] : null; }
             warm(n) {
                 const st = this.story;
                 st.charm = Math.max(0, st.charm + n);
@@ -472,11 +474,14 @@
                 return super.opening(x);
             }
             get armed() { return this.story.words.includes(this.claim) || this.holds(Toads.PROOFS[this.claim]); }
-            get hint() { return this.story.invite ? 'invite' : this.step === 'truth' ? 'truth' : !this.story.heard.includes(this.claim) ? 'listen' : this.armed ? 'show' : 'ask'; }
+            get hint() { return this.story.invite ? 'invite' : this.step === 'truth' ? 'truth' : !this.story.heard.includes(this.claim) ? 'listen' : this.armed ? 'show' : this.slipped(this.claim) ? 'ask' : 'probe'; }
             get hintValues() { return { who: nm(this.c.witness[this.claim]?.who || 'samman') }; }
             /** What answers her: somebody's word, or a thing in the bag. */
             get goal() { return this.X('goal_' + (this.hint === 'show' && this.story.words.includes(this.claim) ? 'tell' : this.hint), this.hintValues); }
-            pages() { return [{ title: this.X('d_claims'), lines: this.story.claims.filter(i => this.story.heard.includes(i)).map(i => [this.X(this.story.fallen.includes(i) ? 'd_fell' : 'd_stands'), this.c.claims[i]]) }]; }
+            pages() { return [{ title: this.X('d_claims'), lines: this.story.claims.filter(i => this.story.heard.includes(i)).flatMap(i => {
+                        const fell = this.story.fallen.includes(i), line = [this.X(fell ? 'd_fell' : 'd_stands'), this.c.claims[i]];
+                        return fell || !this.slipped(i) ? [line] : [line, [this.X('d_slip'), fill(this.c.probes[i].ask[1], this.names)]];
+                    }) }]; }
             face(win, why) { return win || why === 'charm' ? 'samman' : 'sapo'; }
         }
 

@@ -69,7 +69,7 @@
             if (st.step === 'sit' || st.step === 'look' || st.step === 'finale' || st.step === 'stage')
                 return this.goal + this.bearing(this.landmark);
             if (this.tale === 'sapos')
-                return this.hint === 'ask' ? this.leadTo(this.witness.who, 'hear') : this.goal + this.bearing(this.at('samman'));
+                return this.hint === 'ask' ? this.goal : this.goal + this.bearing(this.at('samman')); // whom to ask is for the player to work out
             if (this.tale === 'joia') {
                 if (this.hint === 'hear') return this.leadTo(NPCS.find(x => !st.heard.includes(x)), 'hear');
                 if (this.hint === 'detail') return this.leadTo('doceira');
