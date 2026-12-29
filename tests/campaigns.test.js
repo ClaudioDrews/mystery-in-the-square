@@ -413,13 +413,31 @@ const BOTS = {
     },
     firma(g) {
         gather(g);
-        each(g, NPCS, x => { if (g.known.length < 3) pick(g, g.c.t['npc.men'][0]); });
+        // Nobody tells of an outing that has not happened yet; whoever saw nothing can be asked again.
+        for (let n = 0; n < 6 && g.known.length < 3 && !g.over; n++) {
+            each(g, NPCS, x => {
+                if (g.known.length > 2 || !has(g, g.c.t['npc.men'][0])) return;
+                pick(g, g.c.t['npc.men'][0]);
+                assert.ok(g.over || g.known.every(k => k < g.story.leg));
+                if (!g.over && g.ui.open.text === g.X('saw_later')) assert.ok(has(g, g.c.t['npc.men'][0]));
+            });
+        }
         if (g.over) return;
-        // From the diary alone: the fourth outing starts where the third ends and closes the round.
-        const legs = [0, 1, 2].map(k => g.fact('leg' + k).match(/\d/g).map(Number)), end = [1, 2, 3, 4].find(n => n === legs[0][0]);
-        assert.ok(legs[0][1] === legs[1][0] && legs[1][1] === legs[2][0]);
+        assert.equal(g.tally, `3/3 · ${g.known.length}/4`);
+        // From the diary alone: the fourth outing closes the round, back where the first began, unless he was seen going in.
+        const leg = k => g.knows('leg' + k) && g.fact('leg' + k).match(/\d/g).map(Number), all = [0, 1, 2, 3].map(leg);
+        const used = all.filter(Boolean).map(l => l[1]), end = all[3] ? all[3][1] : [1, 2, 3, 4].find(n => !used.includes(n));
+        assert.ok(all.every((l, k) => !l || !all[k + 1] || l[1] === all[k + 1][0]) && (!all[0] || all[0][0] === end));
         walk(g, p => far(p, HATCHES[end - 1]) <= 1);
-        if (!g.over) act(g, g.X('ambush', { n: end }));
+        if (g.over) return;
+        act(g, g.X('ambush', { n: end }));
+        if (g.over) return;
+        // The boss himself stands there, and waits even if he is left alone for a moment.
+        assert.ok(g.guests.notarial.here && g.omen.hatches[end - 1].open && far(g.guests.notarial, HATCHES[end - 1]) <= 3);
+        g.ui.closeDialog();
+        if (!meet(g, 'notarial')) return;
+        pick(g, g.X('boss_ask'));
+        assert.ok(g.over && g.ui.ended.win);
     },
     maranhao(g) {
         for (let n = 0; n < 60 && g.step === 'before' && !g.over; n++) { const t = [1, 0, -1][n % 3]; walk(g, p => far(p, g.ent.lu) > 1); g.pay('wait'); }

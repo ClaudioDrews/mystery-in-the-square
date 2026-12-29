@@ -8625,7 +8625,7 @@
           ],
           "ticket": [
             "Escala de serviço",
-            "“Quatro saídas por noite, um só capanga, nunca o mesmo alçapão de partida. O CHEFE SOBE NO FIM DA QUARTA SAÍDA, onde ela termina. NÃO DEIXAR ESTE PAPEL EM QUALQUER LUGAR.” Assinado: o estagiário."
+            "“Quatro alçapões, quatro saídas por noite, um só capanga. Ele sobe uma vez por cada alçapão, e a ronda volta para casa. O CHEFE SOBE ONDE TERMINA A QUARTA SAÍDA. NÃO DEIXAR ESTE PAPEL EM QUALQUER LUGAR.” Assinado: o estagiário."
           ]
         },
         "t": {
@@ -8657,7 +8657,7 @@
         "x": {
           "hud": "Provas · Saídas",
           "lead": "A tua própria assinatura não te reconhece mais. No banco disseram: “Parece falsa, a outra está mais firme.” Atrás de ti, na fila, uma senhora segurava a escritura da própria casa e pedia desculpas. {lu} aponta com o queixo: \"{me}, não olhes agora. Um senhor de terno acabou de sair do chão.\"",
-          "hint": "Segue o capanga de longe ou fala com as cinco pessoas da praça. Três viram trechos da ronda. Anota as saídas no diário e junta as três provas. O chefe sobe no fim do quarto trecho.",
+          "hint": "Segue o capanga de longe ou fala com as cinco pessoas da praça. Três delas veem, cada uma, uma saída; quem ainda não viu nada pode ver depois. Anota as saídas no diário e junta as três provas. O chefe sobe onde termina a quarta.",
           "hatch": "Puxar a argola do alçapão {n}",
           "comes_out": "O alçapão {n} se abre sem ranger, e sobe um homem de terno, com uma pasta. Fica longe e olha para onde ele vai.",
           "noticed": "Perto demais. O capanga te vê, tira uma flor da lapela e a cheira, com grande inocência. Esta saída não vai te ensinar nada.",
@@ -8666,11 +8666,15 @@
           "saw_leg_0": "Vi a primeira saída da noite: subiu pelo alçapão {a} e desceu pelo {b}. Limpou os sapatos nas duas vezes. Quem vem buscar a casa dos outros não quer sujar.",
           "saw_leg_1": "Vi a segunda saída: do alçapão {a} para o {b}, com a pasta debaixo do braço e nenhuma expressão no rosto. A pasta voltou mais gorda.",
           "saw_leg_2": "Vi a terceira saída: do alçapão {a} para o {b}. Ele me cumprimentou pelo meu nome completo. Eu nunca disse o meu nome completo.",
+          "saw_later": "Homem de terno? Esta noite, ainda não. Mas fico de olho. Pergunta de novo daqui a pouco.",
           "ambush": "Esperar o chefe no alçapão {n}",
+          "boss_up": "A tampa do alçapão {n} se ergue devagar. Primeiro os óculos escuros, depois o carimbo, depois O Notarial inteiro. Christopher já está sentado em frente, como numa sala de espera.",
+          "boss_ask": "Perguntar: “Senha?”",
           "not_here": "Esperas. A tampa não se mexe. Em outro ponto da praça, alguém sobe, ajeita os óculos, reconhece a noite por semelhança e desce. Um setor se apaga. (−25 sanidade) Ele ainda sobe mais uma vez.",
-          "goal_gather": "Achar as três provas, conhecer três saídas do capanga e esperar o chefe no alçapão onde termina a quarta.",
+          "goal_gather": "Achar as três provas, conhecer pelo menos três das quatro saídas do capanga e esperar o chefe no alçapão onde termina a quarta.",
           "lu_follow": "\"Segue o homem de terno, mas de longe, sem pressa, como quem não tem nada a assinar. E pergunta aos cinco: alguém sempre vê.\"",
-          "lu_wait": "Abre o diário. Onde termina o trecho que falta para fechar a ronda? Espera nessa tampa.",
+          "lu_wait": "Abre o diário. Se a ronda tem que fechar, onde termina a quarta saída? Espera nessa tampa.",
+          "lu_boss": "O Notarial saiu do alçapão. Fala com ele antes que ele carimbe alguma coisa.",
           "f_leg0": "Primeira saída: do alçapão {a} ao {b} ({how}).",
           "f_leg1": "Segunda saída: do alçapão {a} ao {b} ({how}).",
           "f_leg2": "Terceira saída: do alçapão {a} ao {b} ({how}).",
@@ -8679,8 +8683,8 @@
         "end": {
           "win": [
             "Reconheço por semelhança",
-            "A tampa do alçapão {n} se ergue devagar. Primeiro os óculos escuros, depois o carimbo, depois O Notarial inteiro. Tu, {lu} e Christopher estão sentados em volta, como numa sala de espera. “Senha?”, pergunta {lu}.",
-            "Ele confere as três provas. “Tudo em ordem.” O estagiário estende uma quarta folha. “E essa, chefe? Fiz a tua assinatura de memória.” É uma confissão de próprio punho. Até o tremido no fim do nome está perfeito. O Notarial procura a almofada de tinta. {lu} já está com ela no colo. “Podemos discutir a autenticidade lá na delegacia. Ou o senhor pode devolver as escrituras.” Ele fica um tempo olhando a mão do rapaz. “Quanto é que eu te pago?” “O senhor ficou de ver.”",
+            "“Senha?”, perguntas. O Notarial apalpa os bolsos, um por um. É a primeira vez que ele está deste lado do balcão.",
+            "Ele confere as três provas. “Tudo em ordem.” O estagiário sobe atrás dele e estende uma quarta folha. “E essa, chefe? Fiz a tua assinatura de memória.” É uma confissão de próprio punho. Até o tremido no fim do nome está perfeito. O Notarial procura a almofada de tinta. {lu} já está com ela no colo. “Podemos discutir a autenticidade lá na delegacia. Ou o senhor pode devolver as escrituras.” Ele fica um tempo olhando a mão do rapaz. “Quanto é que eu te pago?” “O senhor ficou de ver.”",
             "Na manhã seguinte há uma pilha de escrituras verdadeiras na porta da Prefeitura. A de cima é a da casa de Dona Tereza, que não sabia que a tinha perdido, e diz que bem que os retratos andavam calados. Na lancheria do Menéndez, um prato lavado."
           ],
           "wrong": [

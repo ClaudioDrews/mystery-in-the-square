@@ -8673,7 +8673,7 @@
           ],
           "ticket": [
             "Duty roster",
-            "“Four outings a night, a single henchman, never the same starting hatch twice. THE BOSS COMES UP AT THE END OF THE FOURTH OUTING, where it ends. DO NOT LEAVE THIS PAPER LYING ABOUT.” Signed: the intern."
+            "“Four hatches, four outings a night, a single henchman. He comes up once through each hatch, and the round goes back home. THE BOSS COMES UP WHERE THE FOURTH OUTING ENDS. DO NOT LEAVE THIS PAPER LYING ABOUT.” Signed: the intern."
           ]
         },
         "t": {
@@ -8705,7 +8705,7 @@
         "x": {
           "hud": "Proofs · Outings",
           "lead": "Your own signature no longer matches you. At the bank they said: “It looks forged, the other one is steadier.” Behind you in the queue an old lady was holding the deed to her own house and apologising. {lu} points with a nod: \"{me}, do not look now. A gentleman in a suit has just come out of the ground.\"",
-          "hint": "Follow the henchman at a distance or speak to the five regulars. Three saw parts of the patrol. Check the routes in your diary and collect three pieces of evidence. The boss surfaces at the end of the fourth leg.",
+          "hint": "Follow the henchman at a distance or speak to the five regulars. Three of them see one outing each; whoever has seen nothing yet may see it later. Check the outings in your diary and collect the three proofs. The boss comes up where the fourth one ends.",
           "hatch": "Pull the ring of hatch {n}",
           "comes_out": "Hatch {n} opens without a creak, and up comes a man in a suit, with a briefcase. Stay back and see where he goes.",
           "noticed": "Too close. The henchman sees you, takes the flower from his lapel and smells it, with great innocence. This outing will teach you nothing.",
@@ -8714,11 +8714,15 @@
           "saw_leg_0": "I saw the first outing of the night: up through hatch {a}, down through {b}. Wiped his shoes both times. A man who comes to take your house likes to keep it clean.",
           "saw_leg_1": "I saw the second outing: from hatch {a} to {b}, briefcase under his arm and no expression on his face. The briefcase had put on weight.",
           "saw_leg_2": "I saw the third outing: from hatch {a} to {b}. He greeted me by my full name. I have never told anyone my full name.",
+          "saw_later": "A man in a suit? Not yet, not tonight. But I'm keeping an eye out. Ask me again in a while.",
           "ambush": "Wait for the boss at hatch {n}",
+          "boss_up": "The lid of hatch {n} rises slowly. First the dark glasses, then the stamp, then all of O Notarial. Christopher is already sitting in front of it, as in a waiting room.",
+          "boss_ask": "Ask: “Your number?”",
           "not_here": "You wait. The lid does not move. Elsewhere in the square somebody comes up, straightens his glasses, certifies the night by resemblance and goes down. A sector goes dark. (−25 sanity) He will come up once more.",
-          "goal_gather": "Find the three proofs, learn three of the henchman's outings and wait for the boss at the hatch where the fourth one ends.",
+          "goal_gather": "Find the three proofs, learn at least three of the henchman's four outings and wait for the boss at the hatch where the fourth one ends.",
           "lu_follow": "\"Follow the man in the suit, but from afar, in no hurry, like somebody with nothing to sign. And ask the five: somebody always sees.\"",
-          "lu_wait": "Check the diary. Where must the missing leg end to close the circuit? Wait at that hatch.",
+          "lu_wait": "Check the diary. If the round has to close, where does the fourth outing end? Wait at that hatch.",
+          "lu_boss": "O Notarial is out of the hatch. Talk to him before he stamps something.",
           "f_leg0": "First outing: from hatch {a} to {b} ({how}).",
           "f_leg1": "Second outing: from hatch {a} to {b} ({how}).",
           "f_leg2": "Third outing: from hatch {a} to {b} ({how}).",
@@ -8727,8 +8731,8 @@
         "end": {
           "win": [
             "Certified by resemblance",
-            "The lid of hatch {n} rises slowly. First the dark glasses, then the stamp, then all of O Notarial. You, {lu} and Christopher are sitting around it, as in a waiting room. “Your number?” asks {lu}.",
-            "He checks the three exhibits. “All in order.” The intern holds out another sheet. “How about this one, boss? I did your signature from memory.” A handwritten confession. Even the tremor at the end of the name is perfect. The Notary reaches for the ink pad. It’s already in {lu}’s lap. “We can discuss authenticity at the station. Or you can give back the deeds.” He studies the young man’s hand. “How much do I pay you?” “You said you’d look into it.”",
+            "“Your number?” you ask. O Notarial pats his pockets, one by one. It is the first time he has been on this side of the counter.",
+            "He checks the three exhibits. “All in order.” The intern climbs up behind him and holds out another sheet. “How about this one, boss? I did your signature from memory.” A handwritten confession. Even the tremor at the end of the name is perfect. The Notary reaches for the ink pad. It’s already in {lu}’s lap. “We can discuss authenticity at the station. Or you can give back the deeds.” He studies the young man’s hand. “How much do I pay you?” “You said you’d look into it.”",
             "The next morning there is a pile of genuine deeds at the door of the city hall. The top one is for Dona Tereza's house. She had no idea she had lost it, and says she did wonder why the portraits had gone so quiet. At Menéndez's snack bar, a washed plate."
           ],
           "wrong": [

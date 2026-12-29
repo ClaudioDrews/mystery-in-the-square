@@ -257,7 +257,7 @@ async function interruptions() {
     const round = play('firma');
     for (let leg = 0; leg < 4; leg++) round.record(leg, 'seen');
     assert.equal(round.known.length, 4);
-    assert.ok(round.tally.endsWith('3/3'));
+    assert.ok(round.tally.endsWith('4/4'));
     const jars = play('jarras');
     jars.visitor = 'noemia';
     jars.isle = true;

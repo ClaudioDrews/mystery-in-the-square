@@ -2016,7 +2016,7 @@
             /** Once: a hatch flies open beside him, and it is only the intern. */
             pop() {
                 const i = this.hatch(), st = this.story;
-                if (st.popped || i < 0 || this.min < 5 || this.guests.estagiario?.here)
+                if (st.popped || i < 0 || this.guests.notarial?.here || this.min < 5 || this.guests.estagiario?.here)
                     return;
                 st.popped = true;
                 st.open = i;
@@ -2029,13 +2029,13 @@
         /** Followed from afar, the henchman shows which hatch comes next. */
         class Routine extends Mafia {
             setting(dice) {
-                Object.assign(this.story, { round: dice.shuffle([0, 1, 2, 3]), leg: 0, next: 3, out: null, seen: [], told: {}, missed: [] });
-                this.guests.capanga = { x: 0, y: 0, here: false };
-                this.guests.estagiario = { x: 0, y: 0, here: false };
+                Object.assign(this.story, { round: dice.shuffle([0, 1, 2, 3]), leg: 0, next: 3, out: null, seen: [], later: {}, told: {}, missed: [] });
+                for (const x of ['notarial', 'capanga', 'estagiario'])
+                    this.guests[x] = { x: 0, y: 0, here: false };
                 this.bring('menendez', 'gurib');
                 this.strew(['stamp', 'copy', 'ticket'], { dig: 0, kinds: { stamp: 'odd' } });
             }
-            get tally() { return `${this.have.length}/3 · ${Math.min(3, this.known.length)}/3`; }
+            get tally() { return `${this.have.length}/3 · ${this.known.length}/4`; }
             /** The legs of the round that are known, seen or told: from one hatch to the next. */
             get known() { return this.story.seen; }
             from(leg) { return this.story.round[leg % 4]; }
@@ -2048,6 +2048,8 @@
             }
             afterAdvance() {
                 const st = this.story, man = this.guests.capanga;
+                if (this.guests.notarial.here)
+                    return;
                 if (!man.here && this.min >= st.next) {
                     st.out = { at: this.min, stopped: false };
                     st.open = this.from(st.leg);
@@ -2086,9 +2088,16 @@
                     return [{ k: 'box' }, { k: 'job' }];
                 if (x === 'capanga')
                     return [{ k: 'who' }];
+                if (x === 'notarial')
+                    return [];
                 return i < 0 ? [] : [{ k: 'men', key: 'npc.men', askKey: `${x}.men`, say: () => {
-                            // Three of the five have each seen one leg of the round.
-                            const leg = (i + this.w.seed) % 5;
+                            // Three of the five each see one leg of the round, and can only tell once it is over.
+                            const leg = (i + this.w.seed) % 5, st = this.story;
+                            if (leg < 3 && st.leg <= leg) {
+                                st.asked[x + '.men'] = false;
+                                st.later[x] = st.leg;
+                                return this.X('saw_later');
+                            }
                             if (leg < 3) {
                                 this.record(leg, nm(x));
                                 return this.X('saw_leg_' + leg, { a: this.from(leg) + 1, b: this.to(leg) + 1 });
@@ -2098,27 +2107,38 @@
             }
             things() {
                 const list = super.things(), i = this.hatch(), st = this.story;
-                if (i >= 0 && this.complete && this.known.length >= 3 && !st.missed.includes(i))
+                if (i >= 0 && this.complete && this.known.length >= 3 && !this.guests.notarial.here && !st.missed.includes(i))
                     list.unshift({ main: true, label: this.X('ambush', { n: i + 1 }), cost: 'examine', fn: () => {
                             this.pay('examine');
                             if (this.over)
                                 return;
                             // The boss closes the round: he comes out where the fourth leg ends, back at the first hatch.
                             if (i === this.to(3))
-                                return this.win('win');
+                                return this.rise(i);
                             st.missed.push(i);
                             this.slip('wrong', this.X('not_here'));
                         } });
                 return list;
             }
-            get hint() { return this.hunted.some(i => !i.found) ? 'find' : this.known.length < 3 ? 'follow' : 'wait'; }
+            /** O Notarial comes up in person; the last word is the player's. */
+            rise(i) {
+                this.story.open = i;
+                this.guests.capanga.here = false;
+                this.join('notarial', HATCHES[i]);
+                const text = this.X('boss_up', { n: i + 1 });
+                this.ui.log(text, 'clue');
+                this.menuGuest('notarial', text);
+                this.ui.update();
+            }
+            extras(x) { return x === 'notarial' ? [{ label: this.X('boss_ask'), hot: true, fn: () => this.win('win') }] : super.extras(x); }
+            get hint() { return this.guests.notarial.here ? 'boss' : this.hunted.some(i => !i.found) ? 'find' : this.known.length < 3 ? 'follow' : 'wait'; }
             nextLead() {
                 if (this.hint === 'find') return super.nextLead();
-                const who = NPCS.find(x => !this.story.asked[x + '.men']);
+                // Whoever has seen nothing yet is worth another visit after the next outing.
+                const st = this.story, who = NPCS.find(x => !st.asked[x + '.men'] && st.later[x] !== st.leg);
                 return who && this.hint === 'follow' ? this.leadTo(who, 'patrol') : this.X('lu_' + this.hint);
             }
-            get ends() { return { n: this.to(3) + 1 }; }
-            face(win) { return win ? 'estagiario' : 'notarial'; }
+            face() { return 'notarial'; }
         }
         /** Only the way there: somebody is missing, and the contract to have them back has small print. */
         class Contract extends Mafia {
