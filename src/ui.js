@@ -46,7 +46,13 @@
         freeAsk(x) { freeAsk(x); },
         paper(p, item) { openPaper(p, item && window.Things.of(game, item)); },
         table() { openTable(); },
-        read(id) { keep(k => { if (!k.reads.includes(id)) k.reads.push(id); }); },
+        read(id) {
+            if (kept().reads.includes(id))
+                return;
+            keep(k => { k.reads.push(id); });
+            if (allRead())
+                ui.log(fillIn(T('odd.done'), { set: T('statue.album') }), 'clue');
+        },
         found(id) {
             keep(k => { if (!k.odds.includes(id)) k.odds.push(id); });
             openFind(id);
@@ -1399,17 +1405,41 @@
                     (have === s.items.length ? `<button class="whole" data-set="${k}" type="button">${esc(fillIn(T('odd.whole'), { set: s.name }))}</button>` : '') + '</div>';
             }).join('') + readings();
     }
+    function allRead() { const { reads } = kept(); return Object.keys(window.Localization.simoes.passages).every(id => reads.includes(id)); }
+    /** What a passage has to do with its case, as it was said there. Only for the cases solved: the rest would tell too much. */
+    function echoes(id) {
+        const { done } = kept(), lu = nm('lu'), found = [];
+        for (const [c, { passage, says }] of Object.entries(window.Localization.simoes.cases))
+            if (passage === id)
+                found.push([c, 'case', says]);
+        for (const [c, night] of Object.entries(Stories.PERIOD)) {
+            if (night.start === id)
+                found.push([c, 'opens']);
+            if (night.finish === id)
+                found.push([c, 'closes']);
+            for (const clue of night.clues)
+                if (clue.passage === id)
+                    found.push([c, 'case', clue.reading, clue.name]);
+        }
+        if (!found.length)
+            return [T('statue.loose')];
+        const known = found.filter(([c]) => done[c]).flatMap(([c, how, says, name]) =>
+            [fillIn(T('statue.' + how), { title: getCase(c).title }) + (name ? ` · ${name}` : ''), says && `${lu}: ${says}`]);
+        return found.every(([c]) => done[c]) ? known : [...known, T('statue.unsolved')];
+    }
     /** The passages of Simões Lopes Neto heard on his bench, by the story they come from. */
     function readings() {
         const { passages } = window.Localization.simoes, reads = kept().reads.filter(id => passages[id]);
         const button = id => `<button data-read="${id}" type="button">${esc(passages[id].work)}<small>${esc(passages[id].text.replace(/^[^\p{L}]+/u, '').slice(0, 34))}…</small></button>`;
         return `<h3>${esc(T('statue.album'))} (${reads.length}/${Object.keys(passages).length})</h3><p class="note">${esc(T(reads.length ? 'statue.album_note' : 'statue.album_empty'))}</p>` +
-            (reads.length ? `<div class="album">${reads.sort((a, b) => passages[a].work.localeCompare(passages[b].work)).map(button).join('')}</div>` : '');
+            (reads.length ? `<div class="album">${reads.sort((a, b) => passages[a].work.localeCompare(passages[b].work)).map(button).join('')}${allRead() ? `<button class="whole" data-whole type="button">${esc(fillIn(T('odd.whole'), { set: T('statue.album') }))}</button>` : ''}</div>` : '');
     }
     $('libFinds').addEventListener('click', e => {
-        const read = window.Localization.simoes.passages[e.target.closest('[data-read]')?.dataset.read];
+        if (e.target.closest('[data-whole]'))
+            return openPaper({ title: T('statue.album'), text: T('statue.all') });
+        const id = e.target.closest('[data-read]')?.dataset.read, read = window.Localization.simoes.passages[id];
         if (read)
-            return openPaper({ title: read.work, text: [read.text, read.original, `João Simões Lopes Neto, ${read.book}`].filter(Boolean).join('\n\n') });
+            return openPaper({ title: read.work, text: [read.text, read.original, `João Simões Lopes Neto, ${read.book}`, ...echoes(id)].filter(Boolean).join('\n\n') });
         const i = e.target.closest('button')?.dataset.odd;
         if (i)
             return openFind(+i);

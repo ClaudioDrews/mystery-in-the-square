@@ -168,6 +168,54 @@ async function wiping(browser, language) {
     console.log('PASS: credits row and erased progress (' + language + ')');
 }
 
+/** The readings of the bench: each tells its case once that is solved, and all of them open a last text. */
+async function readings(browser, language) {
+    const page = await browser.newPage(), errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await withoutGodot(page);
+    await page.goto(home + '#' + language);
+    const keep = (reads, done) => page.evaluate(k => localStorage.setItem('mp_story', JSON.stringify(k)), { reads, done });
+    const open = async what => {
+        await page.click('#bLibrary');
+        await page.click(`#libFinds [${what}]`);
+        const text = await page.locator('#pBody').textContent();
+        await page.click('#pClose');
+        await page.click('#libClose');
+        return text;
+    };
+    const { all, says, reading, unsolved, loose, last } = await page.evaluate(() => {
+        const s = Localization.simoes, t = Localization.tale;
+        return { all: Object.keys(s.passages), says: s.cases.foto.says, reading: Stories.PERIOD.vestido.clues[0].reading, unsolved: t('statue.unsolved'), loose: t('statue.loose'), last: t('statue.all').split('\n\n')[0] };
+    });
+    await keep(all.slice(1), {});
+    for (const id of ['retina', 'faro', 'acabada']) {
+        const text = await open(`data-read=${id}`);
+        assert.ok(text.includes(unsolved) && !text.includes(says) && !text.includes(reading), id);
+    }
+    assert.ok((await open('data-read=mate')).includes(loose));
+    assert.equal(await page.locator('#libFinds [data-whole]').count(), 0);
+    await keep(all, { foto: '23:00', vestido: '23:00', sessao: '23:00' });
+    assert.ok((await open('data-read=retina')).includes(says));
+    assert.ok((await open('data-read=faro')).includes(reading));
+    assert.ok(!(await open('data-read=acabada')).includes(unsolved));
+    // This one goes with two cases, and only one is solved.
+    assert.ok((await open('data-read=sol')).includes(unsolved));
+    assert.ok((await open('data-whole')).includes(last));
+    // Every passage can be opened.
+    await keep(all, Object.fromEntries(await page.evaluate(() => [...Object.keys(Localization.simoes.cases), ...Object.keys(Stories.PERIOD)].map(id => [id, '23:00']))));
+    for (const id of all) assert.ok(!(await open(`data-read=${id}`)).match(/undefined|[{}]/), id);
+    if (process.env.SHOTS) for (const [i, what] of ['data-read=retina', 'data-read=sol', 'data-whole'].entries()) {
+        await page.click('#bLibrary');
+        await page.click(`#libFinds [${what}]`);
+        await page.screenshot({ path: `${process.env.SHOTS}/reading_${language}_${i}.png` });
+        await page.click('#pClose');
+        await page.click('#libClose');
+    }
+    assert.deepEqual(errors, []);
+    await page.close();
+    console.log('PASS: readings of the bench (' + language + ')');
+}
+
 /** The clear crime by its buttons: the tutorial, which rules people out by itself, and then a night where the player does. */
 async function clearCrime(browser, language) {
     const page = await browser.newPage({ viewport: { width: 1024, height: 542 } }), errors = [], shots = process.env.SHOTS;
@@ -288,7 +336,7 @@ async function library(browser, language) {
     }
     const browser = await chromium.launch({ executablePath: process.env.CHROMIUM, args: ['--enable-unsafe-swiftshader'] });
     try {
-        await Promise.all([square(browser), disk(browser), touch(browser), ...['pt-BR', 'en'].flatMap(language => [check(browser, language), library(browser, language), wiping(browser, language), clearCrime(browser, language)])]);
+        await Promise.all([square(browser), disk(browser), touch(browser), ...['pt-BR', 'en'].flatMap(language => [check(browser, language), library(browser, language), wiping(browser, language), readings(browser, language), clearCrime(browser, language)])]);
     } finally {
         await browser.close();
         server.close();
