@@ -894,7 +894,11 @@
                 this.bring('carmen', 'monu');
             }
             get hunted() { return []; }
-            get tally() { return this.step === 'favour' ? `${this.story.done}/3` : `${this.story.heard.length}/5`; }
+            /** The favours done, and after the theft how many of the three who left their posts have been heard. */
+            get progress() {
+                const { who, heard, done } = this.story;
+                return this.step === 'favour' ? { label: this.X('hud'), text: `${done}/3` } : { label: this.X('hud_hunt'), text: `${who.filter(x => heard.includes(x)).length}/3` };
+            }
             get target() { return this.story.who[this.story.done]; }
             get landmark() { const { x, y } = this.guests.carmen; return this.guests.carmen.here ? { x, y, name: nm('carmen') } : { x: 33, y: 11, name: this.X('museum') }; }
             hail0(x) { return x === 'carmen' && this.step === 'favour' ? this.raw(this.story.on ? 'waiting' : 'favour_' + this.story.done) : super.hail0(x); }
@@ -969,7 +973,7 @@
                     return this.story.on ? this.leadTo(this.target, 'deliver') : this.leadTo('carmen');
                 if (this.exposed)
                     return this.story.read ? this.X('go_corner') + this.bearing(CORNERS[this.story.exit]) : this.X('look_diary');
-                return this.leadTo(NPCS.find(x => !this.story.heard.includes(x)), 'post');
+                return this.leadTo(this.story.who.find(x => !this.story.heard.includes(x)), 'post');
             }
             /** Whether the post is known to have been left: somebody has said so. */
             empty(p) { const { who, guards, heard } = this.story; return who.some(x => guards[x] === p && heard.includes(x)); }

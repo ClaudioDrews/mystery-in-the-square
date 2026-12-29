@@ -172,6 +172,15 @@ const BOTS = {
         const red = () => g.pages()[0].lines.filter(l => l[3].all).map(l => l[0]);
         assert.ok(g.pages()[0].lines.every(l => !l[3].parts.length));
         assert.ok(![g.X('look_diary'), g.X('go_corner')].some(t => g.nextLead().startsWith(t)));
+        // Only the three who left are counted and suggested, until the corner is known.
+        const { heard: before } = g.story;
+        for (let n = 0; !g.exposed; n++) {
+            assert.equal(g.progress.text, n + '/3');
+            const next = g.story.who.find(x => !g.story.heard.includes(x));
+            assert.ok(g.nextLead().includes(nm(next)));
+            g.story.heard = [...g.story.heard, next];
+        }
+        g.story.heard = before;
         const free = {};
         each(g, NPCS, x => { const t = pick(g, g.c.t['npc.post'][0]), post = Object.keys(NODES).find(n => n !== 'teatro' && n !== 'monu' && t.includes(NODES[n].locationPhrase)); free[post] = g.c.excuses.some(e => t.endsWith(e)); });
         if (g.over) return;
