@@ -139,7 +139,7 @@ for (const lead of ['claudio', 'lu']) {
         for (const told of tells) { ui.last.options[0].fn(); assert.equal(ui.last.text, told); }
         assert.equal(ui.last.options.length, 2, 'himself and goodbye are left');
         for (let i = 0; i < 4; i++) { ui.last.options[0].fn(); good(ui.last.text); }
-        assert.deepEqual(g.diary()[1].lines.at(-1), [name, [opening, ...tells].join(' ')]);
+        assert.deepEqual(g.diary()[0].lines.at(-1), [name, [opening, ...tells].join(' ')]);
         g.ghostNear('');
     }
     assert.equal(g.roleOf('antonio'), tale('stroll.antonio_role'));
@@ -209,7 +209,7 @@ for (const lead of ['claudio', 'lu']) {
     g.tick(90);
     const back = Stories.restore(ID, ui, g.save());
     assert.ok(back.stroll && back.min === g.min && back.failing === null && back.nextLead() === tale('stroll.goal'));
-    assert.deepEqual([Object.keys(back.guide), back.diary()[1].lines.length], [[], Stroll.WORKS.length], 'he remembers where he has been');
+    assert.deepEqual([Object.keys(back.guide), back.diary()[0].lines.length], [[], Stroll.WORKS.length], 'he remembers where he has been');
     assert.equal(back.coronel, null, 'and the Coronel does not come twice');
     assert.equal(back.ze, null, 'nor does Zé');
     assert.equal(back.miss, null, 'nor the Miss');

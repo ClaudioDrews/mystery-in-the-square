@@ -544,6 +544,7 @@
             this.ui.update();
         }
         // --- on the bench
+        get statueSpeaks() { return true; }
         menuStatue(text) {
             if (this.over || this.busy || !this.statueNear)
                 return this.ui.closeDialog();

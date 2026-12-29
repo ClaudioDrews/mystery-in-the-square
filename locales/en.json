@@ -2879,16 +2879,14 @@
     "statue.sit": "Sit beside Simões Lopes Neto",
     "statue.first": "The bronze is cold, but the bench is not. Whoever sits here in silence hears something, and it is always something he wrote.",
     "statue.listen": "Listen",
-    "statue.more": "Listen to another passage",
     "statue.calm": " (+{n} sanity)",
     "statue.source": "{work}, in {book}",
     "statue.album": "Readings from the bench",
-    "statue.album_empty": "Nothing yet. In the square, sit beside the man of bronze and listen.",
+    "statue.album_empty": "Nothing yet. In many cases, the man of bronze on the bench has something to say. Sit beside him and listen.",
     "statue.case": "Case: {title}",
     "statue.opens": "Opens the case: {title}",
     "statue.closes": "Closes the case: {title}",
     "statue.unsolved": "A case still open is tied to this passage. Once it is solved, the connection appears here.",
-    "statue.loose": "This passage belongs to no case. It will do for any night.",
     "statue.all": "None of these passages was written for this night. Even so, each found its place here: a river, a retina, a dress that crossed the border. Simões Lopes Neto published these stories in 1912 and 1913, and died in 1916, not knowing how many people would yet sit down beside him.\n\nMany of them he put in the mouth of an old man called Blau, who told them to anybody with patience. The old man, in turn, had heard them from somebody. That is how a story stays: somebody sits down, somebody listens, and the next day it is another who tells it. He has said what he had to say. Now it is your turn.",
     "statue.album_note": "Passages by João Simões Lopes Neto (Pelotas, 1865–1916), in our translation. The works are in the public domain; the originals can be read in full on Wikisource.",
     "period.lead": "{lu} stops and points to the bench with the statue of Simões Lopes Neto. \"{me}, look at the frost around him. Only there. And another thing: it feels as if he is waiting for us.\"",
@@ -3470,7 +3468,6 @@
       "He worked at the Santa Casa hospital from 1852 to 1896. Forty-four years. The stone carries the gratitude of the people of Pelotas, in the spelling of the time: \"o pae dos pobres\".",
       "Look at the base: \"Proyecto y ejecución Antonio Campins y Cia, Santiago do Chile\". A Catalan, with a firm in Chile and a work in Pelotas. People already travelled a lot for business."
     ],
-    "stroll.d_heard": "What you heard on Simões's bench",
     "stroll.end_title": "Midnight in the square",
     "stroll.end": "Twelve strokes. The square is left to its own: one folds his newspaper, another straightens her scarf, a dog yawns.",
     "stroll.end_lu": "\"See? You can get through a whole night here without anybody dying. I had almost forgotten.\"",
@@ -4981,6 +4978,50 @@
       }
     },
     "cases": {
+      "sonho": {
+        "passage": "esperanca",
+        "says": "The lapwing spent the night calling, too. Only its song gave people hope."
+      },
+      "balao": {
+        "passage": "caras",
+        "says": "That goes double for somebody who came by saucer and is walking about with a local face."
+      },
+      "sinais": {
+        "passage": "cusco",
+        "says": "Barking, running, looking back. That is what this saucer is doing: calling somebody home."
+      },
+      "sapos": {
+        "passage": "pressa",
+        "says": "It suits the doctor: the news is terrible, and she is in no hurry at all to tell it."
+      },
+      "quarta": {
+        "passage": "diabo",
+        "says": "The card says the water will bleed. That sounds to me like somebody playing rough."
+      },
+      "joia": {
+        "passage": "vela",
+        "says": "Lost a brooch? Light a candle. The Negrinho looks first, and accuses nobody."
+      },
+      "favores": {
+        "passage": "botoes",
+        "says": "Three times, like Carmen’s favours. With her around, I would count my change as well."
+      },
+      "mestre": {
+        "passage": "mate",
+        "says": "In the story, the maté never comes. With Dr. Emi it is the other way round: one sits down for the barbecue and is already in the adventure."
+      },
+      "jarras": {
+        "passage": "viverem",
+        "says": "Seu Osíris’s datacenter must have learned that way: it talks because it saw others talking."
+      },
+      "firma": {
+        "passage": "tabeliao",
+        "says": "In those days a man’s word was worth more than paper. With so many forged signatures, it is again."
+      },
+      "maranhao": {
+        "passage": "campos",
+        "says": "He means the fields. But a square is heavy too, when somebody is missing from the conversation."
+      },
       "canal": {
         "passage": "agua",
         "says": "A palace at the bottom of the river… Zeca used to say there was only mud and invoices down there."
@@ -5073,25 +5114,7 @@
         "passage": "metades",
         "says": "The sun sharing out the day in halves. That is all that sundial wanted to do."
       }
-    },
-    "more": [
-      "alma",
-      "esperanca",
-      "vela",
-      "caras",
-      "campos",
-      "cusco",
-      "mate",
-      "tabeliao",
-      "diabo",
-      "pressa",
-      "botoes",
-      "viverem",
-      "homem",
-      "lingua",
-      "tapera",
-      "silencio"
-    ]
+    }
   },
   "period": {
     "vestido": {

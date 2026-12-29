@@ -435,9 +435,7 @@
                 this.ui.update();
             }
             diary() {
-                const { passages } = Localization.simoes;
-                return [{ title: this.P('d_heard'), lines: (this.heard || []).map(id => [passages[id].work, passages[id].text]) },
-                    { title: this.P('d_works'), lines: Object.entries(this.works).map(([id, asked]) => [T('stroll.work_' + id)[0], [T('stroll.work_' + id)[2], ...asked.map(i => T(`stroll.work_${id}_tell`)[i])].join(' ')]) }];
+                return [{ title: this.P('d_works'), lines: Object.entries(this.works).map(([id, asked]) => [T('stroll.work_' + id)[0], [T('stroll.work_' + id)[2], ...asked.map(i => T(`stroll.work_${id}_tell`)[i])].join(' ')]) }];
             }
             ending() { return { face: 'lu', title: this.P('end_title'), text: [this.P('end'), `${nm('lu')}: ${this.P('end_lu')}`, this.P('end_last')] }; }
         }

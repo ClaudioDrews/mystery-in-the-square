@@ -2879,16 +2879,14 @@
     "statue.sit": "Sentar ao lado de Simões Lopes Neto",
     "statue.first": "O bronze está frio, mas o banco, não. Quem senta aqui em silêncio escuta: é sempre alguma coisa que ele escreveu.",
     "statue.listen": "Escutar",
-    "statue.more": "Escutar mais um trecho",
     "statue.calm": " (+{n} sanidade)",
     "statue.source": "{work}, em {book}",
     "statue.album": "Leituras do banco",
-    "statue.album_empty": "Nada ainda. Na praça, senta ao lado do homem de bronze e escuta.",
+    "statue.album_empty": "Nada ainda. Em muitos casos, o homem de bronze do banco tem algo a dizer. Senta ao lado dele e escuta.",
     "statue.case": "Caso: {title}",
     "statue.opens": "Abre o caso: {title}",
     "statue.closes": "Fecha o caso: {title}",
     "statue.unsolved": "Há um caso ainda em aberto ligado a este trecho. Resolvido o caso, a ligação aparece aqui.",
-    "statue.loose": "Este trecho não é de caso nenhum. Serve para qualquer noite.",
     "statue.all": "Nenhum destes trechos foi escrito para esta noite. Mesmo assim, cada um achou aqui o seu lugar: um rio, uma retina, um vestido que atravessou a fronteira. Simões Lopes Neto publicou estas histórias em 1912 e 1913, e morreu em 1916, sem saber quanta gente ainda ia sentar ao lado dele.\n\nMuitas ele pôs na boca de um velho chamado Blau, que contava a quem tivesse paciência. O velho, por sua vez, tinha ouvido de alguém. É assim que uma história fica: alguém senta, alguém escuta, e no dia seguinte já é outro que conta. Ele disse o que tinha para dizer. Agora a vez é tua.",
     "statue.album_note": "Trechos de João Simões Lopes Neto (Pelotas, 1865–1916), com a grafia atualizada. As obras estão em domínio público e podem ser lidas inteiras no Wikisource.",
     "period.lead": "{lu} para e aponta para o banco onde está a estátua de Simões Lopes Neto. \"{me}, olha a geada em volta dele. Só ali. E tem mais uma coisa: parece que ele está esperando a gente.\"",
@@ -3470,7 +3468,6 @@
       "Trabalhou na Santa Casa de 1852 a 1896. Quarenta e quatro anos. A pedra traz a gratidão do povo de Pelotas, com a grafia da época: \"o pae dos pobres\".",
       "Procura na base: \"Proyecto y ejecución Antonio Campins y Cia, Santiago do Chile\". Um catalão, com firma no Chile e obra em Pelotas. Já se viajava muito a trabalho."
     ],
-    "stroll.d_heard": "O que ouviste no banco do Simões",
     "stroll.end_title": "Meia-noite na praça",
     "stroll.end": "Doze badaladas. A praça vai ficando com os seus: um que recolhe o jornal, outra que ajeita o lenço, um cachorro que boceja.",
     "stroll.end_lu": "\"Viu? Dá para atravessar uma noite inteira aqui sem ninguém morrer. Eu até tinha esquecido.\"",
@@ -4933,6 +4930,50 @@
       }
     },
     "cases": {
+      "sonho": {
+        "passage": "esperanca",
+        "says": "O quero-quero também passava a noite chamando. Só que o canto dele dava esperança."
+      },
+      "balao": {
+        "passage": "caras",
+        "says": "Vale em dobro para quem chegou de disco e está por aqui com cara de pelotense."
+      },
+      "sinais": {
+        "passage": "cusco",
+        "says": "Latir, correr, olhar para trás. É o que esse disco está fazendo: chamando alguém para casa."
+      },
+      "sapos": {
+        "passage": "pressa",
+        "says": "Combina com a doutora: a notícia é terrível, e ela conta sem pressa nenhuma."
+      },
+      "quarta": {
+        "passage": "diabo",
+        "says": "A carta diz que a água vai sangrar. Isso tem cara de brincadeira de mão."
+      },
+      "joia": {
+        "passage": "vela",
+        "says": "Perdeu o broche? Acende uma vela. O Negrinho procura primeiro e não acusa ninguém."
+      },
+      "favores": {
+        "passage": "botoes",
+        "says": "Três vezes, como os favores da Carmen. Com ela por perto, eu contava também o troco."
+      },
+      "mestre": {
+        "passage": "mate",
+        "says": "No conto, o mate nunca chega. Com o Dr. Emi é o contrário: a gente senta para o churrasco e já está na aventura."
+      },
+      "jarras": {
+        "passage": "viverem",
+        "says": "O datacenter do Seu Osíris deve ter aprendido assim: fala porque viu os outros falarem."
+      },
+      "firma": {
+        "passage": "tabeliao",
+        "says": "Naquele tempo a palavra valia mais que o papel. Hoje, com tanta firma falsa, voltou a valer."
+      },
+      "maranhao": {
+        "passage": "campos",
+        "says": "Ele fala do campo. Mas uma praça também pesa, quando falta alguém na conversa."
+      },
       "canal": {
         "passage": "agua",
         "says": "Palácio no fundo do rio… O Zeca dizia que lá embaixo só tinha lodo e nota fiscal."
@@ -5025,25 +5066,7 @@
         "passage": "metades",
         "says": "O sol partindo o dia em metades. Era só o que esse relógio queria fazer."
       }
-    },
-    "more": [
-      "alma",
-      "esperanca",
-      "vela",
-      "caras",
-      "campos",
-      "cusco",
-      "mate",
-      "tabeliao",
-      "diabo",
-      "pressa",
-      "botoes",
-      "viverem",
-      "homem",
-      "lingua",
-      "tapera",
-      "silencio"
-    ]
+    }
   },
   "period": {
     "vestido": {

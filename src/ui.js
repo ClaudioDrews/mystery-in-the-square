@@ -1421,8 +1421,6 @@
                 if (clue.passage === id)
                     found.push([c, 'case', clue.reading, clue.name]);
         }
-        if (!found.length)
-            return [T('statue.loose')];
         const known = found.filter(([c]) => done[c]).flatMap(([c, how, says, name]) =>
             [fillIn(T('statue.' + how), { title: getCase(c).title }) + (name ? ` · ${name}` : ''), says && `${lu}: ${says}`]);
         return found.every(([c]) => done[c]) ? known : [...known, T('statue.unsolved')];

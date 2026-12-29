@@ -44,7 +44,7 @@ for(const id of Object.keys(pt.cases)){
  assert.ok(Array.isArray(m)&&Array.isArray(n)&&m.length===5&&n.length===5,id+' motives');
  for(const t of [...m,...n]) assert.ok(t.length>10&&!/[{}]/.test(t)&&!/[.]$/.test(t),id+' motive');
 }
-assert.deepEqual(shape(pt.period),shape(en.period));assert.deepEqual(shape(pt.strange),shape(en.strange));assert.deepEqual(shape(pt.campaign),shape(en.campaign));assert.deepEqual(pt.simoes.more,en.simoes.more);assert.deepEqual(Object.keys(pt.simoes.passages),Object.keys(en.simoes.passages));
+assert.deepEqual(shape(pt.period),shape(en.period));assert.deepEqual(shape(pt.strange),shape(en.strange));assert.deepEqual(shape(pt.campaign),shape(en.campaign));assert.deepEqual(Object.entries(pt.simoes.cases).map(([k,c])=>[k,c.passage]),Object.entries(en.simoes.cases).map(([k,c])=>[k,c.passage]));assert.deepEqual(Object.keys(pt.simoes.passages),Object.keys(en.simoes.passages));
 // The campaigns: the same places to fill in, text by text.
 (function same(a,b,at){if(typeof a==='string'){const marks=t=>[...new Set(t.match(/\{\w+\}/g)||[])].sort();assert.deepEqual(marks(a),marks(b),at);assert.equal(!a,!b,at);}else for(const k in a){assert.equal([].concat(a[k]).length,[].concat(b[k]).length,at+k);same(a[k],b[k],at+k+'.');}})(pt.campaign,en.campaign,'');
 for(const lang of [pt,en]) for(const rule of Object.values(lang.rules))new RegExp(rule.source,rule.flags);

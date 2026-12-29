@@ -183,16 +183,15 @@ async function readings(browser, language) {
         await page.click('#libClose');
         return text;
     };
-    const { all, says, reading, unsolved, loose, last } = await page.evaluate(() => {
+    const { all, says, reading, unsolved, last } = await page.evaluate(() => {
         const s = Localization.simoes, t = Localization.tale;
-        return { all: Object.keys(s.passages), says: s.cases.foto.says, reading: Stories.PERIOD.vestido.clues[0].reading, unsolved: t('statue.unsolved'), loose: t('statue.loose'), last: t('statue.all').split('\n\n')[0] };
+        return { all: Object.keys(s.passages), says: s.cases.foto.says, reading: Stories.PERIOD.vestido.clues[0].reading, unsolved: t('statue.unsolved'), last: t('statue.all').split('\n\n')[0] };
     });
     await keep(all.slice(1), {});
     for (const id of ['retina', 'faro', 'acabada']) {
         const text = await open(`data-read=${id}`);
         assert.ok(text.includes(unsolved) && !text.includes(says) && !text.includes(reading), id);
     }
-    assert.ok((await open('data-read=mate')).includes(loose));
     assert.equal(await page.locator('#libFinds [data-whole]').count(), 0);
     await keep(all, { foto: '23:00', vestido: '23:00', sessao: '23:00' });
     assert.ok((await open('data-read=retina')).includes(says));

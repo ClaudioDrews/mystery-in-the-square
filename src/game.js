@@ -977,7 +977,7 @@
             }
             this.lastNode = n;
             this.advance(this.stepCost());
-            if (!this.over && this.statueNear && !this.guided && this.passing('me', 'simoes', 'near'))
+            if (!this.over && this.statueNear && this.statueSpeaks && !this.guided && this.passing('me', 'simoes', 'near'))
                 this.ui.log(T('statue.near'), 'hint');
             const thing = !this.over && this.itemNear;
             if (thing && this.noticed !== thing.id && !this.isDark(this.quadAt(this.p))) {
@@ -1179,7 +1179,7 @@
         /** What else can be done from here, besides the people and the place. */
         things() {
             const list = Object.entries(this.guests).filter(([x]) => this.guestNear(x)).map(([x, g]) => ({ who: x, label: nm(x), cost: g.ghost ? 'ghost' : undefined, talk: true, fn: () => this.talkGuest(x) }));
-            if (this.statueNear)
+            if (this.statueNear && this.statueSpeaks)
                 list.push({ label: T('statue.sit'), fn: () => this.menuStatue() });
             return list;
         }
@@ -1188,18 +1188,9 @@
         roleOf(x) { return x === 'simoes' || this.guests[x] ? T('role.' + x) : VISITORS[x] ? Localization.campaign.common.role[x] : ''; }
         callOf(x) { return T('call.' + x); }
         get statueNear() { return !!this.socialWorld && Math.max(Math.abs(STATUE.x - this.p.x), Math.abs(STATUE.y - this.p.y)) <= 1; }
-        /** The next passage: first the one that goes with this case, then others, none twice until all were heard. */
-        nextPassage() {
-            const { cases, more } = Localization.simoes, own = cases[this.w.scenario.id]?.passage, heard = this.heard = this.heard || [];
-            if (own && !heard.includes(own))
-                return own;
-            let left = more.filter(id => !heard.includes(id));
-            if (!left.length) {
-                this.heard = heard.filter(id => !more.includes(id));
-                left = more.filter(id => id !== heard.at(-1));
-            }
-            return left[Math.floor(Math.random() * left.length)];
-        }
+        /** What he has to say tonight: the passage of this case, with what the companion makes of it. Most nights have one. */
+        get bench() { return Localization.simoes.cases[this.w.scenario.id]; }
+        get statueSpeaks() { return !!this.bench; }
         /** A passage as it is shown: his words, then where they are from. It goes to the readings kept by the page. */
         quote(id) {
             const { work, book, text } = Localization.simoes.passages[id];
@@ -1208,25 +1199,31 @@
             this.ui.read?.(id);
             return `“${text}”\n— ${fill(T('statue.source'), { work, book })}`;
         }
-        menuStatue(text = T('statue.first')) {
-            if (this.over || this.busy || !this.statueNear)
+        menuStatue() {
+            if (this.over || this.busy || !this.statueNear || !this.statueSpeaks)
                 return this.ui.closeDialog();
             this.lines = [];
-            this.ui.dialog({ who: 'simoes', text, options: [
-                    { label: T(this.heard?.length ? 'statue.more' : 'statue.listen'), cost: 'statue', hot: !this.heard?.length, fn: () => this.listenStatue() },
+            const heard = this.heard?.includes(this.bench.passage);
+            this.ui.dialog({ who: 'simoes', text: heard ? this.benchText() : T('statue.first'), options: [
+                    ...(heard ? [] : [{ label: T('statue.listen'), cost: 'statue', hot: true, fn: () => this.listenStatue() }]),
                     this.leaving()
                 ] });
+        }
+        /** The passage and the remark; a companion who was taken away makes none. */
+        benchText() {
+            const { passage, says } = this.bench;
+            return this.quote(passage) + (this.ent.lu.here === false ? '' : `\n\n${nm('lu')}: ${says}`);
         }
         listenStatue() {
             this.pay('statue');
             if (this.over)
                 return;
-            // A pause that does good, less each time.
-            const id = this.nextPassage(), own = Localization.simoes.cases[this.w.scenario.id], before = this.san;
-            this.san = Math.max(before, Math.min(100, before + (this.heard.length ? 2 : 8)));
-            const calm = Math.round(this.san - before), text = this.quote(id);
-            this.ui.log(text + (calm ? fill(T('statue.calm'), { n: calm }) : ''), 'npc');
-            this.menuStatue(text + (own?.passage === id ? `\n\n${nm('lu')}: ${own.says}` : ''));
+            // A pause that does good, once a night.
+            const before = this.san;
+            this.san = Math.max(before, Math.min(100, before + 8));
+            const calm = Math.round(this.san - before);
+            this.ui.log(this.quote(this.bench.passage) + (calm ? fill(T('statue.calm'), { n: calm }) : ''), 'npc');
+            this.menuStatue();
             this.ui.update();
         }
         read(item) {

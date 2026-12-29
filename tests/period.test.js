@@ -1,4 +1,4 @@
-/* The bench of Simões Lopes Neto: a passage in every case, and the nights of 1912 and 1913, which are only
+/* The bench of Simões Lopes Neto: a passage in the cases he has something to say about, and the nights of 1912 and 1913, which are only
  * solved with him. Played to the end by a simulated player, in this language. Run by tests/run.js. */
 const assert = require('node:assert/strict');
 const E = require('../src/engine.js');
@@ -41,22 +41,39 @@ for (const [id, p] of Object.entries(simoes.passages)) {
     if (language === 'en') assert.equal(p.original, pt.passages[id].text);
 }
 assert.ok(E.walkable(STATUE.x, STATUE.y));
-const own = [...E.CASES.map(c => c.id), 'sundial'].map(id => simoes.cases[id].passage);
+// He speaks only of the case at hand, once: every crime has its passage, and so have some of the tales.
+const own = Object.values(simoes.cases).map(c => c.passage), sit = g => g.things().find(t => t.label === tale('statue.sit'));
 assert.equal(new Set(own).size, own.length, 'each case has a passage of its own');
-for (const c of E.CASES) {
-    const ui = page(), g = new Game(ui);
-    g.start(500, 'mvp', null, c.id);
+for (const c of E.CASES) assert.ok(simoes.cases[c.id], c.id);
+const nights = Object.values(Stories.PERIOD).flatMap(c => [c.start, c.finish, ...c.clues.map(x => x.passage)]);
+assert.deepEqual([...new Set([...own, ...nights])].sort(), Object.keys(simoes.passages).sort(), 'every passage is heard somewhere');
+const all = [...E.CASES, Stories.STROLL, ...Stories.STORIES].map(c => c.id).filter(id => !Stories.PERIOD[id]);
+for (const id of Object.keys(simoes.cases)) assert.ok(all.includes(id), id);
+for (const id of all) {
+    const ui = page(), crime = E.CASES.some(c => c.id === id), g = crime ? new Game(ui) : Stories.create(id, ui), said = simoes.cases[id];
+    if (crime) g.start(500, 'mvp', null, id); else g.start(500);
     assert.ok(!g.things().length || !g.statueNear, 'only in the live game');
     g.goLive(null, []);
-    walk(g, () => STATUE);
-    g.things().find(t => t.label === tale('statue.sit')).fn();
+    if (crime) walk(g, () => STATUE); else g.p = [[1, 0], [-1, 0], [0, 1], [0, -1], [0, 0]].map(([x, y]) => ({ x: STATUE.x + x, y: STATUE.y + y })).find(c => E.walkable(c.x, c.y));
+    assert.ok(g.statueNear, id);
+    if (!said) {
+        assert.ok(!sit(g), id + ': he has nothing to say');
+        ui.open = null; g.menuStatue(); assert.equal(ui.open, null);
+        continue;
+    }
+    sit(g).fn();
     g.san = 50;
     choose(g, tale('statue.listen'));
-    assert.ok(ui.open.text.includes(simoes.passages[simoes.cases[c.id].passage].text) && ui.open.text.includes(simoes.cases[c.id].says));
+    assert.ok(ui.open.text.includes(simoes.passages[said.passage].text) && ui.open.text.includes(said.says), id);
     assert.ok(g.san > 50 && g.san <= 58);
-    const heard = new Set(ui.reads);
-    for (let i = 0; i < 6; i++) { g.san = g.hp = 100; choose(g, tale('statue.more')); }
-    assert.equal(ui.reads.size, heard.size + 6, 'a passage came twice');
+    // Sitting down again repeats it, and neither gives nor offers anything else.
+    const { san, min } = g;
+    sit(g).fn();
+    assert.ok(ui.open.text.includes(said.says) && ui.open.options.length === 1);
+    assert.deepEqual([g.san, g.min, [...ui.reads]], [san, min, [said.passage]]);
+    g.ent.lu.here = false;
+    g.menuStatue();
+    assert.ok(!ui.open.text.includes(said.says), 'somebody who is not there says nothing');
 }
 
 let won = 0, played = 0; const why = {}; const minutes = [], culprits = {};
@@ -127,5 +144,5 @@ for (const id of chosen) assert.equal(culprits[id].size, 4, id + ': anyone may h
 // In another case the figures have their usual names back.
 { const g = new Game(page()); g.start(3, 'mvp', null, 'enterro'); g.goLive(); assert.equal(nm('gauderio'), tale('name.gauderio')); }
 minutes.sort((a, b) => a - b);
-console.log(`PASS: Simões Lopes Neto (${language}): ${Object.keys(simoes.passages).length} passages, one for each case; ${chosen.join(' and ')} solved in ${won} of ${played} games, ${Math.round(minutes[0])} to ${Math.round(minutes.at(-1))} minutes.`);
+console.log(`PASS: Simões Lopes Neto (${language}): ${Object.keys(simoes.passages).length} passages, each in its case; ${chosen.join(' and ')} solved in ${won} of ${played} games, ${Math.round(minutes[0])} to ${Math.round(minutes.at(-1))} minutes.`);
 if (process.env.WHY) console.log(why);
