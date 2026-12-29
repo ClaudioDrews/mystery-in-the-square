@@ -2896,8 +2896,9 @@
     "period.accuse": "Say who it was",
     "period.accuse_text": "The four draw close to the bench. Who was it?",
     "period.accuse_face": "Accuse",
+    "period.wrong_face": "{who} searches, eyes closed, and shakes their head. It was not them. A whole sector of the square goes dark. (−25 sanity) There is one more chance.",
     "period.ready_face": "With the three clues read, he says no more. Question the four, then go to the one who fits all three and accuse them.",
-    "period.lu_lies": "\"Not all of them will tell the truth. Notice what an answer lets slip.\"",
+    "period.lu_lies": "\"Not all of them will tell the truth. But a liar is given away by the answer itself: by a detail they could not have known, or by Christopher's nose. If nothing contradicts it, believe it.\"",
     "period.goal_face": "Put the three questions to the four, and accuse the one who fits all three clues. Not everyone tells the truth.",
     "period.lu_say_face": "\"We have heard everyone, and not all of them told the truth. See in the diary who fits all three clues, and let us go and talk to them.\"",
     "period.not_yet": "Not yet",
@@ -5286,7 +5287,7 @@
           "a": [
             [
               "I took the lantern from the press. Fitted blue glass because the glare on white paper hurt my eyes.",
-              "No. I know my papers by the smell of the ink."
+              "No. I went about in the dark. I know my papers by the smell of the ink."
             ],
             [
               "I was. The newsprint comes in by boat.",
@@ -5306,16 +5307,16 @@
           "about": "I wrote in the report: “cause of death, haunting”. The chief corrected the comma. The widow came to ask what a haunting was. I said it is when nobody knows. She said: “Then write down that you don’t know.”",
           "a": [
             [
-              "Service lantern number eight. I traded glass with a boatman. With blue I could see who went by without giving myself away from a distance.",
-              "No. My lantern was being mended, and I did my rounds from memory."
+              "Service lantern number eight. I bought the blue glass at the ironmonger’s. With it I could see who went by without giving myself away from a distance.",
+              "No. My lantern was being mended, and I did my rounds in the dark, from memory. Three benches have left my shins blue."
             ],
             [
               "“The canal? I never went near it.” Christopher sniffs the hem of his greatcoat and licks his lips. The constable pulls the coat away.",
-              "No. It was my day off, and I spent it with my feet in a basin."
+              "No. It was my day off, and I spent it at home with my feet in a basin. Christopher sniffs the hem of his greatcoat, finds nothing and sits down."
             ],
             [
               "No. A night watchman who sleeps is just a man in a cap.",
-              "I did, yes. The report calls it “surveillance with eyes closed”."
+              "I did, and was punished for it. The chief found me snoring at the post at midnight and locked me in there till morning. It is in the report, with his signature."
             ]
           ],
           "end": "It was me. I was moving contraband from the canal, and that night the bales stood waiting against that very lamp. Had he lit it, the whole square would have seen the load, and my uniform beside it. I asked him to wait. He said a girl always came by at that hour, on her way home from work, and he struck the match. I hit him with the lantern. He was a punctual man."
@@ -5336,7 +5337,7 @@
             ],
             [
               "I did not. A syrup at its point waits for no one.",
-              "Like a stone. The shouting woke me."
+              "Like a stone. The shouting woke me in the morning."
             ]
           ],
           "end": "He called my son’s name. I remember now. I held up the lantern to show him it was me. Zeferino said he’d already given the police the boy’s name. I went for him with the glass in my hand. The boy started sleeping with the light on. He never asked me why."
@@ -5349,11 +5350,11 @@
           "a": [
             [
               "Took the blue bow lantern. Left the white one burning aft so nobody would bark a shin on the bench.",
-              "No. The lantern stayed on the ferry, so that the ferry would not feel lonely."
+              "No. I came in the dark. The lantern stayed lit on the ferry all night, and everyone who crossed steered by it."
             ],
             [
               "I was. I took people across from morning till night.",
-              "No. The ferry was in the yard, and I was in the tavern."
+              "No. The ferry was being mended, and I spent the day in the tavern, far from the water, losing at cards. I still owe the round."
             ],
             [
               "I turned in early. At three the moon went down behind the roof of the Theatro. At four the fog came in, and the dog on the corner stopped. It was a long night.",

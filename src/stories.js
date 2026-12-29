@@ -595,11 +595,13 @@
                     { label: this.P('not_yet'), leave: true, fn: () => this.ui.closeDialog() }
                 ] });
         }
-        /** To the culprit's face, once the three clues are read. Nobody else can be accused. */
-        accusable(x) { return this.toFace && !this.over && this.readings.length === 3 && x === this.story.culprit && this.guestNear(x); }
+        /** Any of the four, to their face, once the three clues are read. */
+        accusable(x) { return this.toFace && !this.over && this.readings.length === 3 && !this.story.cleared.includes(x) && this.guestNear(x); }
         accuseFace(x) {
             if (!this.accusable(x))
                 return;
+            if (x !== this.story.culprit)
+                return this.mistake(x, 'wrong_face', text => this.menuGuest(x, text));
             this.story.step = 'done';
             this.guests[x].here = false;
             this.win('named');
@@ -611,18 +613,22 @@
                 this.story.step = 'done';
                 return this.win('named');
             }
+            this.mistake(x, 'wrong', text => this.menuStatue(text));
+        }
+        /** The first one costs sanity and a sector; the second ends the night. */
+        mistake(x, key, then) {
             this.story.tries++;
             this.story.cleared.push(x);
             this.story.last = x;
             if (this.story.tries > 1)
                 return this.lose('wrong');
             this.san = Math.max(1, this.san - 25);
-            const text = this.P('wrong', { who: nm(x) }), q = E.QUADS.find(q => !this.isDark(q) && q !== this.quadAt(STATUE));
+            const text = this.P(key, { who: nm(x) }), q = E.QUADS.find(q => !this.isDark(q) && q !== this.quadAt(STATUE));
             this.ui.log(text, 'warn');
             if (q)
                 this.blackout(q);
             if (!this.over)
-                this.menuStatue(text);
+                then(text);
             this.ui.update();
         }
         // --- the four
@@ -652,7 +658,7 @@
                     } });
             }
             if (this.accusable(x))
-                o.push({ label: this.P('accuse_face'), hot: true, fn: () => this.accuseFace(x) });
+                o.push({ label: this.P('accuse_face'), hot: !this.silent.length, fn: () => this.accuseFace(x) });
             o.push(this.leaving());
             this.ui.dialog({ who: x, q, text: text || this.callOf(x), options: o });
         }

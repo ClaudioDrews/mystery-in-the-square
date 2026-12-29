@@ -126,18 +126,23 @@ for (const id of chosen) for (let seed = 1; seed <= 24; seed++) for (const sure 
     for (const skip of [0, 1, 2]) assert.ok(g.cast.filter(x => said(x).every((v, i) => v || i === skip)).length === 2);
     g.diary().forEach(s => { ok(s.title); s.lines.forEach(l => ok(l[1])); });
     if (g.toFace) {
-        // The statue takes no name; only the culprit can be accused, to their face, and turns into the snake.
+        // The statue takes no name; each of the four can be accused to their face, and the culprit turns into the snake.
         walk(g, () => STATUE);
         if (g.over) continue;
         g.menuStatue(); assert.ok(!ui.open.options.some(o => o.label === P('accuse'))); ui.closeDialog();
         ok(g.goal); ok(g.nextLead()); ok(g.luNextText());
-        for (const x of [...g.cast.filter(x => x !== fit[0]), fit[0]]) {
+        const wrong = sure ? [] : g.cast.filter(x => x !== fit[0]).slice(0, seed % 3 === 0 ? 2 : 1);
+        for (const x of [...wrong, fit[0]]) {
             walk(g, () => g.guests[x]);
             if (g.over) break;
             g.talkGuest(x);
-            assert.equal(ui.open.options.some(o => o.label === P('accuse_face')), x === fit[0], x);
+            if (x === fit[0]) break;
+            g.san = 90; choose(g, P('accuse_face'));
+            if (g.over) break;
+            assert.equal(g.san, 65);
+            assert.ok(ui.open.text === P('wrong_face', { who: nm(x) }) && !ui.open.options.some(o => o.label === P('accuse_face')), 'nobody is accused twice');
         }
-        if (g.over) continue;
+        if (g.over) { assert.ok(!ui.result.win && !ui.result.vision); ui.result.text.forEach(ok); if (wrong.length === 2 && ui.result.why === 'wrong') assert.equal(g.story.tries, 2); continue; }
         assert.equal(g.omen.who, '');
         choose(g, P('accuse_face'));
         assert.ok(g.over && ui.result.win && ui.result.vision === 'snake' && ui.result.face === fit[0]);

@@ -2896,8 +2896,9 @@
     "period.accuse": "Dizer quem foi",
     "period.accuse_text": "Os quatro se aproximam do banco. Quem foi?",
     "period.accuse_face": "Acusar",
+    "period.wrong_face": "{who} fecha os olhos, procura, e balança a cabeça. Não foi. Um setor inteiro da praça se apaga. (−25 sanidade) Há mais uma chance.",
     "period.ready_face": "Lidas as três provas, ele não diz mais nada. Pergunta aos quatro, vai até quem combina com as três e acusa.",
-    "period.lu_lies": "\"Nem todos vão dizer a verdade. Repara no que a resposta deixa escapar.\"",
+    "period.lu_lies": "\"Nem todos vão dizer a verdade. Mas quem mente se entrega na própria resposta: num detalhe que não podia saber, ou no focinho do Christopher. Se nada desmente, acredita.\"",
     "period.goal_face": "Fazer as três perguntas aos quatro e acusar quem combina com as três provas. Nem todos dizem a verdade.",
     "period.lu_say_face": "\"Já ouvimos todo mundo, e nem todos disseram a verdade. Vê no diário quem combina com as três provas, e vamos falar com essa pessoa.\"",
     "period.not_yet": "Ainda não",
@@ -5238,7 +5239,7 @@
           "a": [
             [
               "Levei a lanterna da oficina. Botei vidro azul porque o branco, no papel, me feria a vista.",
-              "Não. Jornal eu conheço pelo cheiro da tinta."
+              "Não. Andei no escuro. Jornal eu conheço pelo cheiro da tinta."
             ],
             [
               "Estive. O papel do jornal chega de barco.",
@@ -5258,16 +5259,16 @@
           "about": "Escrevi no boletim: “causa da morte, assombração”. O delegado corrigiu a vírgula. A viúva veio perguntar o que era assombração. Eu disse que é quando não se sabe. Ela disse: “Então o senhor escreva que não sabe.”",
           "a": [
             [
-              "A de serviço, número oito. Troquei o vidro com um barqueiro. Com o azul eu via quem passava sem me denunciar de longe.",
-              "Não. A minha lanterna estava no conserto, e eu rondava de memória."
+              "A de serviço, número oito. Comprei o vidro azul na ferragem. Com ele eu via quem passava sem me denunciar de longe.",
+              "Não. A minha lanterna estava no conserto, e eu rondava no escuro, de memória. Tenho a canela roxa de três bancos."
             ],
             [
               "“No canal? Nem passei perto.” Christopher cheira a barra do capote dele e lambe os beiços. O guarda puxa o capote.",
-              "Não. Passei o dia de folga, com os pés numa bacia."
+              "Não. Passei o dia de folga, em casa, com os pés numa bacia. Christopher cheira a barra do capote dele, não acha nada e senta."
             ],
             [
               "Não. Guarda-noturno que dorme é só guarda.",
-              "Dormi, sim. Está no boletim como “vigilância de olhos fechados”."
+              "Dormi, e fui punido por isso. O delegado me achou roncando no posto à meia-noite e me trancou lá até de manhã. Está no boletim, assinado por ele."
             ]
           ],
           "end": "Fui eu. Eu passava contrabando do canal, e naquela noite os fardos esperavam encostados justo naquele poste. Se ele acendesse, a praça inteira via a carga, e a minha farda do lado. Pedi que esperasse. Ele disse que àquela hora sempre passava uma moça voltando do serviço, e riscou o fósforo. Bati com a lanterna. Era um homem pontual."
@@ -5288,7 +5289,7 @@
             ],
             [
               "Não dormi. O ponto do doce não espera.",
-              "Dormi feito pedra. Acordei com a gritaria."
+              "Dormi feito pedra. Acordei de manhã, com a gritaria."
             ]
           ],
           "end": "Ele chamou pelo nome do meu filho. Agora me lembro. Levantei a lanterna pra mostrar que era eu. Zeferino disse que já tinha dado o nome do menino à polícia. Fui pra cima dele com o vidro na mão. O menino passou a dormir de luz acesa. Nunca me perguntou por quê."
@@ -5301,11 +5302,11 @@
           "a": [
             [
               "Levei a azul da proa. Deixei a branca acesa na popa, pro pessoal não dar com a canela no banco.",
-              "Não. A lanterna ficou na balsa, para a balsa não se sentir só."
+              "Não. Vim no escuro. A lanterna ficou acesa na balsa a noite toda, e quem atravessou se guiou por ela."
             ],
             [
               "Estive. Atravessei gente de manhã até a noite.",
-              "Não. A balsa estava no estaleiro, e eu, na venda."
+              "Não. A balsa estava no conserto, e eu passei o dia na venda, longe da água, perdendo no truco. Ainda devo a rodada."
             ],
             [
               "Dormi cedo. Às três a lua baixou atrás do telhado do Theatro. Às quatro veio a cerração, e o cachorro da esquina calou. Foi uma noite comprida.",
