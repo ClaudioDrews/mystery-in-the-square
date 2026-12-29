@@ -22,7 +22,7 @@ The other mysteries use the rest of `square/lines.json` and the `talk` texts. Do
 
 ## Brief for Hermes
 
-The walk has no crime and no blackout. It is a clear, cold November night in Praça Coronel Pedro Osório, Pelotas, today,
+The walk has no crime and no blackout. It is a clear, cold August night in Praça Coronel Pedro Osório, Pelotas, today,
 from 21:43 to midnight. The player walks about as Cláudio or as Lu, friends and investigators on a night off, with the
 schnauzer Christopher, and sits down to talk.
 

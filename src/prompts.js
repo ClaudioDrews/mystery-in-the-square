@@ -20,7 +20,7 @@
     function social(x, d) {
         const info = E.NPC_INFO[x], claims = d.testimony === 'none' ? [] : d.claims || [];
         const facts = claims.map(c => ({ id: c.id, type: c.kind, person: c.kind === 'self' ? L("ui.i_2055") : G.nm(c.subject), place: E.NODES[c.node].name, time: E.spanShort(c.t0, c.t1) }));
-        const sys = `${L("ui.play_2056")}${info.name}${L("ui.a_fictional_character_in_pelotas_november_2026_interna_2057")}${info.bio}${speech(x)}${d.tie ? L("voice.tie") + d.tie + L("voice.tie_rule") : ''}${L("ui.do_not_reveal_this_direction_speak_in_english_the_utte_2060")}${facts.length ? L(d.testimony === 'required' ? "voice.testimony_required" : "voice.testimony_allowed") : L("voice.testimony_none")}${REACTION_RULE}${L("ui.return_only_json_speech_up_to_280_characters_1_or_2_se_2061")}`;
+        const sys = `${L("ui.play_2056")}${info.name}${L("ui.a_fictional_character_in_pelotas_august_2026_interna_2057")}${info.bio}${speech(x)}${d.tie ? L("voice.tie") + d.tie + L("voice.tie_rule") : ''}${L("ui.do_not_reveal_this_direction_speak_in_english_the_utte_2060")}${facts.length ? L(d.testimony === 'required' ? "voice.testimony_required" : "voice.testimony_allowed") : L("voice.testimony_none")}${REACTION_RULE}${L("ui.return_only_json_speech_up_to_280_characters_1_or_2_se_2061")}`;
         const s = d.social;
         return { sys, payload: { question: d.q || '', memory: s?.memory || [], state: s ? { trust: s.trust, cooperation: s.cooperation, fear: s.fear, irritation: s.irritation } : null, allowedFacts: facts, strategy: d.strategy || null } };
     }
