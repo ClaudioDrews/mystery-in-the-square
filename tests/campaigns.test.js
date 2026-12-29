@@ -236,14 +236,50 @@ const BOTS = {
     tenda(g) {
         const tell = place => { if (!meet(g, nearest(g, NPCS))) return; pick(g, g.X('announce')); pick(g, NODES[place(g.node)].name); };
         const other = n => Object.keys(NODES).filter(x => x !== 'teatro' && x !== n && x !== g.node);
+        const heard = key => g.ui.logs.filter(t => t.startsWith(g.X(key).trim())).length, seed = g.w.seed;
+        // Whoever speaks of her says how she thinks now, and again after each card.
+        const rule = () => {
+            const n = g.story.cards, x = nearest(g, NPCS);
+            if (g.over || !meet(g, x)) return;
+            const first = !g.story.heard.includes(x), text = pick(g, g.c.t[first ? 'npc.her' : 'npc.now'][0]);
+            assert.ok(text.endsWith(g.c.rules[n]), text);
+            assert.ok(!has(g, g.c.t['npc.now'][0]));
+        };
         for (let guard = 0; guard < 30 && g.step === 'say' && !g.over; guard++) {
             const n = g.story.cards;
+            if (guard < 3 && n === guard) rule();
+            if (g.over) return;
+            if (n === 1 && guard === 1) {
+                // Nobody was told: she waits nowhere, and a walk costs nothing.
+                const felt = heard('there_first');
+                walk(g, inside(other(g.node)[0]));
+                if (g.over) return;
+                assert.equal(heard('there_first'), felt);
+                // A second lie is answered, once, and the truth still counts.
+                if (seed % 2) {
+                    let said;
+                    tell(here => said = other(here)[1]);
+                    if (g.over) return;
+                    const to = other(said).sort((a, b) => far({ x: NODES[b].c[0], y: NODES[b].c[1] }, { x: NODES[said].c[0], y: NODES[said].c[1] }) - far({ x: NODES[a].c[0], y: NODES[a].c[1] }, { x: NODES[said].c[0], y: NODES[said].c[1] }))[0];
+                    walk(g, p => g.story.cards > n || inside(to)(p));
+                    for (let k = 0; k < 12 && !g.over && g.story.cards === n; k++) g.idle();
+                    if (g.over) return;
+                    if (g.story.cards === n) {
+                        assert.equal(heard('lied_again'), 1);
+                        assert.ok(far(g.p, g.guests.carmen) <= 3);
+                    }
+                    walk(g, p => g.story.cards > n || inside(said)(p));
+                    if (g.over) return;
+                    assert.equal(g.story.cards, 2);
+                    continue;
+                }
+            }
             if (n === 0) { let said; tell(here => said = other(here)[0]); if (g.over) return; const to = other(said).find(x => x !== g.node); walk(g, p => g.story.cards > n || inside(to)(p)); }
             else if (n === 1) { let said; tell(here => said = other(here)[1]); if (g.over) return; walk(g, p => g.story.cards > n || inside(said)(p)); }
             else { g.sniff(); const to = g.story.dog; if (to) walk(g, p => g.story.cards > n || inside(to)(p)); }
         }
         if (g.over) return;
-        each(g, NPCS, x => pick(g, g.c.t['npc.her'][0]));
+        each(g, NPCS.filter(x => !g.story.heard.includes(x)), x => pick(g, g.c.t['npc.her'][0]));
         if (meet(g, 'carmen')) pick(g, g.X('which_all'));
     },
     mestre(g) {

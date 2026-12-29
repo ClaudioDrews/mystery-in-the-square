@@ -26,7 +26,7 @@
 
     function kinds(Tale, { nm, T, fill, far, topicOf, NPCS, NODES, NODE_IDS, S }) {
         const PLACES = NODE_IDS.filter(n => n !== 'teatro');
-        const place = n => NODES[n].locationPhrase;
+        const place = n => NODES[n].locationPhrase, opens = n => place(n)[0].toUpperCase() + place(n).slice(1);
 
         /** What all of them share: texts, clues to find, people with things to say, facts for the diary. */
         class Act extends Tale {
@@ -1181,10 +1181,9 @@
             }
             announce(x) {
                 this.ui.dialog({ who: x, text: this.X('announce_text'), options: [...PLACES.filter(n => n !== this.node).map(n => ({ label: NODES[n].name, fn: () => {
-                                this.story.goal = n;
-                                this.story.dog = null;
+                                Object.assign(this.story, { goal: n, dog: null, from: { x: this.p.x, y: this.p.y, node: this.node }, caught: false, met: false, still: 0 });
                                 this.haunts(n);
-                                this.menuNPC(x, this.X('announced', { place: place(n) }), NODES[n].name);
+                                this.menuNPC(x, this.X('announced', { place: opens(n) }), NODES[n].name);
                                 this.ui.update();
                             } })), this.leaving()] });
             }
@@ -1196,8 +1195,10 @@
             subjects(x) {
                 if (!NPCS.includes(x))
                     return [];
-                const era = this.story.order[NPCS.indexOf(x)];
-                return [{ k: 'her', key: 'npc.her', askKey: `${x}.her`, say: () => {
+                const era = this.story.order[NPCS.indexOf(x)], { cards } = this.story;
+                // Each card changes how she thinks: whoever has spoken of her can be asked again, until one tells.
+                const anew = cards < 3 && !this.knows('rule' + cards) && this.story.heard.includes(x);
+                return [...(anew ? [{ k: 'now', key: 'npc.now', askKey: `${x}.now${cards}`, say: () => { this.learn('rule' + cards); return this.c.rules[cards]; } }] : []), { k: 'her', key: 'npc.her', askKey: `${x}.her`, say: () => {
                             if (!this.story.heard.includes(x))
                                 this.story.heard.push(x);
                             const text = fill(this.c.saw[x], { era: this.c.eras[era][0], dress: this.c.eras[era][1] });
@@ -1224,17 +1225,48 @@
             move(dx, dy) {
                 const before = this.node;
                 super.move(dx, dy);
+                this.story.still = 0;
                 if (this.over || this.step !== 'say' || this.node === before || !this.node || this.node === 'teatro')
                     return;
                 const st = this.story, n = this.node, right = st.cards === 0 ? st.goal && n !== st.goal : st.cards === 1 ? n === st.goal : n === st.dog;
                 if (right)
                     return this.pitch(n);
-                // On the way somewhere else he only crosses; where she waits, she is felt.
-                if (st.cards ? st.goal || st.dog ? false : true : n === st.goal) {
+                // She waits only where she was told to; there, she is felt, once.
+                if (n === st.goal) {
+                    if (st.met)
+                        return;
+                    st.met = true;
                     this.haunts(n);
                     this.ui.log(this.X('there_first') + this.haunt(4), 'warn');
                     this.ui.update();
                 }
+                else if (this.astray())
+                    this.lieAgain();
+            }
+            /** After the first card, whether the place just reached is out of the way to the one that was named. */
+            astray() {
+                const { cards, goal, from, caught } = this.story;
+                if (cards !== 1 || !goal || !from || caught)
+                    return false;
+                const [x0, y0, x1, y1] = NODES[goal].zone, start = E.bfs(from.x, from.y), here = E.bfs(this.p.x, this.p.y);
+                const reach = D => Math.min(...D.slice(y0, y1 + 1).flatMap(row => row.slice(x0, x1 + 1)));
+                return start[this.p.y][this.p.x] + reach(here) > reach(start) + 7;
+            }
+            /** A second lie surprises nobody. It costs nothing, and going where he said still counts. */
+            lieAgain() {
+                this.story.caught = true;
+                this.join('carmen', this.p);
+                this.ui.log(this.X('lied_again'), 'hint');
+                this.ui.update();
+            }
+            /** Somebody who stops on the way, somewhere else, is not going where he said either. */
+            idle() {
+                super.idle();
+                const st = this.story, { goal, from } = st, n = this.node;
+                if (this.over || this.busy || this.sceneBusy || !this.socialWorld || this.ui.talking?.() || st.cards !== 1 || !goal || !from || st.caught || !n || [goal, from.node, 'teatro'].includes(n))
+                    return;
+                if (++st.still > 9)
+                    this.lieAgain();
             }
             pitch(n) {
                 const st = this.story, k = st.cards++;
@@ -1244,7 +1276,9 @@
                 st.goal = st.dog = null;
                 this.learn('card' + k);
                 this.san = Math.min(100, this.san + 6);
-                this.ui.log(this.X('tent_' + k, { place: place(n) }), 'clue');
+                // The lawn with room for it may be out of sight.
+                const { prop } = site, there = far(this.p, prop) > 2 && this.ui.arrow?.(prop.x - this.p.x, prop.y - this.p.y);
+                this.ui.log(this.X('tent_' + k, { place: opens(n) }) + (there ? ' ' + this.X('tent_way', { arrow: there.replace(/^[\s·]+/, '') }) : ''), 'clue');
                 if (st.cards === 3)
                     st.step = 'last';
                 this.ui.update();

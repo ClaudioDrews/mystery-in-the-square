@@ -7588,12 +7588,16 @@
           "npc.her": [
             "Do you know Carmen?",
             "I know her. She read my palm once, and I have never looked at my palm the same way since."
+          ],
+          "npc.now": [
+            "And now, how does one surprise Carmen?",
+            "The way she does not expect."
           ]
         },
         "x": {
           "hud": "Cards",
           "lead": "A card in your pocket, warm: “I read three cards for whoever surprises me. Tent in the square.” There is no tent. {lu} begins to ask: \"Which part?\" and before the question is over a woman is already there, transparent, waving a fan. When you get close, there is only the smell of cloves.",
-          "hint": "Tell somebody where you are going, and Carmen will be there, but without a tent. There are three meetings, and no trick works twice. Ask the five how she thinks.",
+          "hint": "Tell somebody where you are going, and Carmen will be there, but without a tent. There are three meetings, and no trick works twice. Ask the five how she thinks, and again after each card.",
           "announce": "Say where you are going",
           "announce_text": "Where are you going now? Do tell. The whole square is listening, and somebody else.",
           "announced": "{place}? I will spread the word. (In the place you named, somebody transparent sits down to wait.)",
@@ -7603,7 +7607,7 @@
           "tent_1": "{place}, exactly where you said. The tent hesitates, like somebody who opened the door expecting someone else. “You told the truth. What a low blow.” Second card: THE TOWER. It has the number of your practice on it. (+6 sanity)",
           "tent_2": "{place}. Christopher walks into the tent as if coming home. “Him I could never read,” says Carmen. Third card: blank, warm. “Now ask me who I am. But ask properly.” (+6 sanity)",
           "which": "Inside the tent are five portraits of her, from five different years. “Each of them saw me in a different time. In every one somebody asked for my papers. Which one is true?”",
-          "which_no": "“Only that one?” She looks hurt. Four portraits go dark, and with them a piece of the square. (−25 sanity) “Ask again those who saw me. Did any of them lie?”",
+          "which_no": "“Only that one?” She looks hurt. The portrait goes dark, and with it a piece of the square. (−25 sanity) “Ask again those who saw me. Did any of them lie?”",
           "which_all": "“All of them. Nobody lied.”",
           "goal_0": "Tell somebody where you are going, and go somewhere else.",
           "goal_1": "Now she expects the lie. What does she not expect?",
@@ -7616,8 +7620,10 @@
           "f_card0": "First card, THE FOOL: won by lying.",
           "f_card1": "Second card, THE TOWER: won by telling the truth.",
           "f_card2": "Third card, blank: won by keeping quiet.",
-          "said_first": "You said you’d pass {place}. Surprise Carmen.",
-          "said_again": "She expects another lie. You said you’d pass {place}."
+          "said_first": "You said you would be {place}. Surprise Carmen.",
+          "said_again": "She expects another lie. You said you would be {place}.",
+          "lied_again": "Carmen is already here, transparent, not in the least surprised. “Another lie? I knew that one.”",
+          "tent_way": "The tent is that way: {arrow}"
         },
         "end": {
           "win": [

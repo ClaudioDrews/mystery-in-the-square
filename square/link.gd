@@ -337,10 +337,12 @@ func attend(square: Node, fresh: bool):
             attending[id] = cell
             continue
         var home := place_of(square,id,cell)
-        if fresh or not w.here:
+        # A ghost called from afar does not cross the square: out of sight, she is gone, and there she is.
+        var appears: bool = there[id].get("ghost",false) and w.here and w.at.distance_to(home) > FAR and not seen(square,w.at)
+        if fresh or not w.here or appears:
             attending[id] = cell
             w.merge({"here":true,"stay":1e9,"at":home,"errand":false},true)
-            if fresh: w.shown = 1.
+            if fresh or appears: w.shown = float(fresh)
             settle(square,id)
         elif id != partner:
             attending[id] = cell

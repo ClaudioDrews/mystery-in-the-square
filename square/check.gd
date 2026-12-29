@@ -988,6 +988,20 @@ func check_scenes(scene: Node, page: Page, run: Callable):
     expect(scene.bank.walkers.carmen.at.distance_to(scenes.props[0].at) < 90.,"She stands by her table")
     night.call({"kind":"tent","deep":1,"end":"","tent":null})
     expect(scenes.props.is_empty(),"No tent yet")
+    # Her ghost is wherever it is called, at once; somebody of flesh and blood walks.
+    var walkers: Dictionary = scene.bank.walkers
+    var before: Vector2i = page.me
+    page.me = Vector2i(16,18)
+    for ghost in [true,false]:
+        page.guests = {"carmen":{"x":4,"y":6,"name":"Carmen","ghost":ghost}}
+        night.call({"kind":"tent","deep":1,"end":"","tent":null})
+        page.guests = {"carmen":{"x":16,"y":17,"name":"Carmen","ghost":ghost}}
+        page.rev += 1
+        run.call(.1)
+        expect((walkers.carmen.at.distance_to(link.spot(scene,Vector2i(16,17))) < 120.) == ghost,"Called from afar, ghost: %s" % ghost)
+    page.me = before
+    page.guests = {}
+    night.call({"kind":"tent","deep":1,"end":"","tent":null})
     later.call({"tent":{"x":5,"y":9}},2.)
     later.call({"tent":{"x":28,"y":19}},2.)
     expect(scenes.props.filter(func(p): return p.show > 0.).size() == 1,"One tent at a time")
