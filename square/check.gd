@@ -873,6 +873,36 @@ func check_scenes(scene: Node, page: Page, run: Callable):
     expect(not show.visible and not show.on(),"The square is back")
     var hero: Vector2 = scene.hero
     var me: Vector2i = page.me
+    # Carmen's cards: the water turns red little by little, stays so in a saved night, and is clean in the next game.
+    var red := func(): return scene.fountain_mat.get_shader_parameter("blood")
+    night.call({"kind":"carmen","deep":0,"end":"","blood":false})
+    expect(red.call() == 0.,"Clean water before the second card")
+    later.call({"blood":true},1.)
+    expect(red.call() > .1 and red.call() < .9 and scenes.stirring(),"The water is turning red")
+    later.call({},3.)
+    expect(red.call() == 1. and not scenes.stirring(),"The water is red")
+    night.call({"kind":"carmen","deep":0,"end":"","blood":true})
+    expect(red.call() == 1.,"A saved night is red at once")
+    night.call(null)
+    expect(red.call() == 0.,"Clean water in the next game")
+    # And the statue on the bench says his name, only to whoever is there.
+    page.chatter = {"who":"simoes","text":"Cláudio…"}
+    page.me = Vector2i(5,22)
+    page.game += 1
+    page.rev += 1
+    run.call(.2)
+    expect(link.remark(scene) == ["simoes","Cláudio…"],"The statue speaks")
+    page.me = Vector2i(28,12)
+    page.game += 1
+    page.rev += 1
+    run.call(.2)
+    expect(link.remark(scene) != ["simoes","Cláudio…"],"The statue is too far to be heard")
+    page.chatter = null
+    page.me = me
+    page.game += 1
+    page.rev += 1
+    run.call(.2)
+    hero = scene.hero
     # Toads by the water, and no closer than they like.
     night.call({"kind":"toads","deep":1,"end":""})
     run.call(2.)

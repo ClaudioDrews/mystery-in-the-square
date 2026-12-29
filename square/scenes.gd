@@ -26,6 +26,7 @@ var sheets := {}
 var omen := {}
 var kind := ""
 var deep := 0
+var blood := 0. # how red the water of the fountain is: Carmen's second card
 var clock := 0.
 var props := [] # what stands about: node, sheet, row, column, size
 var flat := Node2D.new() # on the ground, under everybody
@@ -108,7 +109,14 @@ func clear():
     king.gone()
     ended = 0.
     veil.visible = false
+    bleed(0.)
     flat.queue_redraw()
+
+func bleeding() -> float: return float(omen.get("blood",false))
+
+func bleed(much: float):
+    blood = much
+    square.fountain_mat.set_shader_parameter("blood",blood)
 
 func read(fresh: bool):
     if fresh: tell_isle(false)
@@ -124,6 +132,7 @@ func read(fresh: bool):
             "carmen": table()
             "migo": datacenter()
             "mafia": hatches()
+        if bleeding() > 0.: bleed(1.) # a saved night, already red
     if kind == "tent": tent()
     if kind == "migo": pickle(fresh)
 
@@ -135,6 +144,7 @@ func advance(delta: float):
         p.node.modulate.a = p.show
         p.node.visible = p.show > 0. and square.in_view(p.at)
         if p.node.visible: p.node.queue_redraw()
+    if blood != bleeding(): bleed(move_toward(blood,bleeding(),delta*.4))
     match kind:
         "toads": hop(delta)
         "yellow": haunt(delta)
@@ -149,7 +159,7 @@ func advance(delta: float):
     veil_top.queue_redraw()
 
 func stirring() -> bool:
-    return ended > 0. or king.here() or not flyers.is_empty() or not hearts.is_empty()
+    return ended > 0. or blood != bleeding() or king.here() or not flyers.is_empty() or not hearts.is_empty()
 
 # --- The toads: more of them as the charm grows, all by the water, and all of them looking.
 func pond_life():

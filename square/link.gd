@@ -584,6 +584,8 @@ func point(square: Node, share: Vector2):
     var cell := cell_at(square,at)
     host.click(cell.x,cell.y)
 
+const STATUE = "simoes"
+
 # What is said out loud: Lu and a regular talking, or a performer to whoever comes near.
 # Performers are not part of the case.
 func remark(square: Node) -> Array:
@@ -597,6 +599,8 @@ func remark(square: Node) -> Array:
     if square.miss.words and square.miss.near() and not square.dialogue: return square.miss.words
     # Antônio has just come: the others let him speak first.
     if haunted == guide.WHO and not square.dialogue and square.bank.walkers[haunted].age < 9.: return [haunted,guide.line]
+    # The statue on the bench: a voice, and nobody to draw.
+    if said and said.who == STATUE: return [] if square.dialogue or not seen(square,square.statue()) else [STATUE,said.text]
     if said:
         var talker: String = HERO if said.who == "me" else IDS.get(said.who,said.who)
         square.bank.saying = talker

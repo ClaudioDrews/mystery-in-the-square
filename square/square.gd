@@ -965,6 +965,10 @@ func draw_hud():
         label_at(Vector2(1021,958),"[L]  Apagão",16)
     hud.draw_set_transform(Vector2.ZERO)
 
+# Where Simões Lopes Neto sits, and how high his head is.
+func statue() -> Vector2: return Vector2(world.sprites["simoes-7"].at[0],world.sprites["simoes-7"].at[1])
+const STATUE_HEIGHT = 77.
+
 func draw_remark(corner: Vector2):
     var said := link.remark(self)
     if said.is_empty(): return
@@ -976,13 +980,16 @@ func draw_remark(corner: Vector2):
     var type := int(15*big)
     var size := Vector2(0,rows.size()*21*big+16)
     for row in rows: size.x = maxf(size.x,font.get_string_size(row,HORIZONTAL_ALIGNMENT_LEFT,-1,type).x+28)
-    var top: Vector2 = actors[said[0]].position-corner-Vector2(size.x*.5,actor_height(said[0])+15+25*big+size.y)
+    var stone: bool = said[0] == link.STATUE
+    var foot: Vector2 = statue() if stone else actors[said[0]].position
+    var tall := STATUE_HEIGHT if stone else actor_height(said[0])
+    var top: Vector2 = foot-corner-Vector2(size.x*.5,tall+15+25*big+size.y)
     # Side by side with Cláudio, clear of his name too.
-    var gap: Vector2 = (hero-actors[said[0]].position).abs()
+    var gap: Vector2 = (hero-foot).abs()
     if gap.x < size.x*.5+40. and gap.y < 60.: top.y = minf(top.y,hero.y-corner.y-actor_height(HERO)-43.-25*big-size.y)
     # Antônio's words leave the work he speaks of in view.
     # The two who watch Zé Pilintra dance speak to the side, so that he stays in view.
-    if ze.on() and said[0] != ze.WHO and ze.him().shown > 0.: top.x += (size.x*.5-36.)*(1. if ze.him().at.x <= actors[said[0]].position.x else -1.)
+    if ze.on() and said[0] != ze.WHO and ze.him().shown > 0.: top.x += (size.x*.5-36.)*(1. if ze.him().at.x <= foot.x else -1.)
     if said[0] == link.guide.WHO: top.x += (size.x*.5-28.)*(1. if bank.walkers[said[0]].left else -1.)
     top = top.clamp(Vector2(8,8),view-size-Vector2(8,8)).round()
     plaque(Rect2(top,size))
