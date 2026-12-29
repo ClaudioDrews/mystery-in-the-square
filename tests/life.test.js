@@ -11,6 +11,8 @@ const tick = () => new Promise(r => setImmediate(r));
 const next = (g, at) => { const c = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([x, y]) => ({ x: at.x + x, y: at.y + y })).find(c => E.walkable(c.x, c.y)); g.p = c || { ...at }; };
 const facts = g => JSON.stringify([g.known, g.story.ruled, g.story.wrong, g.story.tries, g.out]);
 const pick = (g, label) => { const o = g.ui.open?.options.find(o => o.label === label); assert.ok(o, `${g.story.id}: ${label} / ${g.ui.open?.options.map(o => o.label)}`); fresh(g); o.fn(); };
+// The game draws with Math.random. Here it is always the same draw: a find comes in one game out of four, and by chance a run had none.
+Math.random = E.RNG(1912).f;
 (async () => {
     let said = 0, ghosts = 0, finds = 0;
     for (const [n, id] of Clear.CASES.entries()) for (const how of ['trust', 'press']) {
