@@ -1,12 +1,12 @@
-# Mistério na Praça Recarregado
+# Mistério na Praça - Edição Definitiva
 
 ![Mistério na Praça: os personagens da praça na chuva, um Mi-Go com uma jarra acima deles e o cachorro Christopher à frente](docs/banner.pt-BR.jpg)
 
-### ▶ [Jogue agora no navegador](https://claudiodrews.github.io/mystery-in-the-square-reloaded/#pt-BR)
+### ▶ [Jogue agora no navegador](https://claudiodrews.github.io/mystery-in-the-square-black/#pt-BR)
 
 **Sem instalação. Sem conta. Sem chave de API.** No computador e no celular.
 
-[Play in English](https://claudiodrews.github.io/mystery-in-the-square-reloaded/#en) · [README in English](README.md) · [Trilha sonora](docs/SOUNDTRACK.md)
+[Play in English](https://claudiodrews.github.io/mystery-in-the-square-black/#en) · [README in English](README.md) · [Trilha sonora](docs/SOUNDTRACK.md)
 
 Uma noite noir numa praça que existe: chuva, neblina, jazz e um crime de que ninguém quer falar. A Praça Coronel Pedro Osório, em Pelotas, no sul do Brasil, aparece aqui em pixel art, e seus postes estão se apagando um a um.
 
@@ -43,18 +43,18 @@ Primeira vez? Escolha **Tutorial** na tela inicial.
 
 ## Jogar
 
-**[Abra o jogo no navegador](https://claudiodrews.github.io/mystery-in-the-square-reloaded/#pt-BR).** A primeira visita baixa cerca de 100 MB; no celular, prefira o Wi-Fi. O jogo está em português e inglês, com teclado, mouse ou toque.
+**[Abra o jogo no navegador](https://claudiodrews.github.io/mystery-in-the-square-black/#pt-BR).** A primeira visita baixa cerca de 100 MB; no celular, prefira o Wi-Fi. O jogo está em português e inglês, com teclado, mouse ou toque.
 
 ### Instalar no Linux
 
-O jogo instalado tem janela própria, abre sem baixar nada, toca a música desde o primeiro instante e não precisa de conexão. Baixe o pacote do seu sistema na [versão mais recente](https://github.com/ClaudioDrews/mystery-in-the-square-reloaded/releases/latest) (Intel ou AMD de 64 bits, cerca de 190 MB):
+O jogo instalado tem janela própria, abre sem baixar nada, toca a música desde o primeiro instante e não precisa de conexão. Baixe o pacote do seu sistema na [versão mais recente](https://github.com/ClaudioDrews/mystery-in-the-square-black/releases/latest) (Intel ou AMD de 64 bits, cerca de 190 MB):
 
 | Sistema | Arquivo | Instalar, a partir da pasta do download |
 |---|---|---|
-| [Omarchy](https://omarchy.org), Arch | `.pkg.tar.zst` | `sudo pacman -U ./mystery-in-the-square-reloaded-*.pkg.tar.zst` |
-| Debian, Ubuntu, Mint | `.deb` | `sudo apt install ./mystery-in-the-square-reloaded_*.deb` |
+| [Omarchy](https://omarchy.org), Arch | `.pkg.tar.zst` | `sudo pacman -U ./mystery-in-the-square-black-*.pkg.tar.zst` |
+| Debian, Ubuntu, Mint | `.deb` | `sudo apt install ./mystery-in-the-square-black_*.deb` |
 
-Depois, abra **Mistério na Praça Recarregado** no menu de aplicativos. F11 ocupa a tela inteira.
+Depois, abra **Mistério na Praça - Edição Definitiva** no menu de aplicativos. F11 ocupa a tela inteira.
 
 Quer ver onde tudo começou? O [jogo original](https://github.com/ClaudioDrews/mystery-in-the-square), no estilo de terminal verde, continua lá para jogar.
 

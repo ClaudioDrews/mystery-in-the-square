@@ -11,7 +11,7 @@ const ELECTRON = '45.8.2';
 const SHA256 = 'fac4e412c83c71d4fe78c098aba46486db84e76e7511bce28dfe914ee2c737a3';
 const root = path.resolve(__dirname, '..'), game = path.join(root, 'godot');
 const { name, version } = require('../package.json');
-const TITLE = 'Mystery in the Square Reloaded', ABOUT = 'A noir detective game set in a painted square in Pelotas, Brazil', HOME = 'https://github.com/ClaudioDrews/mystery-in-the-square-reloaded';
+const TITLE = 'Mystery in the Square - Definitive Edition', ABOUT = 'A noir detective game set in a painted square in Pelotas, Brazil', HOME = 'https://github.com/ClaudioDrews/mystery-in-the-square-black';
 const WHO = 'Claudio Drews <ClaudioDrews@users.noreply.github.com>';
 const ARCH_NEEDS = ['gtk3', 'nss', 'alsa-lib', 'mesa', 'libxkbcommon', 'hicolor-icon-theme'];
 const DEB_NEEDS = 'libasound2t64 | libasound2, libatk-bridge2.0-0t64 | libatk-bridge2.0-0, libatspi2.0-0t64 | libatspi2.0-0, libc6 (>= 2.31), libcups2t64 | libcups2, libdrm2, libgbm1, libgtk-3-0t64 | libgtk-3-0, libnss3, libxkbcommon0, libxcomposite1, libxdamage1, libxrandr2, xdg-utils';
@@ -55,7 +55,7 @@ put(`usr/share/applications/${name}.desktop`, `[Desktop Entry]
 Version=1.0
 Type=Application
 Name=${TITLE}
-Name[pt_BR]=Mistério na Praça Recarregado
+Name[pt_BR]=Mistério na Praça - Edição Definitiva
 Comment=${ABOUT}
 Comment[pt_BR]=Um jogo de detetive noir numa praça pintada de Pelotas
 Exec=/opt/${name}/${name}

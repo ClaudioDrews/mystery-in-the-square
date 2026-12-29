@@ -121,7 +121,7 @@ npm run build:itch    # packs godot/ into a ZIP for itch.io in ~/Downloads; it p
 ```
 
 - `app/mystery-in-the-square` is the launcher (Python, no Node): a server on port 8217 and a Chromium window with its own profile in `~/.local/share/mystery-in-the-square`. Extensions are off there, since some open a page over the game in a new profile. Run `install:app` again after each build.
-- `desktop/main.js` is the program inside the Linux packages: an Electron window that serves the game as `app://game/`. Its saves are in `~/.config/mystery-in-the-square-reloaded`. The version and checksum of Electron are at the top of `scripts/build-linux.js`; move them forward now and then, for its security fixes.
+- `desktop/main.js` is the program inside the Linux packages: an Electron window that serves the game as `app://game/`. Its saves are in `~/.config/mystery-in-the-square-black`. The version and checksum of Electron are at the top of `scripts/build-linux.js`; move them forward now and then, for its security fixes.
 - `square/tools/portraits.gd` draws the portraits of the regulars in `src/portraits/`.
 - A game in progress is saved after each action (`Game.save`, `Game.load`). Raise `SAVE` in `src/game.js` when the shape of the state or its rules change.
 - The library shows sections. `CAMPAIGNS`, `SECTIONS` and `DRAWN` in `src/stories.js` say where each story belongs; a new story needs a place in one of the first two. Episodes of a campaign are never in the draw. How far each campaign has come is kept in `mp_story` (`camp`).

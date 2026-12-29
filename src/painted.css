@@ -53,7 +53,7 @@ body:has(#app.paint){background:#05060a}
 #app.paint .ov h2{font:600 21px/1.2 var(--serif)}
 #app.paint .ov .body{font-size:14.5px}
 #app.paint #ovIntro{background:linear-gradient(rgba(5,6,10,.35),rgba(5,6,10,.86) 45%,rgba(5,6,10,.95))}
-#app.paint #title{white-space:normal;text-align:center;font:600 clamp(32px,5vw,54px)/1.1 var(--serif);margin:10px 0 4px;overflow:visible}
+#app.paint #title{white-space:normal;text-wrap:balance;text-align:center;font:600 clamp(32px,5vw,54px)/1.1 var(--serif);margin:10px 0 4px;overflow:visible}
 #app.paint #title small{display:block;font:400 15px/1.5 var(--font);letter-spacing:.06em;color:#d8ccb4}
 #app.paint details summary{cursor:pointer;color:var(--g3);margin:6px 0}
 #app.paint #bStart,#app.paint #bContinue{font-size:17px}

@@ -13,8 +13,8 @@ described here.
 - **Characters:** their names, personalities, biographies, voices, portraits and drawings.
 - **Art:** the painted square, sprites, portraits, objects, scenery, icon, banners and screenshots.
 - **Music:** all the tracks of the soundtrack.
-- **Title:** the names "Mystery in the Square", "Mystery in the Square Reloaded", "Mistério na Praça" and "Mistério na
-  Praça Recarregado", and their lettering, as the identity of this game.
+- **Title:** the names "Mystery in the Square", "Mystery in the Square - Definitive Edition", "Mistério na Praça" and
+  "Mistério na Praça - Edição Definitiva", and their lettering, as the identity of this game.
 
 In this repository, the content is mainly in:
 
@@ -76,8 +76,8 @@ aqui.
 - **Personagens:** seus nomes, personalidades, biografias, vozes, retratos e desenhos.
 - **Arte:** a praça pintada, os sprites, retratos, objetos, cenários, ícone, banners e capturas de tela.
 - **Música:** todas as faixas da trilha sonora.
-- **Título:** os nomes "Mystery in the Square", "Mystery in the Square Reloaded", "Mistério na Praça" e "Mistério na
-  Praça Recarregado", e o seu letreiro, como identidade deste jogo.
+- **Título:** os nomes "Mystery in the Square", "Mystery in the Square - Definitive Edition", "Mistério na Praça" e
+  "Mistério na Praça - Edição Definitiva", e o seu letreiro, como identidade deste jogo.
 
 A tabela acima mostra onde está o conteúdo. O mesmo vale para as cópias dele em arquivos gerados, como `godot/index.html` e o
 jogo publicado.
