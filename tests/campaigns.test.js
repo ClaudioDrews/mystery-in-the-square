@@ -106,6 +106,7 @@ const BOTS = {
         sure(g, g.X('accuse'));
         walk(g, inside('teatro'));
         if (g.over) return;
+        badEnding(g, g.X('stage'), g.X('stage_run'));
         act(g, g.X('stage'));
         pick(g, g.X('stage_clap'));
     },
@@ -302,6 +303,7 @@ const BOTS = {
         sure(g, g.X('accuse'));
         walk(g, inside('monu'));
         if (g.over) return;
+        badEnding(g, g.X('finish'), g.X('fin_hero'));
         act(g, g.X('finish'));
         pick(g, g.X('fin_dinner'));
     },
@@ -354,6 +356,20 @@ const BOTS = {
         if (g.over) return;
         assert.ok(g.ui.open.text.includes(g.c.words[1]) && g.proofs.length === 4);
         if (!meet(g, 'osiris')) return;
+        // Accepting the upgrade asks once more, and there is a way back.
+        g.offer();
+        pick(g, g.X('offer_yes'));
+        assert.equal(g.ui.open.text, g.X('offer_sure'));
+        pick(g, g.X('sure_no'));
+        assert.ok(!g.over);
+        if (!meet(g, 'osiris')) return;
+        // What was wrong is named, and only that.
+        if (g.w.seed % 4 === 0) {
+            pick(g, g.X('accuse_him'));
+            g.c.charge.forEach(({ pick: [right, wrong] }, i) => pick(g, i === 1 ? wrong : right));
+            assert.equal(g.ui.open.text, g.X('charge_no', { parts: g.c.charge[1].part }));
+            if (!meet(g, 'osiris')) return;
+        }
         pick(g, g.X('accuse_him'));
         for (const { pick: [right] } of g.c.charge) pick(g, right);
         assert.equal(g.step, 'loop');
@@ -394,6 +410,16 @@ const BOTS = {
         assert.ok(g.over && !g.taken);
     },
 };
+/** A wrong ending costs sanity and a sector, and does not lose the night, even after a wrong accusation. */
+function badEnding(g, open, label) {
+    if (g.w.seed % 4) return;
+    const { san } = g, lit = g.litCount();
+    g.story.tries = 1;
+    act(g, open);
+    pick(g, label);
+    assert.ok(!g.over && g.san < san && (lit < 2 || g.litCount() < lit), label);
+    g.ui.closeDialog();
+}
 /** Somebody who takes any option there is, and is never left without a way. */
 function wander(g, dice) {
     for (let n = 0; n < 90 && !g.over; n++) {

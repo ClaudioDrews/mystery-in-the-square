@@ -6410,8 +6410,8 @@
           "hud": "Alegações",
           "lead": "O envelope cheira a lagoa e a perfume. “Cláudio, preciso de um homem que saiba escutar. Traga o Christopher. Venha só. S. S.” {lu} lê por cima do teu ombro: \"Venha só. Sei. E como é que ela sabe o nome do cachorro?\"",
           "lead_lu": "Achaste o envelope no bolso do casaco dele. Cheira a lagoa e a perfume. “Cláudio, preciso de um homem que saiba escutar. Venha só. S. S.” Cláudio dá de ombros: \"Deve ser trabalho.\" Christopher olha para ti. Christopher sabe.",
-          "hint": "Escuta a doutora até o fim e puxa pelo que ela deixa escapar. Quem frequenta a praça também tem o que contar, se a pergunta for boa. O que aparecer pelo chão ajuda, mas não é obrigatório. E cuidado: a conversa dela é agradável, e o encanto, quando enche, leva a noite.",
-          "hint_lu": "Escuta a doutora e puxa pelo que ela deixa escapar. Quem frequenta a praça também tem o que contar, se a pergunta for boa. E fica de olho: quando ela convidar Cláudio para alguma coisa, fala com qualquer um dos dois e arranja um motivo. O encanto cheio leva Cláudio embora.",
+          "hint": "A doutora vai te contar quatro histórias, uma de cada vez. Para vencer, derruba as quatro: mostra a ela um objeto que a desminta, ou repete o que alguém da praça te contou. Puxa pelo que ela deixa escapar, que ali está a pista de com quem falar. E cuidado: a conversa dela é agradável, e o encanto, quando enche, leva a noite.",
+          "hint_lu": "A doutora vai contar quatro histórias, uma de cada vez. Para vencer, derruba as quatro: mostra a ela um objeto que a desminta, ou repete o que alguém da praça te contou. E fica de olho: quando ela convidar Cláudio para alguma coisa, fala com qualquer um dos dois e arranja um motivo. O encanto cheio leva Cláudio embora.",
           "play": "Dar trela",
           "play_lu": "Deixar Cláudio responder",
           "play_0": "Ficas vermelho. Ela ri baixinho. “Está bem, eu confesso: tenho um informante. Baixinho, de cuia, e aceita Pix.” (O encanto aumenta.)",
@@ -6464,7 +6464,7 @@
           "last_no_lu": "Deixar Cláudio dizer que não, com calma",
           "goal_listen": "Ouve a Dra. Samantha. Confere a história dela com alguém da praça.",
           "goal_ask": "Alguma coisa nessa história não fecha. Perguntar mais à doutora, ou conversar com quem frequenta a praça. {who} parece ter opinião.",
-          "goal_show": "Volta à Dra. Samantha e contesta a versão dela.",
+          "goal_show": "Volta à Dra. Samantha e mostra o objeto que desmente esta história.",
           "goal_invite": "A doutora convidou Cláudio. Falar com um dos dois e arranjar um motivo.",
           "lu_listen": "\"Vai lá ouvir a doutora. Eu fico aqui, a uma distância de interromper.\"",
           "lu_listen_lu": "\"Ela quer contar uma coisa. Para mim. Vem junto, que eu não sei fazer cara de quem entende de sapo.\"",
@@ -6473,7 +6473,8 @@
           "f_word0": "O Guri vendeu à doutora uma lista com os hábitos de Cláudio.",
           "f_word1": "Dona Tereza reconhece o verde: anilina de bolo, boa para o palco.",
           "f_word2": "O Leitor ouviu três voltas de chave antes de cada coaxar.",
-          "f_word3": "O Fiscal conhece o brilho: é de um bloco de carnaval de 2019."
+          "f_word3": "O Fiscal conhece o brilho: é de um bloco de carnaval de 2019.",
+          "goal_tell": "Volta à Dra. Samantha e repete o que {who} te contou."
         },
         "end": {
           "laugh": [
@@ -7623,7 +7624,7 @@
           ],
           "page3": [
             "Aventura, cena 3",
-            "A mesa do banquete tem seis lugares. Cinco pratos de peixe, um prato vazio. O dono da cabeceira devolveu o seu ao lago, inteiro, num guardanapo bordado."
+            "No banquete, seis lugares e seis pratos de peixe. Cinco voltaram limpos. O líder, na cabeceira, NÃO COME PEIXE: devolveu o seu ao lago, inteiro, num guardanapo bordado."
           ]
         },
         "asks": [
@@ -7634,57 +7635,57 @@
         "a": {
           "bento": [
             [
-              "O síndico me dá uma borracha no começo do mês. No fim do mês eu devolvo o toquinho. A gente entende o recado.",
+              "Aceita, que ali é tudo a lápis. O síndico me dá uma borracha por mês, e eu gasto inteira.",
               "À caneta. O que passa no portão não se apaga, e eu assino embaixo."
             ],
             [
-              "O colega das seis me encontra de uniforme. Eu digo que cheguei cedo. É o mesmo uniforme de ontem.",
+              "Não. O colega das seis me encontra acordado, de uniforme. Eu digo que cheguei cedo. É o uniforme de ontem.",
               "Durmo a noite inteira, feito pedra. É o segredo da profissão."
             ],
             [
-              "Guarda pro colega. Desde que vi um deles na água, me olhando pelo lado de dentro do vidro, não consigo.",
+              "Não, guarda pro colega. Desde que um peixe me olhou pelo lado de dentro do vidro, eu não como mais.",
               "Aceito, sim, com pão. Peixe na brasa é o meu jantar de domingo."
             ]
           ],
           "fiscal": [
             [
-              "O papel é provisório até segunda ordem. A lapiseira é definitiva.",
+              "A lápis. Todo papel é provisório até segunda ordem.",
               "Caneta azul, conforme a norma. À caneta, tudo, desde o primeiro carimbo."
             ],
             [
-              "Andei contando os intervalos entre as badaladas da Catedral. A das quatro atrasa meio segundo.",
+              "Não. Passo a noite acordado, contando as badaladas da Catedral. A das quatro atrasa meio segundo.",
               "Oito horas, protocoladas. Durmo a noite inteira, com recibo."
             ],
             [
-              "Já pedi a retirada desse prato do cardápio. Aleguei motivo de saúde pra não ter de explicar os outros.",
+              "Não entra. Já pedi a retirada desse prato do cardápio. Aleguei motivo de saúde, para não ter de explicar os outros.",
               "Aceito, mediante recibo. Peixe assado, com farofa."
             ]
           ],
           "tereza": [
             [
-              "Com aquele lápis de sobrancelha no fundo da bolsa. Depois é só passar o dedo e o papel volta a ser de outra.",
+              "Com o lápis de sobrancelha. Depois é só passar o dedo, e o papel volta a ser de outra.",
               "Caneta-tinteiro. O drama exige tinta, e eu não tenho medo de estragar livro nenhum."
             ],
             [
-              "Levei o travesseiro pra sala. Tenho visto o leiteiro chegar há seis manhãs. Até ele já está constrangido.",
+              "Nem uma coisa nem outra, meu bem. Há seis manhãs vejo o leiteiro chegar, sem ter fechado os olhos. Até ele já está constrangido.",
               "Divinamente. Durmo a noite inteira e sonho com aplausos."
             ],
             [
-              "Com os olhos daquele jeito, meu bem? Uma vez a peixeira me reconheceu. Pior foi eu reconhecer o peixe.",
+              "Não, meu bem. Com os olhos daquele jeito? Uma vez a peixeira me reconheceu. Pior foi eu reconhecer o peixe.",
               "Um pedacinho, dois. Não conta para o figurino; peixe frito é o meu pecado."
             ]
           ],
           "guri": [
             [
-              "Lapiseira. Preço muda, né? Minha tabela já tá quase furada.",
+              "Lápis, boss. Preço muda, né? De tanto apagar, a tabela já tá quase furada.",
               "Caneta, boss. Contrato é contrato, e à caneta não tem volta."
             ],
             [
-              "Tô fazendo o turno da noite e o do dia. O que me atrapalha é aquele pedacinho entre os dois que o pessoal usa pra dormir.",
+              "Que nada, boss. Faço o turno da noite e o do dia, e não sobrou hora de dormir entre os dois.",
               "Dormi doze horas. Chamei de retiro; foi o melhor retiro da minha vida."
             ],
             [
-              "Hoje só a farofa. Ontem também. Tu não vai achar uma espinha no meu lixo, pode conferir.",
+              "Peixe não, boss. Hoje foi só a farofa. Ontem também. Tu não vai achar uma espinha no meu lixo, pode conferir.",
               "Opa, manda. Comida dos outros tem outro tempero, e peixe então."
             ]
           ],
@@ -7694,11 +7695,11 @@
               "À caneta, nas palavras cruzadas. Eu assumo o que escrevo e não apago nada."
             ],
             [
-              "Chega. Eu ouço o primeiro ônibus, depois o caminhão do pão. Quando atiram o jornal eu já estou na janela.",
+              "Chega, e o sono não vem. Ouço o primeiro ônibus, depois o caminhão do pão. Quando atiram o jornal, eu ainda estou na janela.",
               "Durmo com o jornal na cara, a noite inteira. Edição de domingo é o melhor travesseiro."
             ],
             [
-              "Nunca mais. Li a página de pesca e uma das fotografias era de família.",
+              "Peixe, nunca mais. Li a página de pesca, e uma das fotografias era de família.",
               "Aceito. O jornal embrulha o resto, e eu como com farofa."
             ]
           ]
@@ -7765,8 +7766,8 @@
           "goal_gather": "Achar as três cenas da aventura, perguntar aos cinco e descobrir quem lidera o culto.",
           "goal_finale": "Ir à fonte e encerrar a aventura com um final que ninguém escreveu.",
           "lu_ask": "\"Falta falar com {who}. Pergunta do lápis, do sono e do peixe, nessa ordem, e com a cara mais normal que tiveres.\"",
-          "lu_emi": "\"Duas pessoas se esquivaram. O Dr. Emi consegue abrir uma. Escolhe aquela que ainda pode ser.\"",
-          "lu_say": "\"Só uma pessoa bate com as três cenas. E lembra: quem se esquiva também está respondendo.\"",
+          "lu_emi": "\"Duas pessoas se esquivaram, e só uma delas lidera o culto. O Dr. Emi abre uma, tanto faz qual: se não for ela, é a outra.\"",
+          "lu_say": "\"Só uma pessoa bate com as três cenas. Se a que o Dr. Emi abriu não bate, é a outra que se esquivou.\"",
           "lu_finale": "\"Na fonte. {me}, o que é que jogador sempre faz e mestre nenhum prevê?\"",
           "f_leader": "Quem lidera o culto é {who}. O coro espera na fonte.",
           "goal_say": "Compara as três respostas no diário. Fala com quem lidera o culto e faz a acusação."
@@ -8163,7 +8164,8 @@
               "Um datacenter de IA, na ilha do laguinho",
               "Uma usina, para vender luz à cidade",
               "Uma fachada: não há máquina nenhuma"
-            ]
+            ],
+            "part": "o que ele constrói"
           },
           {
             "ask": "“Bonito. E feito de quê?”",
@@ -8171,7 +8173,8 @@
               "Dos moradores de Pelotas, ligados pelo micélio",
               "Das cinco mil placas de Hensen Juan",
               "De cogumelos, e de mais ninguém"
-            ]
+            ],
+            "part": "de que é feito"
           },
           {
             "ask": "O bigode treme. “E… para quem?”",
@@ -8179,7 +8182,8 @@
               "Para os Mi-Go, em troca de uma porcentagem para o senhor",
               "Para a Prefeitura",
               "Para o senhor sozinho, com os Mi-Go de empregados"
-            ]
+            ],
+            "part": "para quem é"
           }
         ],
         "copies": [
@@ -8473,7 +8477,7 @@
           "for_her": "O que tem nesse buquê?",
           "for_her_a": "A jarra gira devagar e esconde as flores atrás do vidro. “É para ela”, diz Hensen Juan. “Só para ela. Eu tirei uma coisa do bolso do Seu Osíris antes de não ter mais mãos. Ela vai saber o que fazer.”",
           "accuse_him": "Dizer o plano inteiro na cara dele",
-          "charge_no": "Seu Osíris gargalha, aliviado, e quase te abraça. Não era isso. Alguém na ilha gostou da distração: um setor se apaga. (−25 sanidade)",
+          "charge_no": "Seu Osíris gargalha, aliviado, e quase te abraça. Não era bem isso. O que não fechou: {parts}. Alguém na ilha gostou da distração: um setor se apaga. (−25 sanidade)",
           "he_admits": "“O senhor quer transformar os moradores de Pelotas num datacenter de IA.” Dita assim, em voz alta, a frase fica parada no ar. O bigode desaba primeiro. “Três por cento”, sussurra Seu Osíris. “Eu nem pedi quatro.” Lá em cima, todas as asas param ao mesmo tempo. Depois começam a descer.",
           "loop": "Ajudar o Dr. Emi com o cabo",
           "loop_text": "O Dr. Emi enfia a saída da máquina na entrada dela mesma. “Agora ela só ouve o que tu deixares. Vai pedir com a voz deles. Eles só voltam se ninguém responder.” E põe a mão no teu ombro, que é onde se põe a mão nessas horas.",
@@ -8517,7 +8521,8 @@
           "f_minds": "Os moradores de Pelotas, em jarras, a vinte watts por cabeça.",
           "f_contract": "Os Mi-Go ficam com os cérebros; Seu Osíris, com três por cento.",
           "d_ideas": "Ideias para perder o sono",
-          "watch_grass": "Fica perto de Hensen Juan. Tem alguma coisa se mexendo na grama."
+          "watch_grass": "Fica perto de Hensen Juan. Tem alguma coisa se mexendo na grama.",
+          "offer_sure": "ÓTIMA ESCOLHA. PRECISAMOS DO SEU CRÂNIO ABERTO E DO SEU ACORDO. DEPOIS DISSO, NÃO HÁ VOLTA. CONFIRMA? 🙂"
         },
         "end": {
           "win": [

@@ -131,10 +131,9 @@
                     this.lose('sanity');
                 return this.over;
             }
-            /** One more mistake; the second one ends the night. */
-            slip(why, text, { who, much = 25 } = {}) {
-                this.story.tries++;
-                if (this.story.tries > 1)
+            /** One more mistake; the second one ends the night. With `counts` off it only costs sanity and a sector. */
+            slip(why, text, { who, much = 25, counts = true } = {}) {
+                if (counts && ++this.story.tries > 1)
                     return this.lose(why);
                 this.san = Math.max(1, this.san - much);
                 const lit = E.QUADS.filter(q => !this.isDark(q)), q = lit.find(q => q !== this.quadAt(this.p));
@@ -475,7 +474,8 @@
             get armed() { return this.story.words.includes(this.claim) || this.holds(Toads.PROOFS[this.claim]); }
             get hint() { return this.story.invite ? 'invite' : this.step === 'truth' ? 'truth' : !this.story.heard.includes(this.claim) ? 'listen' : this.armed ? 'show' : 'ask'; }
             get hintValues() { return { who: nm(this.c.witness[this.claim]?.who || 'samman') }; }
-            get goal() { return this.X('goal_' + this.hint, this.hintValues); }
+            /** What answers her: somebody's word, or a thing in the bag. */
+            get goal() { return this.X('goal_' + (this.hint === 'show' && this.story.words.includes(this.claim) ? 'tell' : this.hint), this.hintValues); }
             pages() { return [{ title: this.X('d_claims'), lines: this.story.claims.filter(i => this.story.heard.includes(i)).map(i => [this.X(this.story.fallen.includes(i) ? 'd_fell' : 'd_stands'), this.c.claims[i]]) }]; }
             face(win, why) { return win || why === 'charm' ? 'samman' : 'sapo'; }
         }
@@ -632,7 +632,7 @@
                                 if (k === 'clap')
                                     return this.win('win');
                                 out.push(k);
-                                this.slip('wrong', this.X('stage_' + k + '_a'));
+                                this.slip('wrong', this.X('stage_' + k + '_a'), { counts: false });
                             } })), this.leaving()
                     ] });
             }
@@ -1394,7 +1394,7 @@
                                 if (k === 'dinner')
                                     return this.win('win');
                                 out.push(k);
-                                this.slip('wrong', this.X('fin_' + k + '_a'), { who: 'emi', much: 25 - 4 * this.story.wins });
+                                this.slip('wrong', this.X('fin_' + k + '_a'), { who: 'emi', much: 25 - 4 * this.story.wins, counts: false });
                             } })), this.leaving()] });
             }
             blackout(q) {
@@ -1817,7 +1817,7 @@
             offer() {
                 this.ui.dialog({ who: 'terminal', q: this.X('offer'), text: this.X('offer_a'), options: [
                     { label: this.X('offer_no'), hot: true, fn: () => { this.story.refused = true; this.voiceBox('voice', this.X('offer_no_a'), this.X('offer_no')); } },
-                    { label: this.X('offer_yes'), fn: () => this.lose('accept') },
+                    { label: this.X('offer_yes'), fn: () => this.confirm('terminal', () => this.lose('accept'), this.X('offer_sure')) },
                 ] });
             }
             sniff() {
@@ -1893,14 +1893,14 @@
                 this.ui.update();
             }
             // --- the plan, said to his face in three parts
-            charge(i = 0, right = true) {
+            charge(i = 0, wrong = []) {
                 const { ask, pick } = this.c.charge[i];
                 this.ui.dialog({ who: 'osiris', text: ask, options: [...this.luRng.shuffle([0, 1, 2]).map(n => ({ label: pick[n], hot: true, fn: () => {
-                                const good = right && n === 0;
+                                const missed = n ? [...wrong, this.c.charge[i].part] : wrong;
                                 if (i < 2)
-                                    return this.charge(i + 1, good);
-                                if (!good)
-                                    return this.slip('early', this.X('charge_no'), { who: 'osiris' });
+                                    return this.charge(i + 1, missed);
+                                if (missed.length)
+                                    return this.slip('early', this.X('charge_no', { parts: missed.join('; ') }), { who: 'osiris' });
                                 this.unmask();
                             } })), this.leaving()] });
             }

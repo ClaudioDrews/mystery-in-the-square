@@ -6458,8 +6458,8 @@
           "hud": "Claims",
           "lead": "The envelope smells of pond and perfume. “Cláudio, I need a man who knows how to listen. Bring Christopher. Come alone. S. S.” {lu} reads over your shoulder: \"Come alone. Right. And how does she know the dog's name?\"",
           "lead_lu": "You found the envelope in his coat. It smells of pond and perfume. “Cláudio, I need a man who knows how to listen. Come alone. S. S.” Cláudio shrugs: \"Must be work.\" Christopher looks at you. Christopher knows.",
-          "hint": "Hear the doctor out and follow what she lets slip. The regulars have things to tell as well, if the question is a good one. Whatever lies on the ground helps, but it is not required. And careful: her conversation is pleasant, and a charm that fills up takes the whole night.",
-          "hint_lu": "Hear the doctor out and follow what she lets slip. The regulars have things to tell as well, if the question is a good one. And keep watch: when she invites Cláudio somewhere, talk to either of them and find a reason. A full charm takes Cláudio away.",
+          "hint": "The doctor is going to tell you four stories, one at a time. To win, bring down all four: show her a thing that proves her wrong, or repeat what somebody in the square told you. Follow what she lets slip: it hints at whom to talk to. And careful: her conversation is pleasant, and a charm that fills up takes the whole night.",
+          "hint_lu": "The doctor is going to tell four stories, one at a time. To win, bring down all four: show her a thing that proves her wrong, or repeat what somebody in the square told you. And keep watch: when she invites Cláudio somewhere, talk to either of them and find a reason. A full charm takes Cláudio away.",
           "play": "Play along",
           "play_lu": "Let Cláudio answer",
           "play_0": "You blush. She laughs softly. “All right, I confess: I have an informant. Short, carries a gourd, takes bank transfers.” (The charm grows.)",
@@ -6512,7 +6512,7 @@
           "last_no_lu": "Let Cláudio say no, in his own time",
           "goal_listen": "Hear Dr Samantha out. Check her story with someone in the square.",
           "goal_ask": "Something in that story does not add up. Ask the doctor more, or talk to the regulars. {who} seems to have an opinion.",
-          "goal_show": "Go back to Dr Samantha and challenge her account.",
+          "goal_show": "Go back to Dr Samantha and show her the thing that disproves this story.",
           "goal_invite": "The doctor has invited Cláudio. Talk to either of them and find a reason.",
           "lu_listen": "\"Go and hear the doctor out. I'll stay here, within interrupting distance.\"",
           "lu_listen_lu": "\"She wants to tell me something. Come along, I don't know how to look like somebody who understands toads.\"",
@@ -6521,7 +6521,8 @@
           "f_word0": "Guri sold the doctor a list of Cláudio's habits.",
           "f_word1": "Dona Tereza knows the green: cake dye, good for the stage.",
           "f_word2": "The Reader heard three turns of a key before every croak.",
-          "f_word3": "The Inspector knows the glitter: it is from a carnival block of 2019."
+          "f_word3": "The Inspector knows the glitter: it is from a carnival block of 2019.",
+          "goal_tell": "Go back to Dr Samantha and repeat what {who} told you."
         },
         "end": {
           "laugh": [
@@ -7671,7 +7672,7 @@
           ],
           "page3": [
             "Adventure, scene 3",
-            "Six places at the feast. Five fish dinners and one empty plate. The person at the head of the table returned theirs to the lake, whole, in an embroidered napkin."
+            "At the feast, six places and six plates of fish. Five came back clean. The leader, at the head of the table, does NOT EAT FISH: that plate went back to the lake, whole, in an embroidered napkin."
           ]
         },
         "asks": [
@@ -7682,57 +7683,57 @@
         "a": {
           "bento": [
             [
-              "The manager gives me an eraser on the first. At the end of the month I hand back the stump. We understand each other.",
+              "You can, it's all in pencil. The manager gives me one eraser a month, and I wear it down to nothing.",
               "In pen. What goes through the gate isn't erased, and I sign underneath it."
             ],
             [
-              "My six o’clock relief finds me in uniform. I say I came early. Same uniform as yesterday.",
+              "No. My six o’clock relief finds me awake, in uniform. I say I came early. It's yesterday's uniform.",
               "I sleep the whole night through, like a stone. That's the secret of the trade."
             ],
             [
-              "Save it for my relief. Since I saw one looking at me from inside the glass I can’t.",
+              "No, save it for my relief. Since a fish looked at me from inside the glass, I don't eat them.",
               "Yes please, with bread. Grilled fish is my Sunday dinner."
             ]
           ],
           "fiscal": [
             [
-              "Paper is provisional until further notice. The mechanical pencil is permanent.",
+              "In pencil. All paper is provisional until further notice.",
               "Blue pen, as per regulations. Everything in pen, from the first stamp."
             ],
             [
-              "I’ve been timing the Cathedral bells. Four in the morning is half a second late.",
+              "No. I lie awake all night timing the Cathedral bells. Four in the morning is half a second late.",
               "Eight hours, duly filed. I sleep the whole night through, receipt attached."
             ],
             [
-              "I asked to have it taken off the menu. Cited health reasons to avoid explaining the others.",
+              "It is not. I asked to have that dish taken off the menu. Cited health reasons, to avoid explaining the others.",
               "Yes, against a receipt. Baked fish, with farofa."
             ]
           ],
           "tereza": [
             [
-              "With the eyebrow pencil at the bottom of my bag. A rub of the finger and the part belongs to somebody else.",
+              "With my eyebrow pencil. A rub of the finger, and the part belongs to somebody else.",
               "A fountain pen. Drama demands ink, and I am not afraid of ruining any book."
             ],
             [
-              "I took my pillow to the sitting room. Six mornings now I’ve watched the milkman arrive. Even he’s embarrassed.",
+              "Neither, dear. Six mornings now I've watched the milkman arrive without having closed my eyes. Even he's embarrassed.",
               "Divinely. I sleep the whole night through and dream of applause."
             ],
             [
-              "With eyes like that, dear? Once the fishmonger recognised me. Worse, I recognised the fish.",
+              "No, dear. With eyes like that? Once the fishmonger recognised me. Worse, I recognised the fish.",
               "A tiny piece, two. Do not tell the wardrobe; fried fish is my sin."
             ]
           ],
           "guri": [
             [
-              "Mechanical pencil. Prices change, right? The list is worn through.",
+              "Pencil, boss. Prices change, right? I've rubbed out so much the list is nearly worn through.",
               "Pen, boss. A contract is a contract, and in pen there's no going back."
             ],
             [
-              "Working the night shift and the day shift. Trouble is that bit in between people use for sleeping.",
+              "No way, boss. I work the night shift and the day shift, and there's no hour left between them to sleep.",
               "Twelve hours. I called it a retreat; it was the best retreat of my life."
             ],
             [
-              "Just the farofa today. Same yesterday. You won’t find a single fish bone in my bin.",
+              "Not fish, boss. Just the farofa today. Same yesterday. You won’t find a single fish bone in my bin.",
               "Sure, bring it. Other people's food is better seasoned, and fish especially."
             ]
           ],
@@ -7742,11 +7743,11 @@
               "In pen, for the crossword. I stand by what I write and erase nothing."
             ],
             [
-              "It does. I hear the first bus, then the bread van. By the time they throw the paper I’m at the window.",
+              "It does, and sleep never comes. I hear the first bus, then the bread van. When they throw the paper I'm still at the window.",
               "I sleep with the paper on my face, all night long. Sunday edition is the best pillow."
             ],
             [
-              "Never again. I read the fishing page. One of the pictures was a family portrait.",
+              "No more fish for me, ever. I read the fishing page, and one of the pictures was a family portrait.",
               "Gladly. The paper can wrap the rest, and I'll eat it with farofa."
             ]
           ]
@@ -7813,8 +7814,8 @@
           "goal_gather": "Find the three scenes of the adventure, ask all five and work out who leads the cult.",
           "goal_finale": "Go to the fountain and end the adventure with an ending nobody wrote.",
           "lu_ask": "\"You still have to talk to {who}. Ask about the pencil, the sleep and the fish, in that order, with the straightest face you have.\"",
-          "lu_emi": "\"Two people dodged. Dr. Emi can open one of them up. Pick one who could still be it.\"",
-          "lu_say": "\"Only one person fits all three scenes. And remember: whoever dodges is answering too.\"",
+          "lu_emi": "\"Two people dodged, and only one of them leads the cult. Dr. Emi can open one, no matter which: if it isn't that one, it's the other.\"",
+          "lu_say": "\"Only one person fits all three scenes. If the one Dr. Emi opened doesn't fit, it's the other one who dodged.\"",
           "lu_finale": "\"At the fountain. {me}, what do players always do that no game master ever plans for?\"",
           "f_leader": "{who} leads the cult. The chorus is waiting at the fountain.",
           "goal_say": "Compare the three answers in the diary. Confront the cult leader in person."
@@ -8211,7 +8212,8 @@
               "An AI datacenter, on the island in the pond",
               "A power station, to sell the city electricity",
               "A front: there is no machine at all"
-            ]
+            ],
+            "part": "what he is building"
           },
           {
             "ask": "“Charming. And made of what?”",
@@ -8219,7 +8221,8 @@
               "Of the people of Pelotas, joined by the mycelium",
               "Of Hensen Juan's five thousand cards",
               "Of mushrooms, and nobody else"
-            ]
+            ],
+            "part": "what it is made of"
           },
           {
             "ask": "The moustache trembles. “And… for whom?”",
@@ -8227,7 +8230,8 @@
               "For the Mi-Go, in exchange for a percentage for you",
               "For City Hall",
               "For yourself alone, with the Mi-Go as hired hands"
-            ]
+            ],
+            "part": "whom it is for"
           }
         ],
         "copies": [
@@ -8521,7 +8525,7 @@
           "for_her": "What is in that bouquet?",
           "for_her_a": "The jar turns slowly and hides the flowers behind the glass. “It is for her,” says Hensen Juan. “Only for her. I took something from Seu Osíris's pocket before I ran out of hands. She will know what to do.”",
           "accuse_him": "Tell him the whole plan to his face",
-          "charge_no": "Seu Osíris roars with relief and nearly hugs you. That was not it. Somebody on the island enjoyed the distraction: a sector goes dark. (−25 sanity)",
+          "charge_no": "Seu Osíris roars with relief and nearly hugs you. That was not quite it. What did not add up: {parts}. Somebody on the island enjoyed the distraction: a sector goes dark. (−25 sanity)",
           "he_admits": "“You want to turn the people of Pelotas into an AI datacenter.” Said like that, out loud, the sentence stays hanging in the air. The moustache falls first. “Three per cent,” whispers Seu Osíris. “I did not even ask for four.” Above, all the wings stop at once. Then they begin to come down.",
           "loop": "Help Dr. Emi with the cable",
           "loop_text": "Dr. Emi plugs the machine's output into its own input. “Now it only hears what you let it. It will ask in their voices. They only come back if nobody answers.” And he puts a hand on your shoulder, which is where one puts a hand at such times.",
@@ -8565,7 +8569,8 @@
           "f_minds": "The people of Pelotas, in jars, at twenty watts a head.",
           "f_contract": "The Mi-Go get the brains; Seu Osíris gets three per cent.",
           "d_ideas": "Ideas to lose sleep over",
-          "watch_grass": "Stay close to Hensen Juan. Something’s moving in the grass."
+          "watch_grass": "Stay close to Hensen Juan. Something’s moving in the grass.",
+          "offer_sure": "EXCELLENT CHOICE. WE NEED YOUR SKULL OPEN AND YOUR CONSENT. AFTER THAT THERE IS NO WAY BACK. CONFIRM? 🙂"
         },
         "end": {
           "win": [
