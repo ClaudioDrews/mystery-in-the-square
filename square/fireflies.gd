@@ -1,6 +1,6 @@
 extends Node2D
 
-# Fireflies, as Pelotas used to have: small green and yellow lights around the pond and over some of the lawns.
+# Fireflies, as Pelotas used to have, and only in the period cases (link.gd): small green and yellow lights around the pond and over some of the lawns.
 # Each one wanders about a place of its own and glows now and then. They are only seen; nothing here touches the
 # rules. Fewer of them fly in the rain.
 const POND = 100 # how many by the water
@@ -18,6 +18,7 @@ var clock := 0.
 
 func setup(owner_square: Node):
     square = owner_square
+    visible = false
     material = square.halos.material
     var dice := RandomNumberGenerator.new()
     dice.seed = 1912
@@ -72,6 +73,7 @@ func shine(f: Dictionary) -> float:
     return smoothstep(0.,.14,beat)*(1.-smoothstep(.42,.74,beat))*clampf((share()-f.rank)*8.,0.,1.)
 
 func advance(delta: float):
+    if not visible: return
     clock += delta
     queue_redraw()
 

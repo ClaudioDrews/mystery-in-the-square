@@ -364,9 +364,11 @@ func check_birds(scene: Node):
     expect(asleep.call() > birds.COUNT*.6,"They go back to sleep")
     scene.hero = hero
 
-# Around the pond and over a few lawns, green and yellow, and fewer of them in the rain.
+# In the period cases alone: around the pond and over a few lawns, green and yellow, and fewer of them in the rain.
 func check_fireflies(scene: Node):
     var flies = scene.fireflies
+    expect(not flies.visible,"No fireflies unless the case has them")
+    flies.visible = true
     expect(flies.swarm.size() > flies.POND+flies.PATCHES*flies.EACH*.8,"Only %d fireflies" % flies.swarm.size())
     expect(flies.swarm.slice(0,flies.POND).all(func(f): return flies.by_water(f.home)),"Some of them stay by the pond")
     expect(flies.swarm.all(func(f): return flies.lawn(f.home)),"And all over grass")
@@ -385,6 +387,7 @@ func check_fireflies(scene: Node):
     expect(lit[1.] > 0 and lit[1.] < lit[0.]*.6,"Fewer in the rain: %d of %d" % [lit[1.],lit[0.]])
     expect(lit[0.] < flies.swarm.size()*60*.7 and far < 80.,"They glow by turns, near their place")
     scene.falling = falling
+    flies.visible = false
 
 # She, the quarrel, nobody, and she again; only while somebody can see it.
 func check_window(scene: Node):
@@ -492,6 +495,7 @@ class Page:
     var coronel = null
     var ze = null
     var miss = null
+    var fireflies := false
     func frame() -> String:
         var now := ",".join([held,talk,str(rev),pointer,"1",map,"0",side])
         pointer = ","
@@ -499,7 +503,7 @@ class Page:
     func state() -> String:
         var people := {}
         for id in ents: people[id] = {"x":ents[id].x,"y":ents[id].y,"vis":not id in unseen,"name":id,"near":false,"suspect":false}
-        return JSON.stringify({"me":{"x":me.x,"y":me.y},"ents":people,"dark":dark,"rain":true,"weather":weather,"lang":"en","lead":lead,"game":game,"chatter":chatter,"guests":guests,"items":items,"omen":omen,"screening":screening,"stroll":stroll,"escort":escort,"guide":guide,"coronel":coronel,"ze":ze,"miss":miss,"scene":{"x":17,"y":15,"name":"Scene"}})
+        return JSON.stringify({"me":{"x":me.x,"y":me.y},"ents":people,"dark":dark,"rain":true,"weather":weather,"lang":"en","lead":lead,"game":game,"chatter":chatter,"guests":guests,"items":items,"omen":omen,"screening":screening,"stroll":stroll,"escort":escort,"guide":guide,"coronel":coronel,"ze":ze,"miss":miss,"fireflies":fireflies,"scene":{"x":17,"y":15,"name":"Scene"}})
     func step(x: int, y: int) -> String:
         steps.append(Vector2i(x,y))
         me = Vector2i(x,y)
@@ -592,6 +596,12 @@ func check_link():
     expect(scene.hero != from and scene.hero.distance_to(from) < 120.,"He walks, not jumps")
     run.call(5.)
     expect(link.cell_at(scene,scene.hero) == page.me and page.steps.size() == told,"He arrives where the game has him")
+    # Fireflies come and go with the case.
+    for there in [true,false]:
+        page.fireflies = there
+        page.rev += 1
+        run.call(.1)
+        expect(scene.fireflies.visible == there,"Fireflies only where the game has them")
     # The weather of the game: there at once when it starts, coming in slowly later.
     expect(scene.weather == "fog" and scene.mist == 1. and scene.falling == 0.,"The game opens in fog")
     page.weather = "drizzle"

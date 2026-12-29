@@ -83,6 +83,7 @@ async function check(browser, language) {
     await start('P1-sundial-N-L-53');
     assert.equal(Object.keys((await state(page)).guests).length, 2);
     assert.ok((await state(page)).scene);
+    assert.equal((await state(page)).fireflies, true, 'a period case');
     // Three numbers, the verse and at most one collectible. The buried number stays hidden.
     const items = (await state(page)).items.length;
     assert.ok(items === 4 || items === 5);
@@ -93,6 +94,7 @@ async function check(browser, language) {
     assert.equal(JSON.parse(original).lead, 'lu');
     await click('bTour');
     await click('bBriefOk');
+    assert.equal((await state(page)).fireflies, false, 'fireflies outside the period cases');
     await click('coachLeave');
     assert.equal(await saved(), original);
     await click('bContinue');

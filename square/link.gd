@@ -233,6 +233,7 @@ func read(square: Node):
     # Another case: everyone is simply in place, wherever they stood in the last one.
     fresh = fresh or state.get("game") != before
     lead = state.get("lead","claudio")
+    square.fireflies.visible = bool(state.get("fireflies",false))
     square.strange.read(state.get("omen"),fresh)
     square.scenes.read(fresh)
     square.screening.read(state.get("screening"),fresh)
