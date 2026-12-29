@@ -133,7 +133,9 @@ async function wiping(browser, language) {
     await page.goto(home + '#' + language);
     for (const [width, height] of [[983, 519], [1280, 900], [390, 844], [844, 390]]) {
         await page.setViewportSize({ width, height });
-        const row = await page.locator('#bCredits').boundingBox(), first = await page.locator('#bStart').boundingBox(), last = await page.locator('#bCfg1').boundingBox();
+        // All three at one moment, once the page has taken its new size: apart, one of them may still be in the old layout.
+        await page.waitForFunction(w => innerWidth === w, width);
+        const [row, first, last] = await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done(['bCredits', 'bStart', 'bCfg1'].map(id => { const { x, width } = document.getElementById(id).getBoundingClientRect(); return { x, width }; }))))));
         assert.ok(row.x <= Math.min(first.x, last.x) + 1 && row.x + row.width >= last.x + last.width - 1, `credits narrower than the menu at ${width}x${height}`);
     }
     await page.setViewportSize({ width: 983, height: 519 });
