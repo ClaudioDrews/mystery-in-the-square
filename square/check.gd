@@ -1138,6 +1138,14 @@ func check_scenes(scene: Node, page: Page, run: Callable):
     expect(bank.moods.hensen == 0,"He has not seen her")
     for rack in scenes.RACKS: expect(scenes.island(rack[1]) and scene.kind_at(rack[1]).r > .5 and scene.kind_at(rack[1]).g < .5,"A machine off the lawn of the island: %s" % rack[1])
     expect(scenes.island(scenes.HEART) and scene.open_at(link.spot(scene,Vector2i(32,10))) and scenes.island(link.spot(scene,Vector2i(32,10))),"The cell of the island is on it")
+    # All the lamps wink once, together, while the page says so.
+    later.call({"wink":true},1.1)
+    for q in 4: expect(scene.sectors.power(q) < .2,"The lamps of sector %d stay open: %.2f" % [q,scene.sectors.power(q)])
+    expect(scene.sectors.outage().x > .7 and scene.moving,"The ground dims with the lamps")
+    run.call(2.)
+    for q in 4: expect(scene.sectors.power(q) > .25 and scene.sectors.lid < 0.,"The lamps come back in sector %d" % q)
+    later.call({"wink":false},.2)
+    expect(scene.sectors.lid < 0.,"And only once")
     later.call({"smitten":true},.5)
     expect(bank.moods.hensen == 1,"And now he has")
     # He is carried off in sight, by the shoulders, and out of the picture.

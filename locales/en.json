@@ -8074,7 +8074,7 @@
             ],
             [
               "emi",
-              "Now it's their turn not to like it. To the island! I brought a cable."
+              "Now it's their turn not to like it. To the island! I plug the machine into itself, and you keep it from learning anything new."
             ]
           ]
         },
@@ -8248,9 +8248,9 @@
           "> square square who square. five five. night.\n> ready for nex nex_"
         ],
         "fresh": [
-          "Today's paper, all of it",
-          "The name of every tree in the square",
-          "A memory of yours, a very old one"
+          "Read it today's paper, all of it",
+          "Tell it the name of every tree in the square",
+          "Tell it a memory of yours, a very old one"
         ],
         "paper": [
           "Contract, on iridescent paper",
@@ -8536,10 +8536,10 @@
           "charge_no": "Seu Osíris roars with relief and nearly hugs you. That was not quite it. What did not add up: {parts}. Somebody on the island enjoyed the distraction: a sector goes dark. (−25 sanity)",
           "he_admits": "“You want to turn the people of Pelotas into an AI datacenter.” Said like that, out loud, the sentence stays hanging in the air. The moustache falls first. “Three per cent,” whispers Seu Osíris. “I did not even ask for four.” Above, all the wings stop at once. Then they begin to come down.",
           "loop": "Help Dr. Emi with the cable",
-          "loop_text": "Dr. Emi plugs the machine's output into its own input. “Now it only hears what you let it. It will ask in their voices. They only come back if nobody answers.” And he puts a hand on your shoulder, which is where one puts a hand at such times.",
-          "feed_own": "Do not answer. Feed it only what it wrote itself",
-          "feed_wrong": "The machine swallows it with relish, and its letters straighten up. “No! That is fresh food!” shouts Dr. Emi. Then, lower: “I know. I nearly answered too.” (−8 sanity)",
-          "feed_right": "The cursor waits for you. It waits longer than a machine would need to. Then the screen reads itself and agrees. Something is lost. The screen blinks, and no longer knows its own name.",
+          "loop_text": "“I have plugged the machine into itself,” says Dr. Emi. “Each time it reads only what it wrote, it forgets a piece. Three pieces, and it stops. But it will ask for things in the neighbours' voices. If it hears anything new, it learns, and we go backwards.” And he puts a hand on your shoulder, which is where one puts a hand at such times.",
+          "feed_own": "Do not answer. Let it read only what it wrote itself",
+          "feed_wrong": "The machine swallows it with relish, and its letters straighten up. “No! That was new to it, and it learned!” shouts Dr. Emi. Then, lower: “I know. I nearly answered too.” (−8 sanity)",
+          "feed_right": "The cursor waits for you. It waits longer than a machine would need to. Then the screen reads itself and agrees. Something is lost. (Forgotten: {n} of {all})",
           "omen_1": "The mushrooms open all at once, with a sigh.",
           "omen_2": "On the island, a screen writes your name. Below: “slot reserved”.",
           "omen_3": "There is an empty jar on the path, clean, with a label: it is your name, spelled right. The lid is open.",
@@ -8552,7 +8552,7 @@
           "goal_word": "Who does the machine's thinking? Try Dr. Emi's test on a neighbour in a jar.",
           "goal_read": "The word stayed in the jar. Could it have come out somewhere else?",
           "goal_accuse": "You have all four pieces of evidence. Read the diary again, put it together and accuse Seu Osíris.",
-          "goal_loop": "Hurry to the island in the pond and help Dr. Emi with the cable.",
+          "goal_loop": "Hurry to the island in the pond: Dr. Emi has plugged in the cable and needs you to wipe the machine.",
           "lu_meet": "\"Who is that in the jacket, with Seu Osíris? They're coming this way.\"",
           "lu_pitch": "\"Ask them what datacenter this is. I'll stay on this side. Well on this side.\"",
           "lu_pitch_lu": "\"Ask them what datacenter this is. For you he will even answer what he doesn't know.\"",
@@ -8581,7 +8581,10 @@
           "goal_test": "Who does the machine's thinking? Dr. Emi may know how to prove it.",
           "lu_test": "\"Talk to Dr. Emi. He's looking at those jars like somebody who has already thought up a test.\"",
           "lu_grass": "\"Something is moving in the grass, close to Hensen Juan. Stay near him. So will I, but I don't like it.\"",
-          "lu_emi": "\"Dr. Emi knows what that was. Ask him, before it comes back.\""
+          "lu_emi": "\"Dr. Emi knows what that was. Ask him, before it comes back.\"",
+          "hud_loop": "Machine forgetting",
+          "loop_screen": "On the screen:",
+          "goal_feed": "Stay at the cable with Dr. Emi until the machine forgets all three pieces. Nothing new may reach it."
         },
         "end": {
           "win": [

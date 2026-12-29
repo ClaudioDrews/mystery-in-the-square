@@ -401,7 +401,14 @@ const BOTS = {
         assert.equal(g.step, 'loop');
         walk(g, p => far(p, RACKS) <= 3);
         if (g.over) return;
+        // The rule is told before the first question, and the count shows; something new sets it back.
+        assert.equal(g.goal, g.X('goal_loop'));
         act(g, g.X('loop'));
+        assert.ok(g.ui.open.text.startsWith(g.X('loop_text')) && g.goal === g.X('goal_feed') && g.progress.text === '0/3');
+        pick(g, g.X('feed_own'));
+        if (g.over) return;
+        assert.equal(g.progress.text, '1/3');
+        if (g.w.seed % 3 === 0) { pick(g, g.c.fresh[1]); if (g.over) return; assert.equal(g.progress.text, '0/3'); }
         for (let n = 0; n < 3 && !g.over; n++) pick(g, g.X('feed_own'));
     },
     firma(g) {

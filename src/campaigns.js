@@ -1471,7 +1471,8 @@
             }
             luNextText() { return this.X('lu_' + this.now); }
             get proofs() { return PLAN.filter(f => this.knows(f)); }
-            get tally() { return `${this.proofs.length}/4`; }
+            get tally() { return this.step === 'loop' ? `${this.story.copies}/${this.c.copies.length}` : `${this.proofs.length}/4`; }
+            get progress() { return { label: this.X(this.step === 'loop' ? 'hud_loop' : 'hud'), text: this.tally }; }
             get landmark() { return this.step === 'meet' || this.step === 'pitch' ? { ...this.at('osiris'), name: nm('osiris') } : { ...RACKS, name: this.X('corner') }; }
             get hint() {
                 const st = this.story;
@@ -1484,7 +1485,7 @@
                 if (!st.jars.length || this.knows('minds')) return 'wait';
                 return st.word ? 'read' : st.asked['emi.test'] ? 'word' : 'test';
             }
-            get goal() { return this.X('goal_' + this.hint); }
+            get goal() { return this.X('goal_' + (this.step === 'loop' && this.story.plugged ? 'feed' : this.hint)); }
             /** Nobody passes by in the middle of the first scenes. */
             get quiet() { return !this.story.laughed && this.step !== 'loop'; }
             get dear() { return Localization.lead === 'lu' ? this.p : this.ent.lu; }
@@ -1493,7 +1494,8 @@
             get omen() {
                 const st = this.story, jars = st.jars.length;
                 return { ...super.omen, deep: st.hensen === 'man' ? 0 : Math.min(7, 1 + jars + (st.hensen === 'jar') + (this.step === 'loop')), grow: Math.min(12, Math.floor(this.min / 2) + jars),
-                    jars: st.jars, dear: this.guests.rosa.here ? Localization.lead === 'lu' ? 'me' : 'lu' : '', smitten: !!st.smitten, flight: st.flight, swarm: this.step === 'loop', haunted: st.hensen !== 'man' };
+                    jars: st.jars, dear: this.guests.rosa.here ? Localization.lead === 'lu' ? 'me' : 'lu' : '', smitten: !!st.smitten, flight: st.flight, swarm: this.step === 'loop', haunted: st.hensen !== 'man',
+                    wink: this.sceneBusy && this.pagesToRead[0] === this.lineOf(this.c.scenes.soil.at(-1)) };
             }
             /** Whoever was carried off leaves the place free: nobody bumps into them. */
             occupied(exceptDog) {
@@ -1948,12 +1950,13 @@
             /** A machine that only hears itself forgets everything: a copy of a copy of a copy. */
             loop(said) {
                 // It asks for company in the voices it has. Whoever answers them feeds it.
+                this.story.plugged = true;
                 const st = this.story, n = st.copies, [voice, answer] = this.c.plead[st.jars[n % st.jars.length]];
-                this.ui.dialog({ who: 'terminal', text: `${said || this.X('loop_text')}\n\n${this.c.copies[n]}\n\n${voice}`, options: [...this.luRng.shuffle([this.X('feed_own'), this.c.fresh[n], answer]).map(label => this.option(label, () => {
+                this.ui.dialog({ who: 'terminal', text: `${said || this.X('loop_text')}\n\n${this.X('loop_screen')}\n${this.c.copies[n]}\n\n${voice}`, options: [...this.luRng.shuffle([this.X('feed_own'), this.c.fresh[n], answer]).map(label => this.option(label, () => {
                                 if (label === this.X('feed_own')) {
                                     if (++st.copies === this.c.copies.length)
                                         return this.win('win');
-                                    return this.loop(this.X('feed_right'));
+                                    return this.loop(this.X('feed_right', { n: st.copies, all: this.c.copies.length }));
                                 }
                                 st.copies = Math.max(0, n - 1);
                                 if (!this.shake(8))

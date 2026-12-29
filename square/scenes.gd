@@ -25,6 +25,7 @@ var square: Node
 var sheets := {}
 var omen := {}
 var kind := ""
+var winking := false
 var deep := 0
 var blood := 0. # how red the water of the fountain is: Carmen's second card
 var slime := 0. # and how green: the doctor of the toads
@@ -141,6 +142,9 @@ func read(fresh: bool):
     omen = square.strange.omen
     var now: String = omen.get("kind","")
     deep = int(omen.get("deep",0))
+    if omen.get("wink",false) != winking:
+        winking = not winking
+        if winking: square.sectors.wink()
     if fresh or now != kind:
         clear()
         kind = now

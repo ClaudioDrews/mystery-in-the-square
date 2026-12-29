@@ -14,6 +14,7 @@ const CENTER = 2 # by the fountain
 const TEXEL = 32
 const SOFT = 1.1 # width of the edge between two sectors, in cells
 const WARNING = 1.5 # seconds of flicker before a sector goes out
+const WINK = 2.4 # seconds the lamps take to dim, all together, and come back
 
 var origin: Vector2
 var unit: Vector2
@@ -25,6 +26,7 @@ var fade := [0.,0.,0.,0.] # 1 when the sector is fully out
 var failing := -1
 var waning := -1 # the next to go: its lamps falter now and then
 var beat := 0.
+var lid := -1. # seconds into a wink of all the lamps together; below zero, there is none
 var clock := 0.
 
 func setup(world: Dictionary, extent: Vector2):
@@ -87,6 +89,7 @@ func outage() -> Vector4:
     # The light on the ground is part of the picture: it dims together with a lamp that falters.
     var out := Vector4(fade[0],fade[1],fade[2],fade[3])
     if waning >= 0: out[waning] = maxf(out[waning],.6*weak())
+    for q in 4: out[q] = maxf(out[q],.85*shut())
     return out
 
 func all_dark() -> bool:
@@ -110,6 +113,9 @@ func cut():
 func advance(delta: float) -> int:
     var gone := -1
     beat = fmod(beat+delta,3.7)
+    if lid >= 0.:
+        lid += delta
+        if lid >= WINK: lid = -1.
     if failing >= 0:
         clock += delta
         if clock >= WARNING:
@@ -122,9 +128,16 @@ func advance(delta: float) -> int:
 
 # The lamps of a failing sector dip three times, slowly enough not to strobe.
 func power(q: int) -> float:
+    var open := 1.-.9*shut()
     if q != failing:
-        return (1.-fade[q])*(1.-(.7*weak() if q == waning else 0.))
-    return 1.-.7*dip(fmod(clock,.5))
+        return open*(1.-fade[q])*(1.-(.7*weak() if q == waning else 0.))
+    return open*(1.-.7*dip(fmod(clock,.5)))
+
+func wink(): lid = 0.
+
+# As an eyelid: down, a moment closed, and up again.
+func shut() -> float:
+    return 0. if lid < 0. else smoothstep(.2,.8,lid)*(1.-smoothstep(1.3,WINK,lid))
 
 # How far a faltering sector is from its full light: two dips close together, then a pause.
 func weak() -> float:

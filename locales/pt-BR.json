@@ -8026,7 +8026,7 @@
             ],
             [
               "emi",
-              "Agora são eles que não vão gostar. Para a ilha! Trouxe um cabo."
+              "Agora são eles que não vão gostar. Para a ilha! Eu ligo a máquina nela mesma, e tu não deixas ela aprender nada de novo."
             ]
           ]
         },
@@ -8200,9 +8200,9 @@
           "> praça praça que se praça. cinco cinco. noite.\n> pronto para a próx próx_"
         ],
         "fresh": [
-          "O jornal de hoje, inteiro",
-          "O nome de todas as árvores da praça",
-          "Uma lembrança tua, bem antiga"
+          "Ler para ela o jornal de hoje, inteiro",
+          "Dizer a ela o nome de todas as árvores da praça",
+          "Contar a ela uma lembrança tua, bem antiga"
         ],
         "paper": [
           "Contrato, em papel furta-cor",
@@ -8488,10 +8488,10 @@
           "charge_no": "Seu Osíris gargalha, aliviado, e quase te abraça. Não era bem isso. O que não fechou: {parts}. Alguém na ilha gostou da distração: um setor se apaga. (−25 sanidade)",
           "he_admits": "“O senhor quer transformar os moradores de Pelotas num datacenter de IA.” Dita assim, em voz alta, a frase fica parada no ar. O bigode desaba primeiro. “Três por cento”, sussurra Seu Osíris. “Eu nem pedi quatro.” Lá em cima, todas as asas param ao mesmo tempo. Depois começam a descer.",
           "loop": "Ajudar o Dr. Emi com o cabo",
-          "loop_text": "O Dr. Emi enfia a saída da máquina na entrada dela mesma. “Agora ela só ouve o que tu deixares. Vai pedir com a voz deles. Eles só voltam se ninguém responder.” E põe a mão no teu ombro, que é onde se põe a mão nessas horas.",
-          "feed_own": "Não responder. Devolver a ela só o que ela escreveu",
-          "feed_wrong": "A máquina engole aquilo com gosto, e as letras se endireitam. “Bah! Isso é comida fresca!”, grita o Dr. Emi. Depois, mais baixo: “Eu sei. Eu também quase respondi.” (−8 sanidade)",
-          "feed_right": "O cursor espera por ti. Espera mais do que uma máquina precisaria. Depois a tela lê a si mesma e concorda. Alguma coisa se perde. A tela pisca, e já não sabe o próprio nome.",
+          "loop_text": "“Liguei a máquina nela mesma”, diz o Dr. Emi. “Cada vez que ela só lê o que ela própria escreveu, esquece um pedaço. Três pedaços, e ela para. Mas vai pedir coisas com a voz dos vizinhos. Se ouvir qualquer novidade, aprende, e a gente anda para trás.” E põe a mão no teu ombro, que é onde se põe a mão nessas horas.",
+          "feed_own": "Não responder. Que ela leia só o que ela mesma escreveu",
+          "feed_wrong": "A máquina engole aquilo com gosto, e as letras se endireitam. “Bah! Isso era novo para ela, e ela aprendeu!”, grita o Dr. Emi. Depois, mais baixo: “Eu sei. Eu também quase respondi.” (−8 sanidade)",
+          "feed_right": "O cursor espera por ti. Espera mais do que uma máquina precisaria. Depois a tela lê a si mesma e concorda. Alguma coisa se perde. (Esqueceu {n} de {all})",
           "omen_1": "Os cogumelos abrem todos ao mesmo tempo, com um suspiro.",
           "omen_2": "Na ilha, uma tela escreve o teu nome. Embaixo: “vaga reservada”.",
           "omen_3": "Há uma jarra vazia no caminho, limpa, com uma etiqueta: é o teu nome, com a letra certa. A tampa está aberta.",
@@ -8504,7 +8504,7 @@
           "goal_word": "Quem pensa pela máquina? Faz o teste do Dr. Emi com um vizinho em jarra.",
           "goal_read": "A palavra ficou na jarra. Será que saiu em outro lugar?",
           "goal_accuse": "Tens as quatro provas. Relê o diário, junta tudo e acusa Seu Osíris.",
-          "goal_loop": "Corre à ilha do laguinho e ajuda o Dr. Emi com o cabo.",
+          "goal_loop": "Corre à ilha do laguinho: o Dr. Emi ligou o cabo e precisa de ti para apagar a máquina.",
           "lu_meet": "\"Quem é aquele de jaqueta, com o Seu Osíris? Está vindo para cá.\"",
           "lu_pitch": "\"Pergunta a eles que datacenter é esse. Eu fico deste lado. Bem deste lado.\"",
           "lu_pitch_lu": "\"Pergunta a eles que datacenter é esse. Se for para ti, ele responde até o que não sabe.\"",
@@ -8533,7 +8533,10 @@
           "goal_test": "Quem pensa pela máquina? O Dr. Emi pode saber como tirar a prova.",
           "lu_test": "\"Fala com o Dr. Emi. Ele está olhando para essas jarras com cara de quem já inventou um teste.\"",
           "lu_grass": "\"Tem alguma coisa se mexendo na grama, perto do Hensen Juan. Fica por perto. Eu também fico, mas não gosto.\"",
-          "lu_emi": "\"O Dr. Emi sabe o que era aquilo. Pergunta a ele, antes que volte.\""
+          "lu_emi": "\"O Dr. Emi sabe o que era aquilo. Pergunta a ele, antes que volte.\"",
+          "hud_loop": "Máquina esquecendo",
+          "loop_screen": "Na tela:",
+          "goal_feed": "Fica com o Dr. Emi no cabo até a máquina esquecer os três pedaços. Novidade nenhuma pode chegar nela."
         },
         "end": {
           "win": [

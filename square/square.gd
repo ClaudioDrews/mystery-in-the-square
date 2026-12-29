@@ -761,7 +761,7 @@ func sync_actors(delta: float):
         t.node.self_modulate.a = t.fade
         still = still and t.fade == aim
     settled = still
-    moving = camera.position != before or sectors.failing >= 0 or not settled or birds.airborne > 0 or strange.leaving() or scenes.stirring() or screening.on() or cafe.on()
+    moving = camera.position != before or sectors.failing >= 0 or sectors.lid >= 0. or not settled or birds.airborne > 0 or strange.leaving() or scenes.stirring() or screening.on() or cafe.on()
     for body in actors.values():
         if not body.visible or not in_view(body.position): continue
         body.queue_redraw()

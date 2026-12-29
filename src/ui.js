@@ -772,6 +772,8 @@
         $('ovScene').classList.add('on');
         $('sceneText').parentElement.scrollTop = 0;
         $('sceneNext').focus({ preventScroll:true });
+        // The square may have something to do at this very line (the lamps of the datacenter).
+        render();
         saveNow();
     }
     $('sceneNext').onclick = () => {
