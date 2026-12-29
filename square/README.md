@@ -29,6 +29,7 @@ dialogue and the interface are in JavaScript, in `../src`; `link.gd` is the side
 | `fireflies.gd` | Fireflies around the pond and over some lawns |
 | `snake.gd` | The boitatá: whoever is accused turns into it and flees |
 | `screening.gd`, `screening/`, `audience.gdshader` | The film on the wall of the Theatro, at the end of "The Last Screening" |
+| `cafe.gd`, `cafe/` | The table at the Mercado, at the end of "The croaking" |
 | `things/` | Things that lie on the ground |
 | `sectors.gd`, `lantern.gd`, `night.gdshaderinc` | Blackouts, lamps and light |
 | `world/` | The painted ground, buildings and trees, and the mask of where one can walk |
@@ -36,4 +37,4 @@ dialogue and the interface are in JavaScript, in `../src`; `link.gd` is the side
 One plan unit is about 2 m and 64 x 32 pixels. Up is the Grande Hotel, down the Theatro Sete de Abril, left the Museu do
 Doce and right the Prefeitura. The source sheets from which the sprites were cut are not in this repository.
 
-The front of the Theatro in `screening/theatro.webp` was drawn after a [photograph by Scheridon](https://commons.wikimedia.org/wiki/File:Teatro_Sete_de_Abril_-_Pelotas.jpg) (2026, CC BY 4.0). It and the figures of the film were made with an image model.
+The front of the Theatro in `screening/theatro.webp` was drawn after a [photograph by Scheridon](https://commons.wikimedia.org/wiki/File:Teatro_Sete_de_Abril_-_Pelotas.jpg) (2026, CC BY 4.0). It and the figures of the film were made with an image model. So were the pictures in `cafe/`, after a photograph of the Mercado Público.

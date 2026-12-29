@@ -235,6 +235,7 @@ func read(square: Node):
     lead = state.get("lead","claudio")
     square.fireflies.visible = bool(state.get("fireflies",false))
     square.strange.read(state.get("omen"),fresh)
+    square.cafe.read(square.strange.omen)
     square.scenes.read(fresh)
     square.screening.read(state.get("screening"),fresh)
     var night := fresh

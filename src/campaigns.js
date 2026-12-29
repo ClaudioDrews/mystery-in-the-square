@@ -244,7 +244,7 @@
             get cast6() { return NPCS; }
             finish(win, why) {
                 if (!this.over)
-                    this.last = win ? 'calm' : this.fall?.(why) || '';
+                    this.last = this.fall?.(why, win) || (win ? 'calm' : '');
                 super.finish(win, why);
             }
             get ends() { return {}; }
@@ -297,7 +297,7 @@
             }
             get look() { return 'toads'; }
             get lamps() { return 1.8; }
-            get omen() { return { ...super.omen, deep: Math.min(6, 1 + this.story.charm) }; }
+            get omen() { return { ...super.omen, deep: Math.min(6, 1 + this.story.charm), charm: this.story.charm / CHARM }; }
             get tally() { return `${this.story.fallen.length}/4 · ${this.X('hud_charm')} ${this.story.charm}/${CHARM}`; }
             get landmark() { const { x, y } = this.guests.samman; return { x, y, name: nm('samman') }; }
             setting() {
@@ -315,11 +315,11 @@
             get witness() { return this.step !== 'truth' && this.slipped(this.claim) && !this.story.words.includes(this.claim) ? this.c.witness[this.claim] : null; }
             warm(n) {
                 const st = this.story;
-                st.charm = Math.max(0, st.charm + n);
+                st.charm = Math.min(CHARM, Math.max(0, st.charm + n));
                 if (st.charm >= CHARM)
                     return this.lose('charm');
-                // The companion comes to the rescue, with worse and worse pretexts.
-                if (Localization.lead !== 'lu' && n > 0 && st.charm >= 3 && st.saves < 4) {
+                // The companion comes to the rescue, as many times as there are pretexts.
+                if (Localization.lead !== 'lu' && n > 0 && st.charm >= 3 && st.saves < this.c.rescue.length) {
                     st.charm--;
                     this.ui.log(fill(this.c.rescue[st.saves++], this.names), 'npc');
                 }
@@ -485,6 +485,8 @@
                         const fell = this.story.fallen.includes(i), line = [this.X(fell ? 'd_fell' : 'd_stands'), this.c.claims[i]];
                         return fell || !this.slipped(i) ? [line] : [line, [this.X('d_slip'), fill(this.c.probes[i].ask[1], this.names)]];
                     }) }]; }
+            /** Won or lost, whoever sits down with her is seen at a table of the Mercado (cafe.gd). */
+            fall(why) { return why === 'charm' || why === 'coffee' ? 'cafe' : ''; }
             face(win, why) { return win || why === 'charm' ? 'samman' : 'sapo'; }
         }
 
@@ -657,7 +659,7 @@
                 const x = this.story.stranger;
                 return { who: nm(x), gesture: this.c.gestures[x], reply: this.c.replies[x] };
             }
-            fall() { return 'king'; }
+            fall(why, win) { return win ? '' : 'king'; }
             face(win) { return win ? this.story.stranger : 'rei'; }
         }
 

@@ -6,7 +6,7 @@ set -eu
 out=$(mkdir -p "$1" && cd "$1" && pwd)
 cd "$(dirname "$0")/.."
 copy=$(mktemp -d); trap 'rm -r -- "$copy"' EXIT
-mkdir -p "$copy/strange" "$copy/scenes" "$copy/things" "$copy/screening" "$copy/world/sprites" "$copy/bank" "$copy/paintings/cast" "$copy/paintings/detail"
+mkdir -p "$copy/strange" "$copy/scenes" "$copy/things" "$copy/screening" "$copy/cafe" "$copy/world/sprites" "$copy/bank" "$copy/paintings/cast" "$copy/paintings/detail"
 cp project.godot square.tscn lines.json ./*.gdshader ./*.gdshaderinc "$copy/"
 for f in ./*.gd; do [ "$f" = ./check.gd ] || cp "$f" "$copy/"; done
 cp world/world.json world/dusk.webp world/dusk-depth.png world/mask.png "$copy/world/"
@@ -15,6 +15,7 @@ cp bank/* "$copy/bank/"
 cp strange/* "$copy/strange/"
 cp scenes/* "$copy/scenes/"
 cp screening/* "$copy/screening/"
+cp cafe/* "$copy/cafe/"
 cp things/* "$copy/things/"
 cp paintings/cast/*.jpg "$copy/paintings/cast/"
 for f in walk run dash terrier; do cp "paintings/detail/$f.png" "$copy/paintings/detail/"; done

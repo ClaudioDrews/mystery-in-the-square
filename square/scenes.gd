@@ -27,6 +27,7 @@ var omen := {}
 var kind := ""
 var deep := 0
 var blood := 0. # how red the water of the fountain is: Carmen's second card
+var slime := 0. # and how green: the doctor of the toads
 const ROSE = Vector3(1.,.17,.10) # the light of Carmen's ghost
 const AMBER = Vector3(1.,.74,.12)
 var flame := 0. # how much of it there is
@@ -119,6 +120,7 @@ func clear():
     shed = false
     veil.visible = false
     bleed(0.)
+    turn_green(0.)
     put_out()
     flat.queue_redraw()
 
@@ -127,6 +129,12 @@ func bleeding() -> float: return float(omen.get("blood",false))
 func bleed(much: float):
     blood = much
     square.fountain_mat.set_shader_parameter("blood",blood)
+
+func greening() -> float: return float(omen.get("charm",0))
+
+func turn_green(much: float):
+    slime = much
+    square.fountain_mat.set_shader_parameter("slime",slime)
 
 func read(fresh: bool):
     if fresh: tell_isle(false)
@@ -143,6 +151,7 @@ func read(fresh: bool):
             "migo": datacenter()
             "mafia": hatches()
         if bleeding() > 0.: bleed(1.) # a saved night, already red
+        turn_green(greening())
     if kind == "tent": tent()
     # Whoever was accused rightly is not there any more: the snake is, where they stood.
     if kind == "snake" and omen.get("who") and not fresh and not snake.here() and not shed:
@@ -159,6 +168,7 @@ func advance(delta: float):
         p.node.visible = p.show > 0. and square.in_view(p.at)
         if p.node.visible: p.node.queue_redraw()
     if blood != bleeding(): bleed(move_toward(blood,bleeding(),delta*.4))
+    if slime != greening(): turn_green(move_toward(slime,greening(),delta*.3))
     match kind:
         "toads": hop(delta)
         "yellow": haunt(delta)
@@ -175,7 +185,7 @@ func advance(delta: float):
     veil_top.queue_redraw()
 
 func stirring() -> bool:
-    return ended > 0. or burning() > 0. and square.in_view(square.bank.walkers.carmen.at) or blood != bleeding() or king.here() or snake.here() or not flyers.is_empty() or not hearts.is_empty()
+    return ended > 0. or burning() > 0. and square.in_view(square.bank.walkers.carmen.at) or blood != bleeding() or slime != greening() or king.here() or snake.here() or not flyers.is_empty() or not hearts.is_empty()
 
 # --- The toads: more of them as the charm grows, all by the water, and all of them looking.
 func pond_life():

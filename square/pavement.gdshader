@@ -4,6 +4,7 @@ shader_type canvas_item;
 uniform float wet; // 0 dry, 1 after a drizzle, more in the rain
 uniform int count;
 uniform vec4 lamps[40]; // ground x, ground y, projected height in map pixels, and power
+uniform float starry = 0.; // it is the King's night
 uniform sampler2D mask : filter_nearest; // G hard surface, B water
 
 varying vec2 place; // on the whole map: the ground comes in tiles
@@ -48,7 +49,7 @@ void fragment() {
     c += kind.b * vec3(.048,.085,.11) * (1.-.92*out_here) * smoothstep(.67,1.,ripples) * grain;
     c += kind.b * amber * min(glow,1.5) * (.10+.42*smoothstep(-.1,.9,sin(p.y*.55-TIME*1.7+sin(p.x*.06+TIME*.8)*1.6)));
     // On the King's night the water is black, and there are stars in it that no sky has.
-    float deep = kind.b*eerie*gold;
+    float deep = kind.b*eerie*gold*starry;
     if (deep > 0.) {
         vec2 cell = floor(p/26.);
         float seed = fract(sin(dot(cell,vec2(12.98,78.23)))*4375.5);

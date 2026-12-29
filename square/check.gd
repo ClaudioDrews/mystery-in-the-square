@@ -942,6 +942,36 @@ func check_scenes(scene: Node, page: Page, run: Callable):
     var few: int = scenes.toads.filter(func(t): return t.show > 0.).size()
     later.call({"deep":5},2.)
     expect(scenes.toads.size() >= 10 and few >= 2 and scenes.toads.filter(func(t): return t.show > 0.).size() > few+3,"More toads as the charm grows: %d" % scenes.toads.size())
+    # As he falls for her the lamps turn yellow and the fountain green, little by little; the pond keeps its water.
+    var green := func(): return scene.fountain_mat.get_shader_parameter("slime")
+    expect(green.call() == 0. and scene.strange.eerie == 0.,"An ordinary light before she has charmed anybody")
+    later.call({"charm":.5},4.)
+    var half: float = scene.strange.eerie
+    expect(green.call() == .5 and half > .3 and half < .6 and scene.strange.gold == 1.,"Half charmed: %s %s" % [green.call(),half])
+    later.call({"charm":1.},4.)
+    expect(green.call() == 1. and scene.strange.eerie > half and scene.floor_mat.get_shader_parameter("starry") == 0.,"Yellow lamps, green fountain")
+    # And at the end the two of them are at the Mercado, drinking.
+    var cafe = scene.cafe
+    expect(not cafe.visible and cafe.art.is_empty(),"No Mercado before the end")
+    later.call({"end":"cafe"},.3)
+    expect(cafe.visible and page.lively and cafe.picture.modulate.a < 1. and not cafe.sipping(),"The Mercado comes in")
+    run.call(3.5)
+    expect(cafe.sipping() and cafe.couple.visible and cafe.hearts.size() > 2,"They drink, among hearts")
+    page.events.clear()
+    run.call(11.)
+    expect(page.events.count("away") == 1 and cafe.visible,"The last page is called once, with the Mercado behind it")
+    var old: Vector2 = scene.view
+    for size in [Vector2(412,915),Vector2(1280,720),Vector2(800,800)]:
+        scene.view = size
+        cafe.show_it()
+        var k: float = cafe.picture.scale.x
+        var seen := Rect2(cafe.picture.position+cafe.shot.couple.position*k,cafe.shot.couple.size*k)
+        expect(Rect2(Vector2.ZERO,size).encloses(seen),"The couple is whole at %s: %s" % [size,seen])
+        expect(cafe.picture.position.x <= 0. and cafe.picture.position.y <= 0. and (cafe.picture.position+cafe.shot.size*k+Vector2.ONE >= size),"The picture covers %s" % size)
+    scene.view = old
+    night.call({"kind":"toads","deep":1,"end":"","charm":0})
+    expect(not cafe.visible and green.call() == 0. and scene.strange.eerie == 0.,"The next game knows nothing of it")
+    later.call({"deep":5},2.)
     for t in scenes.toads: expect(scene.open_at(t.at) and scene.kind_at(t.at+t.way).b > .5,"A toad far from the water")
     # One leaps at Cláudio and is gone under the water at once: no frame of it back on the bank.
     var leaper: Dictionary = scenes.toads.filter(func(t): return t.show == 1.)[0]

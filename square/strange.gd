@@ -96,7 +96,7 @@ func setup(where: Node):
 func read(told, fresh: bool):
     omen = told if told is Dictionary else {}
     cult = omen.get("kind","") == "cult"
-    if omen.get("kind","") == "yellow": gold = 1.
+    if omen.get("kind","") in ["yellow","toads"]: gold = 1.
     elif cult: gold = 0.
     var landed: bool = omen.get("kind","") == "saucer"
     if landed != saucer:
@@ -125,6 +125,8 @@ func over() -> String:
 func green() -> float:
     if over() == "calm": return 0.
     if omen.get("kind","") == "yellow": return minf(1.,.42+.16*float(omen.get("deep",0)))
+    # The more Cláudio is taken with the doctor, the yellower they are.
+    if omen.get("kind","") == "toads": return .9*float(omen.get("charm",0))
     if not cult: return 0.
     return minf(1.,.62+.14*float(omen.get("deep",0)))
 
@@ -150,6 +152,7 @@ func advance(delta: float):
     bare = not busy
     square.tell(square.lit_materials(),"eerie",eerie)
     square.tell(square.lit_materials(),"gold",gold)
+    square.tell([square.floor_mat],"starry",float(omen.get("kind","") == "yellow"))
     square.tell(square.lit_materials(),"risen",risen)
     for arm in arms: reach(arm,delta)
     people(delta)

@@ -6382,8 +6382,6 @@
         ],
         "rescue": [
           "{lu} turns up beside you: \"{me}, Christopher needs you. He would not say what for. He is discreet.\"",
-          "{lu} again: \"{me}, your practice called. Somebody wants to bring Tuesday's session forward. To now.\"",
-          "{lu}, out of breath: \"{me}, it is your aunt.\" Which aunt? \"The one who will be very hurt to hear you asked.\"",
           "{lu} arrives, looks at the doctor, looks at you and invents nothing: \"{me}. Come here.\" It is by far the best excuse of the night."
         ],
         "invites": [
@@ -6540,8 +6538,8 @@
           ],
           "coffee": [
             "A case made up",
-            "Coffee under a street lamp. {lu} holds all three cups. Samantha crouches to scratch Christopher’s ear. “Mine used to wait right behind the door. For months after he died I kept coming in sideways.” Her hand goes still. Christopher nudges it until she carries on.",
-            "The assistant drinks his through the mouth of the toad, with a straw. He pays his share. He asks for a receipt.",
+            "A small table at the Mercado, in public and in good light. Samantha holds her cup with both hands. “My dog used to wait right behind the door. For months after he died I kept coming in sideways.” You make no joke. The lamps turn you both a little green, and neither of you mentions it.",
+            "At the counter inside, {lu} shares a pastry with Christopher and pretends not to look. The assistant drinks his coffee through the mouth of the toad, with a straw. He asks for a receipt.",
             "“Thank you for the light. Next time I will start with hello. S. S.”"
           ],
           "laugh_lu": [
@@ -6552,19 +6550,19 @@
           ],
           "coffee_lu": [
             "A case made up",
-            "Coffee for three, and the one in the middle is you. The doctor tells the truth, which is funnier than the fungus. By the second round she is asking for your theory on the stopped clock. You have four.",
-            "Cláudio pays, unsure when he became the topic. The assistant drinks through the mouth of the toad, with a straw, and asks for a receipt.",
-            "“Next Thursday. Bring the dog and the fifth theory. The man is optional. S. S.”"
+            "The small table at the Mercado has only two chairs, and you leave them both. From the counter inside you watch the doctor tell the truth, which is funnier than the fungus. Cláudio laughs in the right place. It must be the lamps: they both look rather green.",
+            "You share a pastry with Christopher and pretend not to look. The assistant drinks through the mouth of the toad, with a straw, and asks for a receipt.",
+            "“Next Thursday. Bring the dog, Cláudio and your theory on the stopped clock. S. S.”"
           ],
           "charm": [
             "The third phase",
-            "“Only five minutes,” you said. {lu} and Christopher waited the five, then the two hours. You came back in the morning, whistling, with glitter in one ear and no memory you will admit to.",
-            "In your pocket, a card from the institute. On the back: “I warned you it spreads by proximity.”"
+            "“Only a coffee,” you said. At the Mercado, by the second cup, your hand was green, and so was hers, and neither of you thought it worth mentioning. {lu} and Christopher waited five minutes, then two hours.",
+            "You came back in the morning, whistling, with glitter in one ear and no memory you will admit to. In your pocket, a card from the institute. On the back: “I warned you it spreads by proximity.”"
           ],
           "charm_lu": [
             "The third phase",
-            "“Only five minutes,” said Cláudio. You and Christopher waited the five, then the two hours. He came back in the morning, whistling, with glitter in one ear.",
-            "“It was work,” he explained. Christopher turned his face away. Neither of you spoke to him until Thursday."
+            "“Only a coffee,” said Cláudio. When you reached the Mercado the two of them were shining, green, one on each side of the small table, and he did not hear you call. You and Christopher waited five minutes, then two hours.",
+            "He came back in the morning, whistling, with glitter in one ear. “It was work,” he explained. Christopher turned his face away. Neither of you spoke to him until Thursday."
           ],
           "blackout": [
             "All at once",

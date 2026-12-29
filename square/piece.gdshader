@@ -7,6 +7,7 @@ uniform vec4 lamps[40];
 uniform float trunk = 0.; // part of the height, from the base, that never fades
 uniform float water = 0.;
 uniform float blood = 0.; // Carmen's second card: how far the water has turned red
+uniform float slime = 0.; // the doctor of the toads: how far it has turned green
 varying vec2 at;
 varying float foot;
 varying float fade;
@@ -36,9 +37,12 @@ void fragment() {
     vec3 c = t.rgb * night(at,out_here);
     c += t.rgb * flame(vec3(1.,.68,.36)) * min(warm,1.4) * .95;
     // The water is the only part of the fountain that is bluer than it is red.
-    float wet = water * blood * smoothstep(.015,.07,t.b-t.r);
+    float own = water * smoothstep(.015,.07,t.b-t.r);
+    float wet = own * blood;
+    float moss = own * slime * mix(.6,1.,slime);
     c = mix(c,vec3(1.75,.16,.14)*dot(c,vec3(.3,.4,.3)),wet);
-    c += water * (1.-.9*out_here) * mix(vec3(1.),vec3(1.6,.12,.1),wet) * smoothstep(.06,.2,t.b-t.r) * vec3(.10,.15,.20) * max(0.,sin(at.y*.45-TIME*10.+at.x*.12));
+    c = mix(c,vec3(.42,1.55,.30)*dot(c,vec3(.3,.4,.3)),moss);
+    c += water * (1.-.9*out_here) * mix(mix(vec3(1.),vec3(1.6,.12,.1),wet),vec3(.7,1.5,.35),moss) * smoothstep(.06,.2,t.b-t.r) * vec3(.10,.15,.20) * max(0.,sin(at.y*.45-TIME*10.+at.x*.12));
     vec2 base = vec2(at.x,foot);
     c = c*left(base) + t.rgb*ember*shed(base);
     float keep = smoothstep(1.-trunk-.12,1.-trunk+.04,UV.y);

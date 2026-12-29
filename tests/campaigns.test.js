@@ -497,6 +497,22 @@ for (const id of ids.filter(id => !process.env.ONLY || id === process.env.ONLY))
     if (process.env.TALLY) console.log(id, `${t.won}/${t.played}`, 'min', Math.round(t.minutes / t.won), 'san', Math.round(t.san / t.won), JSON.stringify(t.lost), 'wild', JSON.stringify(t.wild));
     assert.ok(t.won >= t.played * .8, `${id}: ${t.won}/${t.played} ${JSON.stringify(t.lost)}`);
 }
+// The croaking: the square shows how far Cláudio has fallen, he is rescued twice, and with her or over a coffee it ends at the Mercado.
+if (!process.env.ONLY || process.env.ONLY === 'sapos') for (const lead of ['claudio', 'lu']) {
+    Localization.lead = lead;
+    const start = () => { const ui = page(), g = Stories.create('sapos', ui); g.start(7919); g.goLive(null, [0, 1, 2]); return [g, ui]; };
+    let [g, ui] = start(), times = 0, before = 0;
+    assert.equal(g.omen.charm, 0);
+    while (!g.over && times++ < 20) { g.warm(1); assert.ok(g.omen.charm >= before - 1e-9 && g.omen.charm <= 1); before = g.omen.charm; }
+    assert.equal(g.story.saves, lead === 'lu' ? 0 : 2);
+    assert.equal(times, lead === 'lu' ? 6 : 8);
+    assert.ok(!ui.ended.win && ui.ended.vision === 'cafe' && g.omen.end === 'cafe' && g.omen.charm === 1);
+    for (const [k, vision] of [['coffee', 'cafe'], ['laugh', 'calm'], ['no', 'calm']]) {
+        [g, ui] = start();
+        g.win(k);
+        assert.ok(ui.ended.win && ui.ended.vision === vision && g.omen.end === vision, k);
+    }
+}
 // Every text of every case is used by the rules, and none is missing.
 const code = require('node:fs').readFileSync(require.resolve('../src/campaigns.js'), 'utf8');
 for (const [, key] of code.matchAll(/this\.(?:X|raw)\('(\w+[a-z0-9])'[,)]/g))

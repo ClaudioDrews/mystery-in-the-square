@@ -6334,8 +6334,6 @@
         ],
         "rescue": [
           "{lu} aparece ao teu lado: \"{me}, o Christopher precisa de ti. Não disse para quê. Ele é discreto.\"",
-          "{lu} de novo: \"{me}, ligaram do teu consultório. Querem adiantar a sessão de terça. Para agora.\"",
-          "{lu}, sem fôlego: \"{me}, é a tua tia.\" Que tia? \"A que vai ficar muito sentida se souber que perguntaste.\"",
           "{lu} chega, olha para a doutora, olha para ti e não inventa nada: \"{me}. Vem cá.\" É, de longe, a melhor desculpa da noite."
         ],
         "invites": [
@@ -6492,8 +6490,8 @@
           ],
           "coffee": [
             "Um caso inventado",
-            "Café, em pé, debaixo do poste. {lu} segura os três copos. Samantha se abaixa pra coçar a orelha de Christopher. “O meu me esperava atrás da porta. Quando ele morreu, passei meses entrando de lado.” A mão fica ali, quieta. Christopher empurra com a cabeça até ela continuar.",
-            "O assistente bebe o dele pela boca do sapo, com um canudo. Paga a sua parte. Pede recibo.",
+            "Uma mesinha no Mercado, em público e com luz. Samantha segura a xícara com as duas mãos. “O meu cachorro me esperava atrás da porta. Quando ele morreu, passei meses entrando de lado.” Não fazes piada. As lâmpadas deixam vocês dois um pouco verdes, e nenhum dos dois comenta.",
+            "No balcão, lá dentro, {lu} divide um pastel com Christopher e finge que não olha. O assistente bebe o café dele pela boca do sapo, com um canudo. Pede recibo.",
             "“Obrigada pela luz. Da próxima vez eu começo pelo oi. S. S.”"
           ],
           "laugh_lu": [
@@ -6504,19 +6502,19 @@
           ],
           "coffee_lu": [
             "Um caso inventado",
-            "Café para três, e quem senta no meio és tu. A doutora conta a verdade, que é mais engraçada do que o fungo. Na segunda rodada já te pergunta que teoria tens sobre o relógio parado. Tens quatro.",
-            "Cláudio paga a conta, sem entender em que momento virou assunto. O assistente bebe pela boca do sapo, com um canudo, e pede recibo.",
-            "“Quinta que vem. Traz o cachorro e a quinta teoria. O homem é opcional. S. S.”"
+            "A mesinha do Mercado só tem duas cadeiras, e tu deixas as duas para eles. Lá de dentro, do balcão, vês a doutora contar a verdade, que é mais engraçada do que o fungo. Cláudio ri na hora certa. Devem ser as lâmpadas: os dois estão meio verdes.",
+            "Divides um pastel com Christopher e finges que não olhas. O assistente bebe pela boca do sapo, com um canudo, e pede recibo.",
+            "“Quinta que vem. Traz o cachorro, o Cláudio e a tua teoria sobre o relógio parado. S. S.”"
           ],
           "charm": [
             "A terceira fase",
-            "“Só cinco minutos”, disseste. {lu} e Christopher esperaram as cinco, depois as duas horas. Voltaste de manhã, assobiando, com purpurina na orelha e nenhuma lembrança que aceites contar.",
-            "No teu bolso, um cartão do instituto. No verso: “Eu avisei que o contágio era por aproximação.”"
+            "“Só um café”, disseste. No Mercado, na segunda xícara, a tua mão já estava verde, e a dela também, e nenhum dos dois achou que fosse assunto. {lu} e Christopher esperaram cinco minutos, depois duas horas.",
+            "Voltaste de manhã, assobiando, com purpurina na orelha e nenhuma lembrança que aceites contar. No teu bolso, um cartão do instituto. No verso: “Eu avisei que o contágio era por aproximação.”"
           ],
           "charm_lu": [
             "A terceira fase",
-            "“Só cinco minutos”, disse Cláudio. Tu e Christopher esperaram os cinco, depois as duas horas. Ele voltou de manhã, assobiando, com purpurina na orelha.",
-            "“Foi trabalho”, explicou. Christopher virou a cara. Vocês dois não falaram com ele até quinta."
+            "“Só um café”, disse Cláudio. Quando chegaste ao Mercado, os dois brilhavam, verdes, um de cada lado da mesinha, e ele não te ouviu chamar. Tu e Christopher esperaram cinco minutos, depois duas horas.",
+            "Ele voltou de manhã, assobiando, com purpurina na orelha. “Foi trabalho”, explicou. Christopher virou a cara. Vocês dois não falaram com ele até quinta."
           ],
           "blackout": [
             "Todos ao mesmo tempo",

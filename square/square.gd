@@ -29,6 +29,7 @@ var pane := preload("res://window.gd").new()
 var strange := preload("res://strange.gd").new()
 var scenes := preload("res://scenes.gd").new()
 var screening := preload("res://screening.gd").new()
+var cafe := preload("res://cafe.gd").new()
 var colonel := preload("res://colonel.gd").new()
 var ze := preload("res://ze.gd").new()
 var miss := preload("res://miss.gd").new()
@@ -285,6 +286,8 @@ func _ready():
     scenes.setup(self)
     screening.setup(self)
     add_child(screening)
+    cafe.setup(self)
+    add_child(cafe)
     add_child(scenes)
     colonel.setup(self)
     add_child(colonel)
@@ -573,6 +576,7 @@ func _process(delta: float):
 func advance(delta: float):
     if dialogue: speech_time += delta
     screening.advance(delta)
+    cafe.advance(delta)
     talk_lift = move_toward(talk_lift,float(link.panel and link.side == 0.),delta*2.2)
     talk_side = move_toward(talk_side,link.side,delta*.9)
     lean = lean.lerp(link.leaning(self),1.-exp(-delta*1.8))
@@ -757,7 +761,7 @@ func sync_actors(delta: float):
         t.node.self_modulate.a = t.fade
         still = still and t.fade == aim
     settled = still
-    moving = camera.position != before or sectors.failing >= 0 or not settled or birds.airborne > 0 or strange.leaving() or scenes.stirring() or screening.on()
+    moving = camera.position != before or sectors.failing >= 0 or not settled or birds.airborne > 0 or strange.leaving() or scenes.stirring() or screening.on() or cafe.on()
     for body in actors.values():
         if not body.visible or not in_view(body.position): continue
         body.queue_redraw()
