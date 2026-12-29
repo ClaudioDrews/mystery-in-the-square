@@ -7104,8 +7104,8 @@
         "saw": {
           "bento": "Vi, sim. Passou por mim {d0}, {d1} e {d2}. Eu até cumprimentei. Trinta anos de portão, eu conheço quem foge.",
           "fiscal": "Declaro que a suspeita evadiu-se {d0}, {d1} e {d2}. Lavrei o auto antes de acontecer, para ganhar tempo.",
-          "tereza": "Que saída, meu bem! {d0}, {d1} e {d2}. Invejei a saída, não o broche.",
-          "guri": "Boss, foi ela. {d0}, {d1} e {d2}. Tenho quase certeza de que filmei. Quase.",
+          "tereza": "Que saída, meu bem! Ela passou {d0}, {d1} e {d2}. Invejei a saída, não o broche.",
+          "guri": "Boss, foi ela. Passou {d0}, {d1} e {d2}. Tenho quase certeza de que filmei. Quase.",
           "leitor": "Ergui os olhos do jornal e ela passava {d0}, {d1} e {d2}. Baixei os olhos. Já era notícia velha."
         },
         "recant": {
