@@ -905,7 +905,7 @@
                 if (x === 'carmen' && !st.on) {
                     const offered = st.done;
                     return [
-                        { label: this.X('accept'), hot: true, fn: () => { st.on = true; this.menuGuest(x, this.X('accepted', { who: nm(this.target), what: this.c.favours[st.done][0] }), this.X('accept')); this.ui.update(); } },
+                        { label: this.X('accept'), hot: true, fn: () => { st.on = true; this.menuGuest(x, this.X('accepted_' + st.done, { who: nm(this.target), what: this.c.favours[st.done][0] }), this.X('accept')); this.ui.update(); } },
                         this.option(this.X('refuse'), () => {
                             // The minute spent answering may have made Carmen do it herself.
                             const who = st.who[offered];
