@@ -6920,109 +6920,95 @@
       },
       "quarta": {
         "title": "The Fourth Card",
-        "blurb": "Carmen laid three cards on the rim of the fountain: a light will die, the water will bleed, a dead man will say your name. All three come true tonight. Somebody is giving fate a hand. The fourth card still lies face down.",
+        "blurb": "Carmen has laid three cards on the rim of the fountain: a light will die, the water will bleed, a dead man will say your name. All three will come true tonight, one by one, because somebody is giving destiny a hand. And leaves a clue each time.",
         "clues": {
           "lamp": [
             "Lamp wire, cut",
-            "A clean cut, slanting the wrong way: whoever held the pliers is left-handed. The end was wrapped in tape, so that nobody would get a shock. Fate, as far as anyone knows, is right-handed, and not so considerate."
+            "A clean cut, slanted the way of somebody who holds the pliers in the left hand. The end was wrapped in tape, so that nobody would get a shock. Whoever did this is left-handed."
           ],
           "water": [
-            "Bag of red dye",
-            "Half a kilo of dye, poured into the fountain with an arm in up to the elbow. It does not leave the skin in less than three days. On the rim are the coins people wished on, taken out first, dried and stacked."
+            "Small bag of red aniline",
+            "Half a kilo of aniline, poured into the fountain with the arm in up to the elbow. It does not come off the skin in less than three days. Whoever did this has a red arm."
           ],
           "name": [
-            "Recorder in the statue's mouth",
-            "The dead man's voice says your name, waits, and at the end, thinking it had stopped, whistles “Prenda Minha”. In tune."
+            "Recorder hidden by the statue",
+            "The deep voice says your name, waits and, thinking the thing was already off, whistles “Prenda Minha”. Whoever recorded this can whistle."
           ]
         },
-        "asks": [
-          "What were you doing when the lamp went out?",
-          "And when the water in the fountain turned red?",
-          "And when the voice in the statue said my name?"
+        "marks": [
+          "left",
+          "red to the elbow",
+          "just like the recording"
         ],
         "a": {
           "bento": [
             [
-              "Left hand. My keys have lived on that side since my first job.",
-              "My right. Stubborn lock, takes my strong hand."
+              "The left one. The key has gone in the pocket on that side since my first job.",
+              "The right one. The lock is stiff, only the strong hand can manage it."
             ],
             [
-              "Uniform dye. Boil the water, dip the sleeve. I should’ve let it cool. (The red ends at the bend of his arm.)",
-              "Go ahead. There’s a scar from an iron. No red."
+              "It is dye, for the uniform. I should have let it cool. (The arm is red to the elbow.)",
+              "Have a look. There is a scar from an iron. Nothing red."
             ],
             [
-              "Prenda Minha. I used to call my dog that way. (He repeats even the cracked note on the tape.)",
-              "Whistle? I blow and air comes out. Never managed a note."
+              "I can. I used to call the dog that way. (He whistles it just like the recording.)",
+              "I blow and only air comes out. I never managed a single note."
             ]
           ],
           "fiscal": [
             [
-              "Left. Note where I dragged the ink across the last line of my report.",
-              "Right. I keep my left free for my folder."
+              "The left one. See how I smudged the last line of the report.",
+              "The right one. The other hand stays free to hold the folder."
             ],
             [
-              "The cuff is clean. The arm… (One turn of the sleeve. A red drop stains his clipboard.)",
-              "Look all the way to the elbow. Last stain was coffee, last month."
+              "The cuff is clean. The rest… (The arm is red to the elbow.) It was the ink for the stamps. I shall open a case.",
+              "Check all the way up. The last stain was coffee, last month."
             ],
             [
-              "I practised that whistle for the staff contest for three months. Came second. The winner used a bird.",
-              "I know the words. If I try to whistle you’ll hear why I left the band."
+              "I rehearsed for three months for the civil servants' contest. (He whistles it just like the recording.) I came second. The winner used a bird.",
+              "I know the words. If I try to whistle, you will hear why I left the band."
             ]
           ],
           "tereza": [
             [
-              "My left, the good hand. I held my fan in the other so nobody would see it shake.",
-              "Right, dear. I do everything with it. My bracelets go on the left."
+              "The left one, my dear, it is my good hand.",
+              "The right one, my dear. I do everything with it."
             ],
             [
-              "I dyed some scenery. A glove split and I’m red to the elbow. Don’t tell wardrobe.",
-              "Not today, look. (She turns both arms over.) Stage dye leaves marks for days."
+              "I was dyeing scenery, and the glove tore. (The arm is red to the elbow.) Do not tell the costume lady.",
+              "Look here. (She shows both arms, clean.) I have not touched any paint today."
             ],
             [
-              "I even know the second part nobody plays. (She whistles the passage that followed your name.)",
-              "Whistling in a theatre is bad luck. Never learnt. Shall I sing it?"
+              "Up to the second part, which nobody knows. (She whistles it just like the recording.)",
+              "Whistling in a theatre is bad luck. I never learned. Shall I sing it instead?"
             ]
           ],
           "guri": [
             [
-              "Pliers in my right hand cost money. The cover on that lamp was loose already.",
-              "Right-handed. Even on the phone. What happened to the lamp?"
+              "The left one, boss. If I use the other, I lose money.",
+              "The right one, boss. Right-handed even on the phone."
             ],
             [
-              "Red dye. I was launching a new gourd. Supplier didn’t test it on skin. I did.",
-              "Look at both. Just a tan line at the sleeve."
+              "Aniline, boss. I was going to launch a red gourd, and I tested it on me. (The arm is red to the elbow.)",
+              "Look at both. Just the tan line where the T-shirt ends."
             ],
             [
-              "(He pulls the straw from the gourd and whistles Prenda Minha through it.) Better acoustics.",
-              "I can do a kettle. No tunes."
+              "(Guri takes the straw out of the gourd and whistles it through the tube, just like the recording.) Improves the acoustics.",
+              "I can do the sound of the kettle. Music, no."
             ]
           ],
           "leitor": [
             [
-              "Left. You finish each line with the news in your palm that way.",
-              "My right. The left held the paper open at the forecast."
+              "The left one. Whoever writes like that ends the line with the news on the palm of the hand.",
+              "The right one. The other holds the paper."
             ],
             [
-              "It came off my arm. I tried the sports section as a towel. Now the league table is all red, even the teams that play in blue.",
-              "Printer’s ink. Rub it. See? It stains the paper. My arm’s clean."
+              "It was the special section, all in colour. The ink comes off. (The arm is red to the elbow.)",
+              "You may. The paper stains my fingers, but the arm is clean."
             ],
             [
-              "When the bank closed I didn’t know what to do with my mouth. Learned to whistle Prenda Minha all the way through.",
-              "Gave up when I chipped my front tooth. No sound comes out."
-            ]
-          ],
-          "carmen": [
-            [
-              "Left. The other was busy holding your fortune. Want to see? (She offers her empty right hand.)",
-              "Right. I held a candle in my left. There’s still wax, look."
-            ],
-            [
-              "These? The water took the dye from my shawl. The dye on my arm decided to stay.",
-              "Bracelet marks. (She removes them one at a time. Only paler skin beneath.)"
-            ],
-            [
-              "(She whistles the first phrase. The bronze mouth answers with the second.) We were rehearsing.",
-              "Never could. Of everything the birds taught me, I only learnt how to leave."
+              "I learned all of it, when the bank closed and I had nothing to do. (He whistles it just like the recording.)",
+              "I gave up trying when I broke my front tooth. Nothing comes out any more."
             ]
           ]
         },
@@ -7031,28 +7017,33 @@
           "fiscal": "“Carmen came to me with an 1890 petition nobody wanted to file. I said I could not; she asked how long it had been since I did anything on time. I spent the whole night at the lamp, with tape and pliers, because for once somebody was going to get an answer before sunrise. Thirty years of forecast without execution; I only wanted one thing to happen as written.”",
           "tereza": "“Carmen asked me to read the fourth card; I said I did not know how to read what had not happened yet. She laughed at me, and nobody had laughed at me without malice in years. I wanted the night to have a stage manager. They never let me direct even my own exit.”",
           "guri": "“Destiny as a service, boss. Carmen was my first customer. She just didn't know it. And it worked! Something of mine worked, and I can't even tell anybody.”",
-          "leitor": "“Just once I wanted to read a piece of news before everybody else. I had to make the news. It felt exactly like reading it.”",
-          "carmen": "“It was me. I wanted to know whether a fortune-teller who is right three times in a night goes hungry or goes afraid. The Carmen who is wrong begs; the one who is right can never sleep again without checking the card. Now I know which is worse.”"
+          "leitor": "“Just once I wanted to read a piece of news before everybody else. I had to make the news. It felt exactly like reading it.”"
         },
         "t": {},
         "x": {
-          "hud": "Predictions",
+          "hud": "Clues",
           "lead": "Carmen did not charge. That is the worrying part. “A light will die. The water will bleed. A dead man will say your name.” And she covered the fourth card with her hand, the way one covers a child's mouth. {lu} whispers: \"She said it like somebody reading an electricity bill. And she has had no supper. Did you notice?\"",
-          "hint": "There are six, counting Carmen. Each prediction leaves a trace of whoever helped it along; ask everybody the three questions. Her answers need an ear: when she knows, she is brief. When she invents, she is beautiful.",
-          "comes_0": "A lamp bursts and hangs. The first card. Something was left {place}.",
-          "comes_1": "The fountain runs red. The Nereids do not even blink. The second card. Something was left {place}.",
-          "comes_2": "A voice without a mouth says your name. The third card. It came from somewhere {place}.",
-          "cards": "Ask for a card about: {name}",
-          "card_short_yes": "“{who}. Could be.”",
-          "card_short_no": "“{who}. No.”",
-          "card_long_yes": "“I see {who} standing in a burning tower, the moon for a witness and the crime running through those fingers like the sand of Laranjal beach.”",
-          "card_long_no": "“{who} is a pond without wind, where even lies come to drink and leave washed, white as herons.”",
-          "goal_gather": "Wait for the three predictions, find the trace of each and work out who, among the six, made them happen.",
-          "lu_ask": "\"You still have to ask {who}. Do as you did with the others: ask and write down the answer.\"",
-          "lu_wait": "\"There's a prediction still to come true. Here I'm hoping something I don't want will hurry up and happen.\"",
-          "lu_say": "\"Only one person fits all three. Compare them in the diary. And Carmen counts.\"",
-          "goal_say": "Compare the answers in the diary and confront the one who fits all three clues. Include Carmen.",
-          "goal_wait": "Use Wait or explore the square until the next prediction comes true."
+          "hint": "Each prediction that comes true leaves a clue to whoever made it happen. Find the clue, ask the regulars and rule out those who do not fit. Whoever fits all three did it.",
+          "comes_0": "A crack, and the lights in the {quad} sector go out. The first card said: “A light will die.”",
+          "after_0": "It was no fault. Somebody cut the wire of a lamp {place}. Go there and see what was left.",
+          "comes_1": "The water of the Fountain of the Nereids turns red. The second card said: “The water will bleed.”",
+          "after_1": "It is not blood, it is dye. Whoever poured it in left something at the edge of the fountain.",
+          "comes_2": "At the corner by the Grande Hotel, the statue of Simões Lopes Neto speaks: “{me}… {me}…” The third card said: “A dead man will say your name.”",
+          "after_2": "Statues do not speak. Somebody has hidden something near it.",
+          "voice": "{me}… {me}…",
+          "goal_wait": "Take a walk in the square. The next prediction will not be long.",
+          "goal_track_0": "Look for what was left by the lamp that went out.",
+          "goal_track_1": "Look for what was left at the edge of the red fountain.",
+          "goal_track_2": "Find where the voice comes from, near the statue of Simões.",
+          "goal_ask_0": "Whoever cut the wire is left-handed. Ask {who}.",
+          "goal_ask_1": "Whoever dyed the fountain has a red arm. Ask {who}.",
+          "goal_ask_2": "Whoever recorded the voice can whistle. Ask {who}.",
+          "goal_say": "Only one person fits all three clues. Look at your diary, and accuse them.",
+          "lu_track": "\"Somebody left a clue. Let's go and see before it's gone.\"",
+          "lu_ask": "\"{who} still hasn't been asked. Whoever doesn't fit the clue is off the list.\"",
+          "lu_wait": "\"One prediction hasn't come true yet. Here I am hoping that something I don't want to happen will hurry up and happen.\"",
+          "lu_say": "\"Only one person fits all three. Compare in the diary.\"",
+          "d_colors": "Yellow: fits the clue."
         },
         "end": {
           "win": [
@@ -7060,12 +7051,6 @@
             "{why}",
             "{who} hands over the pliers, the bag and what is left of a whistle. Carmen listens with folded arms. “I made up all three. I needed supper. And you people made them true. That is the ugly part. Tomorrow there will be a queue at this fountain, and nobody will laugh when I am wrong.”",
             "She turns over the fourth card. It is blank. “That one is me not knowing,” she says. {lu} asks if she likes soup. Carmen says yes, and slips the blank card under her plate."
-          ],
-          "carmen": [
-            "The fourth card",
-            "{why}",
-            "She laughs, tired, her arms red to the elbow. {lu} asks about the fourth card. Carmen turns it over: it is a picture of the three of you, you, {lu} and Christopher, looking at a card.",
-            "“That one,” she says, “I did not make.”"
           ],
           "wrong": [
             "So be it",
@@ -7086,34 +7071,29 @@
         },
         "questions": {
           "bento": [
-            "How did you open the gate in the dark?",
-            "Could you roll that sleeve up to your elbow?",
-            "What was the whistle at the end of the recording?"
+            "Which hand do you open the gate with?",
+            "Would you roll up your sleeve?",
+            "Can you whistle “Prenda Minha”?"
           ],
           "fiscal": [
-            "Which hand held your pen when the lights went out?",
-            "May I check your cuffs?",
-            "Do you know the tune left on the tape?"
+            "Which hand do you write with?",
+            "May I check your arms?",
+            "Can you whistle “Prenda Minha”?"
           ],
           "tereza": [
-            "Which hand was free when the lamp went out?",
-            "Been using dye today?",
-            "Can you whistle the tune from the statue?"
+            "Which hand do you do your make-up with?",
+            "May I see your arms?",
+            "Can you whistle “Prenda Minha”?"
           ],
           "guri": [
-            "Left-handed, Guri? What about the lamp?",
-            "Show me the arm you hold the flask with?",
-            "Can you whistle what’s on the tape?"
+            "Guri, which hand do you pour the mate with?",
+            "Let me see your arms?",
+            "Can you whistle “Prenda Minha”?"
           ],
           "leitor": [
-            "Which hand did you jot the blackout time down with?",
-            "Did the red on the paper come from the fountain?",
-            "Do you whistle as you read?"
-          ],
-          "carmen": [
-            "Which hand cut the deck in the dark?",
-            "And these marks on your arms?",
-            "Can you whistle the statue’s tune?"
+            "Which hand do you do the crossword with?",
+            "May I see your arms?",
+            "Can you whistle “Prenda Minha”?"
           ]
         }
       },

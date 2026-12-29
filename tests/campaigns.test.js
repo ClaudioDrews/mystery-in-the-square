@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const Localization = require('../src/localization.js');
 const E = require('../src/engine.js');
-const { nm } = require('../src/game.js');
+const { nm, STATUE } = require('../src/game.js');
 const Stories = require('../src/stories.js');
 const Campaigns = require('../src/campaigns.js');
 const { NPCS, NODES } = E, { CASES, COMMON, HATCHES, CORNERS, RACKS } = Campaigns;
@@ -110,13 +110,39 @@ const BOTS = {
         pick(g, g.X('stage_clap'));
     },
     quarta(g) {
-        while (g.story.came < 3 && !g.over) { gather(g); if (!g.over && g.story.came < 3) g.pay('wait'); }
-        gather(g);
-        const said = {};
-        each(g, g.cast6, x => { said[x] = g.c.questions[x].map(a => g.over ? '' : pick(g, a)); });
-        if (g.over) return;
-        const fit = g.cast6.filter(x => g.c.a[x].every(([yes], i) => said[x][i] === yes));
-        assert.equal(fit.length, 1);
+        const st = g.story, name = ['lamp', 'water', 'name'];
+        for (let n = 0; n < 3; n++) {
+            for (let k = 0; k < 12 && st.came <= n && !g.over; k++) g.idle();
+            if (g.over) return;
+            // It happens in the square: a sector goes dark, the water turns red, the statue speaks near its recorder.
+            assert.equal(st.came, n + 1);
+            const item = g.clue(n);
+            assert.ok(item.x != null && g.ui.logs.some(t => t.startsWith(g.X('after_' + n, { place: NODES[item.node].locationPhrase }))));
+            assert.equal(g.omen.blood, n > 0);
+            if (n === 0) assert.ok(g.isDark(NODES[item.node].q));
+            if (n === 2) assert.ok(far(item, STATUE) <= 2);
+            assert.ok(g.nextLead().startsWith(g.X('goal_track_' + n)));
+            walk(g, p => far(p, item) <= 1);
+            if (g.over) return;
+            if (n === 2) assert.deepEqual(g.chatter, { who: 'simoes', text: g.X('voice', { me: nm('me') }) });
+            g.take(item);
+            assert.ok(g.holds(name[n]) && g.chatter?.who !== 'simoes');
+            // Only whoever fits what is known so far is asked: five, then three, then two.
+            const left = [...g.left];
+            assert.equal(left.length, [5, 3, 2][n]);
+            each(g, left, x => {
+                const text = pick(g, g.c.questions[x][n]);
+                assert.equal(text.includes(g.c.marks[n]), g.fits(x, n), text);
+            });
+            if (g.over) return;
+            assert.ok(st.came > n + 1 || !g.left.length);
+        }
+        // The diary alone says who fits all three.
+        const lines = g.pages()[0].lines, fit = NPCS.filter(x => lines.filter(l => l[0] === nm(x) && l[3].parts.length).length === 3);
+        assert.ok(lines.every(l => l[3].parts.every(p => l[1].includes(p))));
+        assert.equal(lines.length, 10);
+        assert.deepEqual(fit, [st.culprit]);
+        assert.equal(g.nextLead(), g.X('goal_say'));
         if (meet(g, fit[0])) sure(g, g.X('accuse'));
     },
     joia(g) {

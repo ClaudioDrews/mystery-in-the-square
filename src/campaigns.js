@@ -22,7 +22,7 @@
     const CORNERS = { nw: { x: 0, y: 4 }, ne: { x: 33, y: 4 }, se: { x: 33, y: 22 }, sw: { x: 0, y: 22 } };
     const FOUNTAIN = { x: 17, y: 15 };
 
-    function kinds(Tale, { nm, T, fill, far, topicOf, NPCS, NODES, NODE_IDS, S }) {
+    function kinds(Tale, { nm, T, fill, far, topicOf, NPCS, NODES, NODE_IDS, S, STATUE }) {
         const PLACES = NODE_IDS.filter(n => n !== 'teatro');
         const place = n => NODES[n].locationPhrase;
 
@@ -686,76 +686,123 @@
                 this.occ.add(this.k(guest));
             }
         }
-        /** Three predictions that come true with some help. Six may have helped: Carmen counts. */
+        /** Three predictions that come true with some help, one at a time: each happens in the square and leaves a
+         *  clue to a trait of whoever did it. Each trait rules people out, and only those left are asked about the next. */
         class Fourth extends Fortune {
-            get cast6() { return [...NPCS, 'carmen']; }
-            nextLead() {
-                if (this.hint === 'say' || this.hint === 'wait') return this.X('goal_' + this.hint);
-                return super.nextLead();
+            static load(ui, text) {
+                const g = super.load(ui, text);
+                if (!g.story.calm)
+                    throw Error('save of the old rules');
+                return g;
             }
+            get lamps() { return 1.6; }
+            /** Red water in the fountain from the second prediction on. */
+            get omen() { return { ...super.omen, blood: this.story.came > 1 }; }
             setting(dice) {
-                const culprit = dice.int(0, 2) ? dice.pick(NPCS) : 'carmen', fails = dice.shuffle([0, 1, 2]), others = dice.shuffle(this.cast6.filter(x => x !== culprit));
-                Object.assign(this.story, { culprit, fails: Object.fromEntries(others.map((x, i) => [x, fails[i % 3]])), answers: {}, cleared: [], came: 0, cards: [] });
+                const [culprit, ...others] = dice.shuffle(NPCS);
+                Object.assign(this.story, { culprit, fails: Object.fromEntries(others.map((x, i) => [x, [0, 0, 1, 2][i]])), answers: {}, cleared: [], came: 0, calm: 1 });
                 this.bring('carmen', 'monu');
                 this.strew(['lamp', 'water', 'name'], { dig: 0, kinds: { lamp: 'odd', water: 'odd' } });
-                this.items.forEach((i, n) => Object.assign(i, { turn: n, lands: { x: i.x, y: i.y }, x: null, y: null }));
+                this.items.forEach((i, n) => Object.assign(i, { turn: n, x: null, y: null }));
             }
-            fits(x, i) { return this.story.fails[x] !== i; }
-            answer(x, i) { return this.c.a[x][i][+!this.fits(x, i)]; }
-            get left() { return this.cast6.filter(x => !this.story.cleared.includes(x) && this.have.some(i => !this.story.answers[x]?.includes(i.turn))); }
-            scatter(...args) {
-                const wait = this.items.filter(i => i.lands && i.x == null);
-                wait.forEach(i => Object.assign(i, i.lands));
-                super.scatter(...args);
-                wait.forEach(i => Object.assign(i, { x: null, y: null }));
-            }
-            afterAdvance() {
+            clue(n) { return this.hunted.find(i => i.turn === n); }
+            fits(x, n) { return this.story.fails[x] !== n; }
+            answer(x, n) { return this.c.a[x][n][+!this.fits(x, n)]; }
+            /** Who is still in question when the clue n is found: whoever failed an earlier one is not. */
+            suspects(n) { return NPCS.filter(x => !(this.story.fails[x] < n) && !this.story.cleared.includes(x)); }
+            answered(x, n) { return !!this.story.answers[x]?.includes(n); }
+            get left() { const n = this.story.came - 1; return n >= 0 && this.clue(n).found ? this.suspects(n).filter(x => !this.answered(x, n)) : []; }
+            /** The next prediction waits until the last one has been followed up, and for a talk to end. */
+            due() {
                 const st = this.story;
-                if (st.came > 2 || this.min < [2, 7, 12][st.came])
+                if (this.over || this.busy || !this.socialWorld || this.sceneBusy || st.came > 2 || this.ui.talking?.())
                     return;
-                const item = this.hunted[st.came];
-                Object.assign(item, item.lands);
-                this.ui.log(this.X('comes_' + st.came, { place: place(item.node) }), 'warn');
-                st.came++;
+                if (st.came ? this.clue(st.came - 1).found && !this.left.length : this.min >= 1 || st.calm > 6)
+                    this.comeTrue(st.came++);
             }
+            idle() {
+                super.idle();
+                if (!this.story.came && !this.sceneBusy)
+                    this.story.calm++;
+                this.due();
+            }
+            afterAdvance() { this.due(); }
+            comeTrue(n) {
+                const item = this.clue(n);
+                let quad = null;
+                if (n === 0) {
+                    // Of the lamps still on, those that would go first; the fountain and the statue have their own turn.
+                    const lit = E.QUADS.filter(q => !this.isDark(q)), own = [NODES.monu.q, this.quadAt(STATUE)], free = lit.filter(q => !own.includes(q));
+                    quad = (free.length ? free : lit).reduce((a, b) => this.w.blackout[b] < this.w.blackout[a] ? b : a);
+                    item.node = this.dice.pick(PLACES.filter(p => NODES[p].q === quad));
+                    this.blackout(quad);
+                    if (this.over)
+                        return;
+                }
+                else
+                    item.node = 'monu';
+                const [x, y] = NODES[item.node].c;
+                this.drop(item, n === 2 ? STATUE : { x, y });
+                this.sceneLines([this.X('comes_' + n, { me: nm('me'), quad: quad && E.QUAD_OF[quad] }), this.X('after_' + n, { place: place(item.node) })]);
+                this.ui.update();
+            }
+            /** Leaves a thing on the free cell nearest to a place. */
+            drop(item, at) {
+                const taken = this.occupied(), { table } = this.story;
+                for (const o of [this.p, table, ...this.items.filter(i => !i.found && i.x != null)])
+                    if (o)
+                        taken.add(this.k(o));
+                let best = null;
+                for (let y = 0; y < E.H; y++)
+                    for (let x = 0; x < E.W; x++) {
+                        const d = Math.hypot(x - at.x, y - at.y);
+                        if (d > 0 && E.walkable(x, y) && !taken.has(x + ',' + y) && (!best || d < best.d))
+                            best = { x, y, d };
+                    }
+                Object.assign(item, { x: best.x, y: best.y });
+            }
+            /** The statue goes on calling, for whoever is near enough, until the recorder is found. */
+            get chatter() {
+                if (this.story.came > 2 && !this.over && !this.holds('name') && far(this.p, STATUE) <= 7)
+                    return { who: 'simoes', text: this.X('voice', { me: nm('me') }) };
+                return super.chatter;
+            }
+            witnessAskable() { return false; }
+            followWitness() { return []; }
             speak(x, menu) {
-                return this.have.flatMap(i => {
-                    const n = i.turn, ask = this.c.questions[x][n], asked = this.story.answers[x] = this.story.answers[x] || [];
-                    if (asked.includes(n))
-                        return [];
-                    return [this.option(ask, () => {
-                        if (!asked.includes(n))
-                            asked.push(n);
+                return this.have.filter(i => this.suspects(i.turn).includes(x) && !this.answered(x, i.turn)).map(({ turn: n }) => {
+                    const ask = this.c.questions[x]?.[n];
+                    return this.option(ask, () => {
+                        const answers = this.story.answers[x] ||= [];
+                        if (!answers.includes(n))
+                            answers.push(n);
                         menu.call(this, x, this.answer(x, n), ask);
-                    }, { cost: 'topic', hot: true })];
+                    }, { cost: 'topic', hot: true });
                 });
             }
             extras(x) {
-                const st = this.story, o = [];
-                if (x === 'carmen')
-                    this.have.filter(i => !st.cards.some(c => c.i === i.turn)).forEach(i => o.push(this.option(this.X('cards', { name: this.c.clues[i.clue][0] }), () => this.deal(i.turn), { cost: 'topic' })));
-                if (this.have.length === 3 && !st.cleared.includes(x) && st.answers[x]?.length === 3)
-                    o.push({ label: this.X('accuse'), fn: () => this.confirm(x, () => this.nameOne(x)) });
-                return o;
-            }
-            /** A card about one of the five: true when it is short, false when it is beautiful. */
-            deal(i) {
-                const st = this.story, true_ = !!this.dice.int(0, 1), x = this.dice.pick(NPCS), yes = this.fits(x, i) === true_;
-                const text = this.X(`card_${true_ ? 'short' : 'long'}_${yes ? 'yes' : 'no'}`, { who: nm(x) });
-                st.cards.push({ i, x, true_, yes });
-                this.note('carmen', `${this.c.clues[this.hunted[i].clue][0]}: ${text}`);
-                this.menuGuest('carmen', text, this.X('cards', { name: this.c.clues[this.hunted[i].clue][0] }));
+                return NPCS.includes(x) && this.holds('name') && !this.story.cleared.includes(x) ? [{ label: this.X('accuse'), fn: () => this.confirm(x, () => this.nameOne(x)) }] : [];
             }
             nameOne(x) {
                 const st = this.story;
                 if (x === st.culprit)
-                    return this.win(x === 'carmen' ? 'carmen' : 'win');
+                    return this.win('win');
                 st.cleared.push(x);
                 this.slip('wrong', this.X('not_it', { who: nm(x) }), { who: x });
             }
-            get hint() { return this.hunted.some(i => !i.found && i.x != null) ? 'find' : this.left.length ? 'ask' : this.story.came < 3 ? 'wait' : 'say'; }
-            get hintValues() { return { who: nm(this.left[0] || 'carmen') }; }
-            pages() { return [this.said(this.c.asks, (x, i) => this.answer(x, i))]; }
+            get hint() { const n = this.story.came - 1; return n < 0 ? 'wait' : !this.clue(n).found ? 'track' : this.left.length ? 'ask' : n < 2 ? 'wait' : 'say'; }
+            get hintValues() { return { who: nm(this.next1) }; }
+            /** Whoever is nearest among those still to be asked. */
+            get next1() { return this.left.reduce((a, b) => a && far(this.p, this.ent[a]) <= far(this.p, this.ent[b]) ? a : b, null) || 'bento'; }
+            get goal() { return this.X('goal_' + this.hint + (['track', 'ask'].includes(this.hint) ? '_' + (this.story.came - 1) : ''), this.hintValues); }
+            nextLead() {
+                const at = this.hint === 'track' ? this.clue(this.story.came - 1) : this.hint === 'ask' ? this.ent[this.next1] : null;
+                return this.goal + (at ? this.bearing(at) : '');
+            }
+            pages() {
+                const { answers } = this.story;
+                return [{ title: this.X('d_said'), note: this.X('d_colors'), lines: NPCS.flatMap(x => [...answers[x] || []].sort().map(n => [nm(x), this.answer(x, n), this.c.questions[x][n], { parts: this.fits(x, n) ? [this.c.marks[n]] : [] }])) }];
+            }
             get ends() { return { who: nm(this.story.culprit), why: this.c.reveal[this.story.culprit] }; }
             face(win) { return win ? this.story.culprit : 'carmen'; }
         }

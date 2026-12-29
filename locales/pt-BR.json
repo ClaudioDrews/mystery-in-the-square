@@ -6872,109 +6872,95 @@
       },
       "quarta": {
         "title": "A quarta carta",
-        "blurb": "Carmen pôs três cartas na borda da fonte: uma luz vai morrer, a água vai sangrar, um morto vai dizer o teu nome. As três se cumprem esta noite. Alguém está ajudando o destino. A quarta carta continua virada para baixo.",
+        "blurb": "Carmen pôs três cartas na borda da fonte: uma luz vai morrer, a água vai sangrar, um morto vai dizer o teu nome. As três vão se cumprir esta noite, uma por uma, porque alguém está dando uma mão ao destino. E cada vez deixa uma pista.",
         "clues": {
           "lamp": [
             "Fio do poste, cortado",
-            "Um corte limpo, inclinado para o lado errado: quem segurou o alicate é canhoto. A ponta foi encapada com fita, para ninguém levar choque. O destino, até onde se sabe, é destro, e não tem esses cuidados."
+            "Um corte limpo, inclinado do jeito de quem segura o alicate com a mão esquerda. A ponta foi encapada com fita, para ninguém levar choque. Quem fez isso é canhoto."
           ],
           "water": [
             "Saquinho de anilina vermelha",
-            "Meio quilo de anilina, despejado na fonte com o braço enfiado até o cotovelo. Isso não sai da pele em menos de três dias. Na borda, as moedas dos desejos, tiradas antes, secas e empilhadas."
+            "Meio quilo de anilina, despejado na fonte com o braço enfiado até o cotovelo. Isso não sai da pele em menos de três dias. Quem fez isso está com o braço vermelho."
           ],
           "name": [
-            "Gravador na boca da estátua",
-            "A voz do morto diz o teu nome, espera, e no fim, achando que já tinha desligado, assobia “Prenda Minha”. Afinado."
+            "Gravador escondido junto à estátua",
+            "A voz grave diz o teu nome, espera e, achando que já tinha desligado, assobia “Prenda Minha”. Quem gravou isso sabe assobiar."
           ]
         },
-        "asks": [
-          "O que você estava fazendo quando o poste apagou?",
-          "E quando a água da fonte virou vermelha?",
-          "E quando a voz da estátua disse o meu nome?"
+        "marks": [
+          "esquerda",
+          "vermelho até o cotovelo",
+          "assobia igual à gravação"
         ],
         "a": {
           "bento": [
             [
               "Com a esquerda. A chave vai no bolso desse lado desde o meu primeiro emprego.",
-              "Abri com a direita. A fechadura é dura, só a mão forte dá conta."
+              "Com a direita. A fechadura é dura, só a mão forte dá conta."
             ],
             [
-              "É tinta de tingir uniforme. Ferve a água, mergulha a manga. Eu devia ter esperado esfriar. (A mancha vermelha acaba bem na dobra do braço.)",
-              "Pode. Tem uma cicatriz de ferro de passar. Vermelho nenhum."
+              "É tinta de tingir uniforme. Eu devia ter esperado esfriar. (O braço está vermelho até o cotovelo.)",
+              "Pode olhar. Tem uma cicatriz de ferro de passar. Vermelho, nenhum."
             ],
             [
-              "Prenda Minha. Eu chamava o cachorro assim. (Ele repete até a nota que falhou na fita.)",
-              "Assobio? Eu sopro e o ar sai. Nunca consegui tirar uma nota."
+              "Sei. Eu chamava o cachorro assim. (Ele assobia igual à gravação.)",
+              "Eu sopro e só sai ar. Nunca consegui tirar uma nota."
             ]
           ],
           "fiscal": [
             [
-              "Na esquerda. Veja onde arrastei a tinta na última linha do auto.",
-              "Na direita. Mantenho a esquerda livre pra segurar a pasta."
+              "Com a esquerda. Veja como arrastei a tinta na última linha do auto.",
+              "Com a direita. A outra mão fica livre para segurar a pasta."
             ],
             [
-              "O punho está limpo. Já o braço… (Ele dobra a manga uma vez só. Uma gota encarnada marca a prancheta.)",
-              "Confira até o cotovelo. A última mancha foi de café, no mês passado."
+              "O punho está limpo. Já o resto… (O braço está vermelho até o cotovelo.) Foi a tinta do carimbo. Vou abrir um processo.",
+              "Confira até em cima. A última mancha foi de café, no mês passado."
             ],
             [
-              "Eu ensaiei esse assobio três meses pro concurso dos servidores. Fiquei em segundo. O primeiro usou um passarinho.",
-              "Conheço a letra. Se eu tentar assobiar, vai-se ouvir o motivo de eu ter saído da banda."
+              "Ensaiei três meses para o concurso dos servidores. (Ele assobia igual à gravação.) Fiquei em segundo. O primeiro usou um passarinho.",
+              "Conheço a letra. Se eu tentar assobiar, vai-se ouvir por que eu saí da banda."
             ]
           ],
           "tereza": [
             [
-              "A esquerda, que é a mão boa. Na outra eu segurava o leque, pra ninguém ver que eu tremia.",
-              "A direita, meu bem. Faço tudo com ela. Na esquerda uso as pulseiras."
+              "Com a esquerda, meu bem, que é a mão boa.",
+              "Com a direita, meu bem. Faço tudo com ela."
             ],
             [
-              "Andei tingindo cenário. A luva furou e fiquei com esse vermelho até o cotovelo. Tu não conta pra figurinista.",
-              "Hoje não, olha aqui. (Ela vira os dois braços.) Tinta de palco deixa sinal por dias."
+              "Andei tingindo cenário, e a luva furou. (O braço está vermelho até o cotovelo.) Não conta pra figurinista.",
+              "Olha aqui. (Ela mostra os dois braços, limpos.) Hoje não mexi em tinta nenhuma."
             ],
             [
-              "Sei até a segunda parte, que ninguém toca. (Ela assobia o trecho que veio depois do teu nome.)",
-              "Assobio em teatro dá azar. Nunca aprendi. Tu queres que eu cante?"
+              "Até a segunda parte, que ninguém conhece. (Ela assobia igual à gravação.)",
+              "Assobio em teatro dá azar. Nunca aprendi. Queres que eu cante?"
             ]
           ],
           "guri": [
             [
-              "Se eu uso a direita com alicate dá prejuízo. O poste já tava com a tampa solta, isso eu vi.",
-              "Destro. Até pra mexer no telefone. Que foi que houve com o poste?"
+              "Com a esquerda, boss. Se eu uso a outra, dá prejuízo.",
+              "Com a direita, boss. Destro até pra mexer no telefone."
             ],
             [
-              "Vermelho de anilina. Eu ia lançar uma cuia nova, só que o fornecedor não testou na pele. Eu testei.",
+              "Anilina, boss. Eu ia lançar uma cuia vermelha, e testei em mim. (O braço está vermelho até o cotovelo.)",
               "Olha os dois. Só a marca do sol onde termina a camiseta."
             ],
             [
-              "(O Guri tira a bomba da cuia e assobia Prenda Minha pelo tubo.) Melhora a acústica.",
+              "(O Guri tira a bomba da cuia e assobia igual à gravação, pelo tubo.) Melhora a acústica.",
               "Sei fazer o barulho da chaleira. Música, não."
             ]
           ],
           "leitor": [
             [
-              "Na esquerda. Quem escreve assim termina a linha com a notícia na palma da mão.",
-              "Com a direita. A esquerda segurava o jornal aberto na página da previsão."
+              "Com a esquerda. Quem escreve assim termina a linha com a notícia na palma da mão.",
+              "Com a direita. A outra segura o jornal."
             ],
             [
-              "Do meu braço. Tentei secar com o caderno de esportes. Agora a tabela é toda vermelha, inclusive o Brasil de Pelotas que já era.",
-              "É da gráfica. Passa o dedo. Viu? O papel mancha, meu braço está limpo."
+              "Foi o caderno especial, todo em cores. Solta tinta. (O braço está vermelho até o cotovelo.)",
+              "Pode. O jornal mancha os dedos, mas o braço está limpo."
             ],
             [
-              "Quando o banco fechou eu fiquei sem saber o que fazer com a boca. Aprendi Prenda Minha inteira, assobiada.",
+              "Aprendi inteira, quando o banco fechou e eu fiquei sem ter o que fazer. (Ele assobia igual à gravação.)",
               "Parei de tentar quando quebrei o dente da frente. Não sai mais nada."
-            ]
-          ],
-          "carmen": [
-            [
-              "Na esquerda. A outra estava ocupada segurando a tua sorte. Quer ver? (Ela oferece a direita, vazia.)",
-              "Direita. Na esquerda eu segurava a vela. Ficou a cera, olha aqui."
-            ],
-            [
-              "Essas aqui? A água levou a tinta do meu xale. A do braço resolveu ficar.",
-              "São de pulseira. (Ela as tira uma por uma. No braço, só a pele mais clara.)"
-            ],
-            [
-              "(Ela assobia a primeira frase. Da boca de bronze vem a segunda.) Estávamos ensaiando.",
-              "Nunca consegui. De tudo o que me ensinaram os pássaros, só aprendi a ir embora."
             ]
           ]
         },
@@ -6983,28 +6969,33 @@
           "fiscal": "“A Carmen me procurou com um requerimento de 1890 que ninguém queria arquivar. Eu disse que não podia; ela perguntou há quanto tempo eu não fazia algo no prazo. Passei a noite inteira no poste, com a fita e o alicate, porque pela primeira vez alguém ia receber a resposta antes do sol. Trinta anos de previsão sem execução; eu só queria uma coisa que acontecesse como estava escrito.”",
           "tereza": "“A Carmen me pediu que eu lesse a quarta carta; eu disse que não sabia ler o que ainda não tinha acontecido. Ela riu de mim, e fazia anos que ninguém ria sem deboche. Eu quis que a noite tivesse direção de palco. Nunca me deixaram dirigir nem a minha saída.”",
           "guri": "“Destino como serviço, boss. A Carmen era a minha primeira cliente. Ela só não sabia. E deu certo! Alguma coisa minha deu certo, e eu não posso nem contar.”",
-          "leitor": "“Eu só queria, uma vez, ler uma notícia antes de todo mundo. Tive que fazer a notícia. Fiquei com a mesma cara de quem lê.”",
-          "carmen": "“Fui eu. Eu quis saber se uma cartomante que acerta três na mesma noite passa fome ou passa medo. A Carmen que erra pede esmola; a que acerta não pode mais dormir sem conferir a carta. Agora eu sei qual é pior.”"
+          "leitor": "“Eu só queria, uma vez, ler uma notícia antes de todo mundo. Tive que fazer a notícia. Fiquei com a mesma cara de quem lê.”"
         },
         "t": {},
         "x": {
-          "hud": "Previsões",
+          "hud": "Pistas",
           "lead": "Carmen não cobrou. É isso que preocupa. “Uma luz vai morrer. A água vai sangrar. Um morto vai dizer o teu nome.” E tapou a quarta carta com a mão, como se tapa a boca de uma criança. {lu} cochicha: \"Ela disse isso como quem lê uma conta de luz. E não jantou. Reparaste?\"",
-          "hint": "São seis, contando Carmen. Cada previsão cumprida deixa um rastro de quem a ajudou; faz a todos as três perguntas. As respostas dela pedem ouvido: quando sabe, ela é curta. Quando inventa, é linda.",
-          "comes_0": "Um poste estoura e pende. A primeira carta. Alguma coisa ficou {place}.",
-          "comes_1": "A fonte jorra vermelho. As Nereidas nem piscam. A segunda carta. Alguma coisa ficou {place}.",
-          "comes_2": "Uma voz sem boca diz o teu nome. A terceira carta. Veio de algum lugar {place}.",
-          "cards": "Pedir uma carta sobre: {name}",
-          "card_short_yes": "“{who}. Pode ser.”",
-          "card_short_no": "“{who}. Não.”",
-          "card_long_yes": "“Vejo {who} de pé numa torre em chamas, com a lua por testemunha e o crime escorrendo entre os dedos, como areia do Laranjal.”",
-          "card_long_no": "“{who} é um lago sem vento, onde até as mentiras vêm beber e saem lavadas, brancas como garças.”",
-          "goal_gather": "Esperar as três previsões, achar o rastro de cada uma e descobrir quem, entre os seis, as fez acontecer.",
-          "lu_ask": "\"Falta perguntar a {who}. Faz como fizeste com os outros: pergunta e anota a resposta.\"",
+          "hint": "Cada previsão que se cumpre deixa uma pista de quem a fez acontecer. Acha a pista, pergunta aos frequentadores e vai eliminando quem não combina. Quem combinar com as três é o culpado.",
+          "comes_0": "Um estalo, e as luzes do setor {quad} se apagam. A primeira carta dizia: “Uma luz vai morrer.”",
+          "after_0": "Não foi defeito. Alguém cortou o fio de um poste {place}. Vai até lá e vê o que ficou.",
+          "comes_1": "A água da Fonte das Nereidas fica vermelha. A segunda carta dizia: “A água vai sangrar.”",
+          "after_1": "Não é sangue, é tinta. Quem jogou aquilo deixou alguma coisa na beira da fonte.",
+          "comes_2": "Na esquina do Grande Hotel, a estátua de Simões Lopes Neto fala: “{me}… {me}…” A terceira carta dizia: “Um morto vai dizer o teu nome.”",
+          "after_2": "Estátua não fala. Alguém escondeu alguma coisa perto dela.",
+          "voice": "{me}… {me}…",
+          "goal_wait": "Passeia pela praça. A próxima previsão não demora.",
+          "goal_track_0": "Procura o que ficou junto do poste apagado.",
+          "goal_track_1": "Procura o que ficou na beira da fonte vermelha.",
+          "goal_track_2": "Procura de onde sai a voz, perto da estátua de Simões.",
+          "goal_ask_0": "Quem cortou o fio é canhoto. Pergunta a {who}.",
+          "goal_ask_1": "Quem tingiu a fonte está com o braço vermelho. Pergunta a {who}.",
+          "goal_ask_2": "Quem gravou a voz sabe assobiar. Pergunta a {who}.",
+          "goal_say": "Só uma pessoa combina com as três pistas. Olhe o seu diário e acuse.",
+          "lu_track": "\"Alguém deixou uma pista. Vamos lá ver antes que levem.\"",
+          "lu_ask": "\"Falta perguntar a {who}. Quem não combinar com a pista sai da lista.\"",
           "lu_wait": "\"Falta previsão se cumprir. Estou aqui torcendo para que aconteça logo uma coisa que eu não quero que aconteça.\"",
-          "lu_say": "\"Só uma pessoa bate com as três. Compara no diário. E a Carmen conta.\"",
-          "goal_say": "Compara as respostas no diário e acusa quem bate com os três rastros. Inclui a Carmen.",
-          "goal_wait": "Usa Esperar ou explora a praça até a próxima previsão se cumprir."
+          "lu_say": "\"Só uma pessoa bate com as três. Compara no diário.\"",
+          "d_colors": "Amarelo: combina com a pista."
         },
         "end": {
           "win": [
@@ -7012,12 +7003,6 @@
             "{why}",
             "{who} entrega o alicate, o saquinho e um resto de assobio. Carmen escuta tudo de braços cruzados. “Eu inventei as três. Precisava de um jantar. E vocês fizeram virar verdade. Isso é que é feio. Amanhã vai ter fila nesta fonte, e ninguém vai rir quando eu errar.”",
             "Ela vira a quarta carta. Está em branco. “Essa sou eu não sabendo”, diz. {lu} pergunta se ela gosta de sopa. Carmen diz que sim, e guarda a carta em branco debaixo do prato."
-          ],
-          "carmen": [
-            "A quarta carta",
-            "{why}",
-            "Ela ri, cansada, com os braços vermelhos até o cotovelo. {lu} pergunta pela quarta carta. Carmen vira: é um retrato de vocês três, tu, {lu} e Christopher, olhando para uma carta.",
-            "“Essa”, diz ela, “eu não fiz.”"
           ],
           "wrong": [
             "Cumpra-se",
@@ -7038,34 +7023,29 @@
         },
         "questions": {
           "bento": [
-            "Como o senhor abriu o portão no escuro?",
-            "Essa manga, pode levantar até o cotovelo?",
-            "Qual era o assobio no fim da gravação?"
+            "Com que mão o senhor abre o portão?",
+            "O senhor pode levantar a manga?",
+            "O senhor sabe assobiar “Prenda Minha”?"
           ],
           "fiscal": [
-            "Em que mão estava a caneta quando faltou luz?",
-            "Posso conferir os punhos da camisa?",
-            "O senhor conhece a música que ficou na fita?"
+            "Com que mão o senhor escreve?",
+            "Posso conferir os seus braços?",
+            "O senhor sabe assobiar “Prenda Minha”?"
           ],
           "tereza": [
-            "Qual mão ficou livre quando o poste apagou?",
-            "A senhora mexeu com tinta hoje?",
-            "A senhora sabe assobiar a música da estátua?"
+            "Com que mão a senhora faz a maquiagem?",
+            "Posso ver os seus braços?",
+            "A senhora sabe assobiar “Prenda Minha”?"
           ],
           "guri": [
-            "Tu é canhoto, Guri? E o poste?",
-            "Deixa eu ver o braço que segura a térmica?",
-            "Consegue repetir o assobio da gravação?"
+            "Guri, com que mão tu serves o mate?",
+            "Deixa eu ver os teus braços?",
+            "Sabes assobiar “Prenda Minha”?"
           ],
           "leitor": [
-            "Com que mão o senhor anotou a hora do apagão?",
-            "O vermelho no jornal veio da fonte?",
-            "O senhor assobia quando lê?"
-          ],
-          "carmen": [
-            "Com que mão cortaste o baralho no escuro?",
-            "E essas marcas nos braços?",
-            "Sabes assobiar a música que a estátua tocou?"
+            "Com que mão o senhor faz as palavras cruzadas?",
+            "Posso ver os seus braços?",
+            "O senhor sabe assobiar “Prenda Minha”?"
           ]
         }
       },
