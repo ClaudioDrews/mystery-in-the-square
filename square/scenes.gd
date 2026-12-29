@@ -27,6 +27,10 @@ var omen := {}
 var kind := ""
 var deep := 0
 var blood := 0. # how red the water of the fountain is: Carmen's second card
+const ROSE = Vector3(1.,.17,.10) # the light of Carmen's ghost
+const AMBER = Vector3(1.,.74,.12)
+var flame := 0. # how much of it there is
+var embers := [] # and the gold in it
 var clock := 0.
 var props := [] # what stands about: node, sheet, row, column, size
 var flat := Node2D.new() # on the ground, under everybody
@@ -110,6 +114,7 @@ func clear():
     ended = 0.
     veil.visible = false
     bleed(0.)
+    put_out()
     flat.queue_redraw()
 
 func bleeding() -> float: return float(omen.get("blood",false))
@@ -149,6 +154,7 @@ func advance(delta: float):
         "toads": hop(delta)
         "yellow": haunt(delta)
         "migo": swarm(delta)
+        "tent": burn(delta)
     var lost: bool = over() == "grid" or over() == "king" and king.caught()
     ended = ended+delta if lost else 0.
     veil.visible = lost
@@ -159,7 +165,7 @@ func advance(delta: float):
     veil_top.queue_redraw()
 
 func stirring() -> bool:
-    return ended > 0. or blood != bleeding() or king.here() or not flyers.is_empty() or not hearts.is_empty()
+    return ended > 0. or burning() > 0. and square.in_view(square.bank.walkers.carmen.at) or blood != bleeding() or king.here() or not flyers.is_empty() or not hearts.is_empty()
 
 # --- The toads: more of them as the charm grows, all by the water, and all of them looking.
 func pond_life():
@@ -261,6 +267,36 @@ func tent():
         shade(p.node,92.,.22)
         stamp(p.node,"tent",Vector2(0,10),0,0,1.06))
     p.merge({"cell":cell, "pace":.8, "glow":Vector2(0,-40)})
+
+# While she is a ghost she gives a red light with gold in it, and the light around her goes, as with the
+# others who bring their own. Alive again, in her tent, she has none.
+func burning() -> float:
+    return flame*square.bank.walkers.carmen.shown
+
+func burn(delta: float):
+    var w: Dictionary = square.bank.walkers.carmen
+    flame = move_toward(flame,float(w.here and w.get("spectral",false)),delta*.8)
+    var much := burning()
+    if much > .5 and randf() < delta*11.:
+        embers.append({"at":w.at+Vector2(randf_range(-34,34),randf_range(-104,0)), "go":Vector2(randf_range(-8,8),randf_range(-30,-10)), "age":0., "long":randf_range(1.,2.4), "size":2 if randf() < .7 else 4})
+    for e in embers:
+        e.age += delta
+        e.at += e.go*delta
+    embers = embers.filter(func(e): return e.age < e.long)
+    if much <= 0.:
+        if square.told.get("ember") == ROSE: put_out()
+        return
+    square.tell(square.lit_materials(),"ember",ROSE)
+    square.tell(square.shaded_materials(),"crown",Vector4(roundf(w.at.x),roundf(w.at.y),snappedf(much*.80,.01),0.))
+    square.crown = Vector3(w.at.x,w.at.y,much*.80)
+
+func put_out():
+    flame = 0.
+    embers = []
+    if square.told.get("ember") != ROSE: return
+    square.tell(square.lit_materials(),"ember",AMBER)
+    square.tell(square.shaded_materials(),"crown",Vector4.ZERO)
+    square.crown = Vector3.ZERO
 
 # --- The hatches. The number of each is on a plate beside it, as the notaries like it.
 func hatches():
@@ -616,6 +652,12 @@ func _draw():
         var rosa: Dictionary = square.bank.walkers.get("rosa",{})
         if rosa and rosa.shown > 0. and square.actors["rosa"].visible: glow(square.actors["rosa"].position,Color(1.,.25,.55),rosa.shown)
         for f in flyers: if f.jar: glow(f.at-Vector2(0,f.high-26.),Color(.20,1.,.42),1.)
+    if burning() > 0.:
+        var beat := .92+.08*sin(clock*2.3)*sin(clock*1.1)
+        var at: Vector2 = square.bank.walkers.carmen.at-Vector2(0,48)
+        for ring in [[Vector2(360,320),Color(1.,.10,.06,.46)],[Vector2(150,210),Color(1.,.66,.20,.24)]]:
+            draw_texture_rect(halo,Rect2(at-ring[0]*beat*.5,ring[0]*beat),false,Color(ring[1],ring[1].a*burning()*beat))
+    for e in embers: draw_rect(Rect2((e.at/2.).floor()*2.,Vector2(e.size,e.size)),Color(1.,.82,.36,sin(PI*e.age/e.long)))
     if king.here():
         var much: float = king.strength()*(.9+.1*sin(clock*2.))
         for r in [1.,.55]: draw_texture_rect(halo,Rect2(king.position-Vector2(150,220)*r-Vector2(0,60)*(1.-r),Vector2(300,300)*r),false,Color(1.,.74,.10,.30*much))

@@ -247,6 +247,7 @@ const BOTS = {
         };
         for (let guard = 0; guard < 30 && g.step === 'say' && !g.over; guard++) {
             const n = g.story.cards;
+            assert.ok(g.guests.carmen.ghost);
             if (guard < 3 && n === guard) rule();
             if (g.over) return;
             if (n === 1 && guard === 1) {
@@ -280,6 +281,8 @@ const BOTS = {
         }
         if (g.over) return;
         each(g, NPCS.filter(x => !g.story.heard.includes(x)), x => pick(g, g.c.t['npc.her'][0]));
+        // In the tent she is alive, before she asks anything.
+        assert.ok(!g.guests.carmen.ghost && g.omen.tent);
         if (meet(g, 'carmen')) pick(g, g.X('which_all'));
     },
     mestre(g) {

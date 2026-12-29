@@ -1279,8 +1279,11 @@
                 // The lawn with room for it may be out of sight.
                 const { prop } = site, there = far(this.p, prop) > 2 && this.ui.arrow?.(prop.x - this.p.x, prop.y - this.p.y);
                 this.ui.log(this.X('tent_' + k, { place: opens(n) }) + (there ? ' ' + this.X('tent_way', { arrow: there.replace(/^[\s·]+/, '') }) : ''), 'clue');
-                if (st.cards === 3)
+                // The third card is won: she waits in the tent, alive.
+                if (st.cards === 3) {
                     st.step = 'last';
+                    this.guests.carmen.ghost = false;
+                }
                 this.ui.update();
             }
             talkGuest(x) {

@@ -999,6 +999,30 @@ func check_scenes(scene: Node, page: Page, run: Callable):
         page.rev += 1
         run.call(.1)
         expect((walkers.carmen.at.distance_to(link.spot(scene,Vector2i(16,17))) < 120.) == ghost,"Called from afar, ghost: %s" % ghost)
+    # The ghost gives a red light that takes the others away; alive, in her tent, she gives none.
+    var tent := {"kind":"tent","deep":1,"end":"","tent":{"x":18,"y":17}}
+    page.guests = {"carmen":{"x":16,"y":17,"name":"Carmen","ghost":true}}
+    night.call(tent)
+    run.call(3.)
+    expect(scenes.burning() > .9 and scene.crown.z > .7 and scene.told.ember == scenes.ROSE and not scenes.embers.is_empty(),"Her ghost has a light of its own")
+    expect(scene.actors["carmen"].material == scene.carmen_mat,"And her own colours")
+    page.guests = {"carmen":{"x":16,"y":17,"name":"Carmen","ghost":false}}
+    page.rev += 1
+    run.call(3.)
+    expect(scenes.burning() == 0. and scene.crown.z == 0. and scene.told.ember == scenes.AMBER,"Alive, she has no such light")
+    expect(scene.actors["carmen"].material == scene.bank_mat,"Of flesh and blood")
+    # From afar, she is alive at her tent at once.
+    page.guests = {"carmen":{"x":4,"y":6,"name":"Carmen","ghost":true}}
+    night.call(tent)
+    page.guests = {"carmen":{"x":16,"y":17,"name":"Carmen","ghost":false}}
+    page.rev += 1
+    run.call(.1)
+    expect(walkers.carmen.at.distance_to(link.spot(scene,Vector2i(16,17))) < 120.,"Alive at her tent")
+    page.guests = {"carmen":{"x":16,"y":17,"name":"Carmen","ghost":true}}
+    night.call(tent)
+    run.call(2.)
+    night.call(null)
+    expect(scene.crown.z == 0. and scene.told.ember == scenes.AMBER,"The next game is without her light")
     page.me = before
     page.guests = {}
     night.call({"kind":"tent","deep":1,"end":"","tent":null})

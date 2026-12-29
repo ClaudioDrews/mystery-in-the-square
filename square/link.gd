@@ -330,15 +330,19 @@ func attend(square: Node, fresh: bool):
             if fresh: w.shown = 0.
             continue
         # Anybody may come as somebody of the past.
-        square.actors[id].material = square.ghost_mat if there[id].get("ghost",false) else square.bank_mat
+        var ghost: bool = there[id].get("ghost",false)
+        square.actors[id].material = square.bank_mat if not ghost else square.carmen_mat if id == "carmen" else square.ghost_mat
+        var was: bool = w.get("spectral",false)
+        w.spectral = ghost
         var cell := Vector2i(int(there[id].x),int(there[id].y))
         if attending.get(id) == cell and not fresh and w.here: continue
         if w.get("led",false) and w.here and not fresh:
             attending[id] = cell
             continue
         var home := place_of(square,id,cell)
-        # A ghost called from afar does not cross the square: out of sight, she is gone, and there she is.
-        var appears: bool = there[id].get("ghost",false) and w.here and w.at.distance_to(home) > FAR and not seen(square,w.at)
+        # A ghost called from afar does not cross the square: out of sight, she is gone, and there she is,
+        # even when it is to be alive again.
+        var appears: bool = (ghost or was) and w.here and w.at.distance_to(home) > FAR and not seen(square,w.at)
         if fresh or not w.here or appears:
             attending[id] = cell
             w.merge({"here":true,"stay":1e9,"at":home,"errand":false},true)

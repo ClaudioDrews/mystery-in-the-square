@@ -107,6 +107,7 @@ var king_mat := ShaderMaterial.new() # the King in Yellow, solid
 var exu_mat := ShaderMaterial.new() # lit by himself
 var ze_mat := ShaderMaterial.new() # and so is he
 var miss_mat := ShaderMaterial.new() # a ghost that keeps her colours
+var carmen_mat := ShaderMaterial.new() # and Carmen, while she is one
 var lambe_mat := ShaderMaterial.new() # and one like an old photograph
 var king_ghost_mat := ShaderMaterial.new() # and before that
 var dim := 0. # how much of all the light Zé Pilintra takes away
@@ -117,7 +118,7 @@ var speaker := ""
 var atlas := false
 
 func lit_materials() -> Array:
-    return [floor_mat,figure_mat,piece_mat,tree_mat,fountain_mat,lamp_mat,bank_mat,ghost_mat,rain_mat,fog_mat,strange.mat,king_mat,king_ghost_mat,exu_mat,ze_mat,miss_mat,lambe_mat]
+    return [floor_mat,figure_mat,piece_mat,tree_mat,fountain_mat,lamp_mat,bank_mat,ghost_mat,rain_mat,fog_mat,strange.mat,king_mat,king_ghost_mat,exu_mat,ze_mat,miss_mat,lambe_mat,carmen_mat]
 
 # Everything his light darkens; not himself.
 func shaded_materials() -> Array:
@@ -148,8 +149,8 @@ func _ready():
     art_sheet = ImageTexture.create_from_image(Image.load_from_file("res://things/things.png"))
     art_index = JSON.parse_string(FileAccess.get_file_as_string("res://things/things.json"))
     floor_mat.shader = preload("res://pavement.gdshader")
-    for m in [figure_mat,bank_mat,ghost_mat,king_mat,king_ghost_mat,exu_mat,ze_mat,miss_mat,lambe_mat]: m.shader = preload("res://figure.gdshader")
-    for m in [bank_mat,ghost_mat,king_mat,king_ghost_mat,exu_mat,ze_mat,miss_mat,lambe_mat]: m.set_shader_parameter("keyed",0.)
+    for m in [figure_mat,bank_mat,ghost_mat,king_mat,king_ghost_mat,exu_mat,ze_mat,miss_mat,lambe_mat,carmen_mat]: m.shader = preload("res://figure.gdshader")
+    for m in [bank_mat,ghost_mat,king_mat,king_ghost_mat,exu_mat,ze_mat,miss_mat,lambe_mat,carmen_mat]: m.set_shader_parameter("keyed",0.)
     for m in [ghost_mat,king_ghost_mat]: m.set_shader_parameter("ghost",1.)
     king_ghost_mat.set_shader_parameter("pale",Vector3(1.42,1.08,.30))
     king_mat.set_shader_parameter("gleam",1.)
@@ -160,6 +161,10 @@ func _ready():
     lambe_mat.set_shader_parameter("keep",.45)
     lambe_mat.set_shader_parameter("body",.26)
     lambe_mat.set_shader_parameter("pale",Vector3(1.,.86,.62))
+    carmen_mat.set_shader_parameter("ghost",1.)
+    carmen_mat.set_shader_parameter("keep",.8)
+    carmen_mat.set_shader_parameter("body",.22)
+    carmen_mat.set_shader_parameter("pale",Vector3(1.,.80,.68))
     miss_mat.set_shader_parameter("keep",.85)
     miss_mat.set_shader_parameter("body",.24)
     miss_mat.set_shader_parameter("pale",Vector3(.74,.82,.98))
@@ -187,7 +192,7 @@ func _ready():
         m.set_shader_parameter("sectors",shares)
         m.set_shader_parameter("extent",extent)
     var rows := ImageTexture.create_from_image(front)
-    for m in [figure_mat,piece_mat,tree_mat,fountain_mat,lamp_mat,bank_mat,ghost_mat,strange.mat,king_mat,king_ghost_mat,exu_mat,ze_mat,miss_mat,lambe_mat]:
+    for m in [figure_mat,piece_mat,tree_mat,fountain_mat,lamp_mat,bank_mat,ghost_mat,strange.mat,king_mat,king_ghost_mat,exu_mat,ze_mat,miss_mat,lambe_mat,carmen_mat]:
         m.set_shader_parameter("front",rows)
     var kinds := ImageTexture.create_from_image(mask)
     for m in [floor_mat,rain_mat]: m.set_shader_parameter("mask",kinds)
