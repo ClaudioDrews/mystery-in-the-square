@@ -102,9 +102,11 @@ for (const id of chosen) for (let seed = 1; seed <= 24; seed++) for (const sure 
         ok(g.luNextText()); ok(g.goal);
     }
     // Without the statue there is nothing to ask.
-    if (!g.over) { const x = g.cast[0]; g.p = { ...g.guests[x] }; g.talkGuest(x); assert.ok(!c.clues.some(q => ui.open.options.some(o => o.label === q.ask))); ui.closeDialog(); }
+    if (!g.over) { const x = g.cast[0]; g.p = { ...g.guests[x] }; g.talkGuest(x); assert.ok(!c.clues.some(q => ui.open.options.some(o => o.label === q.ask)) && !g.cast.some(y => { g.p = { ...g.guests[y] }; g.talkGuest(y); return ui.open.options.some(o => o.label === P('accuse_face')); })); ui.closeDialog(); }
     walk(g, () => STATUE);
     for (const i of g.over ? [] : [0, 1, 2]) { g.menuStatue(); choose(g, P('show', { name: c.clues[i].name })); if (g.over) break; assert.ok(ui.open.text.includes(c.clues[i].reading)); }
+    // Nobody is accused before the three clues are read, and the companion warns that some lie.
+    if (!g.over && g.toFace) assert.ok(ui.open.text.includes(P('lu_lies')));
     if (!g.over) again();
     for (const x of g.cast) {
         if (g.over) break;
@@ -123,6 +125,27 @@ for (const id of chosen) for (let seed = 1; seed <= 24; seed++) for (const sure 
     assert.equal(fit.length, 1);
     for (const skip of [0, 1, 2]) assert.ok(g.cast.filter(x => said(x).every((v, i) => v || i === skip)).length === 2);
     g.diary().forEach(s => { ok(s.title); s.lines.forEach(l => ok(l[1])); });
+    if (g.toFace) {
+        // The statue takes no name; only the culprit can be accused, to their face, and turns into the snake.
+        walk(g, () => STATUE);
+        if (g.over) continue;
+        g.menuStatue(); assert.ok(!ui.open.options.some(o => o.label === P('accuse'))); ui.closeDialog();
+        ok(g.goal); ok(g.nextLead()); ok(g.luNextText());
+        for (const x of [...g.cast.filter(x => x !== fit[0]), fit[0]]) {
+            walk(g, () => g.guests[x]);
+            if (g.over) break;
+            g.talkGuest(x);
+            assert.equal(ui.open.options.some(o => o.label === P('accuse_face')), x === fit[0], x);
+        }
+        if (g.over) continue;
+        assert.equal(g.omen.who, '');
+        choose(g, P('accuse_face'));
+        assert.ok(g.over && ui.result.win && ui.result.vision === 'snake' && ui.result.face === fit[0]);
+        assert.ok(g.omen.kind === 'snake' && g.omen.who === fit[0] && !g.guests[fit[0]].here);
+        ok(ui.result.title); ui.result.text.forEach(ok);
+        won++; minutes.push(g.min); (culprits[id] ||= new Set()).add(fit[0]);
+        continue;
+    }
     walk(g, () => STATUE);
     if (g.over) continue;
     if (!sure) {

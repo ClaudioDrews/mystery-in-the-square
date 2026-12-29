@@ -986,6 +986,31 @@ func check_scenes(scene: Node, page: Page, run: Callable):
     night.call({"kind":"carmen","deep":1,"end":"","table":{"x":18,"y":6}})
     expect(scenes.props[0].at.distance_to(link.middle(scene,Vector2i(18,6))) < 1.,"Her table on the chosen lawn")
     expect(scene.bank.walkers.carmen.at.distance_to(scenes.props[0].at) < 90.,"She stands by her table")
+    # The boitatá: whoever is accused changes where they stand, and it winds away until nothing is left.
+    var snake = scenes.snake
+    page.guests = {"vigia":{"x":page.me.x+1,"y":page.me.y,"name":"Honório","ghost":true}}
+    night.call({"kind":"snake","who":""})
+    expect(not snake.here() and scene.crown.z == 0.,"No snake before the accusation")
+    var stood: Vector2 = scene.bank.walkers.vigia.at
+    page.guests = {}
+    page.events.clear()
+    later.call({"who":"vigia"},.2)
+    expect(snake.here() and snake.parts[0].at.distance_to(stood) < 4. and scenes.stirring(),"It rises where they stood")
+    run.call(2.8)
+    expect(scene.bank.walkers.vigia.shown == 0.,"And they are gone")
+    expect(scene.crown.z > .5 and scene.told.ember == snake.SEA,"Its light takes the others away")
+    expect(snake.parts[0].node.material == scene.snake_mat and snake.parts.filter(func(p): return p.show > .5).size() > 3,"It comes out little by little")
+    var swings := {}
+    var took := 3.
+    while snake.here() and took < 14.:
+        run.call(.1)
+        took += .1
+        if snake.here(): swings[signf(snake.parts[0].go.cross(snake.along(snake.gone)[1]))] = true
+    expect(swings.has(1.) and swings.has(-1.),"It winds to both sides")
+    expect(took < 11. and page.events.count("away") == 1,"It is gone after %.1f s" % took)
+    expect(scene.crown.z == 0. and scene.told.ember == snake.AMBER,"And the lamps are back")
+    later.call({},1.)
+    expect(not snake.here(),"It does not come twice")
     night.call({"kind":"tent","deep":1,"end":"","tent":null})
     expect(scenes.props.is_empty(),"No tent yet")
     # Her ghost is wherever it is called, at once; somebody of flesh and blood walks.

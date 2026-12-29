@@ -2019,10 +2019,10 @@
         };
         const skip = e => { e.preventDefault(); e.stopImmediatePropagation(); if (e.type !== 'click' && Date.now() - from >= free) go(); };
         // He needs 4.6 s to come up (strange.gd), and stays for a moment; the King first runs up (king.gd). The square says when the saucer is
-        // out of sight ('away'), after some 6 to 8 s; the time here is only in case it never does.
-        const timer = setTimeout(go, { rise: 7000, king: 12800, grid: 9500, leave: 15000, without: 26000, calm: 3500, film: 17800, blank: 9000 }[r.vision]);
+        // out of sight ('away'), after some 6 to 8 s, and so with the boitatá (snake.gd); the time here is only in case it never does.
+        const timer = setTimeout(go, { rise: 7000, king: 12800, grid: 9500, leave: 15000, without: 26000, calm: 3500, film: 17800, blank: 9000, snake: 12000 }[r.vision]);
         types.forEach(type => document.addEventListener(type, skip, true));
-        beheld = r.vision === 'leave' || r.vision === 'without' ? go : null;
+        beheld = ['leave', 'without', 'snake'].includes(r.vision) ? go : null;
         stopMove();
         ui.closeDialog();
         world3d.map(false);

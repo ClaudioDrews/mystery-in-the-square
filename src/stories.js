@@ -89,7 +89,7 @@
                 if (this.have.length === 7) return this.goal + this.bearing(this.landmark);
                 return this.luNextText() + this.bearing(this.at(this.nextMove().kind));
             }
-            if (this.readings?.length === 3)
+            if (this.readings?.length === 3 && !this.toFace)
                 return Localization.t('field.tell_statue') + this.bearing(this.landmark);
             if (this.tale === 'livro' && this.complete)
                 return this.P(st.step === 'name' ? 'rite_name' : 'rite') + this.bearing(this.landmark);
@@ -507,6 +507,10 @@
         roleOf(x) { return this.c.people[x]?.role || super.roleOf(x); }
         callOf(x) { return this.c.people[x].call; }
         get landmark() { return { ...STATUE, name: T('name.simoes') }; }
+        /** In the case of the boitatá the culprit is accused to their face, and turns into it (square/snake.gd). In the
+         *  others the name is said to the statue. There some of the four do not tell the truth, and the companion warns of it. */
+        get toFace() { return this.tale === 'boitata'; }
+        get omen() { return this.toFace ? { kind: 'snake', who: this.story.step === 'done' ? this.story.culprit : '' } : undefined; }
         get progress() { return { label: this.P('hud'), text: this.readings.length + '/3' }; }
         get stretch() { return 1.3; } // these nights are long already
         start(seed) {
@@ -530,7 +534,7 @@
         get unread() { return this.have.filter(i => !this.readings.includes(i.clue)); }
         /** Who has not answered all the questions there are. */
         get silent() { return this.cast.filter(x => !this.story.cleared.includes(x) && this.readings.some(i => this.story.answers[x]?.[i] == null)); }
-        get goal() { return this.P(this.story.step === 'sit' ? 'goal_sit' : this.readings.length < 3 ? 'goal_gather' : 'goal_ask'); }
+        get goal() { return this.P(this.story.step === 'sit' ? 'goal_sit' : this.readings.length < 3 ? 'goal_gather' : this.toFace ? 'goal_face' : 'goal_ask'); }
         fits(x, i) { return this.story.fails[x] !== i; }
         clueText(item) {
             const { name, look } = this.c.clues[item.clue];
@@ -552,10 +556,10 @@
             if (this.story.step === 'sit')
                 return this.begin();
             const o = this.unread.map(i => ({ label: this.P('show', { name: this.c.clues[i.clue].name }), cost: 'statue', hot: true, fn: () => this.showClue(i) }));
-            if (this.readings.length === 3)
+            if (this.readings.length === 3 && !this.toFace)
                 o.push({ label: this.P('accuse'), hot: !this.silent.length, fn: () => this.askWho() });
             o.push({ label: this.P('again'), fn: () => this.menuStatue(this.opening0) }, this.leaving());
-            this.ui.dialog({ who: 'simoes', text: text || this.P(this.readings.length === 3 ? 'ready' : 'wait'), options: o });
+            this.ui.dialog({ who: 'simoes', text: text || this.P(this.readings.length < 3 ? 'wait' : this.toFace ? 'ready_face' : 'ready'), options: o });
         }
         get opening0() { return `${this.quote(this.c.start)}\n\n${this.c.open}`; }
         begin() {
@@ -579,7 +583,10 @@
             const { passage, reading, name } = this.c.clues[item.clue], text = `${this.quote(passage)}\n\n${nm('lu')}: ${reading}`;
             this.readings.push(item.clue);
             this.ui.log(`${name}. ${text}`, 'clue');
-            this.menuStatue(text);
+            const warning = this.toFace && this.readings.length === 3 ? `${nm('lu')}: ${this.P('lu_lies')}` : '';
+            if (warning)
+                this.ui.log(warning, 'hint');
+            this.menuStatue(warning ? `${text}\n\n${warning}` : text);
             this.ui.update();
         }
         askWho() {
@@ -588,8 +595,17 @@
                     { label: this.P('not_yet'), leave: true, fn: () => this.ui.closeDialog() }
                 ] });
         }
+        /** To the culprit's face, once the three clues are read. Nobody else can be accused. */
+        accusable(x) { return this.toFace && !this.over && this.readings.length === 3 && x === this.story.culprit && this.guestNear(x); }
+        accuseFace(x) {
+            if (!this.accusable(x))
+                return;
+            this.story.step = 'done';
+            this.guests[x].here = false;
+            this.win('named');
+        }
         nameOne(x) {
-            if (this.over || !this.statueNear || this.readings.length < 3)
+            if (this.over || this.toFace || !this.statueNear || this.readings.length < 3)
                 return;
             if (x === this.story.culprit) {
                 this.story.step = 'done';
@@ -635,6 +651,8 @@
                         this.menuGuest(x, answer, label);
                     } });
             }
+            if (this.accusable(x))
+                o.push({ label: this.P('accuse_face'), hot: true, fn: () => this.accuseFace(x) });
             o.push(this.leaving());
             this.ui.dialog({ who: x, q, text: text || this.callOf(x), options: o });
         }
@@ -674,7 +692,7 @@
         luGreeting() { return this.lu.trust < 45 ? super.luGreeting() : this.luNextText(); }
         luNextText() {
             const [who] = this.silent;
-            return this.story.step === 'sit' ? this.P('lu_sit') : this.unread.length ? this.P('lu_show') : this.readings.length < 3 ? this.witnessHint() || this.P('lu_find') : who ? this.P('lu_ask', { who: nm(who) }) : this.P('lu_say');
+            return this.story.step === 'sit' ? this.P('lu_sit') : this.unread.length ? this.P('lu_show') : this.readings.length < 3 ? this.witnessHint() || this.P('lu_find') : who ? this.P('lu_ask', { who: nm(who) }) : this.P(this.toFace ? 'lu_say_face' : 'lu_say');
         }
         benchSays() { return [this.P('bench')]; }
         /** What the diary holds: the clues with what he answered, and what each of the four said. */
@@ -690,7 +708,7 @@
         get darkling() { return undefined; }
         ending(win, why) {
             const { culprit, last } = this.story, { people, end, finish } = this.c;
-            return { face: win ? culprit : 'simoes', title: this.P(win ? 'end_title' : 'lost_title', { who: nm(culprit) }),
+            return { face: win ? culprit : 'simoes', vision: win && this.toFace ? 'snake' : undefined, title: this.P(win ? 'end_title' : 'lost_title', { who: nm(culprit) }),
                 text: win ? [`${nm(culprit)}: ${people[culprit].end}`, fill(end, { lu: nm('lu') }), this.quote(finish)] : [this.P('lost_' + why, { who: last && nm(last) })] };
         }
     }

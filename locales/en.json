@@ -2895,6 +2895,11 @@
     "period.show": "Show him: {name}",
     "period.accuse": "Say who it was",
     "period.accuse_text": "The four draw close to the bench. Who was it?",
+    "period.accuse_face": "Accuse",
+    "period.ready_face": "With the three clues read, he says no more. Question the four, then go to the one who fits all three and accuse them.",
+    "period.lu_lies": "\"Not all of them will tell the truth. Notice what an answer lets slip.\"",
+    "period.goal_face": "Put the three questions to the four, and accuse the one who fits all three clues. Not everyone tells the truth.",
+    "period.lu_say_face": "\"We have heard everyone, and not all of them told the truth. See in the diary who fits all three clues, and let us go and talk to them.\"",
     "period.not_yet": "Not yet",
     "period.wait": "There are clues still missing. Whatever you find in the square, bring it to him.",
     "period.ready": "With the three clues read, he says no more. Question the four, and come back to say who it was.",
@@ -5253,7 +5258,7 @@
           "look": "A curved blue glass without a trace of soot. Not a blade of the grass around it is burnt.",
           "passage": "fogo",
           "reading": "The boitatá in the book does not burn the scrub. Nor did the one in this square, but it dropped a piece of glass. Curved and blue like that, it comes off a lantern. The question is who had one.",
-          "ask": "Were you carrying a light that night?"
+          "ask": "Were you carrying a lantern that night?"
         },
         {
           "kind": "odd",
@@ -5288,7 +5293,7 @@
               "No. I spent the whole day at the printer’s door."
             ],
             [
-              "I lay down at midnight. The press thumped till five. Once it stopped I lay waiting for the next thump till daylight.",
+              "I never slept a wink. The press thumped till five. Once it stopped I lay waiting for the next thump till daylight.",
               "I did, on top of yesterday’s papers. It’s nice and warm."
             ]
           ],
@@ -5358,7 +5363,7 @@
           "end": "It was me. My blue lantern was the signal for the unlicensed boats, and Zeferino understood. I told him it was the boitatá. He reached out and took the lantern from my hand, gently, the way you take a knife from a child. I shoved him against the lamp post. I sat holding his head until it got light. For twenty years he had shown me the way home, and never knew."
         }
       },
-      "end": "With the name spoken, the four look at the same lamp, the one left unlit. It lights by itself, and the light is blue. The eyes of all four turn red, and deep, and not one of them blinks. Then the flame goes the colour of oil and leans a little, like someone tipping a hat. A girl in a shawl walks beneath it, unhurried, on her way home. By the time it is an electric lamp again, there is nobody left. {lu} swears there were no tears. The red takes three days to leave those eyes."
+      "end": "The blue light is lost among the flower beds, and the grass where the snake passed is not even warm. The three who are left look at the same lamp, the one that was never lit. It lights by itself, with a flame of oil, and the flame leans a little, like someone tipping a hat. A girl in a shawl walks beneath it, unhurried, on her way home. By the time it is an electric lamp again, there is nobody left. {lu} swears there were no tears. The red takes three days to leave those eyes."
     },
     "onca": {
       "title": "The Pierced Coin",

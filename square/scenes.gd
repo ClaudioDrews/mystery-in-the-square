@@ -49,6 +49,8 @@ var hearts := []
 var suit := {"still":0., "at":Vector2.ZERO, "think":0.} # how the courtship goes
 var on_isle := false
 var king := preload("res://king.gd").new()
+var snake := preload("res://snake.gd").new()
+var shed := false # the culprit of the boitatá has already changed
 var ended := 0. # seconds since a night was lost to somebody
 
 func setup(where: Node):
@@ -58,6 +60,7 @@ func setup(where: Node):
     square.move_child(flat,square.depth.get_index())
     flat.draw.connect(paint_threads)
     king.setup(square,self)
+    snake.setup(square,self)
     veil.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
     veil.draw.connect(paint_veil)
     veil.visible = false
@@ -111,7 +114,9 @@ func clear():
     square.bank.moods.clear()
     if square.bank.walkers.has("rosa"): square.bank.walkers.rosa.led = false
     king.gone()
+    snake.clear()
     ended = 0.
+    shed = false
     veil.visible = false
     bleed(0.)
     put_out()
@@ -139,6 +144,10 @@ func read(fresh: bool):
             "mafia": hatches()
         if bleeding() > 0.: bleed(1.) # a saved night, already red
     if kind == "tent": tent()
+    # Whoever was accused rightly is not there any more: the snake is, where they stood.
+    if kind == "snake" and omen.get("who") and not fresh and not snake.here() and not shed:
+        shed = true
+        snake.rise(square.bank.walkers[omen.who].at)
     if kind == "migo": pickle(fresh)
 
 func advance(delta: float):
@@ -155,6 +164,7 @@ func advance(delta: float):
         "yellow": haunt(delta)
         "migo": swarm(delta)
         "tent": burn(delta)
+        "snake": snake.advance(delta)
     var lost: bool = over() == "grid" or over() == "king" and king.caught()
     ended = ended+delta if lost else 0.
     veil.visible = lost
@@ -165,7 +175,7 @@ func advance(delta: float):
     veil_top.queue_redraw()
 
 func stirring() -> bool:
-    return ended > 0. or burning() > 0. and square.in_view(square.bank.walkers.carmen.at) or blood != bleeding() or king.here() or not flyers.is_empty() or not hearts.is_empty()
+    return ended > 0. or burning() > 0. and square.in_view(square.bank.walkers.carmen.at) or blood != bleeding() or king.here() or snake.here() or not flyers.is_empty() or not hearts.is_empty()
 
 # --- The toads: more of them as the charm grows, all by the water, and all of them looking.
 func pond_life():
@@ -658,6 +668,7 @@ func _draw():
         for ring in [[Vector2(360,320),Color(1.,.10,.06,.46)],[Vector2(150,210),Color(1.,.66,.20,.24)]]:
             draw_texture_rect(halo,Rect2(at-ring[0]*beat*.5,ring[0]*beat),false,Color(ring[1],ring[1].a*burning()*beat))
     for e in embers: draw_rect(Rect2((e.at/2.).floor()*2.,Vector2(e.size,e.size)),Color(1.,.82,.36,sin(PI*e.age/e.long)))
+    snake.light(self)
     if king.here():
         var much: float = king.strength()*(.9+.1*sin(clock*2.))
         for r in [1.,.55]: draw_texture_rect(halo,Rect2(king.position-Vector2(150,220)*r-Vector2(0,60)*(1.-r),Vector2(300,300)*r),false,Color(1.,.74,.10,.30*much))

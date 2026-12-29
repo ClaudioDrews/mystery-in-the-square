@@ -2895,6 +2895,11 @@
     "period.show": "Mostrar: {name}",
     "period.accuse": "Dizer quem foi",
     "period.accuse_text": "Os quatro se aproximam do banco. Quem foi?",
+    "period.accuse_face": "Acusar",
+    "period.ready_face": "Lidas as três provas, ele não diz mais nada. Pergunta aos quatro, vai até quem combina com as três e acusa.",
+    "period.lu_lies": "\"Nem todos vão dizer a verdade. Repara no que a resposta deixa escapar.\"",
+    "period.goal_face": "Fazer as três perguntas aos quatro e acusar quem combina com as três provas. Nem todos dizem a verdade.",
+    "period.lu_say_face": "\"Já ouvimos todo mundo, e nem todos disseram a verdade. Vê no diário quem combina com as três provas, e vamos falar com essa pessoa.\"",
     "period.not_yet": "Ainda não",
     "period.wait": "Faltam provas. O que tu achares na praça, traz para ele.",
     "period.ready": "Lidas as três provas, ele não diz mais nada. Pergunta aos quatro, e volta para dizer quem foi.",
@@ -5205,7 +5210,7 @@
           "look": "Um vidro azul, curvo, sem um risco de fuligem. O capim em volta não tem uma folha queimada.",
           "passage": "fogo",
           "reading": "A boitatá do livro não queima o capim. A desta praça também não, mas deixou cair um vidro. Curvo e azul assim, é de lanterna. Falta saber quem andava com uma.",
-          "ask": "Você carregava luz naquela noite?"
+          "ask": "Você carregava uma lanterna naquela noite?"
         },
         {
           "kind": "odd",
@@ -5240,7 +5245,7 @@
               "Não. Fiquei o dia inteiro na porta da gráfica."
             ],
             [
-              "Deitei à meia-noite. A prensa bateu até as cinco. Quando parou, fiquei esperando a próxima pancada até clarear.",
+              "Nem preguei o olho. A prensa bateu até as cinco. Quando parou, fiquei esperando a próxima pancada até clarear.",
               "Dormi, em cima dos jornais de ontem. É quentinho."
             ]
           ],
@@ -5310,7 +5315,7 @@
           "end": "Fui eu. A minha lanterna azul era o sinal para os barcos sem licença, e Zeferino entendeu. Eu disse que era a boitatá. Ele esticou o braço e tirou a lanterna da minha mão, com jeito, como se tira faca de criança. Eu o empurrei contra o poste. Fiquei segurando a cabeça dele até clarear. Vinte anos ele me mostrou o caminho de casa, e nem sabia."
         }
       },
-      "end": "O nome dito, os quatro olham para o mesmo poste, o que ficou por acender. Ele acende sozinho, e a luz é azul. Os olhos dos quatro ficam vermelhos, fundos, e nenhum deles pisca. Depois a chama vira querosene e se inclina um pouco, como quem tira o chapéu. Uma moça de xale passa por baixo, sem pressa, a caminho de casa. Quando volta a ser um poste elétrico, não há mais ninguém. {lu} jura que não chorou. O vermelho dos olhos leva três dias para sair."
+      "end": "A luz azul some entre os canteiros, e o capim por onde a cobra passou nem esquentou. Os três que ficaram olham para o mesmo poste, o que não chegou a acender. Ele acende sozinho, com chama de querosene, e a chama se inclina um pouco, como quem tira o chapéu. Uma moça de xale passa por baixo, sem pressa, a caminho de casa. Quando volta a ser um poste elétrico, não há mais ninguém. {lu} jura que não chorou. O vermelho dos olhos leva três dias para sair."
     },
     "onca": {
       "title": "A onça furada",
