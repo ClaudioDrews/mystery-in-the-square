@@ -146,9 +146,16 @@ const BOTS = {
             assert.equal(lie, x === liar);
         }
         assert.equal(g.nextLead(), g.X('look_diary'));
+        g.diaryRead();
+        assert.equal(g.nextLead(), g.X('name_liar'));
+        // Whoever is in red can be accused, even before the others are heard or anything is shown.
+        const { heard, shown } = g.story;
+        Object.assign(g.story, { heard: [liar], shown: {} });
+        assert.ok(g.extras(liar).some(o => o.label === g.X('accuse')));
+        Object.assign(g.story, { heard, shown });
         g.certain = () => false;
         assert.deepEqual(g.mistakes(liar), { parts: [], lie: false });
-        assert.notEqual(g.nextLead(), g.X('look_diary'));
+        assert.ok(![g.X('look_diary'), g.X('name_liar')].includes(g.nextLead()));
         delete g.certain;
         if (g.ui.open?.who !== liar && !meet(g, liar)) return;
         sure(g, g.X('accuse'));

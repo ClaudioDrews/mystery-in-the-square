@@ -819,10 +819,10 @@
                     if (this.certain(i) && !shown.includes(i) && !st.back.includes(x))
                         o.push(this.option(label, () => this.show(x, i, label), { cost: 'topic', hot: true }));
                 });
-                // Somebody can be named once the story has been bent twice, or when nobody is left to hear.
-                const bent = shown.filter(i => st.wrong[x].includes(i)).length;
-                if ((bent > 1 || st.heard.length === NPCS.length) && !st.cleared.includes(x) && !st.back.includes(x))
-                    o.push({ label: this.X('accuse'), hot: bent > 1, fn: () => this.confirm(x, () => this.nameOne(x)) });
+                // Somebody can be named once the story has been bent twice, when the diary shows it all wrong, or when nobody is left to hear.
+                const caught = shown.filter(i => st.wrong[x].includes(i)).length > 1 || this.mistakes(x).lie;
+                if ((caught || st.heard.length === NPCS.length) && !st.cleared.includes(x) && !st.back.includes(x))
+                    o.push({ label: this.X('accuse'), hot: caught, fn: () => this.confirm(x, () => this.nameOne(x)) });
                 return o;
             }
             /** Time and tact with the sweet-seller. A clumsy word costs a few minutes, never the whole of it. */
@@ -866,11 +866,14 @@
                 return st.heard.length < NPCS.length ? 'hear' : sure < 3 ? this.lesson && this.lesson !== 'secret' ? 'detail' : 'find' : 'show';
             }
             get goal() { return this.X('goal_' + this.hint); }
-            /** Once the diary shows a lie in red, the screen sends the player there. */
+            /** Once the diary shows a lie in red, the screen sends the player there, and then to the liar. */
             nextLead() {
                 const lead = super.nextLead();
-                return this.story.heard.some(x => this.mistakes(x).lie) ? this.X('look_diary') : lead;
+                return this.exposed ? this.X(this.story.read ? 'name_liar' : 'look_diary') : lead;
             }
+            get exposed() { return this.story.heard.some(x => this.mistakes(x).lie); }
+            /** The player has opened the diary: it counts once there is a lie to see in it. */
+            diaryRead() { if (this.exposed) this.story.read = true; }
             pages() {
                 const { heard, asked } = this.story;
                 return [{ title: this.X('d_said'), note: this.X('d_colors'), lines: heard.flatMap(x => [[nm(x), this.account(x), '', this.mistakes(x)], ...(asked['source.' + x] ? [[nm(x), fill(this.c.t['source.' + x][1], this.names)]] : [])]) }];
