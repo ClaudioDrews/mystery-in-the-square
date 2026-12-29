@@ -24,6 +24,7 @@ var link := preload("res://link.gd").new()
 var view := SIZE # larger inside the game's page, where the window sets the shape
 var bank := preload("res://bank.gd").new()
 var birds := preload("res://birds.gd").new()
+var fireflies := preload("res://fireflies.gd").new()
 var pane := preload("res://window.gd").new()
 var strange := preload("res://strange.gd").new()
 var scenes := preload("res://scenes.gd").new()
@@ -277,6 +278,8 @@ func _ready():
     glints.material = halos.material
     glints.draw.connect(paint_glints)
     add_child(glints)
+    fireflies.setup(self)
+    add_child(fireflies)
     strange.setup(self)
     add_child(strange)
     scenes.setup(self)
@@ -402,6 +405,7 @@ func dusk():
 func live(delta: float):
     bank.visits(delta,hero,func(at): return Rect2(view_corner(),view).grow_individual(70,20,70,130).has_point(at))
     birds.advance(delta)
+    fireflies.advance(delta)
     pane.advance(delta)
     strange.advance(delta)
     scenes.advance(delta)

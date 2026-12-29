@@ -364,6 +364,28 @@ func check_birds(scene: Node):
     expect(asleep.call() > birds.COUNT*.6,"They go back to sleep")
     scene.hero = hero
 
+# Around the pond and over a few lawns, green and yellow, and fewer of them in the rain.
+func check_fireflies(scene: Node):
+    var flies = scene.fireflies
+    expect(flies.swarm.size() > flies.POND+flies.PATCHES*flies.EACH*.8,"Only %d fireflies" % flies.swarm.size())
+    expect(flies.swarm.slice(0,flies.POND).all(func(f): return flies.by_water(f.home)),"Some of them stay by the pond")
+    expect(flies.swarm.all(func(f): return flies.lawn(f.home)),"And all over grass")
+    for tint in [flies.GREEN,flies.YELLOW]: expect(flies.swarm.filter(func(f): return f.tint == tint).size() > 50,"Of both colours")
+    var falling: float = scene.falling
+    var lit := {}
+    var far := 0.
+    for rain in [0.,1.]:
+        scene.falling = rain
+        lit[rain] = 0
+        for i in 60:
+            flies.advance(.25)
+            for f in flies.swarm:
+                lit[rain] += int(flies.shine(f) > .3)
+                far = maxf(far,flies.ground(f).distance_to(f.home))
+    expect(lit[1.] > 0 and lit[1.] < lit[0.]*.6,"Fewer in the rain: %d of %d" % [lit[1.],lit[0.]])
+    expect(lit[0.] < flies.swarm.size()*60*.7 and far < 80.,"They glow by turns, near their place")
+    scene.falling = falling
+
 # She, the quarrel, nobody, and she again; only while somebody can see it.
 func check_window(scene: Node):
     var pane = scene.pane
@@ -1880,6 +1902,7 @@ func check():
         check_visits(scene)
         check_parade(scene)
         check_birds(scene)
+        check_fireflies(scene)
         check_window(scene)
     if half == "guests":
         if not failures: print("Guests, birds and window passed")

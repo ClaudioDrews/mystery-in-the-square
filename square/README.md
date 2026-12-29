@@ -26,6 +26,7 @@ dialogue and the interface are in JavaScript, in `../src`; `link.gd` is the side
 | `cast.gd`, `paintings/` | Cláudio, Lu, Christopher and the regulars |
 | `strange.gd`, `strange/`, `king.gd` | Nights of the cult and the saucer, and the King in Yellow |
 | `scenes.gd`, `scenes/` | Scenery of the campaigns |
+| `fireflies.gd` | Fireflies around the pond and over some lawns |
 | `snake.gd` | The boitatá: whoever is accused turns into it and flees |
 | `screening.gd`, `screening/`, `audience.gdshader` | The film on the wall of the Theatro, at the end of "The Last Screening" |
 | `things/` | Things that lie on the ground |
