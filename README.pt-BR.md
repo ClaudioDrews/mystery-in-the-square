@@ -56,7 +56,7 @@ O jogo instalado tem janela própria, abre sem baixar nada, toca a música desde
 
 Depois, abra **Mistério na Praça** no menu de aplicativos. F11 ocupa a tela inteira.
 
-Quer ver onde tudo começou? O [jogo original](https://github.com/ClaudioDrews/mystery-in-the-square), no estilo de terminal verde, continua lá para jogar.
+Quer ver onde tudo começou? O [jogo original](https://github.com/ClaudioDrews/mystery-in-the-square-classic), no estilo de terminal verde, continua lá para jogar.
 
 ## Diálogos com IA, se você quiser (experimental)
 

@@ -56,7 +56,7 @@ The installed game has a window of its own, opens without downloading anything, 
 
 Then open **Mystery in the Square** from the application menu. F11 fills the screen.
 
-Curious about where it began? The [original game](https://github.com/ClaudioDrews/mystery-in-the-square), in green terminal style, is still there to play.
+Curious about where it began? The [original game](https://github.com/ClaudioDrews/mystery-in-the-square-classic), in green terminal style, is still there to play.
 
 ## Optional AI dialogue (experimental)
 
