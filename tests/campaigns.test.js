@@ -250,11 +250,11 @@ const BOTS = {
             if (guard < 3 && n === guard) rule();
             if (g.over) return;
             if (n === 1 && guard === 1) {
-                // Nobody was told: she waits nowhere, and a walk costs nothing.
-                const felt = heard('there_first');
+                // Nobody was told: after the first card she waits wherever he goes, and it costs sanity.
+                const felt = heard('there_first'), { san } = g;
                 walk(g, inside(other(g.node)[0]));
                 if (g.over) return;
-                assert.equal(heard('there_first'), felt);
+                assert.ok(heard('there_first') > felt && g.san <= san - 4);
                 // A second lie is answered, once, and the truth still counts.
                 if (seed % 2) {
                     let said;

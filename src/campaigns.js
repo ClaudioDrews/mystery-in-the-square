@@ -1231,10 +1231,10 @@
                 const st = this.story, n = this.node, right = st.cards === 0 ? st.goal && n !== st.goal : st.cards === 1 ? n === st.goal : n === st.dog;
                 if (right)
                     return this.pitch(n);
-                // She waits only where she was told to; there, she is felt, once.
-                if (n === st.goal) {
-                    if (st.met)
-                        return;
+                // Where she waits, she is felt, and it costs sanity: where he said he would be or, after the first card,
+                // wherever he goes without having said. With the third card to win, having said costs only once.
+                const waits = st.cards ? !st.goal && !st.dog || n === st.goal && !st.met : n === st.goal;
+                if (waits) {
                     st.met = true;
                     this.haunts(n);
                     this.ui.log(this.X('there_first') + this.haunt(4), 'warn');
