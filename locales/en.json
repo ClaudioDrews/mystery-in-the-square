@@ -8211,8 +8211,8 @@
             "ask": "Seu Osíris puts his hands together. “Go on, then. What is it I am building?”",
             "pick": [
               "An AI datacenter, on the island in the pond",
-              "A power station, to sell the city electricity",
-              "A front: there is no machine at all"
+              "A mushroom farm, on the island in the pond",
+              "An AI datacenter, hidden under the fountain"
             ],
             "part": "what he is building"
           },
@@ -8220,8 +8220,8 @@
             "ask": "“Charming. And made of what?”",
             "pick": [
               "Of the people of Pelotas, joined by the mycelium",
-              "Of Hensen Juan's five thousand cards",
-              "Of mushrooms, and nobody else"
+              "Of Hensen Juan's cards, hidden in the jars",
+              "Of mushrooms that have learned to imitate voices"
             ],
             "part": "what it is made of"
           },
@@ -8229,8 +8229,8 @@
             "ask": "The moustache trembles. “And… for whom?”",
             "pick": [
               "For the Mi-Go, in exchange for a percentage for you",
-              "For City Hall",
-              "For yourself alone, with the Mi-Go as hired hands"
+              "For yourself, with the Mi-Go as hired hands",
+              "For Hensen Juan, who pays for it all in cards"
             ],
             "part": "whom it is for"
           }
@@ -8275,7 +8275,7 @@
             "I brought five thousand. Seu Osíris says he needs none. Forty years teaching stones to think, and a man with a moustache tells me they already come ready-made. …I smiled for the photographs. I think I smiled. The jacket helps."
           ],
           "hensen.brain": [
-            "Is a brain really better than a card?",
+            "Is there really such a thing as a twenty-watt processor?",
             "Depends on the sum. At multiplying numbers, I win by a billion. At knowing that the person across from you is sad… it wins, on twenty watts, while digesting lunch. I don't like to talk about it."
           ],
           "hensen.love": [
@@ -8486,7 +8486,7 @@
         "x": {
           "hud": "Plan",
           "lead": "Seu Osíris is coming along the path, arms wide, beside a man in a leather jacket, open to the August wind. Christopher growls at a mushroom that was not there yesterday.",
-          "hint": "There is no hurry at first: talk to the two of them, talk to whoever is in the square, and notice who they are. Whatever does not add up becomes a question in the diary. When all of them have an answer, it is time to say out loud what you know.",
+          "hint": "Seu Osíris is hiding what he is building. Find out where the machine is, how it is connected, who does its thinking and who profits. With all four pieces of evidence in the diary, accuse Seu Osíris: he will want to hear the whole plan. There is no hurry at first: talk to the two of them and to whoever is in the square, and notice who they are.",
           "corner": "the island in the pond",
           "taken_hensen": "Something huge comes down without a sound, and then with a great deal of it. Wings, claws, a face that is a bouquet of antennae. It takes Hensen Juan by the shoulders, in mid-sentence, and rises with him out of sight. A voice made of a swarm says, from above: “WRONG SAMPLE. IT WILL DO.”",
           "taken_near": "A Mi-Go drops on {who} and carries the poor soul up by the shoulders. “Pardon me,” one still hears, in the tone of somebody jostled at the market.",
@@ -8511,9 +8511,9 @@
           "screen_queue": "> PELOTAS CLUSTER\n> nodes online: {n} of 5\n> next to be installed: {next}_",
           "screen_full": "> PELOTAS CLUSTER\n> nodes online: 5 of 5\n> spare: {me}_",
           "got_place": "This is it: Seu Osíris's machine is growing on the island in the pond, and it has a waiting list with names. (Question 1: where)",
-          "got_net": "Christopher digs and pulls up a white thread, damp, pulsing like a vein. It runs from the jar to the island, under all the grass. It is no cable: it is mycelium. The whole square is the wiring. (Question 2: how it is connected)",
-          "got_minds": "The word came out on the screen, in the very manner of {who}. The machine has no processor: it has neighbours. (Question 3: who does the thinking)",
-          "got_contract": "Among the flowers was a contract, folded in eight: Seu Osíris supplies the brains and keeps three per cent. (Question 4: who profits)",
+          "got_net": "Christopher digs and pulls up a white thread, damp, pulsing like a vein and smelling of mushroom. It runs to the island, under all the grass. (Question 2: how it is connected)",
+          "got_minds": "The word came out on the screen, in the very manner of {who}. (Question 3: who does the thinking)",
+          "got_contract": "Among the flowers was a contract, folded in eight, with Seu Osíris's name on it. (Question 4: who profits)",
           "sniff_none": "Christopher sneezes. The smell of mushrooms is everywhere. Near a jar, or on the island, the trail should be stronger.",
           "say_word": "Say an odd word to the jar",
           "which_word": "The jar waits, with the look of somebody who has all night. Which word?",
@@ -8538,26 +8538,25 @@
           "omen_3": "There is an empty jar on the path, clean, with a label: it is your name, spelled right. The lid is open.",
           "goal_meet": "Seu Osíris is coming with a friend. Wait for them.",
           "goal_pitch": "Talk to Seu Osíris and Hensen Juan. They like to talk; let them.",
-          "goal_place": "Cross the bridge and read the screen on the island in the pond.",
-          "goal_net": "Ask Christopher to sniff the island or a jar.",
-          "goal_contract": "When the bouquet reaches Lu, ask her about the flowers.",
-          "goal_contract_lu": "Talk to Hensen Juan and accept the bouquet.",
-          "goal_wait": "Who does the machine's thinking? Dr. Emi has ideas. Talk to him, and to whoever is still in the square, while they are.",
-          "goal_word": "Give a neighbour in a jar a word to repeat.",
-          "goal_read": "You have said the word. Now read the big screen, on the island in the pond.",
-          "goal_accuse": "You have all four answers. Tell Seu Osíris the whole plan to his face.",
+          "goal_place": "Where does the green light on the island in the pond come from?",
+          "goal_net": "How is the machine connected to the rest of the square?",
+          "goal_contract": "Who profits from this? Hensen Juan's bouquet seems to hold more than flowers.",
+          "goal_wait": "Who does the machine's thinking? Talk to Dr. Emi, and to whoever is still in the square, while they are.",
+          "goal_word": "Who does the machine's thinking? Try Dr. Emi's test on a neighbour in a jar.",
+          "goal_read": "The word stayed in the jar. Could it have come out somewhere else?",
+          "goal_accuse": "You have all four pieces of evidence. Read the diary again, put it together and accuse Seu Osíris.",
           "goal_loop": "Hurry to the island in the pond and help Dr. Emi with the cable.",
           "lu_meet": "\"Who is that in the jacket, with Seu Osíris? They're coming this way.\"",
           "lu_pitch": "\"Ask them what datacenter this is. I'll stay on this side. Well on this side.\"",
           "lu_pitch_lu": "\"Ask them what datacenter this is. For you he will even answer what he doesn't know.\"",
-          "lu_place": "\"That green glow comes from the island in the pond. There are two footbridges. We go in by one and, if need be, we run out by the other.\"",
-          "lu_net": "\"There are white threads in the grass, and they all go to the island. Let Christopher sniff near a jar.\"",
+          "lu_place": "\"That green glow comes from the island in the pond. Let's go and read the screen. There are two footbridges: we go in by one and, if need be, we run out by the other.\"",
+          "lu_net": "\"There are white threads in the grass, and they all go to the island. Let Christopher sniff here on the island, or near a jar.\"",
           "lu_contract": "\"He won't let go of that bouquet, and there's a paper among the flowers. I saw it. …I know what you're going to ask me. So ask nicely.\"",
           "lu_contract_lu": "\"There's a paper in the middle of that bouquet. Take the flowers, Lu. I'll save the joke for tomorrow.\"",
           "lu_wait": "\"Talk to Dr. Emi. And don't stand still in the dark for long.\"",
           "lu_word": "\"Say something very odd to one of the green jars. If it comes out on the island's screen, we know who is doing the thinking.\"",
-          "lu_read": "\"You have said the word. Now let us see whether it reached the island.\"",
-          "lu_accuse": "\"Where, how, who and for how much. It's all there. Now say it to Seu Osíris, calmly. Not for his sake: so that nothing gets left out.\"",
+          "lu_read": "\"You have said the word. Now let's read the island's screen and see whether it got there.\"",
+          "lu_accuse": "\"Where, how, who and for how much. It's all in the diary. Now put the parts together and say it to Seu Osíris, calmly. Not for his sake: so that nothing gets left out.\"",
           "lu_loop": "\"Dr. Emi is on the island with the cable! Remember: the machine may only hear itself.\"",
           "d_plan": "Seu Osíris's plan",
           "d_open": "Still to be found out.",
@@ -8565,13 +8564,17 @@
           "q_net": "How is it connected?",
           "q_minds": "Who does its thinking?",
           "q_contract": "Who profits?",
-          "f_place": "On the island in the pond. One more part grows for each person taken.",
-          "f_net": "By the mycelium that runs under the grass of the whole square.",
-          "f_minds": "The people of Pelotas, in jars, at twenty watts a head.",
-          "f_contract": "The Mi-Go get the brains; Seu Osíris gets three per cent.",
+          "f_place": "A screen on the island in the pond shows a waiting list with neighbours' names. One more part grows for each person taken.",
+          "f_net": "A damp white thread, which pulses and smells of mushroom, runs to the island under the grass.",
+          "f_minds": "The word you said to the jar of {who} came out on the island's screen, in the very same manner of speaking.",
+          "f_contract": "The contract in the bouquet: Seu Osíris supplies brains from the region and gets three per cent. The Other Party keeps the rest.",
           "d_ideas": "Ideas to lose sleep over",
           "watch_grass": "Stay close to Hensen Juan. Something’s moving in the grass.",
-          "offer_sure": "EXCELLENT CHOICE. WE NEED YOUR SKULL OPEN AND YOUR CONSENT. AFTER THAT THERE IS NO WAY BACK. CONFIRM? 🙂"
+          "offer_sure": "EXCELLENT CHOICE. WE NEED YOUR SKULL OPEN AND YOUR CONSENT. AFTER THAT THERE IS NO WAY BACK. CONFIRM? 🙂",
+          "goal_test": "Who does the machine's thinking? Dr. Emi may know how to prove it.",
+          "lu_test": "\"Talk to Dr. Emi. He's looking at those jars like somebody who has already thought up a test.\"",
+          "lu_grass": "\"Something is moving in the grass, close to Hensen Juan. Stay near him. So will I, but I don't like it.\"",
+          "lu_emi": "\"Dr. Emi knows what that was. Ask him, before it comes back.\""
         },
         "end": {
           "win": [

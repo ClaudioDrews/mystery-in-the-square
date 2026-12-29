@@ -8163,8 +8163,8 @@
             "ask": "Seu Osíris junta as mãos. “Então diga. O que é que eu estou construindo?”",
             "pick": [
               "Um datacenter de IA, na ilha do laguinho",
-              "Uma usina, para vender luz à cidade",
-              "Uma fachada: não há máquina nenhuma"
+              "Um criadouro de cogumelos, na ilha do laguinho",
+              "Um datacenter de IA, escondido debaixo da fonte"
             ],
             "part": "o que ele constrói"
           },
@@ -8172,8 +8172,8 @@
             "ask": "“Bonito. E feito de quê?”",
             "pick": [
               "Dos moradores de Pelotas, ligados pelo micélio",
-              "Das cinco mil placas de Hensen Juan",
-              "De cogumelos, e de mais ninguém"
+              "Das placas de Hensen Juan, escondidas nas jarras",
+              "De cogumelos que aprenderam a imitar vozes"
             ],
             "part": "de que é feito"
           },
@@ -8181,8 +8181,8 @@
             "ask": "O bigode treme. “E… para quem?”",
             "pick": [
               "Para os Mi-Go, em troca de uma porcentagem para o senhor",
-              "Para a Prefeitura",
-              "Para o senhor sozinho, com os Mi-Go de empregados"
+              "Para o senhor, com os Mi-Go de empregados",
+              "Para Hensen Juan, que paga tudo em placas"
             ],
             "part": "para quem é"
           }
@@ -8227,7 +8227,7 @@
             "Vim trazer cinco mil. Seu Osíris disse que não precisa. Quarenta anos ensinando pedra a pensar, e um homem de bigode me diz que já existe pronto. …Sorri para as fotos. Acho que sorri. A jaqueta ajuda."
           ],
           "hensen.brain": [
-            "Um cérebro é mesmo melhor que uma placa?",
+            "Existe mesmo um processador de vinte watts?",
             "Depende da conta. Para multiplicar números, eu ganho por um bilhão. Para saber que a pessoa do outro lado está triste… ele ganha, com vinte watts, e ainda digere o almoço. Eu não gosto de falar disso."
           ],
           "hensen.love": [
@@ -8438,7 +8438,7 @@
         "x": {
           "hud": "Plano",
           "lead": "Seu Osíris vem vindo pela calçada, de braços abertos, ao lado de um homem de jaqueta de couro aberta ao vento de agosto. Christopher rosna para um cogumelo que não estava ali ontem.",
-          "hint": "Não há pressa no começo: conversa com os dois, conversa com quem está na praça, e repara em quem são. O que não fechar vira pergunta no diário. Quando todas tiverem resposta, é hora de dizer alto o que se sabe.",
+          "hint": "Seu Osíris esconde o que está construindo. Descobre onde fica a máquina, como ela se liga, quem pensa por ela e quem lucra. Com as quatro provas no diário, acusa Seu Osíris: ele vai querer ouvir o plano inteiro. Não há pressa no começo: conversa com os dois e com quem está na praça, e repara em quem são.",
           "corner": "a ilha do laguinho",
           "taken_hensen": "Alguma coisa enorme desce sem barulho e depois com muito barulho. Asas, garras, um rosto que é um buquê de antenas. Pega Hensen Juan pelos ombros, no meio da frase, e sobe com ele até sumir. Uma voz que é um enxame diz, lá de cima: “AMOSTRA ERRADA. SERVE.”",
           "taken_near": "Um Mi-Go desce sobre {who} e o leva para cima, pelos ombros. “Opa”, ainda se ouve, no tom de quem esbarrou em alguém na feira.",
@@ -8463,9 +8463,9 @@
           "screen_queue": "> CLUSTER PELOTAS\n> nós ligados: {n} de 5\n> próximo a instalar: {next}_",
           "screen_full": "> CLUSTER PELOTAS\n> nós ligados: 5 de 5\n> reserva: {me}_",
           "got_place": "É aqui: a máquina de Seu Osíris cresce na ilha do laguinho, e tem uma fila com nomes. (1ª pergunta: onde)",
-          "got_net": "Christopher cava e puxa um fio branco, úmido, que pulsa como veia. Vai da jarra até a ilha, por baixo da grama toda. Não é cabo: é micélio. A praça inteira é a fiação. (2ª pergunta: como se liga)",
-          "got_minds": "A palavra saiu na tela, com o jeito de falar de {who}. A máquina não tem processador: tem vizinhos. (3ª pergunta: quem pensa)",
-          "got_contract": "No meio das flores havia um contrato, dobrado em oito: Seu Osíris fornece os cérebros e fica com três por cento. (4ª pergunta: quem lucra)",
+          "got_net": "Christopher cava e puxa um fio branco, úmido, que pulsa como veia e cheira a cogumelo. Vai até a ilha, por baixo da grama toda. (2ª pergunta: como se liga)",
+          "got_minds": "A palavra saiu na tela, com o jeito de falar de {who}. (3ª pergunta: quem pensa)",
+          "got_contract": "No meio das flores havia um contrato, dobrado em oito, com o nome de Seu Osíris. (4ª pergunta: quem lucra)",
           "sniff_none": "Christopher espirra. Cheiro de cogumelo por toda parte. Perto de uma jarra, ou na ilha, o rastro deve ser mais forte.",
           "say_word": "Dizer uma palavra esquisita à jarra",
           "which_word": "A jarra espera, com cara de quem tem a noite toda. Que palavra?",
@@ -8490,26 +8490,25 @@
           "omen_3": "Há uma jarra vazia no caminho, limpa, com uma etiqueta: é o teu nome, com a letra certa. A tampa está aberta.",
           "goal_meet": "Seu Osíris vem vindo com um amigo. Espera por eles.",
           "goal_pitch": "Conversar com Seu Osíris e Hensen Juan. Eles gostam de falar; deixa.",
-          "goal_place": "Atravessa a ponte e lê a tela na ilha do laguinho.",
-          "goal_net": "Pede a Christopher que fareje a ilha ou uma jarra.",
-          "goal_contract": "Quando o buquê chegar perto de Lu, fala com ela sobre as flores.",
-          "goal_contract_lu": "Fala com Hensen Juan e aceita o buquê.",
-          "goal_wait": "Quem pensa pela máquina? O Dr. Emi tem ideias. Conversa com ele e com quem ainda está na praça, enquanto está.",
-          "goal_word": "Diz uma palavra a um vizinho em jarra.",
-          "goal_read": "Já disseste a palavra. Agora lê a tela grande, na ilha do laguinho.",
-          "goal_accuse": "Tens as quatro respostas. Diz o plano inteiro na cara de Seu Osíris.",
+          "goal_place": "De onde vem a luz verde na ilha do laguinho?",
+          "goal_net": "Como a máquina se liga ao resto da praça?",
+          "goal_contract": "Quem lucra com isso? O buquê de Hensen Juan parece ter mais do que flores.",
+          "goal_wait": "Quem pensa pela máquina? Conversa com o Dr. Emi e com quem ainda está na praça, enquanto está.",
+          "goal_word": "Quem pensa pela máquina? Faz o teste do Dr. Emi com um vizinho em jarra.",
+          "goal_read": "A palavra ficou na jarra. Será que saiu em outro lugar?",
+          "goal_accuse": "Tens as quatro provas. Relê o diário, junta tudo e acusa Seu Osíris.",
           "goal_loop": "Corre à ilha do laguinho e ajuda o Dr. Emi com o cabo.",
           "lu_meet": "\"Quem é aquele de jaqueta, com o Seu Osíris? Está vindo para cá.\"",
           "lu_pitch": "\"Pergunta a eles que datacenter é esse. Eu fico deste lado. Bem deste lado.\"",
           "lu_pitch_lu": "\"Pergunta a eles que datacenter é esse. Se for para ti, ele responde até o que não sabe.\"",
-          "lu_place": "\"Aquele brilho verde vem da ilha do laguinho. Tem duas pontes. Vamos por uma e, se precisar, corremos pela outra.\"",
-          "lu_net": "\"Tem uns fios brancos na grama, e todos vão para a ilha. Deixa o Christopher farejar perto de uma jarra.\"",
+          "lu_place": "\"Aquele brilho verde vem da ilha do laguinho. Vamos lá ler a tela. Tem duas pontes: entramos por uma e, se precisar, corremos pela outra.\"",
+          "lu_net": "\"Tem uns fios brancos na grama, e todos vão para a ilha. Deixa o Christopher farejar aqui na ilha, ou perto de uma jarra.\"",
           "lu_contract": "\"Ele não larga esse buquê, e tem um papel no meio das flores. Eu vi. …Eu sei o que tu vais me pedir. Então pede direito.\"",
           "lu_contract_lu": "\"Tem um papel no meio daquele buquê. Aceita as flores, Lu. A piada eu deixo para amanhã.\"",
           "lu_wait": "\"Fala com o Dr. Emi. E não fica muito tempo parado em lugar escuro.\"",
           "lu_word": "\"Diz qualquer coisa bem estranha a uma das jarras verdes. Se sair na tela da ilha, a gente já sabe quem pensa.\"",
-          "lu_read": "\"Já disseste a palavra. Agora vamos ver se ela chegou à ilha.\"",
-          "lu_accuse": "\"Onde, como, quem e por quanto. Está tudo aí. Agora diz isso ao Seu Osíris, com calma. Não por ele: para não faltar nenhuma parte.\"",
+          "lu_read": "\"Já disseste a palavra. Agora vamos ler a tela da ilha, para ver se ela chegou lá.\"",
+          "lu_accuse": "\"Onde, como, quem e por quanto. Está tudo no diário. Agora junta as partes e diz isso ao Seu Osíris, com calma. Não por ele: para não faltar nenhuma.\"",
           "lu_loop": "\"O Dr. Emi está na ilha com o cabo! Lembra: a máquina só pode ouvir ela mesma.\"",
           "d_plan": "O plano de Seu Osíris",
           "d_open": "Falta descobrir.",
@@ -8517,13 +8516,17 @@
           "q_net": "Como ela se liga?",
           "q_minds": "Quem pensa por ela?",
           "q_contract": "Quem lucra?",
-          "f_place": "Na ilha do laguinho. Cresce mais uma peça a cada pessoa levada.",
-          "f_net": "Pelo micélio, que corre por baixo da grama da praça inteira.",
-          "f_minds": "Os moradores de Pelotas, em jarras, a vinte watts por cabeça.",
-          "f_contract": "Os Mi-Go ficam com os cérebros; Seu Osíris, com três por cento.",
+          "f_place": "Uma tela na ilha do laguinho mostra uma fila com nomes de vizinhos. A cada pessoa levada, cresce mais uma peça.",
+          "f_net": "Um fio branco e úmido, que pulsa e cheira a cogumelo, vai até a ilha por baixo da grama.",
+          "f_minds": "A palavra que disseste à jarra de {who} saiu na tela da ilha, com o mesmo jeito de falar.",
+          "f_contract": "O contrato do buquê: Seu Osíris fornece cérebros da região e recebe três por cento. A Parte Outra fica com o resto.",
           "d_ideas": "Ideias para perder o sono",
           "watch_grass": "Fica perto de Hensen Juan. Tem alguma coisa se mexendo na grama.",
-          "offer_sure": "ÓTIMA ESCOLHA. PRECISAMOS DO SEU CRÂNIO ABERTO E DO SEU ACORDO. DEPOIS DISSO, NÃO HÁ VOLTA. CONFIRMA? 🙂"
+          "offer_sure": "ÓTIMA ESCOLHA. PRECISAMOS DO SEU CRÂNIO ABERTO E DO SEU ACORDO. DEPOIS DISSO, NÃO HÁ VOLTA. CONFIRMA? 🙂",
+          "goal_test": "Quem pensa pela máquina? O Dr. Emi pode saber como tirar a prova.",
+          "lu_test": "\"Fala com o Dr. Emi. Ele está olhando para essas jarras com cara de quem já inventou um teste.\"",
+          "lu_grass": "\"Tem alguma coisa se mexendo na grama, perto do Hensen Juan. Fica por perto. Eu também fico, mas não gosto.\"",
+          "lu_emi": "\"O Dr. Emi sabe o que era aquilo. Pergunta a ele, antes que volte.\""
         },
         "end": {
           "win": [

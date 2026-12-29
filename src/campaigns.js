@@ -1444,19 +1444,27 @@
             }
             // --- what is known
             nextLead() {
-                const { step, jars } = this.story;
-                if (step === 'sample' || step === 'pitch' && this.story.soil)
+                const { jars } = this.story;
+                if (this.now === 'grass')
                     return this.X('watch_grass') + this.bearing(this.at('hensen'));
-                if (step === 'plan' && this.guests.emi.here && !this.story.asked['emi.who'] && this.story.away?.x === 'hensen')
+                if (this.now === 'emi')
                     return this.leadTo('emi');
-                if (step === 'pitch') {
-                    const who = ['osiris', 'hensen'].find(x => this.subjects(x).some(({ k }) => !this.story.asked[x + '.' + k]));
-                    return who ? this.leadTo(who) : this.X('watch_grass');
-                }
+                if (this.now === 'pitch')
+                    return this.leadTo(this.talker);
                 const target = { place: RACKS, net: RACKS, read: RACKS, loop: RACKS, contract: this.at(Localization.lead === 'lu' ? 'rosa' : 'lu'),
-                    accuse: this.at('osiris'), word: this.at(jars[0]), wait: this.guests.emi.here && this.at('emi') };
+                    accuse: this.at('osiris'), word: this.at(jars[0]), test: this.guests.emi.here && this.at('emi'), wait: this.guests.emi.here && this.at('emi') };
                 return this.goal + this.bearing(target[this.hint]);
             }
+            /** Which of the two at the start still has something to tell. */
+            get talker() { return ['osiris', 'hensen'].find(x => this.subjects(x).some(({ k }) => !this.story.asked[x + '.' + k])); }
+            /** What presses at this moment: the goal and the companion both speak of it. */
+            get now() {
+                const { step, soil, asked, away } = this.story;
+                if (step === 'sample' || step === 'pitch' && (soil || !this.talker))
+                    return 'grass';
+                return step === 'plan' && this.guests.emi.here && !asked['emi.who'] && away?.x === 'hensen' ? 'emi' : this.hint;
+            }
+            luNextText() { return this.X('lu_' + this.now); }
             get proofs() { return PLAN.filter(f => this.knows(f)); }
             get tally() { return `${this.proofs.length}/4`; }
             get landmark() { return this.step === 'meet' || this.step === 'pitch' ? { ...this.at('osiris'), name: nm('osiris') } : { ...RACKS, name: this.X('corner') }; }
@@ -1469,7 +1477,7 @@
                 if (!this.knows('contract') && this.guests.rosa.here) return 'contract';
                 if (this.proofs.length === 4) return 'accuse';
                 if (!st.jars.length || this.knows('minds')) return 'wait';
-                return st.word ? 'read' : 'word';
+                return st.word ? 'read' : st.asked['emi.test'] ? 'word' : 'test';
             }
             get goal() { return this.X('goal_' + this.hint); }
             /** Nobody passes by in the middle of the first scenes. */
@@ -1816,7 +1824,7 @@
                 this.ui.update();
             }
             solve(fact, values) {
-                this.learn(fact);
+                this.learn(fact, values);
                 this.ui.log(this.X('got_' + fact, values), 'clue');
             }
             voiceBox(x, text, q) {
@@ -1848,10 +1856,10 @@
             subjects(x) {
                 const st = this.story, { asked } = st, taken = st.hensen !== 'man', back = st.hensen === 'jar', jar = st.jars.includes(x);
                 const all = {
-                    osiris: ['plan', 'watts', 'data', ...(back ? ['people', 'master'] : []), ...(st.jars.length ? ['home'] : [])],
-                    hensen: ['chips', 'brain', ...(asked['hensen.chips'] ? ['jacket'] : []), ...(st.smitten ? ['love'] : [])],
+                    osiris: ['plan', 'watts', 'data', ...(back ? ['master'] : []), ...(st.jars.length ? ['people', 'home'] : [])],
+                    hensen: ['chips', ...(asked['osiris.watts'] ? ['brain'] : []), ...(asked['hensen.chips'] ? ['jacket'] : []), ...(st.smitten ? ['love'] : [])],
                     rosa: ['how', 'still', 'work'],
-                    emi: ['who', 'evil', 'real', ...(back ? ['self'] : []), ...(this.knows('place') ? ['future', 'friend'] : []), ...(st.jars.length ? ['test'] : []), ...(NPCS.some(n => asked['ache.' + n]) ? ['cost'] : []), ...(this.proofs.length > 2 ? ['stop'] : [])],
+                    emi: ['who', 'evil', ...(asked['emi.who'] ? ['real'] : []), ...(back ? ['self'] : []), ...(this.knows('place') ? ['future', 'friend'] : []), ...(st.jars.length ? ['test'] : []), ...(NPCS.some(n => asked['ache.' + n]) ? ['cost'] : []), ...(this.proofs.length > 2 ? ['stop'] : [])],
                 }[x];
                 if (all)
                     return all.map(k => ({ k }));
@@ -1969,7 +1977,7 @@
                 const seen = Object.keys(this.story.asked).filter(k => !/^(npc|jar|self)\./.test(k) && this.c.t[k]);
                 const name = k => { const [x] = k.split('.'); return x === 'voice' ? this.X('voice_name') : x === 'idea' || x === 'ache' ? nm(k.split('.')[1]) : nm(x === 'her' ? 'lu' : x); };
                 return [
-                    { title: this.X('d_plan'), lines: PLAN.filter(f => this.knows(f) || this.raises(f)).map(f => [this.X('q_' + f), this.X(this.knows(f) ? 'f_' + f : 'd_open')]) },
+                    { title: this.X('d_plan'), lines: PLAN.filter(f => this.knows(f) || this.raises(f)).map(f => [this.X('q_' + f), this.knows(f) ? this.fact(f) : this.X('d_open')]) },
                     { title: this.X('d_ideas'), lines: seen.map(k => [`${name(k)}: ${fill(this.asks(k)[0], this.names)}`, fill(this.asks(k)[1], this.names)]) },
                 ];
             }

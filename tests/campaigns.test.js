@@ -326,6 +326,8 @@ const BOTS = {
         until(() => g.step === 'pitch', 3);
         assert.ok(far(g.p, g.guests.osiris) <= 5 && far(g.p, g.guests.hensen) <= 5 && g.omen.smitten);
         assert.ok(!has(g, g.X('flowers')) && !g.guests.rosa.here && !g.guests.emi.here);
+        const early = k => labels(g).includes(g.asks(k)[0]);
+        if (meet(g, 'hensen')) assert.ok(!early('hensen.brain'), 'twenty watts before anybody spoke of them');
         for (const [x, k] of [['osiris', 'plan'], ['osiris', 'watts'], ['hensen', 'chips'], ['hensen', 'love']]) if (meet(g, x)) pick(g, g.asks(`${x}.${k}`)[0]);
         g.ui.closeDialog();
         until(() => g.step === 'plan', 12);
@@ -333,7 +335,7 @@ const BOTS = {
         assert.ok(g.over || !g.guests.hensen.here && !g.guests.rosa.here && g.omen.flight.who === 'hensen' && g.omen.jars.length === 0);
         until(() => g.guests.emi.here, 16);
         if (g.over) return;
-        if (meet(g, 'emi')) { assert.ok(!labels(g).includes(g.c.t['emi.self'][0]) && !labels(g).includes(g.c.t['emi.test'][0]) || g.guests.rosa.here); pick(g, g.c.t['emi.who'][0]); }
+        if (meet(g, 'emi')) { assert.ok(!labels(g).includes(g.c.t['emi.self'][0]) && !labels(g).includes(g.c.t['emi.test'][0]) || g.guests.rosa.here); assert.ok(!early('emi.real')); assert.equal(g.luNextText(), g.X('lu_emi')); pick(g, g.c.t['emi.who'][0]); assert.ok(early('emi.real')); }
         g.ui.closeDialog();
         walk(g, p => far(p, RACKS) <= 3);
         if (g.over) return;
@@ -355,9 +357,15 @@ const BOTS = {
         // With three answers out of four there is nothing to tell him yet.
         if (g.over) return;
         assert.equal(g.proofs.length, 3);
-        if (meet(g, 'osiris')) assert.ok(!has(g, g.X('accuse_him')));
+        if (meet(g, 'osiris')) assert.ok(!has(g, g.X('accuse_him')) && (g.story.jars.length || !early('osiris.people')));
         g.ui.closeDialog();
         until(() => g.story.jars.length, 30);
+        if (g.over) return;
+        // Dr. Emi has the test; then the diary keeps what came out of it, not what it means.
+        assert.equal(g.hint, 'test');
+        if (!meet(g, 'emi')) return;
+        pick(g, g.c.t['emi.test'][0]);
+        assert.equal(g.hint, 'word');
         if (g.over) return;
         if (!meet(g, nearest(g, g.story.jars.filter(x => g.ent[x].here !== false)))) return;
         pick(g, g.X('say_word'));
@@ -368,6 +376,7 @@ const BOTS = {
         act(g, g.X('screen'));
         if (g.over) return;
         assert.ok(g.ui.open.text.includes(g.c.words[1]) && g.proofs.length === 4);
+        assert.ok(g.pages()[0].lines.some(([, text]) => text === g.X('f_minds', { who: nm(g.story.word.x) })));
         if (!meet(g, 'osiris')) return;
         // Accepting the upgrade asks once more, and there is a way back.
         g.offer();
