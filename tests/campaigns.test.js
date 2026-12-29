@@ -145,8 +145,10 @@ const BOTS = {
             assert.equal(parts.length, x === liar ? 3 : 1);
             assert.equal(lie, x === liar);
         }
+        assert.equal(g.nextLead(), g.X('look_diary'));
         g.certain = () => false;
         assert.deepEqual(g.mistakes(liar), { parts: [], lie: false });
+        assert.notEqual(g.nextLead(), g.X('look_diary'));
         delete g.certain;
         if (g.ui.open?.who !== liar && !meet(g, liar)) return;
         sure(g, g.X('accuse'));

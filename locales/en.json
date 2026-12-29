@@ -7252,6 +7252,8 @@
           "goal_hear": "They all say they saw it. Hear the five, one by one, and mind the details.",
           "goal_detail": "The details do not agree. Somebody was near Carmen today: talk to her and to the sweet-seller, without hurry, or look for what she lost in the square.",
           "goal_find": "One detail is still unchecked. Ask Carmen about what can be seen on her, or look for what she lost in the square.",
+          "look_diary": "Look at your diary.",
+          "d_colors": "Yellow: a wrong detail. Red: every detail wrong.",
           "goal_show": "Take the details back to the witnesses, until only one story is left that keeps mending itself.",
           "lu_detail": "\"Carmen won't defend herself, I know that face. And the sweet-seller turned a board to the wall when we went by. Don't push, {me}. Buy a sweet and stay.\"",
           "lu_detail_lu": "\"Carmen won't defend herself. And the sweet-seller turned a board to the wall when we went by. Don't push. You're better at this than I am: buy a sweet and stay.\"",

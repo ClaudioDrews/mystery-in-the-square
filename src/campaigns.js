@@ -866,9 +866,14 @@
                 return st.heard.length < NPCS.length ? 'hear' : sure < 3 ? this.lesson && this.lesson !== 'secret' ? 'detail' : 'find' : 'show';
             }
             get goal() { return this.X('goal_' + this.hint); }
+            /** Once the diary shows a lie in red, the screen sends the player there. */
+            nextLead() {
+                const lead = super.nextLead();
+                return this.story.heard.some(x => this.mistakes(x).lie) ? this.X('look_diary') : lead;
+            }
             pages() {
                 const { heard, asked } = this.story;
-                return [{ title: this.X('d_said'), lines: heard.flatMap(x => [[nm(x), this.account(x), '', this.mistakes(x)], ...(asked['source.' + x] ? [[nm(x), fill(this.c.t['source.' + x][1], this.names)]] : [])]) }];
+                return [{ title: this.X('d_said'), note: this.X('d_colors'), lines: heard.flatMap(x => [[nm(x), this.account(x), '', this.mistakes(x)], ...(asked['source.' + x] ? [[nm(x), fill(this.c.t['source.' + x][1], this.names)]] : [])]) }];
             }
             get ends() { return { who: nm(this.story.liar), why: this.c.reveal[this.story.liar] }; }
             face(win) { return win ? 'carmen' : this.story.liar; }

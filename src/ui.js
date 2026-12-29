@@ -1322,7 +1322,7 @@
         }
         const goal = h(g.stroll ? g.text('hud') : S('d_goal')) + `<p>${esc(g.goal)}</p><p class="note">${esc(g.text('open_hint'))}</p>`;
         if (g.diary) {
-            body.innerHTML = goal + g.diary().map(({ title, lines }) => h(title) +
+            body.innerHTML = goal + g.diary().map(({ title, note, lines }) => h(title) + (note ? `<p class="note">${esc(note)}</p>` : '') +
                 (lines.map(([who, text, ask, mistakes]) => (ask ? `<p class="note">${esc(ask)}</p>` : '') + `<p><b>${esc(who)}${/[?!]$/.test(who) ? "" : ":"}</b> ${marked(text, mistakes)}</p>`).join('') || '<p>—</p>')).join('');
             return;
         }
