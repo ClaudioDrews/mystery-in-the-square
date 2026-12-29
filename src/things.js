@@ -70,7 +70,7 @@
         return (!game.story || game.here) && !game.found.obj && i >= 0 && CASES[scenario.id]?.[i + 1] || null;
     }
     const api = { ODDS, CLUES, NUMBERS, CASES, PAPER, of, evidence,
-        all: () => [...new Set([...ODDS, ...Object.values(CLUES).flatMap(c => Object.values(c)), ...NUMBERS, ...Object.values(CASES).flat(), PAPER, 'torn_note', 'torn_note_end', 'newspaper', 'glass_ring_paper'])] };
+        all: () => [...new Set([...ODDS, ...Object.values(CLUES).flatMap(c => Object.values(c)), ...NUMBERS, ...Object.values(CASES).flat(), PAPER, 'torn_note', 'torn_note_end', 'newspaper', 'glass_ring_paper', 'tied_shoe'])] };
     if (typeof module !== 'undefined' && module.exports)
         module.exports = api;
     else

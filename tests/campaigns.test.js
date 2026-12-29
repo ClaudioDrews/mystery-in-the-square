@@ -9,8 +9,10 @@ const Campaigns = require('../src/campaigns.js');
 const { NPCS, NODES } = E, { CASES, COMMON, HATCHES, CORNERS, RACKS, BRUSQUE } = Campaigns;
 
 const far = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)), ok = t => assert.ok(t && !/undefined|\{\w+\}|NaN|null|\[object/.test(t), t);
+// The names are those of the lead at the time of loading, so a label that names the companion through "{lu}" says "Lu" here for either lead.
+const companion = new Set(Object.values(CASES).flatMap(c => [...Object.values(c.x || {}), ...Object.values(c.t || {}).map(t => t[0])]).filter(t => /\{lu\}/.test(t)).flatMap(t => [1, 2, 3, 4].map(n => t.replaceAll('{lu}', nm('lu')).replace('{n}', n))));
 const page = () => { const ui = { logs: [], papers: 0, open: null, log(t) { ok(t); ui.logs.push(t); }, update() {}, closeDialog() { ui.open = null; }, paper(p) { ok(p.title); ok(p.text); ui.papers++; },
-    dialog(d) { ok(d.text); if (d.who) ok(nm(d.who)); d.options.forEach(o => { ok(o.label); assert.ok(!(Localization.lead === 'lu' ? /\bLu\b/ : /Cláudio/).test(o.label), 'the player speaks of themselves by name: ' + o.label); }); assert.ok(d.options.length <= 12, String(d.options.length)); assert.equal(new Set(d.options.map(o => o.label)).size, d.options.length, d.options.map(o => o.label).join(' / ')); ui.open = d; },
+    dialog(d) { ok(d.text); if (d.who) ok(nm(d.who)); d.options.forEach(o => { ok(o.label); assert.ok(companion.has(o.label) || !(Localization.lead === 'lu' ? /\bLu\b/ : /Cláudio/).test(o.label), 'the player speaks of themselves by name: ' + o.label); }); assert.ok(d.options.length <= 12, String(d.options.length)); assert.equal(new Set(d.options.map(o => o.label)).size, d.options.length, d.options.map(o => o.label).join(' / ')); ui.open = d; },
     end(r) { ok(r.title); assert.ok(r.text.length); r.text.forEach(ok); ok(nm(r.face)); ui.ended = r; }, overlay() {}, arrow: () => '→' }; return new Proxy(ui, { get: (o, k) => k in o ? o[k] : () => {} }); };
 
 /** One step after another until it is near; the world moves meanwhile. */
@@ -443,9 +445,49 @@ const BOTS = {
         for (let n = 0; n < 60 && g.step === 'before' && !g.over; n++) { const t = [1, 0, -1][n % 3]; walk(g, p => far(p, g.ent.lu) > 1); g.pay('wait'); }
         assert.ok(g.over || g.taken);
         g.bot = () => { if (has(g, g.X('who_mafia'))) { pick(g, g.X('who_carmen')); pick(g, g.X('who_mafia')); } };
+        // The shoe stays on the ground until it is picked up, and nobody is asked yet about a contract nobody has seen.
+        if (!g.over) {
+            assert.equal(g.dropped.length, 1);
+            if (g.w.seed % 2) {
+                walk(g, p => far(p, g.story.shoe) <= 1);
+                if (g.over) return;
+                act(g, g.X('shoe'));
+                assert.ok(!g.dropped.length && g.knows('shoe'));
+            }
+            for (const x of ['tereza', 'fiscal', 'menendez', 'estagiario']) assert.ok(!g.subjects(x).some(s => ['expired', 'tab', 'error', 'dance'].includes(s.k)), x);
+        }
+        // An open hatch is not locked: the companion answers, and it closes.
+        if (!g.over && g.w.seed % 3 === 0) {
+            while (g.min < 5 && !g.over) g.pay('wait');
+            walk(g, p => far(p, HATCHES[0]) > 1);
+            walk(g, p => far(p, HATCHES[0]) <= 1);
+            if (g.over) return;
+            if (g.story.open === 0) {
+                assert.ok(!g.things().some(t => t.label === g.X('hatch', { n: 1 })));
+                act(g, g.X('hatch_open', { n: 1 }));
+                if (g.over) return;
+                assert.equal(g.story.open, null);
+                if (!meet(g, 'estagiario')) return;
+                pick(g, g.asks('estagiario.where')[0].replace('{lu}', nm('lu')));
+                if (g.over) return;
+                pick(g, g.asks('estagiario.shoe')[0]);
+            }
+        }
         gather(g);
         if (g.over) return;
-        assert.equal(g.step, 'deal');
+        // O Notarial comes to the player and speaks first; the contract is read before anything else is suggested.
+        assert.ok(g.step === 'meet' && far(g.p, g.guests.notarial) <= 1 && g.goal === g.X('goal_meet'));
+        if (!has(g, g.X('meet_read')) && !meet(g, 'notarial')) return;
+        for (const k of ['meet_where', 'meet_why']) assert.equal(pick(g, g.X(k)), g.X(k + '_a'));
+        pick(g, g.X('meet_read'));
+        assert.ok(g.step === 'deal' && g.hint === 'read');
+        for (const k of g.story.clauses) {
+            pick(g, g.c.clauses[k][0]);
+            pick(g, g.X('small_print'));
+            if (g.over) return;
+            pick(g, g.X('sure_no'));
+        }
+        assert.equal(g.hint, 'arms');
         each(g, ['fiscal', 'tereza', 'menendez'], x => pick(g, g.c.t[Object.keys(g.c.t).find(k => k.startsWith(x + '.'))][0]));
         if (g.over || !meet(g, 'estagiario')) return;
         pick(g, g.c.t['estagiario.error'][0]);
@@ -453,8 +495,8 @@ const BOTS = {
         const arm = { soul: 'expired', silence: 'tab', square: 'error', dog: 'dance' };
         for (const k of g.story.clauses) {
             if (g.over) return;
+            if (g.over) return;
             pick(g, g.c.clauses[k][0]);
-            pick(g, g.X('small_print'));
             if (!g.over) pick(g, arm[k] ? g.X('strike', { arm: g.X('arm_' + arm[k]) }) : g.X('accept_clause'));
         }
         if (!g.over) pick(g, g.X('sign'));

@@ -567,7 +567,7 @@
             dark: Object.fromEntries(QUADS.map(q => [q, g.isDark(q)])), failing: g.failing,
             anyDark: g.isDark(g.quadAt(g.p)),
             chatter: g.chatter, hints: g.hints,
-            items: [...lying.map(i => ({ x: i.x, y: i.y, art: window.Things.of(g, i) })), ...proof(g)],
+            items: [...lying.map(i => ({ x: i.x, y: i.y, art: window.Things.of(g, i) })), ...proof(g), ...(g.dropped || [])],
             guests: Object.fromEntries(Object.entries(g.guests || {}).filter(([, at]) => at.here).map(([x, at]) => [x, { x: at.x, y: at.y, name: nm(x), ghost: !!(at.ghost || at.shade) }])),
             bait: g.lookout || null, screening: g.screening || null, omen: g.omen, company: g.quiet ? [] : g.company, stroll: !!g.stroll, escort: !!g.escort, guide: g.guide, coronel: g.coronel, ze: g.ze, miss: g.miss, names: g.names,
             fireflies: Stories.SECTIONS.period.includes(g.tale),

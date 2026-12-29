@@ -6115,7 +6115,9 @@
         "d_said": "O que cada um disse",
         "lu_find": "\"Ainda tem coisa caída por aí. Pergunta ao pessoal, ou deixa o Christopher farejar.\"",
         "by_you": "visto por ti",
-        "by_her": "ela mesma cuidou disso"
+        "by_her": "ela mesma cuidou disso",
+        "hatch_open": "Olhar pela tampa aberta do alçapão {n}",
+        "hatch_down": "Uma escada, uma lâmpada e uma fila de arquivos até onde a vista alcança. No segundo degrau, uma corrente com um aviso: “Só pessoal autenticado”. Alguém, lá embaixo, pede licença, puxa a tampa e fecha."
       },
       "saw": {
         "bento": "Tem uma coisa {place}. Eu ia recolher, mas não é do meu turno.",
@@ -8711,7 +8713,7 @@
         "clues": {
           "white": [
             "Resgate, via branca",
-            "“1ª VIA (cliente). Temos {lu}. Não grita, não reclama e já reorganizou o nosso arquivo. Apresentar-se com caneta própria.”"
+            "“1ª VIA (cliente). Temos {lu}. Não grita, já leu o regulamento inteiro e reorganizou o nosso arquivo. Apresentar-se com caneta própria.”"
           ],
           "yellow": [
             "Resgate, via amarela",
@@ -8722,11 +8724,21 @@
             "“3ª VIA (o chefe fica de lembrança).” Tem uma mancha de mostarda, o cheiro de terra dos túneis e um pedido de desculpas: “A pessoa está bem tratada. Dividi o meu lanche. Desculpa o sapato.”"
           ]
         },
+        "clues_lu": {
+          "white": [
+            "Resgate, via branca",
+            "“1ª VIA (cliente). Temos {lu}. Não grita, não reclama e dormiu em cima do nosso arquivo. Apresentar-se com caneta própria.”"
+          ],
+          "yellow": [
+            "Resgate, via amarela",
+            "“2ª VIA (arquivo). Idem à branca, porém amarela.” Atrás, com a letra de {lu}: “Está tudo bem. Aqui embaixo tem senha para tudo, e a minha é a 848. LÊ AS LETRAS MIÚDAS.” E, mais embaixo, menos firme: “Não te preocupes. Mas vem.”"
+          ]
+        },
         "clauses": {
           "soul": [
             "Cláusula da permanência",
-            "“{lu} será devolvido(a) em bom estado.”",
-            "“…por trinta dias, findos os quais retorna ao arquivo, por tempo indeterminado.”"
+            "“A devolução de {lu} será feita em bom estado.”",
+            "“…e por trinta dias, findos os quais {lu} retorna ao arquivo, por tempo indeterminado.”"
           ],
           "silence": [
             "Cláusula da discrição",
@@ -8741,7 +8753,7 @@
           "dog": [
             "Cláusula do acompanhante",
             "“Fica dispensada a caução em dinheiro.”",
-            "“…substituída por um cachorro preto, de nome Christopher, que passa a atender por ‘Anexo II’.”"
+            "“…substituída por um schnauzer sal e pimenta, de nome Christopher, que passa a atender por ‘Anexo II’.”"
           ],
           "tie": [
             "Cláusula do traje",
@@ -8785,18 +8797,37 @@
           ],
           "estagiario.error": [
             "Tu erraste alguma coisa no contrato?",
-            "Um só. Na parte da praça eu escrevi “Praça Coronel Pedro Osório, em Bagé”. Troquei a cidade. Reli tudo, e só vi depois do carimbo. Se fores contar ao chefe, conta com carinho."
+            "Um erro só. Na parte da praça eu escrevi “Praça Coronel Pedro Osório, em Bagé”. Troquei a cidade. Reli tudo, e só vi depois do carimbo. Se fores contar ao chefe, conta com carinho."
           ],
           "tereza.dance": [
             "A senhora conhece O Notarial?",
             "O Notinha? Dançou comigo em 1983, meu bem, e chorou no meu ombro por causa de um cachorrinho que perdeu. Chamava-se Recibo. Procurou por ele três invernos, batendo de porta em porta. Ele jurou que jamais separaria alguém de um cão. Lembra isso a ele. Com jeito."
+          ],
+          "estagiario.where": [
+            "Onde está {lu}?",
+            "No arquivo. Está bem, eu juro. Já corrigiu três etiquetas e perguntou se a gente tem extintor. Não tem. Eu não posso soltar ninguém. Eu não posso nem sair mais cedo. Sem as três vias do resgate, o chefe não sobe."
+          ],
+          "estagiario.where_lu": [
+            "Onde está {lu}?",
+            "No arquivo. Está bem, eu juro. Contou uma piada, e o arquivo inteiro ficou em silêncio para entender. Eu não posso soltar ninguém. Eu não posso nem sair mais cedo. Sem as três vias do resgate, o chefe não sobe."
+          ],
+          "estagiario.shoe": [
+            "Por que tu estás com esse sapato?",
+            "Caiu na escada, e lá embaixo o chão é frio. Eu vim ver se achava o outro, para devolver o par. O regulamento só prevê sapato perdido. Não prevê pé."
+          ],
+          "menendez.seen": [
+            "Levaram {lu}. O senhor viu alguma coisa?",
+            "Vi o guri do carimbo levar dois lanches. Esse guri nunca teve dinheiro para um. Então lá embaixo tem mais uma boca, e está comendo. Quando souberes com quem estás lidando, volta aqui antes de assinar qualquer coisa."
           ]
         },
         "x": {
           "hud": "Vias",
-          "lead": "Três batidas debaixo do chão. {lu} para no meio da frase: \"Ouviste?\" Christopher olha para baixo, coisa que cachorro só faz quando há alguém. \"Deve ser o encanamento\", diz {lu}. \"Vai indo. Eu só vou amarrar o sapato.\"",
-          "hint": "Desta vez ficas só com o Christopher. Junta as três vias do resgate e, antes de negociar, procura quem sabe alguma coisa sobre a máfia. No contrato, pede sempre as letras miúdas: das cinco cláusulas, três escondem armadilha, e cada uma cai com um argumento diferente. Podes engolir uma. Duas, não.",
+          "hud_deal": "Cláusulas",
+          "lead": "Três batidas debaixo do chão. {lu} para no meio da frase: \"Ouviste?\" Christopher olha para baixo, coisa que cachorro só faz quando há alguém. \"Li que encanamento velho faz isso\", diz {lu}, sem acreditar no que leu. \"Vai indo. Eu só vou amarrar o sapato.\"",
+          "lead_lu": "Três batidas debaixo do chão. {lu} para no meio da frase. Christopher olha para baixo, coisa que cachorro só faz quando há alguém. \"É o encanamento\", diz {lu}, com a calma de quem nunca chamou um encanador. \"Vai indo. Eu só vou amarrar o sapato.\"",
+          "hint": "Desta vez, a companhia é só o Christopher. Junta as três vias do resgate. Quando o contrato aparecer, pede as letras miúdas de cada cláusula: das cinco, três escondem armadilha, e cada uma cai com um argumento diferente. Procura quem conhece a máfia. Podes engolir uma. Duas, não.",
           "gone": "Olhas para trás para dizer alguma coisa a {lu}. Não há ninguém. No chão, um sapato, amarrado com muito capricho. Uma tampa de ferro acaba de fechar. O que ias dizer era que o café em casa tinha esfriado de novo e que tu não ias esperar. A frase fica na boca, e pesa.",
+          "gone_lu": "Olhas para trás para dizer alguma coisa a {lu}. Não há ninguém. No chão, um sapato, amarrado com muito capricho. Uma tampa de ferro acaba de fechar. O que ias dizer era que tinhas lido que, numa praça à noite, ninguém deve ficar para trás. A frase fica na boca, e pesa.",
           "gone_dog": "Christopher senta ao lado do sapato e não quer sair dali. Depois se levanta: há papéis pela praça, e cheiram a túnel.",
           "who_text": "Três vias, carimbadas. Branca, amarela, cor-de-rosa. Quem é que sequestra alguém e protocola?",
           "who_again": "Pensar em quem levou",
@@ -8807,7 +8838,7 @@
           "who_saucer_a": "Olhas para cima por um bom tempo. O céu, ofendido, não tem nada com isso. (−6 sanidade)",
           "who_cult_a": "O lago não usa papel. Molha. (−6 sanidade)",
           "who_carmen_a": "Carmen teria mandado uma carta só, e bonita. (−6 sanidade)",
-          "who_mafia_a": "Só eles. Mal pensas no nome, uma tampa se ergue perto da fonte. Sobe O Notarial, com um contrato, um capanga e nenhuma pressa: “Sente-se. Ah, não há cadeira. Está na cláusula nove.”",
+          "who_mafia_a": "Só eles. Mal pensas no nome, alguém tosse perto de ti. É O Notarial, com um contrato na mão, um capanga ao lado e nenhuma pressa: “Boa noite. Temos no arquivo uma pessoa da sua estima. Sente-se. Ah, não há cadeira. Está na cláusula nove.”",
           "hatch": "Puxar a argola do alçapão {n}",
           "pop": "A tampa ao teu lado se escancara com um estrondo. É o estagiário, com o sapato de {lu} na mão e cara de quem ensaiou outra entrada. “O par”, ele consegue dizer. “Eu só vim buscar o par.” ",
           "intern_comes": "“LANCHE!”, berra Seu Menéndez. Uma tampa se abre, e o estagiário aparece ao lado dele, com um guardanapo já no pescoço.",
@@ -8831,12 +8862,12 @@
           "goal_before": "Dar uma volta pela praça.",
           "goal_gather": "Achar as três vias do pedido de resgate.",
           "goal_who": "Pensar em quem levou {lu}.",
-          "goal_deal": "Procurar argumentos com quem conhece a máfia e negociar o contrato com O Notarial, na fonte.",
-          "hint_before": "\"Vai indo. Já te alcanço.\"",
+          "goal_deal": "Voltar ao Notarial, riscar as cláusulas ruins com o argumento certo e assinar.",
+          "hint_before": "\"Vai indo. Eu já te alcanço.\"",
           "hint_gather": "Christopher puxa a guia: há papel de túnel caído por aí. Pergunta, ou deixa ele farejar.",
           "hint_who": "Três vias carimbadas. Quem é que faz isso?",
-          "hint_arms": "Antes de assinar, fala com quem conhece a praça: o Fiscal, a Tereza, Seu Menéndez. E tem mais gente aqui do que parece.",
-          "hint_deal": "Pede as letras miúdas de cada cláusula. As que fazem mal, risca com o argumento que combina. As bobas, aceita.",
+          "hint_arms": "O diário guarda o que o contrato esconde. Quem é que conhece essa gente há anos? O Fiscal, a Tereza, Seu Menéndez. E alguém datilografou isso.",
+          "hint_deal": "Cada cláusula ruim tem um ponto fraco. Risca com o argumento que combina. As bobas, aceita.",
           "d_contract": "O contrato",
           "d_yes": "aceita",
           "d_no": "riscada",
@@ -8844,7 +8875,26 @@
           "f_expired": "O registro d’O Notarial venceu em 1998: prazos dele não valem.",
           "f_tab": "Seu Menéndez tem o caderno do fiado: o silêncio deles tem preço.",
           "f_error": "No contrato, a praça fica em Bagé. O estagiário errou.",
-          "f_dance": "Em 1983 ele jurou nunca separar alguém de um cachorro."
+          "f_dance": "Em 1983 ele jurou nunca separar alguém de um cachorro.",
+          "meet_where": "Onde está {lu}?",
+          "meet_where_a": "“No arquivo, em lugar seco e arejado. Ninguém se machucou: não temos o formulário. A devolução depende só da sua assinatura.”",
+          "meet_why": "Por que {lu}?",
+          "meet_why_a": "“Porque parou para amarrar o sapato em cima de uma tampa nossa. Consta como entrega voluntária.”",
+          "meet_read": "Pegar o contrato",
+          "meet_read_a": "“São cinco cláusulas. As letras miúdas, só lemos a quem pede. Quem quiser riscar alguma, que traga um bom motivo.” Ele destampa a caneta e fica olhando para ela, como quem tem a noite inteira.",
+          "shoe": "Pegar o sapato de {lu}",
+          "shoe_a": "O laço está perfeito: duas voltas e um nó. {lu} teve tempo de terminar. Christopher cheira o sapato, cheira o chão e olha para a tampa mais próxima. Guardas o sapato na mochila. Pé, ele ainda vai ter.",
+          "hatch_open": "Chamar por {lu} na tampa aberta",
+          "hatch_down": "“{lu}!” A tua voz desce a escada. Lá do fundo, {lu} responde: “Estou aqui! Acha as três vias! Sem elas, ninguém aqui atende ninguém!” Desces um degrau. O estagiário abre os braços na tua frente: “Só com senha. Desculpa.” A tampa se fecha entre vocês, bem devagar, para não bater.",
+          "hatch_down_lu": "“{lu}!” A tua voz desce a escada. Lá do fundo, {lu} responde: “Oi! Tem café aqui, mas é frio! Acha as três vias, que sem elas ninguém me atende!” Desces um degrau. O estagiário abre os braços na tua frente: “Só com senha. Desculpa.” A tampa se fecha entre vocês, bem devagar, para não bater.",
+          "hatch_down_deal": "“{lu}!” Lá do fundo, {lu} responde: “Lê tudo antes de assinar! Tudo! Até o rodapé!” Desces um degrau. O estagiário abre os braços na tua frente: “Só com contrato assinado. Desculpa.” A tampa se fecha entre vocês, bem devagar, para não bater.",
+          "hatch_down_deal_lu": "“{lu}!” Lá do fundo, {lu} responde: “Lê tudo antes de assinar! Eu assinei a lista de presença, e agora tenho um crachá!” Desces um degrau. O estagiário abre os braços na tua frente: “Só com contrato assinado. Desculpa.” A tampa se fecha entre vocês, bem devagar, para não bater.",
+          "goal_meet": "Falar com O Notarial e pegar o contrato.",
+          "goal_read": "Ler com O Notarial as letras miúdas das cinco cláusulas.",
+          "goal_arms": "Procurar, na ordem que quiseres, quem conheça a máfia e tenha um argumento contra as cláusulas ruins.",
+          "hint_meet": "O Notarial está aqui, e o contrato está na mão dele. Pergunta o que quiseres. Depois, lê.",
+          "hint_read": "{lu} avisou: as letras miúdas. Pede para ler, uma cláusula de cada vez.",
+          "f_shoe": "O sapato de {lu} está contigo, com o laço feito."
         },
         "end": {
           "win": [
@@ -8853,10 +8903,21 @@
             "O estagiário entrega o outro sapato, embrulhado, com protocolo. {price}",
             "À noite, em casa, três batidas debaixo do chão. {lu} bate de volta: duas longas, uma curta. \"É o guri\", explica. \"Lá embaixo ele batia toda noite, e só o encanamento respondia. Combinamos. Ele só queria alguém.\""
           ],
+          "win_lu": [
+            "Volta",
+            "Assinas. Sobe um crachá, depois um pé de meia, depois {lu} inteiro. “Contei uma piada por hora. Ninguém riu.” A mão fica na tampa. “Faltava quem revirasse os olhos.” Christopher enfia o focinho por baixo do braço. “Tá. Dois.”",
+            "O estagiário entrega o outro sapato, embrulhado, com protocolo. {price}",
+            "À noite, em casa, três batidas debaixo do chão. {lu} bate de volta: duas longas, uma curta. \"É o guri\", explica. \"Lá embaixo ele batia toda noite, e só o encanamento respondia. Combinamos. Ele só queria alguém.\""
+          ],
           "signed": [
             "Só de ida",
             "O carimbo desce, e já estás no ônibus. Na tua mão, um bilhete para o Maranhão. Só de ida. No verso, em letras miúdas: “A volta será emitida quando o tempo em Pelotas melhorar.”",
-            "Faz sol no Maranhão. {lu} manda notícias, pelo túnel, sempre bem-humoradas, sempre com a mesma frase no fim: “E aí, melhorou?” Aqui, conforme o contrato, continua chovendo."
+            "Faz sol no Maranhão. Todo dia, pelo túnel, {lu} te manda a previsão do tempo de Pelotas, recortada do jornal e sublinhada a caneta. Conforme o contrato, continua chovendo."
+          ],
+          "signed_lu": [
+            "Só de ida",
+            "O carimbo desce, e já estás no ônibus. Na tua mão, um bilhete para o Maranhão. Só de ida. No verso, em letras miúdas: “A volta será emitida quando o tempo em Pelotas melhorar.”",
+            "Faz sol no Maranhão. {lu} te manda notícias, pelo túnel, sempre bem-humoradas, sempre com a mesma frase no fim: “Amanhã abre.” Em Pelotas, conforme o contrato, continua chovendo."
           ],
           "blackout": [
             "Prazo encerrado",

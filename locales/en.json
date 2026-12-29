@@ -6163,7 +6163,9 @@
         "d_said": "What each one said",
         "lu_find": "\"There's still something lying about. Ask around, or let Christopher sniff.\"",
         "by_you": "seen by you",
-        "by_her": "she saw to it herself"
+        "by_her": "she saw to it herself",
+        "hatch_open": "Look down the open hatch {n}",
+        "hatch_down": "A ladder, a bulb and filing cabinets as far as the eye can see. On the second rung, a chain with a notice: “Certified personnel only”. Down there somebody says excuse me, pulls the lid and closes it."
       },
       "saw": {
         "bento": "There's something {place}. I would have picked it up, but it isn't my shift.",
@@ -8759,7 +8761,7 @@
         "clues": {
           "white": [
             "Ransom, white copy",
-            "“1st COPY (customer). We have {lu}. No screaming, no complaints, and our archive has already been reorganised. Bring your own pen.”"
+            "“1st COPY (customer). We have {lu}. No screaming, has read the entire rulebook and reorganised our archive. Bring your own pen.”"
           ],
           "yellow": [
             "Ransom, yellow copy",
@@ -8770,11 +8772,21 @@
             "“3rd COPY (the boss keeps it as a memento).” It has a mustard stain, the earthy smell of the tunnels and an apology: “Your friend is being treated well. I shared my sandwich. Sorry about the shoe.”"
           ]
         },
+        "clues_lu": {
+          "white": [
+            "Ransom, white copy",
+            "“1st COPY (customer). We have {lu}. No screaming, no complaints, and fell asleep on top of our archive. Bring your own pen.”"
+          ],
+          "yellow": [
+            "Ransom, yellow copy",
+            "“2nd COPY (archive). Same as the white one, but yellow.” On the back, in {lu}’s hand: “All fine here. You need a ticket for everything, and mine is 848. READ THE SMALL PRINT.” And further down, less steady: “Don't worry. But do come.”"
+          ]
+        },
         "clauses": {
           "soul": [
             "Permanence clause",
             "“{lu} will be returned in good condition.”",
-            "“…for thirty days, after which the item goes back to the archive, indefinitely.”"
+            "“…for thirty days, after which {lu} goes back to the archive, indefinitely.”"
           ],
           "silence": [
             "Discretion clause",
@@ -8789,7 +8801,7 @@
           "dog": [
             "Companion clause",
             "“No cash deposit shall be required.”",
-            "“…it being replaced by one black dog, named Christopher, henceforth to answer to ‘Annex II’.”"
+            "“…it being replaced by one salt-and-pepper schnauzer, named Christopher, henceforth to answer to ‘Annex II’.”"
           ],
           "tie": [
             "Dress clause",
@@ -8838,13 +8850,32 @@
           "tereza.dance": [
             "Do you know O Notarial?",
             "Little Nota? He danced with me in 1983, my dear, and wept on my shoulder over a puppy he had lost. It was called Receipt. He looked for it for three winters, knocking on every door. He swore he would never part anybody from a dog. Remind him. Gently."
+          ],
+          "estagiario.where": [
+            "Where is {lu}?",
+            "In the archive. Perfectly well, I swear. Has already corrected three labels and asked whether we have a fire extinguisher. We don't. I can't let anybody go. I can't even leave early. Without the three copies of the ransom, the boss won't come up."
+          ],
+          "estagiario.where_lu": [
+            "Where is {lu}?",
+            "In the archive. Perfectly well, I swear. Told one joke, and the whole archive went quiet trying to work it out. I can't let anybody go. I can't even leave early. Without the three copies of the ransom, the boss won't come up."
+          ],
+          "estagiario.shoe": [
+            "Why do you have that shoe?",
+            "It fell off on the ladder, and the floor down there is cold. I came to look for the other one, to give back the pair. The rulebook only covers lost shoes. It says nothing about feet."
+          ],
+          "menendez.seen": [
+            "They took {lu}. Did you see anything?",
+            "I saw the kid with the stamp carry off two sandwiches. That kid never had the money for one. So there is one more mouth down there, and it's being fed. When you know who you're dealing with, come back here before you sign anything."
           ]
         },
         "x": {
           "hud": "Copies",
-          "lead": "Three knocks under the ground. {lu} stops mid-sentence: \"Did you hear that?\" Christopher looks down, which dogs only do when somebody is there. \"It must be the pipes,\" says {lu}. \"You go ahead. I am just going to tie my shoe.\"",
-          "hint": "This time it is only you and Christopher. Gather the three copies of the ransom and, before you negotiate, look for people who know something about the mafia. In the contract, always ask for the small print: of the five clauses, three hide a trap, and each one falls to a different argument. You can swallow one. Not two.",
+          "hud_deal": "Clauses",
+          "lead": "Three knocks under the ground. {lu} stops mid-sentence: \"Did you hear that?\" Christopher looks down, which dogs only do when somebody is there. \"I read that old pipes do that,\" says {lu}, not believing a word of it. \"You go ahead. I am just going to tie my shoe.\"",
+          "lead_lu": "Three knocks under the ground. {lu} stops mid-sentence. Christopher looks down, which dogs only do when somebody is there. \"It's the pipes,\" says {lu}, with the calm of a person who has never called a plumber. \"You go ahead. I'm just going to tie my shoe.\"",
+          "hint": "This time your only company is Christopher. Gather the three copies of the ransom. When the contract turns up, ask for the small print of each clause: of the five, three hide a trap, and each one falls to a different argument. Look for people who know the mafia. You can swallow one. Not two.",
           "gone": "You look back to say something to {lu}. There is nobody. On the ground, one shoe, very neatly tied. An iron lid has just closed. What you were going to say was that the coffee at home had gone cold again and you were not going to wait. The sentence stays in your mouth, and it weighs.",
+          "gone_lu": "You look back to say something to {lu}. There is nobody. On the ground, one shoe, very neatly tied. An iron lid has just closed. What you were going to say was that you had read that nobody should be left behind in a square at night. The sentence stays in your mouth, and it weighs.",
           "gone_dog": "Christopher sits by the shoe and will not leave. Then he gets up: there are papers about the square, and they smell of tunnel.",
           "who_text": "Three copies, stamped. White, yellow, pink. Who kidnaps somebody and files the paperwork?",
           "who_again": "Think about who did it",
@@ -8855,7 +8886,7 @@
           "who_saucer_a": "You look up for a good while. The sky, offended, has nothing to do with it. (−6 sanity)",
           "who_cult_a": "The pond does not use paper. It gets wet. (−6 sanity)",
           "who_carmen_a": "Carmen would have sent a single letter, and a beautiful one. (−6 sanity)",
-          "who_mafia_a": "Who else. You have barely thought the name when a lid rises near the fountain. Up comes O Notarial, with a contract, a henchman and no hurry at all: “Do sit. Ah, there is no chair. See clause nine.”",
+          "who_mafia_a": "Who else. You have barely thought the name when somebody coughs near you. It is O Notarial, with a contract in his hand, a henchman beside him and no hurry at all: “Good evening. We have in our archive a person you are fond of. Do sit. Ah, there is no chair. See clause nine.”",
           "hatch": "Pull the ring of hatch {n}",
           "pop": "The lid beside you flies open with a bang. It is the intern, holding a shoe that belongs to {lu}, with the look of somebody who had rehearsed a different entrance. “The pair,” he manages. “I only came for the pair.” ",
           "intern_comes": "“SANDWICH!” bellows Seu Menéndez. A lid opens, and the intern appears beside him, a napkin already round his neck.",
@@ -8879,12 +8910,12 @@
           "goal_before": "Take a walk around the square.",
           "goal_gather": "Find the three copies of the ransom note.",
           "goal_who": "Think about who took {lu}.",
-          "goal_deal": "Look for arguments among those who know the mafia and negotiate the contract with O Notarial, by the fountain.",
-          "hint_before": "\"You go ahead. I will catch up.\"",
+          "goal_deal": "Go back to O Notarial, strike out the bad clauses with the right argument and sign.",
+          "hint_before": "\"You go ahead. I'll catch up.\"",
           "hint_gather": "Christopher pulls at the lead: there is tunnel paper lying about. Ask around, or let him sniff.",
           "hint_who": "Three stamped copies. Who does that?",
-          "hint_arms": "Before you sign, talk to the people who know the square: the inspector, Tereza, Seu Menéndez. And there are more people here than it seems.",
-          "hint_deal": "Ask for the small print of each clause. Strike out the harmful ones with the argument that fits. Accept the silly ones.",
+          "hint_arms": "The diary keeps what the contract hides. Who has known these people for years? The inspector, Tereza, Seu Menéndez. And somebody typed this thing.",
+          "hint_deal": "Every bad clause has a weak point. Strike it out with the argument that fits. Accept the silly ones.",
           "d_contract": "The contract",
           "d_yes": "accepted",
           "d_no": "struck out",
@@ -8892,7 +8923,26 @@
           "f_expired": "O Notarial's licence expired in 1998: his time limits are void.",
           "f_tab": "Seu Menéndez has the credit book: their silence has a price.",
           "f_error": "In the contract, the square is in Bagé. The intern got it wrong.",
-          "f_dance": "In 1983 he swore never to part anybody from a dog."
+          "f_dance": "In 1983 he swore never to part anybody from a dog.",
+          "meet_where": "Where is {lu}?",
+          "meet_where_a": "“In the archive, in a dry and airy place. Nobody was hurt: we do not have the form for it. The return depends only on your signature.”",
+          "meet_why": "Why {lu}?",
+          "meet_why_a": "“For stopping to tie a shoe on top of one of our lids. It is on record as a voluntary delivery.”",
+          "meet_read": "Take the contract",
+          "meet_read_a": "“There are five clauses. The small print is read only to those who ask. Anybody who wants one struck out had better bring a good reason.” He uncaps his pen and looks at it, like a man with the whole night ahead.",
+          "shoe": "Pick up the shoe that belongs to {lu}",
+          "shoe_a": "The bow is perfect: two loops and a knot. {lu} had time to finish. Christopher sniffs the shoe, sniffs the ground and looks towards the nearest lid. You put the shoe in the backpack. There will be a foot for it yet.",
+          "hatch_open": "Call {lu} through the open hatch",
+          "hatch_down": "“{lu}!” Your voice goes down the ladder. From far below, {lu} answers: “I'm here! Find the three copies! Without them nobody down here will see anybody!” You go down one rung. The intern spreads his arms in front of you: “Ticket holders only. Sorry.” The lid closes between you, very slowly, so as not to bang.",
+          "hatch_down_lu": "“{lu}!” Your voice goes down the ladder. From far below, {lu} answers: “Hi! There's coffee, but it's cold! Find the three copies, or nobody will ever see to me!” You go down one rung. The intern spreads his arms in front of you: “Ticket holders only. Sorry.” The lid closes between you, very slowly, so as not to bang.",
+          "hatch_down_deal": "“{lu}!” From far below, {lu} answers: “Read everything before you sign! Everything! Even the footer!” You go down one rung. The intern spreads his arms in front of you: “Signed contracts only. Sorry.” The lid closes between you, very slowly, so as not to bang.",
+          "hatch_down_deal_lu": "“{lu}!” From far below, {lu} answers: “Read everything before you sign! I signed the attendance sheet, and now I have a badge!” You go down one rung. The intern spreads his arms in front of you: “Signed contracts only. Sorry.” The lid closes between you, very slowly, so as not to bang.",
+          "goal_meet": "Talk to O Notarial and take the contract.",
+          "goal_read": "Read the small print of the five clauses with O Notarial.",
+          "goal_arms": "Look, in any order, for people who know the mafia and have an argument against the bad clauses.",
+          "hint_meet": "O Notarial is here, and the contract is in his hand. Ask what you like. Then read.",
+          "hint_read": "{lu} did warn you: the small print. Ask to read it, one clause at a time.",
+          "f_shoe": "You have the shoe that belongs to {lu}, still tied."
         },
         "end": {
           "win": [
@@ -8901,10 +8951,21 @@
             "The intern hands over the other shoe, wrapped, with a receipt. {price}",
             "That night, at home, three knocks under the floor. {lu} knocks back: two long, one short. \"It is the kid,\" comes the explanation. \"Down there he used to knock every night, and only the pipes answered. We agreed on it. He just wanted somebody to answer.\""
           ],
+          "win_lu": [
+            "The way back",
+            "You sign. Up comes a badge, then a foot in a sock, then the whole of {lu}. “I told them one joke an hour. Nobody laughed.” One hand stays on the hatch. “I was short of somebody to roll their eyes.” Christopher noses under an elbow. “All right. Two of you.”",
+            "The intern hands over the other shoe, wrapped, with a receipt. {price}",
+            "That night, at home, three knocks under the floor. {lu} knocks back: two long, one short. \"It is the kid,\" comes the explanation. \"Down there he used to knock every night, and only the pipes answered. We agreed on it. He just wanted somebody to answer.\""
+          ],
           "signed": [
             "One way only",
             "The stamp comes down, and you are already on the bus. In your hand, a ticket to Maranhão, two thousand miles north. One way only. On the back, in small print: “The return will be issued when the weather in Pelotas improves.”",
-            "It is sunny in Maranhão. {lu} sends news, by tunnel, always cheerful, always with the same line at the end: “Well, has it cleared up?” Here, as per contract, it is still raining."
+            "It is sunny in Maranhão. Every day, by tunnel, {lu} sends you the forecast for Pelotas, cut out of the newspaper and underlined in pen. As per contract, it is still raining."
+          ],
+          "signed_lu": [
+            "One way only",
+            "The stamp comes down, and you are already on the bus. In your hand, a ticket to Maranhão, two thousand miles north. One way only. On the back, in small print: “The return will be issued when the weather in Pelotas improves.”",
+            "It is sunny in Maranhão. {lu} sends you news, by tunnel, always cheerful, always with the same line at the end: “It'll clear up tomorrow.” In Pelotas, as per contract, it is still raining."
           ],
           "blackout": [
             "Time is up",

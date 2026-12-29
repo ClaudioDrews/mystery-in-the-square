@@ -100,8 +100,10 @@
                 this.setSky(this.sky0);
                 this.forecast = [];
             }
+            /** Name and look of a clue; "clues_lu" holds the ones that differ for Lu as the player. */
+            clueOf(id) { return Localization.lead === 'lu' && this.c.clues_lu?.[id] || this.c.clues[id]; }
             clueText(item) {
-                const [name, look] = this.c.clues[item.clue];
+                const [name, look] = this.clueOf(item.clue);
                 return `${name}. ${fill(look, this.names)}`;
             }
             take(item) {
@@ -230,7 +232,7 @@
             benchSays() { return [this.luNextText().replace(/^"|"$/g, '')]; }
             diary() {
                 return [
-                    { title: this.X('d_clues'), lines: this.have.map(i => { const [name, look] = this.c.clues[i.clue]; return [name, fill(look, this.names)]; }) },
+                    { title: this.X('d_clues'), lines: this.have.map(i => { const [name, look] = this.clueOf(i.clue); return [name, fill(look, this.names)]; }) },
                     ...this.pages(),
                     { title: this.X('d_facts'), lines: this.story.facts.map(f => [this.X('d_fact'), this.fact(f)]) },
                     { title: S('d_notes'), lines: this.story.notes.map(n => [nm(n.x), n.text]) },
@@ -2003,7 +2005,16 @@
             hatch(at = this.p) { return HATCHES.findIndex(h => far(at, h) <= 1); }
             things() {
                 const list = super.things(), i = this.hatch();
-                if (i >= 0)
+                if (i >= 0 && this.story.open === i && !this.story.up)
+                    list.push({ label: this.X('hatch_open', { n: i + 1 }), cost: 'topic', main: true, fn: () => {
+                            this.pay('topic');
+                            if (this.over)
+                                return;
+                            this.story.open = null;
+                            this.ui.dialog({ who: 'me', text: this.X(this.downKey), options: [this.leaving()] });
+                            this.ui.update();
+                        } });
+                else if (i >= 0)
                     list.push({ label: this.X('hatch', { n: i + 1 }), cost: 'topic', fn: () => {
                             this.pay('topic');
                             if (!this.over)
@@ -2011,6 +2022,8 @@
                         } });
                 return list;
             }
+            /** What is seen through a hatch that was left open, before it closes. */
+            get downKey() { return 'hatch_down'; }
             /** Knocks under the ground, each account closer to where he stands. */
             knocks() { const n = this.story.knocks = (this.story.knocks || 0) + 1; return COMMON.knocks[Math.min(n, COMMON.knocks.length) - 1]; }
             /** Once: a hatch flies open beside him, and it is only the intern. */
@@ -2020,6 +2033,7 @@
                     return;
                 st.popped = true;
                 st.open = i;
+                st.shuts = this.min + 10;
                 this.join('estagiario', HATCHES[i]);
                 this.ui.log(this.X('pop') + this.haunt(5), 'warn');
                 this.ui.update();
@@ -2123,6 +2137,7 @@
             /** O Notarial comes up in person; the last word is the player's. */
             rise(i) {
                 this.story.open = i;
+                this.story.up = true;
                 this.guests.capanga.here = false;
                 this.join('notarial', HATCHES[i]);
                 const text = this.X('boss_up', { n: i + 1 });
@@ -2163,11 +2178,19 @@
                 wait.forEach(i => Object.assign(i, { x: null, y: null }));
             }
             get tally() { return this.step === 'deal' ? `${Object.keys(this.story.state).length}/5` : `${this.have.length}/3`; }
-            get goal() { return this.X('goal_' + this.step); }
+            get progress() { return { label: this.X(this.step === 'deal' ? 'hud_deal' : 'hud'), text: this.tally }; }
+            get goal() { return this.X('goal_' + this.hint); }
+            get downKey() { return this.complete ? 'hatch_down_deal' : 'hatch_down'; }
+            pop() { if (this.step !== 'before') super.pop(); }
+            /** The shoe lies where the companion was last seen, until somebody picks it up. */
+            get dropped() { const { shoe } = this.story; return shoe ? [{ ...shoe, art: 'tied_shoe' }] : []; }
             afterAdvance() {
+                if (this.story.open != null && this.min >= this.story.shuts)
+                    this.story.open = null;
                 if (this.step !== 'before' || this.min < 3 || far(this.p, this.ent.lu) <= 1)
                     return;
                 this.story.step = 'gather';
+                this.story.shoe = { x: this.ent.lu.x, y: this.ent.lu.y };
                 // Out of the square until the end: nobody sees, hears or meets the one who was taken.
                 Object.assign(this.ent.lu, { x: 0, y: 0, here: false });
                 Object.assign(this.lu, { goal: null, with: null, lines: null, aside: null });
@@ -2194,11 +2217,12 @@
                                     this.ui.log(this.X('who_' + k + '_a'), 'warn');
                                     return this.askWho();
                                 }
-                                this.story.step = 'deal';
-                                this.join('notarial', { x: 17, y: 16 });
+                                // He comes to whoever is looking for him, and speaks first.
+                                this.story.step = 'meet';
+                                this.join('notarial', this.p);
                                 this.join('capanga', this.guests.notarial);
                                 this.ui.log(this.X('who_mafia_a'), 'clue');
-                                this.ui.closeDialog();
+                                this.menuGuest('notarial', this.X('who_mafia_a'));
                                 this.ui.update();
                             } })), this.leaving()] });
             }
@@ -2206,14 +2230,26 @@
                 const list = super.things();
                 if (this.step === 'who')
                     list.unshift({ label: this.X('who_again'), fn: () => this.askWho() });
+                const { shoe } = this.story;
+                if (shoe && far(this.p, shoe) <= 1)
+                    list.unshift({ label: this.X('shoe'), fn: () => {
+                            this.story.shoe = null;
+                            this.learn('shoe');
+                            this.ui.dialog({ who: 'me', text: this.X('shoe_a'), options: [this.leaving()] });
+                            this.ui.update();
+                        } });
                 return list;
             }
             subjects(x) {
                 const arm = { fiscal: 'expired', menendez: 'tab', estagiario: 'error', tereza: 'dance' }[x];
                 if (x === 'notarial' || x === 'capanga' || this.step === 'before')
                     return [];
-                if (arm)
-                    return [{ k: arm, then: () => { this.learn(arm); if (x === 'menendez') this.call_(); } }];
+                // Nobody is asked about the contract before it has been seen.
+                const first = x === 'estagiario' ? [{ k: 'where' }, { k: 'shoe' }] : x === 'menendez' && this.step !== 'deal' ? [{ k: 'seen' }] : [];
+                if (arm && this.step === 'deal')
+                    return [...first, { k: arm, then: () => { this.learn(arm); if (x === 'menendez') this.call_(); } }];
+                if (first.length)
+                    return first;
                 return NPCS.includes(x) ? [{ k: 'men', key: 'npc.men', askKey: `${x}.men`, say: () => this.knocks() }] : [];
             }
             /** Seu Menéndez knows how to make the intern come up: he orders something to eat in his name. */
@@ -2225,7 +2261,9 @@
                 this.ui.log(this.X('intern_comes'), 'npc');
             }
             nextLead() {
+                if (this.step === 'meet' || this.hint === 'read') return this.goal + this.bearing(this.at('notarial'));
                 if (this.step !== 'deal') return super.nextLead();
+                if (this.hint === 'deal') return this.leadTo('notarial', 'negotiate');
                 const source = [['expired','fiscal'], ['tab','menendez'], ['error','estagiario'], ['dance','tereza']]
                     .find(([fact, who]) => !this.knows(fact) && this.at(who)?.here !== false);
                 return source ? this.leadTo(source[1], 'argument') : this.leadTo('notarial', 'negotiate');
@@ -2235,6 +2273,17 @@
                 const st = this.story;
                 if (x !== 'notarial')
                     return [];
+                if (this.step === 'meet') {
+                    const asked = st.met = st.met || [];
+                    return [...['where', 'why'].filter(k => !asked.includes(k)).map(k => ({ label: this.X('meet_' + k), hot: true, fn: () => {
+                                asked.push(k);
+                                this.menuGuest('notarial', this.X('meet_' + k + '_a'), this.X('meet_' + k));
+                            } })), { label: this.X('meet_read'), hot: true, fn: () => {
+                                st.step = 'deal';
+                                this.menuGuest('notarial', this.X('meet_read_a'), this.X('meet_read'));
+                                this.ui.update();
+                            } }];
+                }
                 const open = st.clauses.filter(k => !st.state[k]);
                 return [...open.map(k => ({ label: this.c.clauses[k][0], hot: true, fn: () => this.clause(k) })),
                     ...(open.length ? [] : [{ label: this.X('sign'), hot: true, fn: () => this.sign() }])];
@@ -2271,10 +2320,16 @@
                 st.price = bad[0] ? this.c.price[bad[0]] : this.X('no_price');
                 this.win('win');
             }
-            get hint() { return this.step === 'deal' ? this.arms.length < 4 ? 'arms' : 'deal' : this.step; }
+            /** The contract is read first; then come the arguments, in any order, until those that are needed are known. */
+            get hint() {
+                if (this.step !== 'deal')
+                    return this.step;
+                const st = this.story, open = st.clauses.filter(k => !st.state[k]);
+                return open.some(k => !st.seen[k]) ? 'read' : open.some(k => Contract.ARMS[k] && !this.knows(Contract.ARMS[k])) ? 'arms' : 'deal';
+            }
             luNextText() { return this.X('hint_' + this.hint, this.hintValues); }
             get ends() { return { price: this.story.price || '' }; }
-            pages() { return this.step === 'deal' ? [{ title: this.X('d_contract'), lines: this.story.clauses.map(k => [this.c.clauses[k][0], this.X(this.story.state[k] ? 'd_' + this.story.state[k] : 'd_open')]) }] : []; }
+            pages() { return this.step === 'deal' ? [{ title: this.X('d_contract'), lines: this.story.clauses.map(k => [this.c.clauses[k][0], [this.X(this.story.state[k] ? 'd_' + this.story.state[k] : 'd_open'), this.story.seen[k] && fill(this.c.clauses[k][2], this.names)].filter(Boolean).join('. ')]) }] : []; }
             face(win) { return win ? 'lu' : 'notarial'; }
         }
         return { sapos: Toads, amarelo: Yellow, quarta: Fourth, joia: Jewel, favores: Favours, tenda: Tent, mestre: Table, jarras: Jars, firma: Routine, maranhao: Contract };

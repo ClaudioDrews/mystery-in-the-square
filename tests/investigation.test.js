@@ -109,7 +109,10 @@ for (const {id} of S.STORIES) {
         }
         assert.equal(ui.last.text, g.X('who_text'));
         choose(g.X('who_mafia'));
-        assert.equal(g.step, 'deal');
+        assert.ok(g.step === 'meet' && g.nextLead().startsWith(g.X('goal_meet')));
+        choose(g.X('meet_read'));
+        assert.ok(g.step === 'deal' && g.nextLead().startsWith(g.X('goal_read')));
+        for (const k of g.story.clauses) g.story.seen[k] = true;
         lead(g);
     }
     if (id === 'jarras') {
