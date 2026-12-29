@@ -6980,13 +6980,13 @@
           "after_0": "Não foi defeito. Alguém cortou o fio de um poste {place}. Vai até lá e vê o que ficou.",
           "comes_1": "A água da Fonte das Nereidas fica vermelha. A segunda carta dizia: “A água vai sangrar.”",
           "after_1": "Não é sangue, é tinta. Quem jogou aquilo deixou alguma coisa na beira da fonte.",
-          "comes_2": "Na esquina do Grande Hotel, a estátua de Simões Lopes Neto fala: “{me}… {me}…” A terceira carta dizia: “Um morto vai dizer o teu nome.”",
+          "comes_2": "No setor do Theatro, a estátua do Dr. Brusque Filho fala: “{me}… {me}…” A terceira carta dizia: “Um morto vai dizer o teu nome.”",
           "after_2": "Estátua não fala. Alguém escondeu alguma coisa perto dela.",
           "voice": "{me}… {me}…",
           "goal_wait": "Passeia pela praça. A próxima previsão não demora.",
           "goal_track_0": "Procura o que ficou junto do poste apagado.",
           "goal_track_1": "Procura o que ficou na beira da fonte vermelha.",
-          "goal_track_2": "Procura de onde sai a voz, perto da estátua de Simões.",
+          "goal_track_2": "Procura de onde sai a voz, perto da estátua do Dr. Brusque.",
           "goal_ask_0": "Quem cortou o fio é canhoto. Pergunta a {who}.",
           "goal_ask_1": "Quem tingiu a fonte está com o braço vermelho. Pergunta a {who}.",
           "goal_ask_2": "Quem gravou a voz sabe assobiar. Pergunta a {who}.",
@@ -7047,6 +7047,39 @@
             "Posso ver os seus braços?",
             "O senhor sabe assobiar “Prenda Minha”?"
           ]
+        },
+        "carmen": {
+          "claudio": {
+            "call": "Chega mais, meu destino. A cadeira é dos fregueses, mas eu estava guardando para ti.",
+            "chat": [
+              "Três previsões numa noite, e nenhuma dizia que tu vinhas tão bem-arrumado. Estou perdendo a mão.",
+              "Dos outros eu cobro adiantado. De ti eu cobro depois, para tu teres que voltar.",
+              "O teu cachorro já gosta de mim. Metade do caminho está feita."
+            ],
+            "offer": "Me dá a tua mão. É para ler. Por enquanto.",
+            "give": "Dar a mão",
+            "refuse": "Agora não, Carmen.",
+            "palm": "Ela segura a tua mão com as duas, e demora. “Linha da vida, comprida. Linha da cabeça, teimosa. E esta aqui, a do coração, faz uma curva e para numa mulher de vestido vermelho, perto de uma fonte.” Ela olha em volta. “Não estou vendo outra.”",
+            "aside": "{lu}, ao lado: \"Que coincidência, hein?\"",
+            "then": "Pedir a mão de volta",
+            "after": "Já? Eu nem cheguei no polegar.",
+            "refused": "Tens medo do que eu vou ler ou de gostar? Não responde. Eu fico aqui até tarde."
+          },
+          "lu": {
+            "call": "Ah. És tu. E ele, vem vindo?",
+            "chat": [
+              "Vocês andam sempre juntos. Que bonito. Que prático. Que coisa.",
+              "Amigos, eu sei. Todo mundo me diz isso. Ninguém me perguntou, e todo mundo me diz.",
+              "Ele ri mais quando está contigo. Eu não estava contando. Foram quatro vezes."
+            ],
+            "offer": "Me dá a tua mão. Quero ver uma coisa. É profissional.",
+            "give": "Dar a mão",
+            "refuse": "Agora não, Carmen.",
+            "palm": "Ela procura uma linha, não acha e vira a tua mão para a luz da vela. “Vejo uma viagem. Longa. Para longe. Sozinha.” Aperta os olhos. “E vejo um amigo que fica aqui na praça, muito bem cuidado. Não te preocupes com ele.”",
+            "then": "Ele é só meu amigo, Carmen.",
+            "after": "“Foi o que a tua mão disse. Eu só quis ouvir de ti.” Pela primeira vez, ela sorri. “A viagem pode ser curta, então. Até aquele banco.”",
+            "refused": "Fazes bem. Hoje eu ia ler com má vontade."
+          }
         }
       },
       "joia": {

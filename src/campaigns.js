@@ -11,7 +11,7 @@
     /** Cells whose middle is open grass in the painting, with room for the whole thing: away from paths, water,
      *  lamps, monuments and the treetops that would hide it. Measured on the art; the grid does not know. */
     const LAWNS = {
-        table: [[14, 4], [22, 4], [4, 5], [24, 5], [27, 5], [7, 6], [13, 6], [15, 6], [18, 6], [19, 6], [7, 7], [8, 7], [9, 8], [23, 8], [21, 9], [27, 12], [28, 12], [4, 14], [28, 14], [1, 15], [3, 15], [25, 16], [13, 17], [15, 17], [18, 17], [11, 18], [15, 18], [25, 19], [7, 20], [12, 21], [22, 21], [25, 21]],
+        table: [[14, 4], [22, 4], [4, 5], [24, 5], [27, 5], [7, 6], [13, 6], [15, 6], [18, 6], [19, 6], [7, 7], [8, 7], [9, 8], [23, 8], [21, 9], [27, 12], [28, 12], [4, 14], [28, 14], [1, 15], [3, 15], [25, 16], [15, 17], [11, 18], [15, 18], [25, 19], [7, 20], [12, 21], [22, 21], [25, 21]],
         tent: [[19, 6], [8, 7], [9, 7], [11, 7], [23, 7], [20, 8], [6, 14], [25, 14], [2, 15], [3, 15], [12, 17], [11, 18], [10, 19], [11, 19], [23, 19], [24, 19], [10, 20], [22, 20]],
     };
     /** The hatches of the tunnels, always locked for whoever plays. */
@@ -21,8 +21,10 @@
     const POSTER = { x: 9, y: 4 };
     const CORNERS = { nw: { x: 0, y: 4 }, ne: { x: 33, y: 4 }, se: { x: 33, y: 22 }, sw: { x: 0, y: 22 } };
     const FOUNTAIN = { x: 17, y: 15 };
+    /** Dr. Brusque's statue: other nights leave the talking to the writer's. */
+    const BRUSQUE = { x: 23, y: 5 };
 
-    function kinds(Tale, { nm, T, fill, far, topicOf, NPCS, NODES, NODE_IDS, S, STATUE }) {
+    function kinds(Tale, { nm, T, fill, far, topicOf, NPCS, NODES, NODE_IDS, S }) {
         const PLACES = NODE_IDS.filter(n => n !== 'teatro');
         const place = n => NODES[n].locationPhrase;
 
@@ -660,7 +662,7 @@
             /** The player has opened the diary: it counts once there is something in red to see. */
             diaryRead() { if (this.exposed) this.story.read = true; }
             /** The lawn nearest to a place that has room for her table (or tent), and a free cell beside it to
-             *  stand and talk. The lawns were chosen on the painted square, not on this grid: see LAWNS. */
+             *  stand and talk, to one side rather than in front of it. The lawns were chosen on the painted square, not on this grid: see LAWNS. */
             pitchSite(at, occupied, what = 'table') {
                 const reach = what === 'tent' ? 2 : 1, near = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
                 for (const [x, y] of [...LAWNS[what]].sort((a, b) => near({ x: a[0], y: a[1] }, at) - near({ x: b[0], y: b[1] }, at))) {
@@ -669,7 +671,7 @@
                         for (let dy = -reach; dy <= reach; dy++) {
                             const edge = { x: x + dx, y: y + dy }, steps = Math.abs(dx) + Math.abs(dy);
                             if (steps && steps <= reach && E.walkable(edge.x, edge.y) && !occupied.has(this.k(edge)) && far(this.p, edge) > 0)
-                                edges.push({ edge, steps });
+                                edges.push({ edge, steps: steps + (dx ? 0 : .5) });
                         }
                     if (edges.length)
                         return { edge: edges.sort((a, b) => a.steps - b.steps)[0].edge, prop: { x, y } };
@@ -680,7 +682,7 @@
                 if (x !== 'carmen' || this.tale === 'tenda') return;
                 const guest = this.guests[x];
                 this.occ.delete(this.k(guest));
-                const site = this.pitchSite(guest, this.occ);
+                const site = this.pitchSite(node === 'monu' ? FOUNTAIN : guest, this.occ);
                 this.story.table = site.prop;
                 Object.assign(guest, site.edge);
                 this.occ.add(this.k(guest));
@@ -731,8 +733,8 @@
                 const item = this.clue(n);
                 let quad = null;
                 if (n === 0) {
-                    // Of the lamps still on, those that would go first; the fountain and the statue have their own turn.
-                    const lit = E.QUADS.filter(q => !this.isDark(q)), own = [NODES.monu.q, this.quadAt(STATUE)], free = lit.filter(q => !own.includes(q));
+                    // Of the lamps still on, those that would go first; the fountain and the statue have their own turn, and need the light.
+                    const lit = E.QUADS.filter(q => !this.isDark(q)), own = [NODES.monu.q, this.quadAt(BRUSQUE)], free = lit.filter(q => !own.includes(q));
                     quad = (free.length ? free : lit).reduce((a, b) => this.w.blackout[b] < this.w.blackout[a] ? b : a);
                     item.node = this.dice.pick(PLACES.filter(p => NODES[p].q === quad));
                     this.blackout(quad);
@@ -740,9 +742,9 @@
                         return;
                 }
                 else
-                    item.node = 'monu';
+                    item.node = n === 2 ? 'bnorte' : 'monu';
                 const [x, y] = NODES[item.node].c;
-                this.drop(item, n === 2 ? STATUE : { x, y });
+                this.drop(item, n === 2 ? BRUSQUE : { x, y });
                 this.sceneLines([this.X('comes_' + n, { me: nm('me'), quad: quad && E.QUAD_OF[quad] }), this.X('after_' + n, { place: place(item.node) })]);
                 this.ui.update();
             }
@@ -763,9 +765,35 @@
             }
             /** The statue goes on calling, for whoever is near enough, until the recorder is found. */
             get chatter() {
-                if (this.story.came > 2 && !this.over && !this.holds('name') && far(this.p, STATUE) <= 7)
-                    return { who: 'simoes', text: this.X('voice', { me: nm('me') }) };
+                if (this.story.came > 2 && !this.over && !this.holds('name') && far(this.p, BRUSQUE) <= 7)
+                    return { who: 'brusque', text: this.X('voice', { me: nm('me') }) };
                 return super.chatter;
+            }
+            /** Carmen has eyes for Cláudio, and none too kind for Lu, his friend. None of it is a clue. */
+            get heart() { return this.c.carmen[Localization.lead === 'lu' ? 'lu' : 'claudio']; }
+            hail0(x) { return x === 'carmen' ? this.heart.call : super.hail0(x); }
+            /** After the first words she asks for the player's hand, once in the night. */
+            menuGuest(x, text, q) {
+                if (x !== 'carmen' || this.over)
+                    return super.menuGuest(x, text, q);
+                const st = this.story, { heart } = this, o = [];
+                if (st.palm === 'asked')
+                    o.push(this.option(heart.give, () => this.readPalm(), { cost: 'topic' }), { label: heart.refuse, fn: () => {
+                            st.palm = 'done';
+                            this.menuGuest(x, heart.refused, heart.refuse);
+                        } });
+                o.push(this.option(this.X('talk'), () => {
+                    const line = this.next(x, heart.chat), offer = st.palm ? '' : ' ' + heart.offer;
+                    st.palm ||= 'asked';
+                    this.menuGuest(x, line + offer, this.X('talk'));
+                }, { cost: 'topic' }), this.leaving());
+                this.ui.dialog({ who: x, q, text: text || (st.palm === 'asked' ? heart.offer : heart.call), options: o });
+            }
+            readPalm() {
+                const { heart } = this, near = heart.aside && far(this.p, this.ent.lu) <= 3;
+                this.story.palm = 'done';
+                this.ui.dialog({ who: 'carmen', q: heart.give, text: heart.palm + (near ? ' ' + fill(heart.aside, this.names) : ''),
+                    options: [{ label: heart.then, fn: () => this.menuGuest('carmen', heart.after, heart.then) }, this.leaving()] });
             }
             witnessAskable() { return false; }
             followWitness() { return []; }
@@ -2167,7 +2195,7 @@
         }
         return { sapos: Toads, amarelo: Yellow, quarta: Fourth, joia: Jewel, favores: Favours, tenda: Tent, mestre: Table, jarras: Jars, firma: Routine, maranhao: Contract };
     }
-    const api = { load: () => load(root), CASES, COMMON, LAWNS, HATCHES, RACKS, CORNERS, kinds };
+    const api = { load: () => load(root), CASES, COMMON, LAWNS, HATCHES, RACKS, CORNERS, BRUSQUE, kinds };
     if (node)
         module.exports = api;
     else

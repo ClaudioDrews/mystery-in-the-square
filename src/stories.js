@@ -695,7 +695,7 @@
         }
     }
     const KINDS = { sundial: Sundial, ...Object.fromEntries(Object.keys(PERIOD).map(id => [id, Period])),
-        ...[Strange, Campaigns, Walk, Clear].reduce((all, { kinds }) => ({ ...all, ...kinds(Tale, { nm, T, fill, far, topicOf, NPCS, NODES, NODE_IDS, S, LU_TALK, STATUE }) }), {}) };
+        ...[Strange, Campaigns, Walk, Clear].reduce((all, { kinds }) => ({ ...all, ...kinds(Tale, { nm, T, fill, far, topicOf, NPCS, NODES, NODE_IDS, S, LU_TALK }) }), {}) };
     const api = { load: () => load(root), STORIES, CLEAR: Clear.CASES, CAMPAIGNS, SECTIONS, DRAWN, campaignOf, STROLL, HOURS, DIAL, PERIOD, STRANGE: Strange.NIGHTS, text: S, tale: T, create: (id, ui) => new KINDS[id](ui, id), restore: (id, ui, text) => KINDS[id].load(ui, text) };
     if (node)
         module.exports = api;

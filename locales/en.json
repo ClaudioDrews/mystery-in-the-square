@@ -7028,13 +7028,13 @@
           "after_0": "It was no fault. Somebody cut the wire of a lamp {place}. Go there and see what was left.",
           "comes_1": "The water of the Fountain of the Nereids turns red. The second card said: “The water will bleed.”",
           "after_1": "It is not blood, it is dye. Whoever poured it in left something at the edge of the fountain.",
-          "comes_2": "At the corner by the Grande Hotel, the statue of Simões Lopes Neto speaks: “{me}… {me}…” The third card said: “A dead man will say your name.”",
+          "comes_2": "In the Theatro sector, the statue of Dr. Brusque Filho speaks: “{me}… {me}…” The third card said: “A dead man will say your name.”",
           "after_2": "Statues do not speak. Somebody has hidden something near it.",
           "voice": "{me}… {me}…",
           "goal_wait": "Take a walk in the square. The next prediction will not be long.",
           "goal_track_0": "Look for what was left by the lamp that went out.",
           "goal_track_1": "Look for what was left at the edge of the red fountain.",
-          "goal_track_2": "Find where the voice comes from, near the statue of Simões.",
+          "goal_track_2": "Find where the voice comes from, near the statue of Dr. Brusque.",
           "goal_ask_0": "Whoever cut the wire is left-handed. Ask {who}.",
           "goal_ask_1": "Whoever dyed the fountain has a red arm. Ask {who}.",
           "goal_ask_2": "Whoever recorded the voice can whistle. Ask {who}.",
@@ -7095,6 +7095,39 @@
             "May I see your arms?",
             "Can you whistle “Prenda Minha”?"
           ]
+        },
+        "carmen": {
+          "claudio": {
+            "call": "Come closer, my destiny. The chair is for customers, but I was keeping it for you.",
+            "chat": [
+              "Three predictions in one night, and not one said you would turn up so well dressed. I am losing my touch.",
+              "The others pay in advance. You can pay later, so that you have to come back.",
+              "Your dog likes me already. That is half the work done."
+            ],
+            "offer": "Give me your hand. To read it. For now.",
+            "give": "Give her your hand",
+            "refuse": "Not now, Carmen.",
+            "palm": "She takes your hand in both of hers, and takes her time. “Life line, long. Head line, stubborn. And this one, the heart, takes a bend and stops at a woman in a red dress, near a fountain.” She looks around. “I don't see another.”",
+            "aside": "{lu}, beside you: \"What a coincidence, huh?\"",
+            "then": "Ask for your hand back",
+            "after": "Already? I had not even got to the thumb.",
+            "refused": "Are you afraid of what I will read, or of liking it? Don't answer. I am here until late."
+          },
+          "lu": {
+            "call": "Oh. It's you. And him, is he coming?",
+            "chat": [
+              "You two are always together. How lovely. How practical. How about that.",
+              "Friends, I know. Everybody tells me so. I never asked, and everybody tells me.",
+              "He laughs more when he is with you. I was not counting. It was four times."
+            ],
+            "offer": "Give me your hand. I want to check something. It is professional.",
+            "give": "Give her your hand",
+            "refuse": "Not now, Carmen.",
+            "palm": "She looks for a line, does not find it, and turns your hand to the candlelight. “I see a journey. A long one. Far away. Alone.” She narrows her eyes. “And I see a friend who stays here in the square, very well looked after. Don't you worry about him.”",
+            "then": "He is only my friend, Carmen.",
+            "after": "“So your hand said. I just wanted to hear it from you.” For the first time, she smiles. “The journey can be a short one, then. To that bench.”",
+            "refused": "Wise of you. Today I would have read it grudgingly."
+          }
         }
       },
       "joia": {

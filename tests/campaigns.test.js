@@ -3,10 +3,10 @@
 const assert = require('node:assert/strict');
 const Localization = require('../src/localization.js');
 const E = require('../src/engine.js');
-const { nm, STATUE } = require('../src/game.js');
+const { nm } = require('../src/game.js');
 const Stories = require('../src/stories.js');
 const Campaigns = require('../src/campaigns.js');
-const { NPCS, NODES } = E, { CASES, COMMON, HATCHES, CORNERS, RACKS } = Campaigns;
+const { NPCS, NODES } = E, { CASES, COMMON, HATCHES, CORNERS, RACKS, BRUSQUE } = Campaigns;
 
 const far = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)), ok = t => assert.ok(t && !/undefined|\{\w+\}|NaN|null|\[object/.test(t), t);
 const page = () => { const ui = { logs: [], papers: 0, open: null, log(t) { ok(t); ui.logs.push(t); }, update() {}, closeDialog() { ui.open = null; }, paper(p) { ok(p.title); ok(p.text); ui.papers++; },
@@ -119,14 +119,14 @@ const BOTS = {
             const item = g.clue(n);
             assert.ok(item.x != null && g.ui.logs.some(t => t.startsWith(g.X('after_' + n, { place: NODES[item.node].locationPhrase }))));
             assert.equal(g.omen.blood, n > 0);
-            if (n === 0) assert.ok(g.isDark(NODES[item.node].q));
-            if (n === 2) assert.ok(far(item, STATUE) <= 2);
+            if (n === 0) assert.ok(g.isDark(NODES[item.node].q) && NODES[item.node].q !== g.quadAt(BRUSQUE));
+            if (n === 2) assert.ok(far(item, BRUSQUE) <= 2);
             assert.ok(g.nextLead().startsWith(g.X('goal_track_' + n)));
             walk(g, p => far(p, item) <= 1);
             if (g.over) return;
-            if (n === 2) assert.deepEqual(g.chatter, { who: 'simoes', text: g.X('voice', { me: nm('me') }) });
+            if (n === 2) assert.deepEqual(g.chatter, { who: 'brusque', text: g.X('voice', { me: nm('me') }) });
             g.take(item);
-            assert.ok(g.holds(name[n]) && g.chatter?.who !== 'simoes');
+            assert.ok(g.holds(name[n]) && g.chatter?.who !== 'brusque');
             // Only whoever fits what is known so far is asked: five, then three, then two.
             const left = [...g.left];
             assert.equal(left.length, [5, 3, 2][n]);
@@ -137,6 +137,23 @@ const BOTS = {
             if (g.over) return;
             assert.ok(st.came > n + 1 || !g.left.length);
         }
+        // Carmen flirts with him and is jealous of her; she asks for the hand once, and it is no clue.
+        if (!meet(g, 'carmen')) return;
+        const { heart } = g, clues = JSON.stringify([g.goal, g.pages()]);
+        assert.equal(heart, g.c.carmen[Localization.lead]);
+        assert.equal(g.ui.open.text, heart.call);
+        assert.ok(!has(g, heart.give));
+        assert.equal(pick(g, g.X('talk')), heart.chat[0] + ' ' + heart.offer);
+        if (g.over) return;
+        if (g.w.seed % 2) {
+            assert.ok(pick(g, heart.give).startsWith(heart.palm));
+            if (g.over) return;
+            assert.equal(pick(g, heart.then), heart.after);
+        } else assert.equal(pick(g, heart.refuse), heart.refused);
+        assert.ok(!has(g, heart.give));
+        assert.equal(pick(g, g.X('talk')), heart.chat[1]);
+        if (g.over) return;
+        assert.equal(JSON.stringify([g.goal, g.pages()]), clues);
         // The diary alone says who fits all three.
         const lines = g.pages()[0].lines, fit = NPCS.filter(x => lines.filter(l => l[0] === nm(x) && l[3].parts.length).length === 3);
         assert.ok(lines.every(l => l[3].parts.every(p => l[1].includes(p))));

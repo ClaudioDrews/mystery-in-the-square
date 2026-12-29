@@ -885,18 +885,19 @@ func check_scenes(scene: Node, page: Page, run: Callable):
     expect(red.call() == 1.,"A saved night is red at once")
     night.call(null)
     expect(red.call() == 0.,"Clean water in the next game")
-    # And the statue on the bench says his name, only to whoever is there.
-    page.chatter = {"who":"simoes","text":"Cláudio…"}
-    page.me = Vector2i(5,22)
-    page.game += 1
-    page.rev += 1
-    run.call(.2)
-    expect(link.remark(scene) == ["simoes","Cláudio…"],"The statue speaks")
-    page.me = Vector2i(28,12)
-    page.game += 1
-    page.rev += 1
-    run.call(.2)
-    expect(link.remark(scene) != ["simoes","Cláudio…"],"The statue is too far to be heard")
+    # And a statue says his name, only to whoever is there: the writer on his bench, or Dr. Brusque.
+    for stone in [["simoes",Vector2i(5,22)],["brusque",Vector2i(23,4)]]:
+        page.chatter = {"who":stone[0],"text":"Cláudio…"}
+        page.me = stone[1]
+        page.game += 1
+        page.rev += 1
+        run.call(.2)
+        expect(link.remark(scene) == [stone[0],"Cláudio…"],"The statue speaks: %s" % stone[0])
+        page.me = Vector2i(28,14)
+        page.game += 1
+        page.rev += 1
+        run.call(.2)
+        expect(link.remark(scene) != [stone[0],"Cláudio…"],"The statue is too far to be heard: %s" % stone[0])
     page.chatter = null
     page.me = me
     page.game += 1

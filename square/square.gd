@@ -965,9 +965,10 @@ func draw_hud():
         label_at(Vector2(1021,958),"[L]  Apagão",16)
     hud.draw_set_transform(Vector2.ZERO)
 
-# Where Simões Lopes Neto sits, and how high his head is.
-func statue() -> Vector2: return Vector2(world.sprites["simoes-7"].at[0],world.sprites["simoes-7"].at[1])
-const STATUE_HEIGHT = 77.
+# Where a statue that speaks stands.
+func statue(id: String) -> Vector2:
+    var at: Array = world.sprites[link.STATUES[id][0]].at
+    return Vector2(at[0],at[1])
 
 func draw_remark(corner: Vector2):
     var said := link.remark(self)
@@ -980,9 +981,9 @@ func draw_remark(corner: Vector2):
     var type := int(15*big)
     var size := Vector2(0,rows.size()*21*big+16)
     for row in rows: size.x = maxf(size.x,font.get_string_size(row,HORIZONTAL_ALIGNMENT_LEFT,-1,type).x+28)
-    var stone: bool = said[0] == link.STATUE
-    var foot: Vector2 = statue() if stone else actors[said[0]].position
-    var tall := STATUE_HEIGHT if stone else actor_height(said[0])
+    var stone: bool = link.STATUES.has(said[0])
+    var foot: Vector2 = statue(said[0]) if stone else actors[said[0]].position
+    var tall: float = link.STATUES[said[0]][1] if stone else actor_height(said[0])
     var top: Vector2 = foot-corner-Vector2(size.x*.5,tall+15+25*big+size.y)
     # Side by side with Cláudio, clear of his name too.
     var gap: Vector2 = (hero-foot).abs()
