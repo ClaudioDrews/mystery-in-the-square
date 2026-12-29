@@ -5339,9 +5339,9 @@
         {
           "kind": "paper",
           "name": "Bilhete dobrado",
-          "look": "Um bilhete na letra de Abílio: “Já contei a quem não devia. Dormi bem pela primeira vez.” Não diz a quem, nem o quê.",
+          "look": "Um bilhete na letra de Abílio: “Já contei a quem não devia. Tirei um peso das costas.” Não diz a quem, nem o quê.",
           "passage": "lingua",
-          "reading": "“Segura a língua.” Ele segurou anos, e um dia soltou. Dormiu bem, coitado. Alguém, com o segredo da moeda no ouvido, não dormiu.",
+          "reading": "“Segura a língua.” Ele segurou anos, e um dia soltou. Contou o segredo da moeda, e quem ouviu ficou sabendo de onde vinha o ouro. Falta saber a quem ele contou.",
           "ask": "Abílio contou a você o segredo da moeda?"
         },
         {
@@ -5390,7 +5390,7 @@
               "Não. Dizia que era herança, e eu acreditei. Só agora vocês me contam que havia segredo."
             ],
             [
-              "Fiquei. Chovia, e ele me deixou dormir no balcão. Dormir, não sei se dormi. Quando dei por mim eu já ia longe, andando.",
+              "Fiquei. Chovia, e ele trancou a porta comigo lá dentro, encostado no balcão. Do resto não me lembro. Quando dei por mim eu já ia longe, andando.",
               "Não. Saí com dia claro, para a casa de uma freguesa do outro lado da praça. Jantei lá, com a família toda."
             ]
           ],
@@ -5432,7 +5432,7 @@
               "Não. Pedi que contasse. Ele encheu meu copo, disse que aquilo não era coisa para verso e foi atender um freguês."
             ],
             [
-              "Fiquei. Eu era sempre o último a sair. Dessa vez não me lembro de ter saído.",
+              "Fiquei. Eu era sempre o último a sair, e estava lá dentro quando ele trancou a porta. Daí em diante, não me lembro de nada.",
               "Não. Naquela noite me puseram na rua cedo, por causa de um hendecassílabo. Ouvi de longe ele trancar a porta."
             ]
           ],
