@@ -1630,6 +1630,8 @@
         $('cSeed').value = curSeed ?? '';
         $('cStatus').textContent = cfg.key ? `${L("ui.key_loaded_requests_this_game_2744")}${aiCalls}/25.` + (aiState === 'fallback' && lastAIError ? ' ' + L("ui.last_ai_error") + lastAIError : '') : L("ui.no_key_conversation_uses_local_rules_2746");
         $('bDirectCfg').hidden = $('cTitle').hidden = $('ovIntro').classList.contains('on');
+        askWipe(false);
+        $('wipeStatus').textContent = '';
         $('ovCfg').classList.add('on');
     }
     $('menuBtn').onclick = openCfg;
@@ -2101,6 +2103,31 @@
         hear();
         document.activeElement?.blur();
     }
+    /** Everything the games leave behind, in both languages. The settings (sound, text, lead) and the key of the AI stay. */
+    const PROGRESS = /^mp_(story$|(save|last|memory|replay)_)/;
+    function askWipe(on) { $('wipeAsk').hidden = !on; $('bWipe').hidden = on; }
+    function wipe() {
+        // A case still open is part of the progress: it ends here, or it would save itself again.
+        if (!$('ovIntro').classList.contains('on')) {
+            toTitle();
+            openCfg();
+        }
+        dropSave();
+        try {
+            Object.keys(localStorage).filter(k => PROGRESS.test(k)).forEach(store.del);
+        }
+        catch (e) { }
+        replayMap = {};
+        recentCases = [];
+        lastPlace = null;
+        offerSave();
+        askWipe(false);
+        $('wipeStatus').textContent = L("ui.wiped");
+        $('bWipe').focus();
+    }
+    $('bWipe').onclick = () => { $('wipeStatus').textContent = ''; askWipe(true); $('bWipeNo').focus(); };
+    $('bWipeNo').onclick = () => { askWipe(false); $('bWipe').focus(); };
+    $('bWipeYes').onclick = wipe;
     $('coachLeave').onclick = $('cTitle').onclick = $('eTitleScreen').onclick = toTitle;
     // Only the installed game can close its own window: its launcher answers here.
     if (location.origin === 'http://127.0.0.1:8217' || location.protocol === 'app:')

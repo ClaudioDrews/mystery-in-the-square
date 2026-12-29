@@ -123,6 +123,51 @@ async function check(browser, language) {
     console.log('PASS: browser map, tutorial, resume and ending (' + language + ')');
 }
 
+/** The credits take a whole row of the title screen, and the settings erase the progress and nothing else. */
+async function wiping(browser, language) {
+    const page = await browser.newPage({ viewport: { width: 983, height: 519 } }), errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await withoutGodot(page);
+    await page.goto(home + '#' + language);
+    for (const [width, height] of [[983, 519], [1280, 900], [390, 844], [844, 390]]) {
+        await page.setViewportSize({ width, height });
+        const row = await page.locator('#bCredits').boundingBox(), first = await page.locator('#bStart').boundingBox(), last = await page.locator('#bCfg1').boundingBox();
+        assert.ok(row.x <= Math.min(first.x, last.x) + 1 && row.x + row.width >= last.x + last.width - 1, `credits narrower than the menu at ${width}x${height}`);
+    }
+    await page.setViewportSize({ width: 983, height: 519 });
+    const keys = () => page.evaluate(() => Object.keys(localStorage).sort());
+    const settings = await keys();
+    const progress = ['mp_story', 'mp_last_company', 'mp_last_sky', 'mp_memory_samman', 'mp_replay_v13', 'mp_replay_v16_en', 'mp_last_case_v5', 'mp_last_case_v16_en', 'mp_save_en', 'mp_save_pt-BR'];
+    const fill = () => page.evaluate(all => { for (const k of all) localStorage.setItem(k, '{}'); localStorage.setItem('mp_key', 'kept'); }, progress);
+    // From the title screen: nothing goes before the answer.
+    await fill();
+    const full = await keys();
+    await page.click('#bCfg1');
+    await page.click('#bWipe');
+    await page.click('#bWipeNo');
+    assert.deepEqual(await keys(), full);
+    await page.click('#bWipe');
+    await page.click('#bWipeYes');
+    const left = [...new Set([...settings, 'mp_key'])].sort();
+    assert.deepEqual(await keys(), left);
+    assert.ok(await page.locator('#wipeStatus').textContent());
+    // From a game: it ends, and leaving the page does not save it again.
+    await page.fill('#cSeed', 'P1-balao-N-C-21');
+    await page.click('#cNew');
+    await page.click('#bBriefOk');
+    await page.click('#menuBtn');
+    await page.click('#bWipe');
+    await page.click('#bWipeYes');
+    await page.click('#cClose');
+    assert.ok(await page.locator('#ovIntro').isVisible());
+    assert.ok(await page.locator('#bContinue').isHidden());
+    await page.reload();
+    assert.deepEqual(await keys(), left);
+    assert.deepEqual(errors, []);
+    await page.close();
+    console.log('PASS: credits row and erased progress (' + language + ')');
+}
+
 /** The clear crime by its buttons: the tutorial, which rules people out by itself, and then a night where the player does. */
 async function clearCrime(browser, language) {
     const page = await browser.newPage({ viewport: { width: 1024, height: 542 } }), errors = [], shots = process.env.SHOTS;
@@ -243,7 +288,7 @@ async function library(browser, language) {
     }
     const browser = await chromium.launch({ executablePath: process.env.CHROMIUM, args: ['--enable-unsafe-swiftshader'] });
     try {
-        await Promise.all([square(browser), disk(browser), touch(browser), ...['pt-BR', 'en'].flatMap(language => [check(browser, language), library(browser, language), clearCrime(browser, language)])]);
+        await Promise.all([square(browser), disk(browser), touch(browser), ...['pt-BR', 'en'].flatMap(language => [check(browser, language), library(browser, language), wiping(browser, language), clearCrime(browser, language)])]);
     } finally {
         await browser.close();
         server.close();
