@@ -7631,11 +7631,6 @@
             "No banquete, seis lugares e seis pratos de peixe. Cinco voltaram limpos. O líder, na cabeceira, NÃO COME PEIXE: devolveu o seu ao lago, inteiro, num guardanapo bordado."
           ]
         },
-        "asks": [
-          "Você escreve a lápis ou à caneta?",
-          "Dormiu bem esta semana?",
-          "Aceita um peixinho na brasa?"
-        ],
         "a": {
           "bento": [
             [
@@ -7739,14 +7734,14 @@
         "x": {
           "hud": "Cenas",
           "lead": "“{me}, te apresento a tua ficha.” O Dr. Emi te estende um papel: força razoável, carisma discutível, cachorro excelente. {lu} lê a própria: \"“Resistência a pânico: ver anexo.” Que anexo?\" Do lago sobe um canto, em coro, na tradução brasileira.",
-          "hint": "Acha as três cenas da aventura. Cada uma pede um teste no dado: escolhe a habilidade que combina com o susto. Elas descrevem quem lidera o culto. Se alguém se esquivar de uma pergunta, o Dr. Emi arranca a resposta, mas só de uma pessoa.",
+          "hint": "Alguém da praça lidera o culto, e as três cenas da aventura dizem como essa pessoa é. Acha as cenas, faz as perguntas aos cinco e acusa quem bate com as três. Cada cena pede um teste no dado: a habilidade que combina com o susto soma 8; as outras, só 2. Se alguém se esquivar de uma pergunta, o Dr. Emi arranca a resposta, mas só de uma pessoa.",
           "test_page1": "Uma mão fria te agarra pelo tornozelo. Teu pé já está no ar pra chutar. Atrás de ti, uma criança grita que perdeu a mangueira.",
           "test_page2": "O coro acerta o passo com o teu coração. Depois acelera. Teu coração vai atrás. O ar entra aos pouquinhos e não sai.",
           "test_page3": "Vês {lu} nas duas pontas da alameda. As duas figuras acenam ao mesmo tempo. Christopher só abana o rabo pra uma delas.",
           "skill_stop": "PARAR: congelar, dar um passo atrás ({n})",
           "skill_breathe": "RESPIRAR: a expiração mais longa ({n})",
           "skill_watch": "OBSERVAR: descrever só o que se vê ({n})",
-          "rolled": "🎲 {d} + {bonus} = {sum}.",
+          "rolled": "🎲 {d} + {bonus} = {sum} (precisava de {need}).",
           "roll_good": "Passou. O medo continua ali, mas agora está sentado. (+8 sanidade)",
           "roll_bad": "Não passou. “Acontece”, diz o Dr. Emi, apagando um pontinho da tua ficha. (−7 sanidade)",
           "roll_one": "Um. O Dr. Emi olha o dado, depois olha para ti, como quem já deu notícias piores: “Respira. Ainda estás aqui.” (−7 sanidade)",
@@ -7768,13 +7763,14 @@
           "omen_2": "A água do lago sobe um palmo e não molha a margem.",
           "omen_3": "O Dr. Emi para de sorrir. “Essa parte eu não escrevi.”",
           "goal_gather": "Achar as três cenas da aventura, perguntar aos cinco e descobrir quem lidera o culto.",
-          "goal_finale": "Ir à fonte e encerrar a aventura com um final que ninguém escreveu.",
+          "goal_finale": "Ir à fonte e encerrar a aventura com um final que ninguém escreveu. Perguntar ao Dr. Emi como ela termina pode ajudar.",
           "lu_ask": "\"Falta falar com {who}. Pergunta do lápis, do sono e do peixe, nessa ordem, e com a cara mais normal que tiveres.\"",
           "lu_emi": "\"Duas pessoas se esquivaram, e só uma delas lidera o culto. O Dr. Emi abre uma, tanto faz qual: se não for ela, é a outra.\"",
           "lu_say": "\"Só uma pessoa bate com as três cenas. Se a que o Dr. Emi abriu não bate, é a outra que se esquivou.\"",
           "lu_finale": "\"Na fonte. {me}, o que é que jogador sempre faz e mestre nenhum prevê?\"",
           "f_leader": "Quem lidera o culto é {who}. O coro espera na fonte.",
-          "goal_say": "Compara as três respostas no diário. Fala com quem lidera o culto e faz a acusação."
+          "goal_say": "Compara as três respostas no diário. Fala com quem lidera o culto e faz a acusação.",
+          "goal_emi": "Duas pessoas se esquivaram. Pede ao Dr. Emi que converse com uma delas."
         },
         "end": {
           "win": [

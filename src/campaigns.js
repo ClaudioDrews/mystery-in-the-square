@@ -1337,7 +1337,7 @@
                     return [this.option(ask, () => { if (!asked.includes(n)) asked.push(n); menu.call(this, x, this.answer(x, n), ask); }, { cost: 'topic', hot: true })];
                 });
             }
-            subjects(x) { return x === 'emi' ? [{ k: 'story' }, { k: 'end' }, { k: 'dbt' }] : []; }
+            subjects(x) { return x === 'emi' ? [{ k: 'story' }, ...(this.step === 'finale' ? [{ k: 'end' }] : []), { k: 'dbt' }] : []; }
             extras(x) {
                 const st = this.story;
                 if (x === 'emi' && !st.drawn)
@@ -1366,14 +1366,14 @@
             gained(clue) { this.test(clue); return true; }
             nextLead() {
                 if (this.hint === 'say') return this.X('goal_say');
-                return this.hint === 'emi' ? this.leadTo('emi') : super.nextLead();
+                return this.hint === 'emi' ? this.X('goal_emi') + this.bearing(this.at('emi')) : super.nextLead();
             }
             test(clue) {
                 const st = this.story;
                 this.ui.dialog({ who: 'emi', text: this.X('test_' + clue), options: Object.keys(st.skills).filter(k => st.skills[k]).map(k => ({ label: this.X('skill_' + k, { n: st.skills[k] }), hot: true, fn: () => this.roll(clue, k) })) });
             }
             roll(clue, k) {
-                const st = this.story, best = { page1: 'stop', page2: 'breathe', page3: 'watch' }[clue], bonus = k === best ? 8 : 2, d = this.dice.int(1, 20), good = d === 20 || d > 1 && d + bonus >= 12;
+                const st = this.story, best = { page1: 'stop', page2: 'breathe', page3: 'watch' }[clue], bonus = k === best ? 8 : 2, need = 12, d = this.dice.int(1, 20), good = d + bonus >= need;
                 st.skills[k]--;
                 st.rolls.push(d);
                 st.wins += good;
@@ -1382,7 +1382,7 @@
                 else if (this.shake(7))
                     return;
                 const result = this.X(d === 1 ? 'roll_one' : d === 20 ? 'roll_twenty' : good ? 'roll_good' : 'roll_bad');
-                const text = this.X('rolled', { d, bonus, sum: d + bonus }) + ' ' + this.c.outcomes[clue][+!good] + ' ' + result;
+                const text = this.X('rolled', { d, bonus, sum: d + bonus, need }) + ' ' + this.c.outcomes[clue][+!good] + ' ' + result;
                 this.ui.log(text, good ? 'clue' : 'warn');
                 this.ui.dialog({ who: 'emi', text, options: [this.leaving()] });
                 this.ui.update();
@@ -1409,7 +1409,12 @@
             }
             get hint() { return this.step === 'finale' ? 'finale' : this.hunted.some(i => !i.found) ? 'find' : this.left.length ? 'ask' : this.story.drawn ? 'say' : 'emi'; }
             get hintValues() { return { who: nm(this.left[0] || 'bento') }; }
-            pages() { return [this.said(this.c.asks, (x, i) => this.answer(x, i))]; }
+            /** Everybody with their own answers together, to hold against the three scenes. */
+            pages() {
+                const { answers, asked } = this.story;
+                const [ask, told] = this.asks('emi.end');
+                return [...NPCS.map(x => ({ title: nm(x), lines: [0, 1, 2].filter(i => answers[x]?.includes(i)).map(i => [this.c.questions[x][i], this.answer(x, i)]) })), { title: nm('emi'), lines: asked['emi.end'] ? [[ask, fill(told, this.names)]] : [] }];
+            }
             get ends() { return { who: nm(this.story.culprit), rolls: this.story.rolls.join(', ') }; }
             fall(why) { return why === 'blackout' || why === 'wrong' ? 'rise' : ''; }
             face(win) { return win ? 'emi' : 'lu'; }

@@ -7679,11 +7679,6 @@
             "At the feast, six places and six plates of fish. Five came back clean. The leader, at the head of the table, does NOT EAT FISH: that plate went back to the lake, whole, in an embroidered napkin."
           ]
         },
-        "asks": [
-          "Do you write in pencil or in pen?",
-          "Have you slept well this week?",
-          "Would you like some grilled fish?"
-        ],
         "a": {
           "bento": [
             [
@@ -7787,14 +7782,14 @@
         "x": {
           "hud": "Scenes",
           "lead": "“{me}, meet your character sheet.” Dr. Emi hands you a page: strength fair, charisma debatable, dog excellent. {lu} reads the other one: \"“Resistance to panic: see appendix.” What appendix?\" From the pond rises a chant, in chorus, in translation.",
-          "hint": "Find the three scenes of the adventure. Each asks for a roll of the die: pick the skill that suits the fright. They describe whoever leads the cult. If somebody dodges a question, Dr. Emi can get the answer out of them, but only out of one person.",
+          "hint": "Somebody in the square leads the cult, and the three scenes of the adventure say what that person is like. Find the scenes, put the questions to the five and accuse whoever fits all three. Each scene asks for a roll of the die: the skill that suits the fright adds 8; the others, only 2. If somebody dodges a question, Dr. Emi can get the answer out of them, but only out of one person.",
           "test_page1": "A cold hand grabs your ankle. Your foot is already raised to kick. Behind you a child cries out about a lost hose.",
           "test_page2": "The choir falls in step with your heartbeat. Then speeds up. Your heart follows. Air comes in little sips and won’t go out.",
           "test_page3": "You see {lu} at both ends of the path. Both figures wave at once. Christopher wags his tail at just one of them.",
           "skill_stop": "STOP: freeze, take a step back ({n})",
           "skill_breathe": "BREATHE: make the out-breath longer ({n})",
           "skill_watch": "OBSERVE: describe only what you see ({n})",
-          "rolled": "🎲 {d} + {bonus} = {sum}.",
+          "rolled": "🎲 {d} + {bonus} = {sum} ({need} needed).",
           "roll_good": "You made it. The fear is still there, but now it is sitting down. (+8 sanity)",
           "roll_bad": "You did not make it. “It happens,” says Dr. Emi, rubbing out a point on your sheet. (−7 sanity)",
           "roll_one": "One. Dr. Emi looks at the die, then at you, like somebody who has broken worse news: “Breathe. You are still here.” (−7 sanity)",
@@ -7816,13 +7811,14 @@
           "omen_2": "The water of the pond rises a hand's breadth and does not wet the bank.",
           "omen_3": "Dr. Emi stops smiling. “I did not write this part.”",
           "goal_gather": "Find the three scenes of the adventure, ask all five and work out who leads the cult.",
-          "goal_finale": "Go to the fountain and end the adventure with an ending nobody wrote.",
+          "goal_finale": "Go to the fountain and close the adventure with an ending nobody wrote. Asking Dr. Emi how it ends may help.",
           "lu_ask": "\"You still have to talk to {who}. Ask about the pencil, the sleep and the fish, in that order, with the straightest face you have.\"",
           "lu_emi": "\"Two people dodged, and only one of them leads the cult. Dr. Emi can open one, no matter which: if it isn't that one, it's the other.\"",
           "lu_say": "\"Only one person fits all three scenes. If the one Dr. Emi opened doesn't fit, it's the other one who dodged.\"",
           "lu_finale": "\"At the fountain. {me}, what do players always do that no game master ever plans for?\"",
           "f_leader": "{who} leads the cult. The chorus is waiting at the fountain.",
-          "goal_say": "Compare the three answers in the diary. Confront the cult leader in person."
+          "goal_say": "Compare the three answers in the diary. Confront the cult leader in person.",
+          "goal_emi": "Two people dodged a question. Ask Dr. Emi to talk to one of them."
         },
         "end": {
           "win": [

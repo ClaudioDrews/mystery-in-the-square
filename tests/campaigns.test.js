@@ -295,12 +295,19 @@ const BOTS = {
         if (g.over) return;
         let fit = NPCS.filter(x => said[x].every((t, i) => t === g.c.a[x][i][0] || t === g.c.dodge[x]));
         assert.ok(fit.length === 2 && fit.includes(g.story.culprit), fit.join());
+        assert.ok(g.nextLead().startsWith(g.X('goal_emi')));
+        // The diary keeps the answers of each person together.
+        assert.deepEqual(g.pages().slice(0, 5).map(p => [p.title, p.lines.length]), NPCS.map(x => [nm(x), 3]));
         if (!meet(g, 'emi')) return;
+        assert.ok(!has(g, g.c.t['emi.end'][0]), 'the ending before its time');
         const x = fit[0], i = said[x].indexOf(g.c.dodge[x]), text = pick(g, g.X('emi_asks', { who: nm(x) }));
         if (g.over) return;
         fit = text.includes(g.c.a[x][i][0]) ? [x] : [fit[1]];
         if (!meet(g, fit[0])) return;
         sure(g, g.X('accuse'));
+        walk(g, inside('monu'));
+        if (g.over) return;
+        if (meet(g, 'emi')) { pick(g, g.c.t['emi.end'][0]); assert.equal(g.pages()[5].lines.length, 1); }
         walk(g, inside('monu'));
         if (g.over) return;
         badEnding(g, g.X('finish'), g.X('fin_hero'));
