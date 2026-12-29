@@ -8536,10 +8536,9 @@
           "charge_no": "Seu Osíris roars with relief and nearly hugs you. That was not quite it. What did not add up: {parts}. Somebody on the island enjoyed the distraction: a sector goes dark. (−25 sanity)",
           "he_admits": "“You want to turn the people of Pelotas into an AI datacenter.” Said like that, out loud, the sentence stays hanging in the air. The moustache falls first. “Three per cent,” whispers Seu Osíris. “I did not even ask for four.” Above, all the wings stop at once. Then they begin to come down.",
           "loop": "Help Dr. Emi with the cable",
-          "loop_text": "“I have plugged the machine into itself,” says Dr. Emi. “Each time it reads only what it wrote, it forgets a piece. Three pieces, and it stops. But it will ask for things in the neighbours' voices. If it hears anything new, it learns, and we go backwards.” And he puts a hand on your shoulder, which is where one puts a hand at such times.",
-          "feed_own": "Do not answer. Let it read only what it wrote itself",
+          "loop_text": "“I have plugged the machine into itself,” says Dr. Emi. “Each time it gets only what it wrote, it forgets a piece. Three pieces, and it stops. But if it gets anything new, it learns, and we go backwards.” And he puts a hand on your shoulder, which is where one puts a hand at such times.",
           "feed_wrong": "The machine swallows it with relish, and its letters straighten up. “No! That was new to it, and it learned!” shouts Dr. Emi. Then, lower: “I know. I nearly answered too.” (−8 sanity)",
-          "feed_right": "The cursor waits for you. It waits longer than a machine would need to. Then the screen reads itself and agrees. Something is lost. (Forgotten: {n} of {all})",
+          "feed_right": "The cursor stops for a moment, longer than a machine would need to. Then the screen reads itself and agrees. Something is lost. (Forgotten: {n} of {all})",
           "omen_1": "The mushrooms open all at once, with a sigh.",
           "omen_2": "On the island, a screen writes your name. Below: “slot reserved”.",
           "omen_3": "There is an empty jar on the path, clean, with a label: it is your name, spelled right. The lid is open.",
@@ -8584,7 +8583,7 @@
           "lu_emi": "\"Dr. Emi knows what that was. Ask him, before it comes back.\"",
           "hud_loop": "Machine forgetting",
           "loop_screen": "On the screen:",
-          "goal_feed": "Stay at the cable with Dr. Emi until the machine forgets all three pieces. Nothing new may reach it."
+          "goal_feed": "Stay at the cable with Dr. Emi until the machine forgets all three pieces."
         },
         "end": {
           "win": [
@@ -8639,7 +8638,12 @@
             "> read me a line. any line_",
             "Read him a line of the newspaper"
           ]
-        }
+        },
+        "own": [
+          "Type the last line on the screen again",
+          "Leave the cursor blinking",
+          "Read aloud what is already on the screen"
+        ]
       },
       "firma": {
         "title": "A Certified Signature",

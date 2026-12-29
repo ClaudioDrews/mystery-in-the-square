@@ -1952,8 +1952,8 @@
                 // It asks for company in the voices it has. Whoever answers them feeds it.
                 this.story.plugged = true;
                 const st = this.story, n = st.copies, [voice, answer] = this.c.plead[st.jars[n % st.jars.length]];
-                this.ui.dialog({ who: 'terminal', text: `${said || this.X('loop_text')}\n\n${this.X('loop_screen')}\n${this.c.copies[n]}\n\n${voice}`, options: [...this.luRng.shuffle([this.X('feed_own'), this.c.fresh[n], answer]).map(label => this.option(label, () => {
-                                if (label === this.X('feed_own')) {
+                this.ui.dialog({ who: 'terminal', text: `${said || this.X('loop_text')}\n\n${this.X('loop_screen')}\n${this.c.copies[n]}\n\n${voice}`, options: [...this.luRng.shuffle([this.c.own[n], this.c.fresh[n], answer]).map(label => this.option(label, () => {
+                                if (label === this.c.own[n]) {
                                     if (++st.copies === this.c.copies.length)
                                         return this.win('win');
                                     return this.loop(this.X('feed_right', { n: st.copies, all: this.c.copies.length }));
