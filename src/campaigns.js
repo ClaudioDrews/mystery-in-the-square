@@ -287,7 +287,7 @@
         }
 
         // --- Dra. Samantha: four claims, each undone by a thing she dropped or by what somebody tells in confidence
-        const CHARM = 6;
+        const CHARM = 6; // how far she has got in seducing Cláudio; at this many he is hers
         class Toads extends Night {
             static load(ui, text) {
                 const g = super.load(ui, text);
@@ -298,7 +298,7 @@
             get look() { return 'toads'; }
             get lamps() { return 1.8; }
             get omen() { return { ...super.omen, deep: Math.min(6, 1 + this.story.charm) }; }
-            get tally() { return `${this.story.fallen.length}/4 · ♥ ${this.story.charm}/${CHARM}`; }
+            get tally() { return `${this.story.fallen.length}/4 · ${this.X('hud_charm')} ${this.story.charm}/${CHARM}`; }
             get landmark() { const { x, y } = this.guests.samman; return { x, y, name: nm('samman') }; }
             setting() {
                 Object.assign(this.story, { claims: [0, 1, 2, 3], fallen: [], heard: [], words: [], candor: 0, charm: 0, saves: 0, invites: 0, probed: {}, walked: {}, shown: {} });

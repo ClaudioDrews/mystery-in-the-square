@@ -6455,24 +6455,24 @@
           ]
         },
         "x": {
-          "hud": "Claims",
+          "hud": "Stories",
           "lead": "The envelope smells of pond and perfume. “Cláudio, I need a man who knows how to listen. Bring Christopher. Come alone. S. S.” {lu} reads over your shoulder: \"Come alone. Right. And how does she know the dog's name?\"",
           "lead_lu": "You found the envelope in his coat. It smells of pond and perfume. “Cláudio, I need a man who knows how to listen. Come alone. S. S.” Cláudio shrugs: \"Must be work.\" Christopher looks at you. Christopher knows.",
-          "hint": "The doctor is going to tell you four stories, one at a time. To win, bring down all four: show her a thing that proves her wrong, or repeat what somebody in the square told you. Follow what she lets slip: it hints at whom to talk to. And careful: her conversation is pleasant, and a charm that fills up takes the whole night.",
-          "hint_lu": "The doctor is going to tell four stories, one at a time. To win, bring down all four: show her a thing that proves her wrong, or repeat what somebody in the square told you. Follow what she lets slip: it hints at whom to talk to. And keep watch: when she invites Cláudio somewhere, talk to either of them and find a reason. A full charm takes Cláudio away.",
+          "hint": "The doctor is going to tell you four stories, one at a time. To win, bring down all four: show her a thing that proves her wrong, or repeat what somebody in the square told you. Follow what she lets slip: it hints at whom to talk to. And careful: she is trying to seduce you. If the seduction reaches 6, the night is hers.",
+          "hint_lu": "The doctor is going to tell four stories, one at a time. To win, bring down all four: show her a thing that proves her wrong, or repeat what somebody in the square told you. Follow what she lets slip: it hints at whom to talk to. And keep watch: when she invites Cláudio somewhere, talk to either of them and find a reason. She is trying to seduce Cláudio. If the seduction reaches 6, she takes him away.",
           "play": "Play along",
           "play_lu": "Let Cláudio answer",
-          "play_0": "You blush. She laughs softly. “All right, I confess: I have an informant. Short, carries a gourd, takes bank transfers.” (The charm grows.)",
-          "play_1": "You come closer. The green is lovely, and smells of a birthday party. “Glands,” she sighs. Glands with vanilla? (The charm grows.)",
-          "play_2": "You hold her hand. Dr. Elias croaks, croaks, slows down and ends in a “click”. “He is tired,” she says. (The charm grows.)",
-          "play_3": "You look at the collarbone for too long. Now the second phase is on your coat as well, and it sparkles. (The charm grows.)",
-          "play_0_lu": "Cláudio blushes. She laughs. “I confess: I have an informant. Short, carries a gourd, takes bank transfers.” (The charm grows.)",
-          "play_1_lu": "Cláudio leans closer to the flask, and to her. You can smell it from here: vanilla. Glands with vanilla? (The charm grows.)",
-          "play_2_lu": "Cláudio holds her hand. Dr. Elias croaks slower and slower and ends in a “click”. Only you notice. (The charm grows.)",
-          "play_3_lu": "Cláudio studies the collarbone for too long. When he straightens up, the second phase is in his beard, and it sparkles. (The charm grows.)",
+          "play_0": "You blush. She laughs softly. “All right, I confess: I have an informant. Short, carries a gourd, takes bank transfers.” (Her seduction gains ground.)",
+          "play_1": "You come closer. The green is lovely, and smells of a birthday party. “Glands,” she sighs. Glands with vanilla? (Her seduction gains ground.)",
+          "play_2": "You hold her hand. Dr. Elias croaks, croaks, slows down and ends in a “click”. “He is tired,” she says. (Her seduction gains ground.)",
+          "play_3": "You look at the collarbone for too long. Now the second phase is on your coat as well, and it sparkles. (Her seduction gains ground.)",
+          "play_0_lu": "Cláudio blushes. She laughs. “I confess: I have an informant. Short, carries a gourd, takes bank transfers.” (Her seduction gains ground.)",
+          "play_1_lu": "Cláudio leans closer to the flask, and to her. You can smell it from here: vanilla. Glands with vanilla? (Her seduction gains ground.)",
+          "play_2_lu": "Cláudio holds her hand. Dr. Elias croaks slower and slower and ends in a “click”. Only you notice. (Her seduction gains ground.)",
+          "play_3_lu": "Cláudio studies the collarbone for too long. When he straightens up, the second phase is in his beard, and it sparkles. (Her seduction gains ground.)",
           "dog": "Use Christopher as an excuse",
-          "dog_a": "“He needs to go over there.” Christopher, who did not, cooperates with dignity. The doctor waits, tapping a heel. (The charm fades.)",
-          "wrong_a": "She takes it with two fingers, smiles and puts it back in your hand, slowly. “And what has that to do with what I said, darling?” Nothing. (The charm grows.)",
+          "dog_a": "“He needs to go over there.” Christopher, who did not, cooperates with dignity. The doctor waits, tapping a heel. (Her seduction loses ground.)",
+          "wrong_a": "She takes it with two fingers, smiles and puts it back in your hand, slowly. “And what has that to do with what I said, darling?” Nothing. (Her seduction gains ground.)",
           "print_a": "She looks at the print, at the tag, at her assistant's foot, which is in a shoe. “Science,” she says slowly, “has return dates.” And she changes the subject too quickly.",
           "fall_0": "“Twenty reais!” she protests, reading the receipt. “He told me that was a friend's price.” Across the square, Guri do Mate studies the clouds.",
           "fall_1": "She looks at the bottle of dye and sighs. “Very well. It is for cakes. I was counting on your not being much of a baker.”",
@@ -6486,9 +6486,9 @@
           "last_toad_a": "“And the assistant?” She sighs and makes a sign. The toad in the lab coat takes off his head. Underneath is a young man in glasses, soaked in sweat. “Everton, Accounting, third year,” he says. “It is thirty an hour. The head goes back by noon.” And he puts it on again, out of professionalism.",
           "moves": "The doctor shuts her case and leads the way, heels on the wet stone, to somewhere near the pond. “Let us go where one hears better.” She waits there.",
           "invited": "The doctor is with Cláudio. {ask} Run: talk to either of them!",
-          "missed": "Too late. Cláudio comes back with his coat buttoned wrong and says it was “interesting, scientifically speaking”. (The charm grows a lot.)",
-          "saved": "The doctor narrows her eyes. “What an attentive friend.” Cláudio breathes out, not having known he was holding it. (The charm fades.)",
-          "not_saved": "It did not help. The doctor thanks you for the suggestion, and uses it. (The charm grows.)",
+          "missed": "Too late. Cláudio comes back with his coat buttoned wrong and says it was “interesting, scientifically speaking”. (Her seduction gains a lot of ground.)",
+          "saved": "The doctor narrows her eyes. “What an attentive friend.” Cláudio breathes out, not having known he was holding it. (Her seduction loses ground.)",
+          "not_saved": "It did not help. The doctor thanks you for the suggestion, and uses it. (Her seduction gains ground.)",
           "croak_1": "In the pond something croaks. Then another. None of these has a key in its back.",
           "croak_2": "All the toads stop at once. It is worse.",
           "croak_3": "One light left. Dozens of low eyes, at the edge of the water, turn to you together.",
@@ -6526,7 +6526,8 @@
           "goal_probe": "Ask Dr Samantha more about what she told you. She is bound to let something slip.",
           "d_slip": "She let slip",
           "lu_probe": "\"That story is rehearsed, {me}. Ask her something that isn't in the script.\"",
-          "lu_probe_lu": "\"She talks so well that I never asked her anything. You ask, Lu.\""
+          "lu_probe_lu": "\"She talks so well that I never asked her anything. You ask, Lu.\"",
+          "hud_charm": "Seduction"
         },
         "end": {
           "laugh": [
@@ -6604,7 +6605,7 @@
             ],
             "mock": [
               "“And did the fungus speak Portuguese?”",
-              "She smiles without her eyes and closes the case by an inch. “Laughing is what one does before listening.” She is right, which is annoying. (The charm fades. So does her wish to talk.)"
+              "She smiles without her eyes and closes the case by an inch. “Laughing is what one does before listening.” She is right, which is annoying. (Her seduction loses ground. So does her wish to talk.)"
             ]
           },
           {
@@ -6614,7 +6615,7 @@
             ],
             "mock": [
               "“It looks like washing-up liquid.”",
-              "“Washing-up liquid,” she repeats, and stoppers the flask as one covers a small bird. (The charm fades. So does her wish to talk.)"
+              "“Washing-up liquid,” she repeats, and stoppers the flask as one covers a small bird. (Her seduction loses ground. So does her wish to talk.)"
             ]
           },
           {
@@ -6624,7 +6625,7 @@
             ],
             "mock": [
               "“Does he take requests?”",
-              "She lets go of the hand. “He was shy,” she says, and for a second seems to mean somebody else. (The charm fades. So does her wish to talk.)"
+              "She lets go of the hand. “He was shy,” she says, and for a second seems to mean somebody else. (Her seduction loses ground. So does her wish to talk.)"
             ]
           },
           {
@@ -6634,7 +6635,7 @@
             ],
             "mock": [
               "“Have you tried soap?”",
-              "“I have,” she says, seriously. “One tries everything.” And she pulls up her collar. (The charm fades. So does her wish to talk.)"
+              "“I have,” she says, seriously. “One tries everything.” And she pulls up her collar. (Her seduction loses ground. So does her wish to talk.)"
             ]
           }
         ],

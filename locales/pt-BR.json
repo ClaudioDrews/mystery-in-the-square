@@ -6407,24 +6407,24 @@
           ]
         },
         "x": {
-          "hud": "Alegações",
+          "hud": "Histórias",
           "lead": "O envelope cheira a lagoa e a perfume. “Cláudio, preciso de um homem que saiba escutar. Traga o Christopher. Venha só. S. S.” {lu} lê por cima do teu ombro: \"Venha só. Sei. E como é que ela sabe o nome do cachorro?\"",
           "lead_lu": "Achaste o envelope no bolso do casaco dele. Cheira a lagoa e a perfume. “Cláudio, preciso de um homem que saiba escutar. Venha só. S. S.” Cláudio dá de ombros: \"Deve ser trabalho.\" Christopher olha para ti. Christopher sabe.",
-          "hint": "A doutora vai te contar quatro histórias, uma de cada vez. Para vencer, derruba as quatro: mostra a ela um objeto que a desminta, ou repete o que alguém da praça te contou. Puxa pelo que ela deixa escapar, que ali está a pista de com quem falar. E cuidado: a conversa dela é agradável, e o encanto, quando enche, leva a noite.",
-          "hint_lu": "A doutora vai contar quatro histórias, uma de cada vez. Para vencer, derruba as quatro: mostra a ela um objeto que a desminta, ou repete o que alguém da praça te contou. Puxa pelo que ela deixa escapar, que ali está a pista de com quem falar. E fica de olho: quando ela convidar Cláudio para alguma coisa, fala com qualquer um dos dois e arranja um motivo. O encanto cheio leva Cláudio embora.",
+          "hint": "A doutora vai te contar quatro histórias, uma de cada vez. Para vencer, derruba as quatro: mostra a ela um objeto que a desminta, ou repete o que alguém da praça te contou. Puxa pelo que ela deixa escapar, que ali está a pista de com quem falar. E cuidado: ela está tentando te seduzir. Se a sedução chegar a 6, a noite é dela.",
+          "hint_lu": "A doutora vai contar quatro histórias, uma de cada vez. Para vencer, derruba as quatro: mostra a ela um objeto que a desminta, ou repete o que alguém da praça te contou. Puxa pelo que ela deixa escapar, que ali está a pista de com quem falar. E fica de olho: quando ela convidar Cláudio para alguma coisa, fala com qualquer um dos dois e arranja um motivo. Ela está tentando seduzir Cláudio. Se a sedução chegar a 6, ela o leva embora.",
           "play": "Dar trela",
           "play_lu": "Deixar Cláudio responder",
-          "play_0": "Ficas vermelho. Ela ri baixinho. “Está bem, eu confesso: tenho um informante. Baixinho, de cuia, e aceita Pix.” (O encanto aumenta.)",
-          "play_1": "Chegas mais perto. O verde é bonito, e tem cheiro de festa de quinze anos. “Glândula”, ela suspira. Glândula com baunilha? (O encanto aumenta.)",
-          "play_2": "Seguras a mão dela. O Dr. Elias coaxa, coaxa, vai ficando lento e termina num “clec”. “Ele está cansado”, diz ela. (O encanto aumenta.)",
-          "play_3": "Olhas a clavícula por tempo demais. Agora a segunda fase está também no teu casaco, e brilha. (O encanto aumenta.)",
-          "play_0_lu": "Cláudio fica vermelho. Ela ri. “Confesso: tenho um informante. Baixinho, de cuia, e aceita Pix.” (O encanto aumenta.)",
-          "play_1_lu": "Cláudio chega mais perto do frasco, e dela. Daqui se sente o cheiro: baunilha. Glândula com baunilha? (O encanto aumenta.)",
-          "play_2_lu": "Cláudio segura a mão dela. O Dr. Elias coaxa cada vez mais lento e termina num “clec”. Só tu reparas. (O encanto aumenta.)",
-          "play_3_lu": "Cláudio olha a clavícula por tempo demais. Quando se endireita, a segunda fase está na barba dele, e brilha. (O encanto aumenta.)",
+          "play_0": "Ficas vermelho. Ela ri baixinho. “Está bem, eu confesso: tenho um informante. Baixinho, de cuia, e aceita Pix.” (A sedução dela avança.)",
+          "play_1": "Chegas mais perto. O verde é bonito, e tem cheiro de festa de quinze anos. “Glândula”, ela suspira. Glândula com baunilha? (A sedução dela avança.)",
+          "play_2": "Seguras a mão dela. O Dr. Elias coaxa, coaxa, vai ficando lento e termina num “clec”. “Ele está cansado”, diz ela. (A sedução dela avança.)",
+          "play_3": "Olhas a clavícula por tempo demais. Agora a segunda fase está também no teu casaco, e brilha. (A sedução dela avança.)",
+          "play_0_lu": "Cláudio fica vermelho. Ela ri. “Confesso: tenho um informante. Baixinho, de cuia, e aceita Pix.” (A sedução dela avança.)",
+          "play_1_lu": "Cláudio chega mais perto do frasco, e dela. Daqui se sente o cheiro: baunilha. Glândula com baunilha? (A sedução dela avança.)",
+          "play_2_lu": "Cláudio segura a mão dela. O Dr. Elias coaxa cada vez mais lento e termina num “clec”. Só tu reparas. (A sedução dela avança.)",
+          "play_3_lu": "Cláudio olha a clavícula por tempo demais. Quando se endireita, a segunda fase está na barba dele, e brilha. (A sedução dela avança.)",
           "dog": "Usar o Christopher como desculpa",
-          "dog_a": "“Ele precisa ir ali.” Christopher, que não precisava, colabora com dignidade. A doutora espera, batendo o salto. (O encanto diminui.)",
-          "wrong_a": "Ela pega a prova com dois dedos, sorri e devolve na tua mão, devagar. “E o que isso tem a ver com o que eu disse, querido?” Nada. (O encanto aumenta.)",
+          "dog_a": "“Ele precisa ir ali.” Christopher, que não precisava, colabora com dignidade. A doutora espera, batendo o salto. (A sedução dela recua.)",
+          "wrong_a": "Ela pega a prova com dois dedos, sorri e devolve na tua mão, devagar. “E o que isso tem a ver com o que eu disse, querido?” Nada. (A sedução dela avança.)",
           "print_a": "Ela olha a pegada, olha a etiqueta, olha o pé do assistente, que está de sapato. “A ciência”, diz devagar, “tem prazos de devolução.” E muda de assunto depressa demais.",
           "fall_0": "“Vinte reais!”, ela protesta, lendo o recibo. “Ele me disse que era preço de amigo.” Do outro lado da praça, o Guri do Mate estuda as nuvens.",
           "fall_1": "Ela olha o vidrinho de anilina e suspira. “Está bem. É de bolo. Eu contava com a tua falta de prática em confeitaria.”",
@@ -6438,9 +6438,9 @@
           "last_toad_a": "“E o assistente?” Ela suspira e faz um gesto. O sapo de jaleco tira a cabeça. Embaixo há um rapaz de óculos, encharcado de suor. “Everton, Contábeis, sexto semestre”, diz ele. “São trinta a hora. A cabeça eu devolvo até meio-dia.” E a põe de novo, por profissionalismo.",
           "moves": "A doutora fecha a mala e vai na frente, de salto pela pedra molhada, até perto do laguinho. “Vamos para onde se escuta melhor.” Ela espera lá.",
           "invited": "A doutora está com Cláudio. {ask} Corre: fala com um dos dois!",
-          "missed": "Tarde demais. Cláudio volta com o casaco abotoado errado e diz que foi “interessante, do ponto de vista científico”. (O encanto aumenta muito.)",
-          "saved": "A doutora aperta os olhos. “Que amiga atenta.” Cláudio solta o ar, sem saber que estava prendendo. (O encanto diminui.)",
-          "not_saved": "Não adiantou. A doutora agradece a sugestão e a usa. (O encanto aumenta.)",
+          "missed": "Tarde demais. Cláudio volta com o casaco abotoado errado e diz que foi “interessante, do ponto de vista científico”. (A sedução dela avança muito.)",
+          "saved": "A doutora aperta os olhos. “Que amiga atenta.” Cláudio solta o ar, sem saber que estava prendendo. (A sedução dela recua.)",
+          "not_saved": "Não adiantou. A doutora agradece a sugestão e a usa. (A sedução dela avança.)",
           "croak_1": "No lago, alguma coisa coaxa. Depois outra. Nenhuma delas tem corda.",
           "croak_2": "Os sapos param todos ao mesmo tempo. É pior.",
           "croak_3": "Uma só luz. Dezenas de olhos baixos, na beira d’água, viram para ti juntos.",
@@ -6478,7 +6478,8 @@
           "goal_probe": "Puxa conversa com a Dra. Samantha sobre o que ela contou. Alguma coisa ela deixa escapar.",
           "d_slip": "Ela deixou escapar",
           "lu_probe": "\"Essa história está ensaiada, {me}. Pergunta alguma coisa que não esteja no texto dela.\"",
-          "lu_probe_lu": "\"Ela fala tão bem que eu nem perguntei nada. Pergunta tu, Lu.\""
+          "lu_probe_lu": "\"Ela fala tão bem que eu nem perguntei nada. Pergunta tu, Lu.\"",
+          "hud_charm": "Sedução"
         },
         "end": {
           "laugh": [
@@ -6556,7 +6557,7 @@
             ],
             "mock": [
               "“E o fungo falou em português?”",
-              "Ela sorri sem os olhos e fecha a mala um dedo. “Rir é o que se faz antes de escutar.” Tem razão, o que irrita. (O encanto diminui. A vontade dela de falar, também.)"
+              "Ela sorri sem os olhos e fecha a mala um dedo. “Rir é o que se faz antes de escutar.” Tem razão, o que irrita. (A sedução dela recua. A vontade dela de falar, também.)"
             ]
           },
           {
@@ -6566,7 +6567,7 @@
             ],
             "mock": [
               "“Parece detergente.”",
-              "“Detergente”, ela repete, e tampa o frasco como quem cobre um passarinho. (O encanto diminui. A vontade dela de falar, também.)"
+              "“Detergente”, ela repete, e tampa o frasco como quem cobre um passarinho. (A sedução dela recua. A vontade dela de falar, também.)"
             ]
           },
           {
@@ -6576,7 +6577,7 @@
             ],
             "mock": [
               "“Ele aceita pedidos?”",
-              "Ela solta a mão. “Ele era tímido”, diz, e por um segundo parece falar de outra pessoa. (O encanto diminui. A vontade dela de falar, também.)"
+              "Ela solta a mão. “Ele era tímido”, diz, e por um segundo parece falar de outra pessoa. (A sedução dela recua. A vontade dela de falar, também.)"
             ]
           },
           {
@@ -6586,7 +6587,7 @@
             ],
             "mock": [
               "“Já tentou sabonete?”",
-              "“Já”, diz ela, séria. “A gente tenta de tudo.” E puxa a gola. (O encanto diminui. A vontade dela de falar, também.)"
+              "“Já”, diz ela, séria. “A gente tenta de tudo.” E puxa a gola. (A sedução dela recua. A vontade dela de falar, também.)"
             ]
           }
         ],
