@@ -3290,14 +3290,20 @@
       "How does one conquer the Universe?",
       "What was the contest like?",
       "Did you know Yolanda Pereira?",
-      "Why the Grande Hotel?",
-      "What do you think of Cláudio?"
+      "Why the Grande Hotel?"
     ],
     "stroll.miss_tell": [
       "With a borrowed black dress, three lines learned by heart and no wish to be home by ten.",
       "They told me to walk, turn and smile. I walked, turned and asked if it would take long. They were amused. I won.",
       "She was the first, and the column is hers. I go by every night to pay my respects. One Miss knows another.",
-      "A hotel is made for arriving and leaving, which is what I do best. The rest is corridor.",
+      "A hotel is made for arriving and leaving, which is what I do best. The rest is corridor."
+    ],
+    "stroll.miss_him": [
+      "What do you think of me?",
+      "Tall. Strong. And you laugh at yourself, which is what lasts. Now forget I said so, darling: a man who knows it shrinks."
+    ],
+    "stroll.miss_him_lu": [
+      "What do you think of Cláudio?",
       "Tall. Strong. And he laughs at himself, which is what lasts. But keep it quiet: a man who knows it shrinks."
     ],
     "stroll.miss_bye": "Goodbye, my loves! Keep my seat in the front row.",

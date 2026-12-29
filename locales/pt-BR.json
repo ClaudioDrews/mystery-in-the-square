@@ -3290,14 +3290,20 @@
       "Como se conquista o Universo?",
       "Como foi o concurso?",
       "A senhora conheceu Yolanda Pereira?",
-      "Por que o Grande Hotel?",
-      "O que achou do Cláudio?"
+      "Por que o Grande Hotel?"
     ],
     "stroll.miss_tell": [
       "Com um vestido preto emprestado, três frases decoradas e nenhuma vontade de voltar para casa às dez.",
       "Mandaram andar, virar e sorrir. Andei, virei e perguntei se demorava muito. Acharam graça. Ganhei.",
       "Ela foi a primeira, e a coluna é dela. Eu passo por lá toda noite para cumprimentar. Uma miss reconhece a outra.",
-      "Hotel foi feito para chegar e para sair, que é o que eu faço melhor. O resto é corredor.",
+      "Hotel foi feito para chegar e para sair, que é o que eu faço melhor. O resto é corredor."
+    ],
+    "stroll.miss_him": [
+      "O que achou de mim?",
+      "Alto. Forte. E ri de si mesmo, que é o que dura. Agora esqueça que eu disse, meu bem: homem avisado encolhe."
+    ],
+    "stroll.miss_him_lu": [
+      "O que achou do Cláudio?",
       "Alto. Forte. E ri dele mesmo, que é o que dura. Mas não espalhe: homem avisado encolhe."
     ],
     "stroll.miss_bye": "Adeus, meus amores! Guardem o meu lugar na primeira fila.",

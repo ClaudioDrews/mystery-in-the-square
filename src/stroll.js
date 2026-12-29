@@ -359,7 +359,8 @@
                     this.hails = (this.hails || 0) + 1;
                     return this.ui.update();
                 }
-                const asks = T('stroll.miss_ask'), tells = T('stroll.miss_tell'), asked = this.missAsked = this.missAsked || [];
+                const [him, ofHim] = T(Localization.lead === 'lu' ? 'stroll.miss_him_lu' : 'stroll.miss_him');
+                const asks = [...T('stroll.miss_ask'), him], tells = [...T('stroll.miss_tell'), ofHim], asked = this.missAsked = this.missAsked || [];
                 this.ui.dialog({ who: 'orlanda', q, text: text || this.P('miss_open'), options: [
                         ...asks.map((label, i) => ({ label, i })).filter(({ i }) => !asked.includes(i)).map(({ label, i }) => ({ label, fn: () => { asked.push(i); this.talkMiss(tells[i], label); } })), this.leaving()
                     ] });

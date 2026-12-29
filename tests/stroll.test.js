@@ -188,6 +188,7 @@ for (const lead of ['claudio', 'lu']) {
     g.talkGhost();
     good(ui.last.text);
     good(g.roleOf('orlanda'));
+    assert.equal(ui.last.options.some(o => o.label.includes('Cláudio')), Localization.lead === 'lu', 'nobody asks about themselves by name');
     for (let i = 0; i < 5; i++) { ui.last.options[0].fn(); good(ui.last.text); }
     assert.equal(ui.last.options.length, 1, 'all asked');
     g.missScene('gone');
