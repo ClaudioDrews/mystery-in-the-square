@@ -6527,7 +6527,9 @@
           "d_slip": "She let slip",
           "lu_probe": "\"That story is rehearsed, {me}. Ask her something that isn't in the script.\"",
           "lu_probe_lu": "\"She talks so well that I never asked her anything. You ask, Lu.\"",
-          "hud_charm": "Seduction"
+          "hud_charm": "Seduction",
+          "calls_lu": "Psst. Over here. I was going to pretend I had not seen Cláudio, but it is getting late.",
+          "wrong_a_lu": "She takes it with two fingers, smiles and puts it back in your hand, already looking for Cláudio over your shoulder. “And what has that to do with what I told him?” Nothing. (Her seduction gains ground.)"
         },
         "end": {
           "laugh": [
@@ -6596,6 +6598,12 @@
           "“Ah, good. I left the flask open for you. The green and I were waiting.”",
           "“Shh. He croaked again while you were gone. He asked after you. More or less.”",
           "“It is getting stronger. Look. No, not in this light. Come over here.”"
+        ],
+        "again_lu": [
+          "“Ah, you again. I was at the fungus. And at Cláudio's cigarettes.”",
+          "“Ah, you came back. The flask is still open, waiting for Cláudio. So are the green and I.”",
+          "“Shh. He croaked again just now. He asked after Cláudio. More or less.”",
+          "“It has grown stronger. Look. No, not in this light. Cláudio would see it better. Up close.”"
         ],
         "probes": [
           {

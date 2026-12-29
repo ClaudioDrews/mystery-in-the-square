@@ -6479,7 +6479,9 @@
           "d_slip": "Ela deixou escapar",
           "lu_probe": "\"Essa história está ensaiada, {me}. Pergunta alguma coisa que não esteja no texto dela.\"",
           "lu_probe_lu": "\"Ela fala tão bem que eu nem perguntei nada. Pergunta tu, Lu.\"",
-          "hud_charm": "Sedução"
+          "hud_charm": "Sedução",
+          "calls_lu": "Pschiu. Aqui. Eu ia fingir que não vi o Cláudio, mas está ficando tarde.",
+          "wrong_a_lu": "Ela pega a prova com dois dedos, sorri e devolve na tua mão, já procurando Cláudio por cima do teu ombro. “E o que isso tem a ver com o que eu disse a ele?” Nada. (A sedução dela avança.)"
         },
         "end": {
           "laugh": [
@@ -6548,6 +6550,12 @@
           "“Ah, bom. Deixei o frasco aberto te esperando. O verde e eu.”",
           "“Shh. Ele coaxou de novo enquanto não estavas. Perguntou por ti. Mais ou menos.”",
           "“Ficou mais forte. Olha. Não, com esta luz não. Vem para cá.”"
+        ],
+        "again_lu": [
+          "“Ah, és tu de novo. Eu estava no fungo. E no cigarro do Cláudio.”",
+          "“Ah, voltaste. O frasco continua aberto, à espera do Cláudio. O verde e eu também.”",
+          "“Shh. Ele coaxou de novo agora há pouco. Perguntou pelo Cláudio. Mais ou menos.”",
+          "“Ficou mais forte. Olha. Não, com esta luz não. O Cláudio enxergaria melhor. De perto.”"
         ],
         "probes": [
           {

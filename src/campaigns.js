@@ -328,7 +328,10 @@
             hail0(x) {
                 if (x !== 'samman')
                     return super.hail0(x);
-                return this.step === 'truth' ? this.raw('truth') : this.c[this.story.heard.includes(this.claim) ? 'again' : 'claims'][this.claim];
+                if (this.step === 'truth')
+                    return this.raw('truth');
+                // To Lu she speaks with an eye on Cláudio.
+                return this.c[!this.story.heard.includes(this.claim) ? 'claims' : Localization.lead === 'lu' ? 'again_lu' : 'again'][this.claim];
             }
             menuGuest(x, text, q) {
                 if (!this.over && x === 'samman' && this.step !== 'truth' && !this.story.heard.includes(this.claim)) {

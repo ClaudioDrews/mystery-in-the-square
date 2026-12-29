@@ -71,6 +71,10 @@ const each = (g, all, fn) => { const left = new Set(all); while (left.size && !g
 
 const BOTS = {
     sapos(g) {
+        // She calls and answers the two of them differently: with Lu it is still Cláudio she is after.
+        const lu = Localization.lead === 'lu', again = [...g.c.claims.keys()].map(i => { const h = g.story.heard; g.story.heard = [i]; g.story.claims.unshift(i); const text = g.hail0('samman'); g.story.claims.shift(); g.story.heard = h; return text; });
+        assert.deepEqual(again, lu ? g.c.again_lu : g.c.again);
+        assert.equal(/Cláudio/.test(g.callOf('samman')), lu);
         const help = () => {
             if (Localization.lead !== 'lu' || !g.story.invite || g.over) return;
             const says = g.c.invites[g.story.invite.i].says;
