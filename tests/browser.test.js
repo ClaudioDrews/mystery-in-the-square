@@ -130,6 +130,9 @@ async function recovery(browser) {
     };
     await page.goto(home + '#pt-BR');
     await retry();
+    // The title answers again at once, while the square is still on its way.
+    await page.waitForFunction(() => !document.getElementById('app').inert);
+    for (let i = 0; i < 100 && packs.length < 2; i++) await page.waitForTimeout(100);
     assert.deepEqual(packs.slice().sort(), ['art.pck', 'index.pck']);
     await page.click('#bCfg1');
     await page.check('#eco');

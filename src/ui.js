@@ -453,28 +453,31 @@
     /** How the loading of the painted square goes, on the title screen and over the empty square. */
     const opened = Date.now();
     function squareStatus(what, detail, show) {
-        const failed = ['failed', 'unavailable', 'pack_failed', 'lost', 'slow'].includes(what);
+        const failed = ['failed', 'unavailable', 'pack_failed', 'lost'].includes(what), slow = what === 'slow';
         const recovery = $('recovery');
-        if (failed || what === 'pack' || what === 'retrying') {
+        if (failed || what === 'pack') {
             if (!squarePaused) {
                 stopMove();
                 if (what === 'lost') saveNow();
             }
             squarePaused = true;
-        } else if (what === 'ready') {
+        } else if (what === 'ready' || !slow && $('ovIntro').classList.contains('on')) {
+            // The title screen works without the square, also while it is loaded again.
             squarePaused = false;
         }
         const text = what === 'ready' ? '' : fillIn(L('ui.square_' + what), { n: detail });
-        recovery.hidden = !squarePaused;
+        // A slow square only offers to start over. Everything that works without it stays within reach.
+        recovery.hidden = !squarePaused && !slow;
+        recovery.classList.toggle('aside', !squarePaused);
         $('app').inert = squarePaused;
-        $('retrySquare').hidden = !failed;
-        $('issue').textContent = squarePaused ? text : '';
+        $('retrySquare').hidden = !failed && !slow;
+        $('issue').textContent = recovery.hidden ? '' : text;
         const el = $('loadNote');
         const early = (what === 'loading' || what === 'building') && (location.protocol === 'app:' || Date.now() - opened < 2000);
-        el.hidden = !text || early;
+        el.hidden = !text || early || !recovery.hidden && !squarePaused; // said once is enough
         el.textContent = early ? '' : text;
         el.classList.toggle('bad', failed || what === 'disk');
-        if (!early) show?.(text);
+        if (!early && !slow) show?.(text);
     }
     const WORLD_DIR = { arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down', arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right' };
     document.addEventListener('keyup', e => {

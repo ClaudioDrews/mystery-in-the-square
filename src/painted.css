@@ -341,7 +341,10 @@ body:has(#app.paint){background:#05060a}
 #recovery:not([hidden]){top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 100vmax #05060acc;white-space:pre-line;overflow-wrap:anywhere}
 #saveWarning{top:calc(env(safe-area-inset-top) + 8px);max-width:calc(100vw - 120px)}
 @media (max-width:520px){#saveWarning:not([hidden]){top:calc(env(safe-area-inset-top) + 56px);max-width:92vw;font-size:13px;padding:8px}}
-#recovery:not([hidden]) ~ #saveWarning{display:none}
+#recovery:not([hidden]):not(.aside) ~ #saveWarning{display:none}
+/* Only slow: a notice at the top, and the game around it goes on. */
+#recovery.aside:not([hidden]){top:calc(env(safe-area-inset-top) + 8px);transform:translateX(-50%);box-shadow:0 4px 20px #000a}
+#recovery.aside:has(~ #saveWarning:not([hidden])){display:none}
 #app.paint #ecoRow{display:flex;align-items:center;gap:10px;min-height:44px}
 #app.paint #eco{width:20px;height:20px;accent-color:var(--g3)}
 @media (orientation:portrait) and (max-height:680px){
