@@ -86,6 +86,7 @@ const TALE = {
     "capanga": {"sheet":"capanga", "pace":62., "stride":90.},
     "estagiario": {"sheet":"estagiario", "pace":70., "stride":66., "size":.8}, # a small lad with a big head
     "menendez": {"sheet":"menendez", "pace":58., "stride":88.},
+    "gato": {"sheet":"gato", "pace":0., "stride":60., "still":true}, # cat.gd decides his poses
     "jarra": {"sheet":"jarra", "pace":0., "stride":60.}, # drawn by scenes.gd in the place of the regulars
 }
 # Those of the walk with scenes of their own: they neither stroll nor take turns with the others (guide.gd, colonel.gd, ze.gd, miss.gd).
@@ -496,7 +497,7 @@ func paint(body: Node2D, id: String, talking: bool, time: float, hero: Vector2):
 # A pose decided elsewhere (intern.gd), with what he has let fall beside him.
 func act(body: Node2D, w: Dictionary, time: float):
     body.draw_set_transform(Vector2.ZERO,0,Vector2(1,.24))
-    for r in [24.,19.,13.]: body.draw_circle(Vector2.ZERO,r,Color(0,0,0,.28))
+    for r in [24.,19.,13.]: body.draw_circle(Vector2.ZERO,r*w.act.get("shade",1.),Color(0,0,0,.28))
     var row: int = w.act.row
     var frame: int = w.act.frame
     var turned: float = w.act.side

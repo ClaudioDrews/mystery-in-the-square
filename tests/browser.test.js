@@ -111,7 +111,7 @@ async function check(browser, language) {
     // The blackout of this story is shown in the square, and the last page comes when the square says it is over.
     const ended = await page.evaluate(async () => {
         const app = document.getElementById('app'), end = document.getElementById('ovEnd').classList;
-        for (let i = 0; i < 180 && !app.classList.contains('beholding') && !end.contains('on'); i++)
+        for (let i = 0; i < 240 && !app.classList.contains('beholding') && !end.contains('on'); i++)
             document.getElementById('bWait').click();
         const shown = app.classList.contains('beholding') && !end.contains('on');
         PracaHost.event('away');

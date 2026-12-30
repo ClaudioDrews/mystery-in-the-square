@@ -1183,6 +1183,33 @@ func check_scenes(scene: Node, page: Page, run: Callable):
     page.me = left_at
     night.call(null)
     expect(lad.part == "" and not him.led,"The next night is without him")
+    # The cat: every place of his is in plain sight; his eyes shine only in the dark; he eats once.
+    var puss: Dictionary = scene.bank.walkers.gato
+    for spot in [[7,4],[31,5],[13,15],[28,13],[1,21],[16,6]]:
+        page.guests = {"gato":{"x":spot[0],"y":spot[1],"name":"Cat","fed":false}}
+        night.call(null)
+        expect(puss.here and scene.kind_at(puss.at).g > .5,"The cat off the pavement: %s" % [spot])
+        for l in scene.lamps: expect(absf(l.position.x-puss.at.x) > 24. or puss.at.y < l.position.y-l.height or puss.at.y-40. > l.position.y or l.position.y < puss.at.y,"The cat behind a lamp: %s" % [spot])
+        for t in scene.trees: expect(((puss.at-Vector2(0,20)-t.center)/t.half).length() > 1.,"The cat behind a tree: %s" % [spot])
+        for dx in [-16,0,16]:
+            var under := rows.get_pixelv(Vector2i((puss.at+Vector2(dx,-20))*.5))
+            expect(under.r8 == 0 and under.g8 == 0,"The cat behind a bush: %s" % [spot])
+    expect(not link.pins(scene).any(func(p): return p[0] == "Cat"),"The map does not give him away")
+    expect(scene.cat.dark() < .1,"His eyes do not shine under the lamps")
+    var lit: Dictionary = page.dark
+    page.dark = {"Q1":true,"Q2":true,"Q3":true,"Q4":false}
+    page.rev += 1
+    run.call(6.)
+    expect(scene.cat.dark() > .5,"They do where the lamps are out")
+    page.guests.gato.fed = true
+    page.rev += 1
+    run.call(1.)
+    expect(puss.act.frame == scene.cat.EAT,"He eats")
+    run.call(6.)
+    expect(puss.act.frame != scene.cat.EAT,"And then he is done")
+    page.dark = lit
+    page.guests = {}
+    night.call(null)
     # The datacenter: mushrooms on the lawns and on the trunks, then threads and machines on the island.
     var bank = scene.bank
     var bento: Vector2 = scene.people["Seu Bento"]

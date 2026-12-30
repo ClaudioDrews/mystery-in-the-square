@@ -1,0 +1,67 @@
+extends RefCounted
+# The black cat of the saucer's first night. He sits somewhere and waits to be found; in a dark sector only his
+# eyes are seen from afar. He holds out a paw to whoever comes with nothing, and closes his eyes over a Churu.
+
+const WHO = "gato"
+const SIT = 0
+const TAIL = 1
+const SHUT = 2
+const WASH = 3
+const EAT = 4
+const PAW = 5
+const NEAR = 190.
+const MEAL = 4.5 # seconds
+const GREEN = Color(.45,1.,.35)
+
+var square: Node
+var eyes: Array = [] # for each pose, where they are
+var light := Node2D.new()
+var frame := SIT
+var clock := 0.
+var fed := false
+var meal := 0.
+var night = null
+
+func setup(where: Node):
+    square = where
+    var w: Dictionary = square.bank.walkers[WHO]
+    eyes = JSON.parse_string(FileAccess.get_file_as_string(w.path.replace(".png",".json"))).eyes
+    light.material = square.halos.material
+    light.draw.connect(paint_eyes)
+    square.actors[WHO].add_child(light)
+
+func advance(delta: float):
+    var w: Dictionary = square.bank.walkers[WHO]
+    if not w.here: return
+    var told: Dictionary = square.link.state.get("guests",{}).get(WHO,{})
+    var full: bool = told.get("fed",false)
+    if square.link.state.get("game") != night:
+        night = square.link.state.get("game")
+        fed = full
+        meal = 0.
+    elif full and not fed:
+        fed = true
+        meal = MEAL
+    clock += delta
+    meal = maxf(0.,meal-delta)
+    var beat := fmod(clock,16.)
+    if meal > 0.: frame = EAT
+    elif not full and w.at.distance_to(square.hero) < NEAR: frame = PAW if fmod(clock,5.) > 1.4 else SIT
+    elif beat > 11. and beat < 14. and dark() < .5: frame = WASH
+    elif fmod(clock,4.6) < .16: frame = SHUT
+    else: frame = TAIL if fmod(clock,3.2) > 2. else SIT
+    w.act = {"row":0, "frame":frame, "side":1., "box":null, "shade":.6}
+    light.queue_redraw()
+
+func dark() -> float:
+    return square.sectors.darkness(square.bank.walkers[WHO].at)
+
+# They shine by themselves, so the dark does not reach them.
+func paint_eyes():
+    var much := smoothstep(.3,.9,dark())
+    if much <= 0. or eyes[frame].is_empty(): return
+    var w: Dictionary = square.bank.walkers[WHO]
+    for eye in eyes[frame]:
+        var at: Vector2 = (Vector2(eye[0],eye[1])-Vector2(w.cell.x*.5,w.cell.y))/w.scale
+        light.draw_texture_rect(square.halo,Rect2(at-Vector2(15,15),Vector2(30,30)),false,Color(GREEN,.55*much))
+        light.draw_rect(Rect2(at-Vector2(2.,1.5),Vector2(4.,3.)),Color(GREEN,much))

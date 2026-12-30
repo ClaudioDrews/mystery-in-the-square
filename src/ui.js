@@ -568,7 +568,7 @@
             anyDark: g.isDark(g.quadAt(g.p)),
             chatter: g.chatter, hints: g.hints,
             items: [...lying.map(i => ({ x: i.x, y: i.y, art: window.Things.of(g, i) })), ...proof(g), ...(g.dropped || [])],
-            guests: Object.fromEntries(Object.entries(g.guests || {}).filter(([, at]) => at.here).map(([x, at]) => [x, { x: at.x, y: at.y, name: nm(x), ghost: !!(at.ghost || at.shade), asked: at.asked || 0 }])),
+            guests: Object.fromEntries(Object.entries(g.guests || {}).filter(([, at]) => at.here).map(([x, at]) => [x, { x: at.x, y: at.y, name: nm(x), ghost: !!(at.ghost || at.shade), asked: at.asked || 0, fed: !!at.fed }])),
             bait: g.lookout || null, screening: g.screening || null, omen: g.omen, company: g.quiet ? [] : g.company, stroll: !!g.stroll, escort: !!g.escort, guide: g.guide, coronel: g.coronel, ze: g.ze, miss: g.miss, names: g.names,
             fireflies: Stories.SECTIONS.period.includes(g.tale),
             scene: g.story ? g.landmark : { x: NODES[g.w.S].c[0], y: NODES[g.w.S].c[1], name: L("ui.map_scene") },
@@ -1329,8 +1329,8 @@
                 g.diaryRead();
                 saveSoon();
             }
-            body.innerHTML = goal + g.diary().map(({ title, note, lines }) => h(title) + (note ? `<p class="note">${esc(note)}</p>` : '') +
-                (lines.map(([who, text, ask, marks]) => (ask ? `<p class="note">${esc(ask)}</p>` : '') + `<p><b>${esc(who)}${/[?!]$/.test(who) ? "" : ":"}</b> ${marked(text, marks)}</p>`).join('') || '<p>—</p>')).join('');
+            body.innerHTML = goal + g.diary().map(({ title, note, lines, sheet }) => h(title) + (note ? `<p class="note">${esc(note)}</p>` : '') + (sheet ? sheetHtml(sheet) : '') +
+                (lines.map(([who, text, ask, marks]) => (ask ? `<p class="note">${esc(ask)}</p>` : '') + `<p><b>${esc(who)}${/[?!]$/.test(who) ? "" : ":"}</b> ${marked(text, marks)}</p>`).join('') || (sheet ? '' : '<p>—</p>'))).join('');
             return;
         }
         body.innerHTML = goal +
@@ -1349,10 +1349,12 @@
         const rows = Math.ceil(names.length / columns);
         return `<i class="thing" style="background-size:${columns * 100}% auto;background-position:${i % columns / (columns - 1) * 100}% ${Math.floor(i / columns) / (rows - 1) * 100}%"></i>`;
     };
-    function openPaper({ title, text }, art) {
+    /** A page as it lies in the hand. In runes nobody can read it, but the drawing at the end needs no words. */
+    const sheetHtml = ({ text, runes }, art) => `<div class="sheet${runes ? ' runes' : ''}"${runes ? ` role="img" aria-label="${esc(T('strange.runes_label'))}"` : ''}>${picture(art)}${text.split('\n\n').map(p => `<p>${runes ? window.Runes.html(p) : esc(p)}</p>`).join('')}${runes ? window.Runes.DRAWING : ''}</div>`;
+    function openPaper({ title, text, runes }, art) {
         stopMove();
         $('pTitle').textContent = title;
-        $('pBody').innerHTML = `<div class="sheet">${picture(art)}${text.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
+        $('pBody').innerHTML = sheetHtml({ text, runes }, art);
         $('pBody').scrollTop = 0;
         $('ovPaper').classList.add('on');
     }

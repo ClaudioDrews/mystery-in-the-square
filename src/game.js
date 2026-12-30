@@ -17,7 +17,7 @@
         return text.replace(/\b(their|them|they)\b/gi, w => w[0] === 'T' ? cap(say[w.toLowerCase()]) : say[w]);
     };
     // Whoever comes only for some of the cases (E.CAST).
-    const GUESTS = Object.fromEntries(['tipografo', 'catador', 'acendedor', 'jornaleiro', 'irma', 'bacharel', 'rimadora', 'momo', 'doceira', 'gauderio', 'herdeiro', 'vigia', 'ramiro', 'soprano', 'poeta', 'barqueiro', 'vedete', 'preto', 'preto2', 'samman', 'sapo', 'carmen', 'emi', 'osiris', 'hensen', 'rosa', 'rei', 'notarial', 'capanga', 'estagiario', 'menendez', 'terminal'].map(x => [x, Localization.tale('name.' + x)]));
+    const GUESTS = Object.fromEntries(['tipografo', 'catador', 'acendedor', 'jornaleiro', 'irma', 'bacharel', 'rimadora', 'momo', 'doceira', 'gauderio', 'herdeiro', 'vigia', 'ramiro', 'soprano', 'poeta', 'barqueiro', 'vedete', 'preto', 'preto2', 'samman', 'sapo', 'carmen', 'emi', 'osiris', 'hensen', 'rosa', 'rei', 'notarial', 'capanga', 'estagiario', 'menendez', 'terminal', 'gato'].map(x => [x, Localization.tale('name.' + x)]));
     GUESTS.simoes = Localization.tale('name.simoes');
     // The bench where Simões Lopes Neto sits in bronze, at the corner of Rua XV and Lobo da Costa.
     const STATUE = { x: 4, y: 22 };
@@ -2339,7 +2339,7 @@
         get luDiary() { return this.cards.map(publicSnapshot); }
         luNear() { return !this.over && !this.busy && this.adjacentAll().includes('lu'); }
         talkLu() {
-            const opts = [
+            const opts = [...this.luExtras(),
                 { label: L("game.lu_opt_think"), cost: 'think', fn: () => this.luThink(), hot: true },
                 { label: L("game.lu_opt_mind"), cost: 'mind', fn: () => this.luMind() },
                 { label: L("game.lu_opt_free"), cost: 'free', fn: () => this.ui.freeAsk('lu') },
@@ -2348,6 +2348,8 @@
             this.ui.dialog({ who: 'lu', text: this.luText || this.luOpening(), options: opts });
             this.luText = null;
         }
+        /** What only this case has to ask of the companion. */
+        luExtras() { return []; }
         /** The next worry; none comes twice before all have come. */
         luWorry() {
             const lu = this.lu;

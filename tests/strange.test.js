@@ -48,8 +48,9 @@ function deduce(g) {
         return NPCS.filter(x => said(x).every((t, i) => t === c.a[x][i][0]));
     if (c.play === 'local') {
         const slips = x => said(x).filter((t, i) => t === c.a[x][i][1]).length;
-        assert.ok(NPCS.filter(x => slips(x) > 1).length === 1);
-        return NPCS.filter(x => slips(x) >= 3);
+        // Everything wrong, or nothing at all.
+        assert.deepEqual(NPCS.map(slips).sort(), [0, 0, 0, 0, 4]);
+        return NPCS.filter(x => slips(x) === 4);
     }
     if (c.play === 'rite') {
         const all = Strange.readings(g.story.said);
@@ -60,6 +61,47 @@ function deduce(g) {
     const left = Strange.candidates(Object.values(c.words), g.word, g.letters);
     assert.equal(left.length, 1);
     return NPCS.filter(x => c.words[x] === left[0]);
+}
+
+/** The booklet of the saucer: nobody reads it until the cat has had his Churu. */
+function fetchCat(g, ui, seed) {
+    const P = (k, v) => g.P(k, v), { gato } = g.guests;
+    assert.ok(g.story.step === 'cat' && ui.sheet.runes && ui.sheet.title === P('booklet') && g.diary()[0].sheet.runes);
+    assert.ok(E.walkable(gato.x, gato.y) && far(gato, Strange.DISC) > 1);
+    assert.equal(g.goal, P('goal_cat'));
+    assert.equal(g.questions('bento').length, 0);
+    ok(g.luNextText());
+    if (seed % 2) {
+        // With empty hands he only holds out a paw.
+        to(g, () => gato); if (g.over) return;
+        g.talkGuest('gato');
+        assert.ok(!ui.open.options.some(o => o.label === P('cat_give')));
+        choose(g, P('cat_show')); if (g.over) return;
+        assert.equal(g.story.step, 'cat');
+        ui.closeDialog();
+    }
+    to(g, () => g.ent.lu); if (g.over) return;
+    g.talkLu();
+    choose(g, P('churu_ask')); if (g.over) return;
+    assert.ok(g.story.churu && !ui.open.options.some(o => o.label === P('churu_ask')));
+    assert.equal(g.goal, P('goal_churu'));
+    // The five are asked until somebody has seen him; two have.
+    let place;
+    const spots = tale('strange.cat_spots');
+    for (const x of NPCS) {
+        if (place || g.over) break;
+        to(g, () => g.ent[x]); if (g.over) return;
+        g.talk(x);
+        choose(g, P('cat_ask')); if (g.over) return;
+        place = spots.find(s => ui.open.text.toLowerCase().includes(s.toLowerCase()));
+    }
+    assert.ok(g.story.sighted.length === 2 && spots[g.story.spot].startsWith(place));
+    to(g, () => gato); if (g.over) return;
+    g.talkGuest('gato');
+    choose(g, P('cat_give')); if (g.over) return;
+    assert.ok(gato.fed && !g.diary()[0].sheet.runes && g.diary()[0].sheet.title === g.c.sheet.title);
+    choose(g, P('cat_read'));
+    assert.ok(!ui.sheet.runes);
 }
 
 const ids = Object.keys(Strange.NIGHTS), tally = {};
@@ -88,8 +130,9 @@ for (const [id, c] of Object.entries(Strange.NIGHTS).filter(([id]) => chosen.inc
             to(g, () => Strange.DISC);
             assert.equal(g.questions('bento').length, 0);
             g.act(P('disc'));
+            if (c.sheet) fetchCat(g, ui, seed);
+            if (g.over) { t.dark++; continue; }
             assert.equal(g.story.step, 'gather');
-            if (c.sheet) assert.equal(ui.sheet.title, c.sheet.title);
         }
         again();
         // Things first when they are close, people as they come.
@@ -148,6 +191,7 @@ for (const [id, c] of Object.entries(Strange.NIGHTS).filter(([id]) => chosen.inc
         }
         if (g.over) { t.dark++; ok(ui.result.title); ui.result.text.forEach(ok); continue; }
         const who = deduce(g);
+        if (c.play !== 'rite') assert.equal(g.goal, P('done_' + c.play));
         assert.deepEqual(who, [g.story.culprit]);
         g.diary().forEach(s => { ok(s.title); s.lines.forEach(l => ok(l[1])); });
         const say = x => {

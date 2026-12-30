@@ -10,6 +10,8 @@
     const { nights: NIGHTS, greet: GREET } = Localization.strange;
     // Where the saucer lies: the lawn by the bust of Dr. Urbano, seen from the path next to it.
     const DISC = { x: 23, y: 17 };
+    // Where the black cat may be sitting: open ground, with nothing in front. Their names are in "cat_spots".
+    const SPOTS = [{ x: 7, y: 4 }, { x: 31, y: 5 }, { x: 13, y: 15 }, { x: 28, y: 13 }, { x: 1, y: 21 }, { x: 16, y: 6 }];
     // The basin of the Fountain of the Nereids.
     const BASIN = { x0: 15, y0: 12, x1: 18, y1: 14 };
     const SIGNS = [...'◇◆○●□■△▲▽▼◁◀▷▶☆★⊕⊗♠♣'];
@@ -54,7 +56,7 @@
     function kinds(Tale, { nm, T, fill, far, topicOf, NPCS, NODES, NODE_IDS, S }) {
         const PLACES = NODE_IDS.filter(n => n !== 'teatro');
         // How much longer than usual the lamps last.
-        const LAMPS = { dream: 1.1, signs: 1.3, rite: 1, local: 1.1, cipher: 1 };
+        const LAMPS = { dream: 1.1, signs: 1.3, rite: 1, local: 1.3, cipher: 1 };
         const EMI_COMES = 3, EMI_CALMS = 12;
         const MEN = ['preto', 'preto2'], MEN_COME = [8, 15, 22], MEN_TAKE = 11, TIDE = 7;
 
@@ -69,6 +71,10 @@
             get landmark() { return this.cult ? { x: 17, y: 11, name: NODES.monu.name } : { ...DISC, name: this.P('disc_name') }; }
             get progress() {
                 const { play } = this.c, all = this.hunted.length;
+                if (this.story.step === 'cat')
+                    return { label: this.P('hud_cat'), text: `${+!!this.story.churu}/2` };
+                if (this.story.step === 'look' && !this.questions(NPCS[0]).length)
+                    return { label: this.P('hud_' + play), text: `0/${all || 5}` };
                 const text = play === 'dream' || play === 'local' ? `${NPCS.filter(x => !this.left(x).length).length}/5` : play === 'cipher' ? `${this.known.length}/5` : `${this.have.length}/${all}`;
                 return { label: this.P('hud_' + play), text };
             }
@@ -88,6 +94,12 @@
                 this.items = clues.map((clue, i) => ({ id: 'clue' + i, clue: i, quest: true, kind: clue.kind === 'odd' ? 'quest' : clue.kind, how: i === dig && !clue.tide ? 'dig' : 'ground', found: false, node: places[i], witness: witness[i], ...this.cellIn(places[i], occ) }));
                 // What the water brings is not there yet.
                 clues.forEach((clue, i) => { if (clue.tide) { const { x, y } = this.items[i]; Object.assign(this.items[i], { x: null, y: null, lands: { x, y } }); } });
+                if (c.sheet) {
+                    // Far enough from where he starts not to be the first thing he sees; two of the five have seen him.
+                    const spot = dice.pick(SPOTS.map((at, i) => i).filter(i => !occ.has(this.k(SPOTS[i])) && far(SPOTS[i], this.p) > 5));
+                    this.guests = { gato: { ...SPOTS[spot], here: true } };
+                    Object.assign(this.story, { spot, sighted: dice.shuffle(NPCS).slice(0, 2), catAsked: [] });
+                }
                 if (c.emi) {
                     // He comes a little later; what he knows is true: one who has nothing to do with it.
                     this.guests = { emi: { x: 0, y: 0, here: false } };
@@ -113,8 +125,8 @@
                     return { odd: Object.fromEntries(others.map((x, i) => [x, [fails[i] ?? dice.int(0, 2)]])), forgot: {}, visits: 0, visited: dice.shuffle(NPCS) };
                 }
                 if (play === 'local') {
-                    const slips = dice.shuffle([0, 1, 2, 3]);
-                    return { odd: { [culprit]: slips.slice(0, 3), [others[0]]: [dice.int(0, 3)], [others[1]]: [dice.int(0, 3)] } };
+                    // Whoever learnt it all from the guide gets everything wrong, and nobody else anything.
+                    return { odd: { [culprit]: [0, 1, 2, 3] } };
                 }
                 if (play === 'rite')
                     return riddle(dice, NPCS, culprit);
@@ -157,7 +169,7 @@
             // --- what can be asked of each of the five
             questions(x) {
                 const { play, details, topics, ask } = this.c, found = i => this.items.some(o => o.clue === i && o.found);
-                if (this.story.step === 'look')
+                if (this.story.step === 'look' || this.story.step === 'cat')
                     return [];
                 if (play === 'dream')
                     return details.map((d, i) => ({ i, ask: d.ask })).filter(({ i }) => i < 2 || this.c.clues.some((clue, n) => clue.opens === i && found(n)));
@@ -185,7 +197,15 @@
             /** Who still has something to answer. */
             get silent() { return NPCS.filter(x => !this.story.cleared.includes(x) && this.left(x).length); }
             get complete() { return !this.hunted.some(i => !i.found); }
-            get goal() { const { step } = this.story; return this.P('goal_' + (step === 'look' ? 'look' : step === 'name' ? 'name' : this.c.play)); }
+            get goal() {
+                const { step, churu } = this.story;
+                if (step === 'cat')
+                    return this.P(churu ? 'goal_churu' : 'goal_cat');
+                // Everything has been found and asked: what is left is to compare.
+                if (step === 'gather' && this.c.play !== 'rite' && this.complete && !this.silent.length)
+                    return this.P('done_' + this.c.play);
+                return this.P('goal_' + (step === 'look' ? 'look' : step === 'name' ? 'name' : this.c.play));
+            }
             // --- things to do here
             get atDisc() { return !this.cult && far(this.p, DISC) <= 1; }
             get atBasin() { const { x, y } = this.p; return this.cult && x >= BASIN.x0 - 1 && x <= BASIN.x1 + 1 && y >= BASIN.y0 - 1 && y <= BASIN.y1 + 1; }
@@ -205,13 +225,64 @@
                     this.pay('examine');
                     if (this.over)
                         return;
-                    this.story.step = 'gather';
+                    this.story.step = sheet ? 'cat' : 'gather';
                 }
                 this.ui.log(text, first ? 'clue' : 'dim');
                 if (first && play === 'cipher')
                     this.ui.log(this.P('code_got'), 'hint');
-                if (sheet)
-                    this.ui.paper(sheet);
+                if (sheet) {
+                    if (first)
+                        this.ui.log(this.P('cat_book'), 'npc');
+                    this.ui.paper(this.booklet);
+                }
+                this.ui.update();
+            }
+            // --- the booklet nobody can read, and the one who can
+            /** In the writing of the saucer until the cat has been over it. */
+            get booklet() { const { title, text } = this.c.sheet, runes = this.story.step === 'cat'; return { title: runes ? this.P('booklet') : title, text, runes }; }
+            luExtras() {
+                if (this.story.step !== 'cat' || this.story.churu)
+                    return [];
+                return [{ label: this.P('churu_ask'), cost: 'topic', hot: true, fn: () => {
+                            this.pay('topic');
+                            if (this.over)
+                                return;
+                            this.story.churu = true;
+                            this.ui.log(this.P('churu_got'), 'clue');
+                            this.luText = this.P(Localization.lead === 'lu' ? 'churu_yes_lu' : 'churu_yes');
+                            this.talkLu();
+                            this.ui.update();
+                        } }];
+            }
+            /** Two have seen the cat and say where; the others have only something to say about it. */
+            askCat(x) {
+                const st = this.story, saw = st.sighted.includes(x), text = this.capital(this.P(`${saw ? 'cat_saw' : 'cat_not'}.${x}`, { place: T('strange.cat_spots')[st.spot] }));
+                st.catAsked.push(x);
+                if (saw)
+                    this.note(x, text);
+                return text;
+            }
+            menuCat(text, q) {
+                const st = this.story, o = [], say = (key, answer, cost, then) => o.push({ label: this.P(key), cost, hot: key === 'cat_give', fn: () => {
+                        this.pay(cost);
+                        if (this.over)
+                            return;
+                        then?.();
+                        this.menuCat(answer(), this.P(key));
+                    } });
+                if (st.step === 'cat' && st.churu)
+                    say('cat_give', () => this.P('cat_translates'), 'trade', () => {
+                        st.step = 'gather';
+                        this.guests.gato.fed = true;
+                        this.ui.log(this.P('cat_done'), 'clue');
+                    });
+                else if (st.step === 'cat')
+                    say('cat_show', () => this.P('cat_shown'), 'topic');
+                else if (this.guests.gato.fed)
+                    o.push({ label: this.P('cat_read'), hot: true, fn: () => { this.ui.closeDialog(); this.ui.paper(this.booklet); } });
+                say('cat_pet', () => this.next('gato', T('chat.gato')), 'topic');
+                o.push(this.leaving());
+                this.ui.dialog({ who: 'gato', q, text: text || this.P(st.step === 'look' ? 'cat_before' : st.step === 'cat' ? st.churu ? 'cat_smells' : 'cat_waits' : 'cat_after'), options: o });
                 this.ui.update();
             }
             lookAtWater() {
@@ -359,6 +430,8 @@
             menuGuest(x, text, q) {
                 if (x === 'emi')
                     return this.menuEmi(text, q);
+                if (x === 'gato')
+                    return this.menuCat(text, q);
                 const item = this.hunted.find(i => i.how === 'men' && !i.found), o = [];
                 const give = (key, answer, pay) => ({ label: this.P(key), cost: 'trade', hot: true, fn: () => {
                         this.pay('trade');
@@ -416,6 +489,12 @@
                                 this.menuNPC(x, this.answer(x, i), ask);
                             } });
                     }
+                if (st.step === 'cat' && !st.catAsked.includes(x))
+                    o.push({ label: this.P('cat_ask'), cost: 'topic', hot: true, fn: () => {
+                            this.pay('topic');
+                            if (!this.over)
+                                this.menuNPC(x, this.askCat(x), this.P('cat_ask'));
+                        } });
                 const seenItem = this.hunted.find(i => i.witness === x && i.x != null && !i.found);
                 o.push(...this.followWitness(x));
                 if (seenItem && (!st.told[x] || (st.witnessAware || {})[x] !== seenItem.id))
@@ -509,14 +588,17 @@
             luGreeting() { return this.lu.trust < 45 ? super.luGreeting() : this.luNextText(); }
             luNextText() {
                 const { step } = this.story, [who] = this.silent, missing = this.hunted.filter(i => !i.found);
-                const key = step === 'look' ? 'lu_look' : step === 'name' ? 'lu_name' : missing.some(i => i.how === 'men') ? 'lu_men' : missing.some(i => i.x != null) ? 'lu_find' : who ? 'lu_ask' : missing.length ? 'lu_tide' : this.c.play === 'rite' ? 'lu_rite' : 'lu_say';
+                const key = step === 'look' ? 'lu_look' : step === 'cat' ? this.story.churu ? 'lu_churu' : 'lu_cat' : step === 'name' ? 'lu_name' : missing.some(i => i.how === 'men') ? 'lu_men' : missing.some(i => i.x != null) ? 'lu_find' : who ? 'lu_ask' : missing.length ? 'lu_tide' : this.c.play === 'rite' ? 'lu_rite' : 'lu_say';
                 return (key === 'lu_find' && this.witnessHint()) || this.P(key, { who: who && nm(who) });
             }
             benchSays() { return [this.luNextText().replace(/^"|"$/g, '')]; }
             diary() {
+                const { step } = this.story;
                 const list = [{ title: this.P('d_clues'), lines: this.have.map(({ clue: i }) => [this.clues[i].name, this.look(i)]) }];
                 if (this.c.play === 'cipher' && this.story.step !== 'look')
                     list.unshift({ title: this.P('d_code'), lines: [[this.P('disc_name'), this.reading]] });
+                if (this.c.sheet)
+                    list.splice(0, 1, ...(step === 'look' ? [] : [{ title: this.booklet.title, lines: step === 'cat' && this.story.churu ? [[this.P('churu'), this.P('churu_look')]] : [], sheet: this.booklet }]));
                 if (this.news)
                     list[0].lines.push([this.P('news_name'), this.P('news_look')]);
                 const asks = new Map(NPCS.flatMap(x => this.questions(x)).map(({ i, ask }) => [i, ask]));
@@ -538,7 +620,7 @@
         }
         return Object.fromEntries(Object.keys(NIGHTS).map(id => [id, Night]));
     }
-    const api = { load: () => load(root), NIGHTS, DISC, kinds, readings, candidates };
+    const api = { load: () => load(root), NIGHTS, DISC, SPOTS, kinds, readings, candidates };
     if (node)
         module.exports = api;
     else

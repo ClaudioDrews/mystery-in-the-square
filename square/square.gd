@@ -36,6 +36,7 @@ var colonel := preload("res://colonel.gd").new()
 var ze := preload("res://ze.gd").new()
 var miss := preload("res://miss.gd").new()
 var intern := preload("res://intern.gd").new()
+var cat := preload("res://cat.gd").new()
 var bank_mat := ShaderMaterial.new()
 var ghost_mat := ShaderMaterial.new()
 var cast := preload("res://cast.gd").new()
@@ -284,6 +285,7 @@ func _ready():
         body.visible = bank.walkers[id].here
     make_fog()
     for id in bank.walkers: if bank.walkers[id].glow: carry_light(id)
+    cat.setup(self)
     glints.material = halos.material
     glints.draw.connect(paint_glints)
     add_child(glints)
@@ -594,6 +596,7 @@ func advance(delta: float):
     if lean.length() < .5: lean = Vector2.ZERO
     bank.advance(delta,hero,speaker if dialogue else "")
     intern.advance(delta)
+    cat.advance(delta)
     if not link.on(): bank.stroll(delta,hero,speaker if dialogue else "",people)
     notice_time = maxf(0.,notice_time-delta)
     var gone := sectors.advance(delta)
