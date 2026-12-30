@@ -70,6 +70,8 @@ func read(now, fresh := false):
     show_it()
 
 func stop():
+    front.texture = null
+    art.clear()
     told = {}
     visible = false
     reel.render_target_update_mode = SubViewport.UPDATE_DISABLED

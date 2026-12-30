@@ -27,7 +27,7 @@ var ball := Node2D.new()
 func setup(where: Node):
     square = where
     var w: Dictionary = square.bank.walkers[WHO]
-    eyes = JSON.parse_string(FileAccess.get_file_as_string(w.path.replace(".png",".json"))).eyes
+    eyes = JSON.parse_string(FileAccess.get_file_as_string(w.path.get_basename()+".json")).eyes
     light.material = square.halos.material
     light.draw.connect(paint_eyes)
     square.actors[WHO].add_child(light)

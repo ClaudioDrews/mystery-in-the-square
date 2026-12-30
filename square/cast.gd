@@ -38,21 +38,33 @@ func layer(id: String, rect: Rect2, width := 740., x := 0., bottom := 0., height
     return part
 
 # The sheets are far larger than the poses in use: open one at a time and keep only those.
+static func crop_rect(want: Array, width: int) -> Rect2:
+    var scale: float = width/want[1]
+    var rect: Rect2 = want[0][1]
+    return Rect2(rect.position*scale,rect.size*scale)
+
+static func bordered(rect: Rect2) -> Rect2i:
+    return Rect2i(Vector2i(rect.position.floor()),Vector2i.ZERO).expand(Vector2i(rect.end.ceil())).grow(1)
+
 func cut():
+    var prepared := ROOT+"crops.json"
+    var sizes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(prepared)) if FileAccess.file_exists(prepared) else {}
     for id in wanted:
-        var path: String = ROOT + id + ".jpg"
+        var path: String = ROOT + id + (".webp" if sizes.has(id) else ".jpg")
         var src := Image.load_from_file(path) if FileAccess.file_exists(path) else null
         if not src:
             push_error("Missing sprite sheet " + path)
             continue
-        var whole := Rect2i(Vector2i.ZERO,src.get_size())
+        var size: Array = sizes.get(id,[src.get_width(),0,0])
+        var offset := Vector2i(size[1],size[2])
+        var whole := Rect2i(offset,src.get_size())
         var crops := {}
         for want in wanted[id]:
             var part: Array = want[0]
-            var scale: float = src.get_width()/want[1]
-            var rect := Rect2(part[1].position*scale,part[1].size*scale)
-            var room := Rect2i(Vector2i(rect.position.floor()),Vector2i.ZERO).expand(Vector2i(rect.end.ceil())).grow(1).intersection(whole)
-            if not crops.has(room): crops[room] = ImageTexture.create_from_image(src.get_region(room))
+            var rect := crop_rect(want,int(size[0]))
+            var room := bordered(rect).intersection(whole)
+            if not crops.has(room):
+                crops[room] = ImageTexture.create_from_image(src.get_region(Rect2i(room.position-offset,room.size)))
             part[0] = crops[room]
             part[1] = Rect2(rect.position-Vector2(room.position),rect.size)
     wanted.clear()
@@ -92,6 +104,10 @@ func movement():
 
 func load_cast():
     movement()
+    collect()
+    cut()
+
+func collect():
     resident_walks()
     bodies["Cláudio"] = [[layer("1794424447931",Rect2(63,19,226,624),500)]]
     bodies["Christopher"] = [[layer("1794424569036",Rect2(144,71,219,230),500)]]
@@ -117,7 +133,6 @@ func load_cast():
         bodies["Leitor"].append([bodies["Leitor"][0][0],
             layer("1797924738069",rect,740,0,-32,39),
             layer("1797924698353",Rect2(4,55,43,49),740,0,-65,35)])
-    cut()
 
 func gesture(id: String, time: float) -> int:
     var sequence := [0,2,2,3,2,0,0,4,5,5,6,0,0,0]
@@ -139,7 +154,7 @@ func paint(node: Node2D, id: String, height: float, flip: bool, frame: int, lift
 # Drawn frames from a sheet of tools/cut.py: each row becomes the pose ID+suffix.
 func atlas(id: String, path: String, rows: Dictionary):
     var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path+".json"))
-    var tex := ImageTexture.create_from_image(Image.load_from_file(path+".png"))
+    var tex := ImageTexture.create_from_image(Image.load_from_file(preload("res://bank.gd").image_path(path)))
     var cell := Vector2(meta.cell[0],meta.cell[1])
     var k: float = 100./(cell.y-8.*meta.scale) # the cutter leaves 8 pixels over the head
     var row := 0

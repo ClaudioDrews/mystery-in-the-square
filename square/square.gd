@@ -151,6 +151,10 @@ func standing(at: Vector2) -> Vector2:
 func _ready():
     intern.square = self
     link.connect_page()
+    if OS.has_feature("web") and not ProjectSettings.load_resource_pack("/art.pck",false):
+        set_process(false)
+        if link.on(): link.host.packError("art")
+        return
     world = JSON.parse_string(FileAccess.get_file_as_string("res://world/world.json"))
     lines = JSON.parse_string(FileAccess.get_file_as_string("res://lines.json"))
     cast.load_cast()
@@ -221,6 +225,7 @@ func _ready():
         tile.material = floor_mat
         tile.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
         backdrop.add_child(tile)
+    ground = null # The tiles now own their pixels.
     add_child(backdrop)
     depth.y_sort_enabled = true
     add_child(depth)
@@ -418,6 +423,7 @@ func dusk():
 
 # What goes on by itself. It waits while a menu covers the square.
 func live(delta: float):
+    if int(elapsed) != int(elapsed-delta): bank.trim()
     bank.visits(delta,hero,func(at): return Rect2(view_corner(),view).grow_individual(70,20,70,130).has_point(at))
     birds.advance(delta)
     fireflies.advance(delta)
@@ -576,6 +582,7 @@ func _process(delta: float):
     if link.on():
         delta = minf(delta,.05) # building a new case holds a frame; nobody leaps for it
         link.frame(self,delta)
+        if link.waiting: return
         advance(delta)
         link.pace(self,delta)
         return
@@ -683,12 +690,17 @@ func settle_weather():
     halos.queue_redraw()
 
 # The fog lies over everything in the square; the light of the lamps spreads in it.
-func make_fog():
+static func fog_image() -> Image:
     var noise := FastNoiseLite.new()
     noise.seed = 216
     noise.frequency = .012
     noise.fractal_octaves = 4
-    fog_mat.set_shader_parameter("banks",ImageTexture.create_from_image(noise.get_seamless_image(256,256)))
+    return noise.get_seamless_image(256,256)
+
+func make_fog():
+    var path := "res://world/banks.png"
+    var banks := Image.load_from_file(path) if FileAccess.file_exists(path) else fog_image()
+    fog_mat.set_shader_parameter("banks",ImageTexture.create_from_image(banks))
     fog.material = fog_mat
     fog.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(fog)
@@ -761,12 +773,14 @@ func sync_actors(delta: float):
     if stirred or strange.pilot.visible or scenes.king.here() or scenes.snake.here(): settled = false
     var still := true
     var shown := ([strange.DISC]+([strange.pilot.position] if strange.pilot.visible else [])) if strange.turn > 0. else [scenes.king.position] if scenes.king.here() else [scenes.snake.middle()] if scenes.snake.here() else [] # nor does a crown hide the saucer as it leaves
+    var canopy := near.grow(300)
+    var under := places + shown
     for t in trees:
         if settled: break
         # Nobody sees the others; they fade as they come near the view.
-        if not near.grow(300).has_point(t.center): continue
+        if not canopy.has_point(t.center): continue
         var clear := 1.
-        for who in [hero] + people.values() + shown:
+        for who in under:
             var room := Vector2(190,150) if who == hero else Vector2(170,60) if who == strange.DISC else Vector2(20,40)
             var gap: float = ((who-Vector2(0,50)-t.center)/(t.half+room)).length()
             clear = minf(clear,smoothstep(.82,1.08,gap))

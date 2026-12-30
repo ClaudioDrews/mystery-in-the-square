@@ -75,11 +75,6 @@ func setup(where: Node):
     mat.shader = preload("res://figure.gdshader")
     mat.set_shader_parameter("keyed",0.)
     mat.set_shader_parameter("gleam",.62)
-    for id in ["arm","deep","disc","god","pilot","tarp"]:
-        var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DIR+id+".json"))
-        var pixels := Image.load_from_file(DIR+id+".png")
-        pixels.generate_mipmaps()
-        sheets[id] = {"tex":ImageTexture.create_from_image(pixels), "cell":Vector2(meta.cell[0],meta.cell[1])}
     material = square.halos.material
     for data in ARMS:
         var arm := {"node":Node2D.new(), "at":data[0], "size":data[1], "after":data[2], "frame":-1., "wait":randf_range(.5,5.), "sway":0.}
@@ -109,6 +104,14 @@ func setup(where: Node):
     god.visible = false
     square.add_child(god)
 
+func prepare(batch: Array):
+    for id in batch:
+        if sheets.has(id): continue
+        var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DIR+id+".json"))
+        var pixels := Image.load_from_file(DIR+id+".png")
+        pixels.generate_mipmaps()
+        sheets[id] = {"tex":ImageTexture.create_from_image(pixels), "cell":Vector2(meta.cell[0],meta.cell[1])}
+
 # What the game says of this night. It comes before anybody is put in place: the saucer is in the way.
 func read(told, fresh: bool):
     omen = told if told is Dictionary else {}
@@ -116,6 +119,12 @@ func read(told, fresh: bool):
     if omen.get("kind","") in ["yellow","toads"]: gold = 1.
     elif cult: gold = 0.
     var landed: bool = omen.get("kind","") == "saucer"
+    if fresh:
+        god.visible = false
+        for arm in arms: arm.node.visible = false
+        sheets.clear()
+    if landed: prepare(["disc","pilot","tarp"])
+    if cult: prepare(["arm","deep","god"])
     if landed != saucer:
         saucer = landed
         lift = 0.
@@ -358,6 +367,8 @@ func come():
         return
 
 func paint_deep(d: Dictionary):
+    # A redraw may already be queued when a new case releases the sheet.
+    if d.node.is_queued_for_deletion(): return
     var sheet: Dictionary = sheets.deep
     var row := 0
     var frame := 0

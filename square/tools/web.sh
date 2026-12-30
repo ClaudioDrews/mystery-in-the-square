@@ -20,10 +20,14 @@ cp finale/* "$copy/finale/"
 cp things/* "$copy/things/"
 cp paintings/cast/*.jpg "$copy/paintings/cast/"
 for f in walk run dash terrier; do cp "paintings/detail/$f.png" "$copy/paintings/detail/"; done
-# The scripts read the original image files, so they are packed as they are.
-find "$copy" -name '*.png' -o -name '*.jpg' -o -name '*.webp' | while read -r f; do
-    printf '[remap]\n\nimporter="keep"\n' > "$f.import"
-done
+touch "$copy/.export-copy"
+cp tools/bake.gd "$copy/bake.gd"
+godot --headless --path "$copy" --script bake.gd -- "$out" > "$copy/bake.log" 2>&1 || { cat "$copy/bake.log"; exit 1; }
+if ! grep -q 'Square assets prepared' "$copy/bake.log" || grep -qE 'SCRIPT ERROR|^ERROR:' "$copy/bake.log"; then
+    cat "$copy/bake.log"
+    exit 1
+fi
+rm "$copy/bake.gd" "$copy/bake.log" "$copy/.export-copy"
 cat > "$copy/export_presets.cfg" <<'P'
 [preset.0]
 name="Web"
@@ -46,6 +50,20 @@ P
 key=$( (godot --version; cd "$copy"; find . -type f | LC_ALL=C sort | xargs sha256sum) | sha256sum | cut -c1-16)
 godot --headless --path "$copy" --import >/dev/null 2>&1 || true
 godot --headless --path "$copy" --export-release Web "$out/index.html"
+# Add the shared art to the same preload barrier as the main pack and the WASM.
+# Fail loudly if a future web template changes its startup sequence.
+grep -Fq 'this.preloadFile(pack, pack),' "$out/index.js"
+grep -Fq 'const engine = new Engine(GODOT_CONFIG);' "$out/index.html"
+sed -i '/this.preloadFile(pack, pack),/a\                    this.preloadFile("art.pck", "/art.pck"),' "$out/index.js"
+sed -i "/const engine = new Engine(GODOT_CONFIG);/i GODOT_CONFIG.fileSizes['art.pck'] = $(wc -c < "$out/art.pck");" "$out/index.html"
+# Electron's local app: scheme has no service worker registry to query for PWA updates.
+sed -i 's/if("serviceWorker"in navigator)/if(location.protocol!=="app:"\&\&"serviceWorker"in navigator)/g' "$out/index.js"
 cp tools/pace.js "$out/"
-sed -e "s/@PCK@/$key/" -e "s/@WASM@/$(sha256sum "$out/index.wasm" | cut -c1-16)/" tools/cache.js > "$out/cache.js"
+packs=''
+for name in art walk cult saucer screening cafe finale; do
+    file="$out/$name.pck"
+    hash=$(sha256sum "$file" | cut -c1-16)
+    packs="$packs'$name.pck': ['$hash', $(wc -c < "$file")],"
+done
+sed -e "s|/\\* @PACKS@ \\*/|$packs|" -e "s/@PCK@/$key/" -e "s/@WASM@/$(sha256sum "$out/index.wasm" | cut -c1-16)/" tools/cache.js > "$out/cache.js"
 ls -la "$out"

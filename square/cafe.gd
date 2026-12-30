@@ -33,7 +33,9 @@ func read(omen: Dictionary):
     beat = 0.
     hearts = []
     if now: start()
-    else: stop()
+    else:
+        couple.texture = null
+        stop()
 
 func advance(delta: float):
     if not on(): return

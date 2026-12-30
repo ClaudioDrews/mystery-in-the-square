@@ -32,6 +32,14 @@ var clock := 0.
 func setup(world: Dictionary, extent: Vector2):
     origin = Vector2(world.origin[0],world.origin[1])
     unit = Vector2(world.unit[0],world.unit[1])
+    if FileAccess.file_exists("res://world/weights.png"):
+        weights = Image.load_from_file("res://world/weights.png")
+    else:
+        compute_weights(extent)
+    cover()
+    draw_order()
+
+func compute_weights(extent: Vector2):
     var size := Vector2i((extent/TEXEL).ceil())
     weights = Image.create_empty(size.x,size.y,false,Image.FORMAT_RGBA8)
     for y in size.y: for x in size.x:
@@ -44,8 +52,6 @@ func setup(world: Dictionary, extent: Vector2):
             share[q] = smoothstep(-SOFT,SOFT,other-near[q])
             total += share[q]
         weights.set_pixel(x,y,Color(share[0]/total,share[1]/total,share[2]/total,share[3]/total))
-    cover()
-    draw_order()
 
 # As in the game, the lights never start to go out in the center.
 func draw_order():

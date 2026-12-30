@@ -103,6 +103,7 @@ func over() -> String:
     return omen.get("end","")
 
 func clear():
+    sheets.clear()
     for p in props: p.node.queue_free()
     props = []
     toads = []

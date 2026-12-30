@@ -30,7 +30,7 @@ func setup(owner_square: Node):
     texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
     var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://bank/janela.json"))
     cell = Vector2(meta.cell[0],meta.cell[1])
-    tex = ImageTexture.create_from_image(Image.load_from_file("res://bank/janela.png"))
+    tex = ImageTexture.create_from_image(Image.load_from_file(preload("res://bank.gd").image_path("res://bank/janela")))
 
 func dusk():
     story = []

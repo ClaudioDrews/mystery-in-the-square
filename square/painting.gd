@@ -37,6 +37,8 @@ func start(from := 0.):
 func stop():
     playing = false
     visible = false
+    picture.texture = null
+    art.clear()
 
 # A picture is read only on the night that needs it.
 func piece(path: String) -> Texture2D:

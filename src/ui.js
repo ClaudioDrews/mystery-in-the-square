@@ -391,10 +391,11 @@
     }
     // The square is drawn by Godot (src/godot-square.js). The game keeps its grid and rules; the square
     // only draws the state it is given.
-    let world3d = null;
+    let world3d = null, squarePaused = false;
+    $('retrySquare').onclick = () => world3d.retry();
     function setupWorld() {
         world3d = window.PracaWorld.mount($('mapwrap'), {
-            W, H, language,
+            language,
             canMove: () => canWalk(),
             grid: () => ({ W, H, canEnter: canWalkThrough(true) }),
             onStep(dx, dy) {
@@ -446,14 +447,28 @@
     /** How the loading of the painted square goes, on the title screen and over the empty square. */
     const opened = Date.now();
     function squareStatus(what, detail, show) {
-        // A square that comes quickly needs no notice, nor one that is already on this computer (desktop/main.js).
-        if ((what === 'loading' || what === 'building') && (location.protocol === 'app:' || Date.now() - opened < 2000))
-            return;
-        const el = $('loadNote'), text = what === 'ready' ? '' : fillIn(L('ui.square_' + what), { n: detail });
-        el.hidden = !text;
-        el.textContent = text;
-        el.classList.toggle('bad', what === 'failed' || what === 'disk');
-        show?.(text);
+        const failed = ['failed', 'unavailable', 'pack_failed', 'lost', 'slow'].includes(what);
+        const recovery = $('recovery');
+        if (failed || what === 'pack' || what === 'retrying') {
+            if (!squarePaused) {
+                stopMove();
+                if (what === 'lost') saveNow();
+            }
+            squarePaused = true;
+        } else if (what === 'ready') {
+            squarePaused = false;
+        }
+        const text = what === 'ready' ? '' : fillIn(L('ui.square_' + what), { n: detail });
+        recovery.hidden = !squarePaused;
+        $('app').inert = squarePaused;
+        $('retrySquare').hidden = !failed;
+        $('issue').textContent = squarePaused ? text : '';
+        const el = $('loadNote');
+        const early = (what === 'loading' || what === 'building') && (location.protocol === 'app:' || Date.now() - opened < 2000);
+        el.hidden = !text || early;
+        el.textContent = early ? '' : text;
+        el.classList.toggle('bad', failed || what === 'disk');
+        if (!early) show?.(text);
     }
     const WORLD_DIR = { arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down', arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right' };
     document.addEventListener('keyup', e => {
@@ -562,7 +577,7 @@
         const lying = g.items.filter(i => g.inSight(i) && (!g.isDark(g.quadAt(i)) || Math.max(Math.abs(i.x - g.p.x), Math.abs(i.y - g.p.y)) <= 2));
         const adjNow = g.adjacentAll();
         world3d.sync({
-            game: gameCount, lead: window.Localization.lead,
+            game: gameCount, film: !!g.socialWorld && g.w.scenario.id === 'sessao', lead: window.Localization.lead,
             me: g.p, dog: g.dog, minutes: g.min, rain: g.rainOn, weather: g.weather || (g.rainOn ? 'drizzle' : 'clear'), ember: g.min < g.emberUntil,
             ents: Object.fromEntries([...NPCS, 'lu'].map(x => [x, g.ent[x] && { x: g.ent[x].x, y: g.ent[x].y, vis: g.visible(x), name: nm(x), near: adjNow.includes(x), suspect: g.board.suspect === x }])),
             dark: Object.fromEntries(QUADS.map(q => [q, g.isDark(q)])), failing: g.failing,
@@ -1460,7 +1475,7 @@
     let walkTimer = null;
     function stopWalk() { if (walkTimer)
         clearInterval(walkTimer); walkTimer = null; }
-    const canWalk = () => game && game.w && !game.over && !game.busy && !game.sceneBusy && !document.querySelector('.ov.on') && !$('dlg').classList.contains('on');
+    const canWalk = () => !squarePaused && !document.hidden && game && game.w && !game.over && !game.busy && !game.sceneBusy && !document.querySelector('.ov.on') && !$('dlg').classList.contains('on');
     // A search is synchronous. Rebuild occupancy on the next step, after people have moved.
     function canWalkThrough(through) {
         const blocked = game.occupied(true);
@@ -1545,7 +1560,7 @@
     $('bA').onclick = () => { $('bA').blur(); game.act(); };
     $('bDog').onclick = () => game.sniff();
     document.addEventListener('keydown', e => {
-        if (e.target === $('retrySave')) return;
+        if (squarePaused || e.target === $('retrySave')) return;
         if (!game || (document.activeElement.tagName === 'INPUT' && e.key !== 'Escape'))
             return;
         if (e.key === 'Escape' && $('ovCredits').classList.contains('on')) {
@@ -2048,7 +2063,7 @@
             if (game === g)
                 showEnd(r);
         };
-        const skip = e => { e.preventDefault(); e.stopImmediatePropagation(); if (e.type !== 'click' && Date.now() - from >= free) go(); };
+        const skip = e => { if (squarePaused) return; e.preventDefault(); e.stopImmediatePropagation(); if (e.type !== 'click' && Date.now() - from >= free) go(); };
         // He needs 4.6 s to come up (strange.gd), and stays for a moment; the King first runs up (king.gd). The square says when the saucer is
         // out of sight ('away'), after some 6 to 8 s, and so with the boitatá (snake.gd) and the painted scenes (cafe.gd, finale.gd); the time here is only in case it never does.
         const timer = setTimeout(go, { rise: 7000, king: 12800, grid: 36000, leave: 26000, hop: 28000, call: 30000, tarp: 26000, without: 26000, calm: 3500, film: 17800, blank: 9000, snake: 12000, cafe: 26000, jacket: 26000 }[r.vision]);
@@ -2274,10 +2289,10 @@
     setInterval(() => {
         const now = Date.now(), gone = Math.min(2, (now - ticked) / 1000);
         ticked = now;
-        if (game?.stroll && !document.hidden && !document.querySelector('.ov.on'))
+        if (game?.stroll && !squarePaused && !document.hidden && !document.querySelector('.ov.on'))
             game.tick(gone, $('dlg').classList.contains('on'));
     }, 700);
-    setInterval(() => { hear(); if (game && game.w && !game.over && !document.querySelector('.ov.on')) {
+    setInterval(() => { if (document.hidden || squarePaused) return; hear(); if (game && game.w && !game.over && !document.querySelector('.ov.on')) {
         if (!$('dlg').classList.contains('on'))
             game.idle();
     } }, 700);

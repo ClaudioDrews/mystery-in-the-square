@@ -165,18 +165,24 @@ func walker(route: Array, pace: float, stride: float, rest: float) -> Dictionary
         "moving":false, "heading":0, "direction":Vector2.RIGHT, "left":false,
         "pace":pace, "stride":stride, "speed":0., "pause":rest+REST, "loop":false}
 
+# Web exports can keep a smaller, pixel-identical WebP in place of a PNG.
+# The walk's guests are in a separate pack, mounted only when it begins.
+static func image_path(path: String) -> String:
+    return path+(".webp" if FileAccess.file_exists(path+".webp") else ".png")
+
 func setup(map: Callable):
     to_map = map
     for id in CAST.keys()+TALE.keys()+GUIDE.keys():
         var data: Dictionary = CAST.get(id,TALE.get(id,GUIDE.get(id,{})))
         var path: String = DIR+data.sheet
-        if not FileAccess.file_exists(path+".png") or not FileAccess.file_exists(path+".json"):
+        var deferred := OS.has_feature("web") and GUIDE.has(id)
+        if (not deferred and not FileAccess.file_exists(image_path(path))) or not FileAccess.file_exists(path+".json"):
             push_error("Missing character sheet "+path)
             continue
         var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path+".json"))
         var route: Array = data.get("route",[data.get("seat",Vector2.ZERO)]).map(func(p): return to_map.call(p))
         var w := walker(route,data.get("pace",0.),data.get("stride",1.),0.)
-        w.merge({"tex":null, "path":path+".png", "cell":Vector2(meta.cell[0],meta.cell[1]), "rows":meta.rows, "names":["side","front","back","talk"],
+        w.merge({"tex":null, "path":image_path(path), "cell":Vector2(meta.cell[0],meta.cell[1]), "rows":meta.rows, "names":["side","front","back","talk"],
             "scale":float(meta.get("scale",1))/data.get("size",1.), "seat":data.has("seat"), "glow":data.get("glow"),
             "ghost":data.get("ghost",false), "tale":TALE.has(id), "guide":GUIDE.has(id), "age":0., "pose":[], "drop":data.get("drop",0.), "shade":data.get("shade",0), "fade":data.get("fade",4.), "veil":data.get("veil",1.), "tilt":0., "sheet":data.sheet, "still":data.get("still",false), "errand":false, "loop":data.get("loop",false), "walk":data.get("walk",false),
             "round":route, "exit":data.get("exit",[]).map(func(p): return to_map.call(p)),
@@ -189,6 +195,7 @@ func present() -> Array:
 # Another night: nobody has come yet.
 func dusk():
     for w in walkers.values():
+        if not w.seat: w.tex = null
         w.here = w.seat
         w.shown = float(w.seat)
         w.halts = {}
@@ -519,13 +526,31 @@ func act(body: Node2D, w: Dictionary, time: float):
 # A sheet is only read when its owner first comes: most never do in one sitting.
 # It is cut between two figures where it is wider than what many phones take.
 func sheet(w: Dictionary) -> Array:
+    w.used = Time.get_ticks_msec()
     if w.tex == null:
-        var whole := Image.load_from_file(w.path)
+        var whole := Image.load_from_file(image_path(DIR+w.sheet))
         var wide := figures(w)*int(w.cell.x)
+        w.bytes = whole.get_data_size()
         w.tex = []
         for x in range(0,whole.get_width(),wide):
             w.tex.append(ImageTexture.create_from_image(whole.get_region(Rect2i(x,0,mini(wide,whole.get_width()-x),whole.get_height()))))
     return w.tex
+
+# Keep a small reserve for returning passers-by. Never evict a visible figure.
+const RESERVE = 16 * 1024 * 1024
+func trim():
+    var idle := []
+    var size := 0
+    for w in walkers.values():
+        if w.tex == null or w.seat or w.here or w.shown > 0.: continue
+        idle.append(w)
+        size += w.bytes
+    if size <= RESERVE: return
+    idle.sort_custom(func(a,b): return a.used < b.used)
+    for w in idle:
+        w.tex = null
+        size -= w.bytes
+        if size <= RESERVE: break
 
 # How many figures of a row go in one picture.
 func figures(w: Dictionary) -> int: return int(4096./w.cell.x)

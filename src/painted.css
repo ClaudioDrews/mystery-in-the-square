@@ -338,8 +338,10 @@ body:has(#app.paint){background:#05060a}
 /* Keep recovery controls outside the temporarily inert game. */
 .worldNotice:not([hidden]){position:fixed;z-index:200;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;width:min(92vw,480px);padding:14px;border:1px solid #bb9565;border-radius:6px;background:#100f13;color:#f4ede0;font:14px/1.4 system-ui;box-shadow:0 4px 20px #000a}
 .worldNotice button{flex:none;min-height:44px;background:#35271d;color:#ffda9a;border:1px solid #bb9565;border-radius:4px;padding:6px 10px;font:inherit}
+#recovery:not([hidden]){top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 100vmax #05060acc;white-space:pre-line;overflow-wrap:anywhere}
 #saveWarning{top:calc(env(safe-area-inset-top) + 8px);max-width:calc(100vw - 120px)}
 @media (max-width:520px){#saveWarning:not([hidden]){top:calc(env(safe-area-inset-top) + 56px);max-width:92vw;font-size:13px;padding:8px}}
+#recovery:not([hidden]) ~ #saveWarning{display:none}
 @media (orientation:portrait) and (max-height:680px){
  #app.paint.world.touring:not(.desk) #coach{max-height:calc(100dvh - var(--top-height,96px) - 260px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;font-size:13px;line-height:1.35}
 }

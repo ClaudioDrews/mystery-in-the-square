@@ -15,10 +15,7 @@ if (process.argv.includes('--remove')) {
 }
 else {
     const built = path.join(root, 'godot');
-    if (!fs.existsSync(path.join(built, 'square/index.html'))) {
-        console.error('Run npm run build:godot first.');
-        process.exit(1);
-    }
+    require('./check-export.js')(built);
     // The new copy is complete before it takes the place of the old one.
     fs.mkdirSync(data, { recursive: true });
     fs.rmSync(path.join(data, 'game.new'), { recursive: true, force: true });

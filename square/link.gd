@@ -25,6 +25,8 @@ var host = null
 var paths := AStarGrid2D.new()
 var state := {}
 var revision := -1
+var waiting := false
+var mounted := {}
 var told := Vector2i(-1,-1) # where the game has Cláudio
 var here := Vector2i(-1,-1) # the cell he was last reported in
 var follow: Array = [] # way to where the game has moved him
@@ -454,7 +456,15 @@ func names() -> Dictionary:
 func frame(square: Node, delta: float):
     # x, y, run, who is talking, revision of the state, click x, click y, zoom, map
     var f := str(host.frame()).split(",")
-    if f.size() < 9: return
+    waiting = f.size() < 9
+    if waiting: return
+    if f.size() > 11 and not f[11].is_empty() and not mounted.has(f[11]):
+        var pack := f[11]
+        if not ProjectSettings.load_resource_pack("/"+pack+".pck",false):
+            waiting = true
+            host.packError(pack)
+            return
+        mounted[pack] = true
     covered = f.size() > 9 and f[9] == "1"
     panel = f[3] != ""
     side = float(f[10]) if f.size() > 10 and panel else 0.

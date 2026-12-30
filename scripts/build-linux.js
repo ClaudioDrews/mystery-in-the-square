@@ -18,8 +18,7 @@ const DEB_NEEDS = 'libasound2t64 | libasound2, libatk-bridge2.0-0t64 | libatk-br
 const run = (command, args, options = {}) => execFileSync(command, args, { stdio: ['ignore', 'inherit', 'inherit'], ...options });
 const stop = text => { console.error(text); process.exit(1); };
 
-if (!fs.existsSync(path.join(game, 'square/index.pck')))
-    stop('Run npm run build:godot first.');
+require('./check-export.js')(game);
 if (!fs.readFileSync(path.join(root, 'godot/index.html'), 'utf8').includes('https?|app'))
     stop('godot/index.html is older than src/. Run npm run build:godot -- --page first.');
 const out = path.resolve(process.argv[2] || path.join(os.homedir(), 'Downloads'));

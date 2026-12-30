@@ -8,9 +8,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..'), game = path.join(root, 'godot'), MB = 1024 * 1024;
 const { name, version } = require('../package.json');
 const stop = why => { console.error(why); process.exit(1); };
-for (const need of ['index.html', 'square/index.html', 'square/index.pck', 'square/index.wasm'])
-    if (!fs.existsSync(path.join(game, need)))
-        stop(`godot/${need} is missing. Run npm run build:godot first.`);
+require('./check-export.js')(game);
 const files = fs.readdirSync(game, { recursive: true }).filter(f => fs.statSync(path.join(game, f)).isFile());
 const sizes = files.map(f => fs.statSync(path.join(game, f)).size), total = sizes.reduce((a, b) => a + b, 0);
 if (files.length > 1000 || total > 500 * MB || Math.max(...sizes) > 200 * MB)

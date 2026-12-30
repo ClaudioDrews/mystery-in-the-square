@@ -15,8 +15,15 @@ const server = http.createServer((req, res) => {
     fs.createReadStream(file).pipe(res);
 });
 let home = process.env.PAGE;
-/** These tests are about the page. Godot, which is slow without a graphics card, stays out except in square(). */
-const withoutGodot = page => page.route(/\/square\//, route => route.abort());
+/** These tests are about the page. Godot, which is slow without a graphics card, stays out except in square() and recovery(). */
+const withoutGodot = page => page.route(/\/square\//, route => route.fulfill({
+    contentType: 'text/html',
+    body: `<canvas></canvas><script>
+        window.Engine = {};
+        window.loadSquarePack = async () => {};
+        const timer = setInterval(() => { if (parent.PracaHost.frame()) clearInterval(timer); }, 50);
+    </script>`,
+}));
 const state = page => page.evaluate(() => JSON.parse(PracaHost.state()));
 
 /** Godot itself starts, takes the state of the game and draws it. */
@@ -103,6 +110,47 @@ async function audio(browser, fallback) {
     assert.deepEqual(errors, []);
     await page.close();
     console.log('PASS: rapid changes of weather and volume ' + (fallback ? 'with workers blocked' : 'in the audio worker'));
+}
+
+async function recovery(browser) {
+    const page = await browser.newPage({ isMobile: true, hasTouch: true, viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
+    page.setDefaultTimeout(90000);
+    const errors = [], packs = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('request', r => {
+        const file = new URL(r.url()).pathname.split('/').pop();
+        if (file.endsWith('.pck')) packs.push(file);
+    });
+    const fail = route => route.fulfill({ status: 404, body: 'Missing' });
+    await page.route('**/square/index.html', fail, { times: 1 });
+    await page.route('**/square/saucer.pck*', fail, { times: 1 });
+    const retry = async () => {
+        await page.click('#retrySquare');
+        await page.waitForSelector('#recovery', { state: 'hidden' });
+    };
+    await page.goto(home + '#pt-BR');
+    await retry();
+    assert.deepEqual(packs.slice().sort(), ['art.pck', 'index.pck']);
+    await page.click('#bCfg1');
+    await page.fill('#cSeed', 'P1-balao-N-C-53');
+    await page.click('#cNew');
+    await retry();
+    await page.click('#bBriefOk');
+    assert.equal(packs.filter(name => name === 'saucer.pck').length, 2);
+    assert.equal(packs.filter(name => name === 'art.pck').length, 1, 'only retry the failed asset');
+    const before = await state(page);
+    assert.equal(before.omen.kind, 'saucer');
+    await page.evaluate(() => {
+        const canvas = document.querySelector('.world3d iframe').contentDocument.querySelector('canvas');
+        canvas.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext();
+    });
+    await retry();
+    const after = await state(page);
+    assert.equal(after.game, before.game);
+    assert.deepEqual(after.me, before.me);
+    assert.deepEqual(errors, []);
+    await page.close();
+    console.log('PASS: retry after missing page, missing case art and WebGL loss');
 }
 
 async function touch(browser) {
@@ -405,6 +453,7 @@ async function library(browser, language) {
         await saveFailure(browser);
         await audio(browser, false);
         await audio(browser, true);
+        await recovery(browser);
     } finally {
         await browser.close();
         server.close();

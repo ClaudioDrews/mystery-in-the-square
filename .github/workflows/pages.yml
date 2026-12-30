@@ -47,6 +47,7 @@ jobs:
           export PATH=~/godot:$PATH
           npm run build:godot
           test -s godot/square/index.wasm && test -s godot/square/index.pck
+          test -s godot/square/art.pck && test -s godot/sound-worker.js
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
