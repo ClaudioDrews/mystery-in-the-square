@@ -245,6 +245,8 @@ async function interruptions() {
         let shown;
         g.ui.update = () => { shown = g.hunted[index].x != null; };
         assert.equal(g.hunted[index].x != null, !visible);
+        // The men in black only start once the saucer has been looked at.
+        g.story.step = 'gather';
         g.advance(minute);
         assert.equal(shown, visible, 'the object must change on screen without another step');
     }

@@ -1086,6 +1086,23 @@ func check_scenes(scene: Node, page: Page, run: Callable):
         page.rev += 1
         run.call(.1)
         expect((walkers.carmen.at.distance_to(link.spot(scene,Vector2i(16,17))) < 120.) == ghost,"Called from afar, ghost: %s" % ghost)
+    # The men in black are where the game has them, for whoever goes there to talk to them.
+    for cell in [Vector2i(16,18),Vector2i(5,6)]:
+        page.me = cell
+        page.guests = {"preto":{"x":4,"y":6,"name":"A"},"preto2":{"x":5,"y":7,"name":"B"}}
+        page.game += 1
+        night.call({"kind":"saucer","deep":1,"end":""})
+        page.guests = {"preto":{"x":16,"y":17,"name":"A"},"preto2":{"x":17,"y":17,"name":"B"}}
+        page.rev += 1
+        run.call(.1 if cell.x > 10 else 14.)
+        for id in page.guests:
+            var to: Vector2 = link.spot(scene,Vector2i(page.guests[id].x,page.guests[id].y))
+            expect(walkers[id].at.distance_to(to) < 100.,"Not where the game has him: %s, seen from %s, %d away" % [id,cell,walkers[id].at.distance_to(to)])
+    page.me = Vector2i(16,18)
+    page.guests = {}
+    page.game += 1
+    page.rev += 1
+    run.call(.1)
     # The ghost gives a red light that takes the others away; alive, in her tent, she gives none.
     var tent := {"kind":"tent","deep":1,"end":"","tent":{"x":18,"y":17}}
     page.guests = {"carmen":{"x":16,"y":17,"name":"Carmen","ghost":true}}

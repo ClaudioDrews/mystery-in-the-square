@@ -245,12 +245,21 @@
             }
             /** At the top: what to do, and with whom. */
             nextLead() {
-                const { step, told, forgot } = this.story, item = this.witnessItem, { men, play } = this.c;
+                const { step, told, forgot, churu, sighted, catAsked } = this.story, item = this.witnessItem, { men, play } = this.c;
+                if (this.courting && (!men || !item && !this.hunted.some(i => i.how === 'men' && !i.found))) {
+                    if (!churu)
+                        return this.goal + this.bearing(this.ent.lu);
+                    if (sighted.some(x => catAsked.includes(x)))
+                        return this.P('goal_cat_known', { place: T('strange.cat_spots')[this.story.spot] }) + this.bearing(this.guests.gato);
+                    return this.goal;
+                }
                 if (step !== 'gather' || !men && play !== 'cipher')
                     return super.nextLead();
                 const at = x => this.bearing(this.at(x)), the = x => Localization.t('game.the_' + x);
                 if (this.hunted.some(i => i.how === 'men' && !i.found))
-                    return this.goal + at('preto');
+                    return this.goal + at([...MEN].sort((a, b) => far(this.p, this.at(a)) - far(this.p, this.at(b)))[0]);
+                if (item && forgot?.[item.witness])
+                    return this.P('goal_forgot', { who: nm(item.witness) }) + at(item.witness);
                 if (item)
                     return told[item.witness] ? this.itemLead(item) : this.P(men ? 'lead_piece' : 'lead_scrap', { who: the(item.witness) }) + at(item.witness);
                 if (!this.complete)
@@ -280,6 +289,7 @@
                     if (this.over)
                         return;
                     this.story.step = sheet ? 'cat' : 'gather';
+                    this.story.since = this.min;
                 }
                 this.ui.log(text, first ? 'clue' : 'dim');
                 if (first && play === 'cipher')
@@ -466,8 +476,11 @@
             /** The men in black make one regular after another forget, and take what is left lying about. */
             menAtWork() {
                 const st = this.story;
-                // They wait until nobody is with him.
-                if (st.visits < MEN_COME.length && this.min >= MEN_COME[st.visits] && far(this.p, this.ent[st.visited[st.visits]]) > 1) {
+                if (st.step !== 'gather')
+                    return;
+                const since = this.min - (st.since ?? 0), holding = this.hunted.some(i => i.how === 'men' && !i.found);
+                // They wait until nobody is with him; and with a piece in the briefcase they stay where they are, to be found.
+                if (!holding && st.visits < MEN_COME.length && since >= MEN_COME[st.visits] && far(this.p, this.ent[st.visited[st.visits]]) > 1) {
                     const x = st.visited[st.visits++], occ = this.occupied();
                     st.forgot[x] = true;
                     occ.add(this.k(this.p));
@@ -475,7 +488,7 @@
                         Object.assign(this.guests[man], this.beside(this.ent[x], occ));
                     this.ui.log(this.P('men_in', { who: nm(x) }), 'warn');
                 }
-                if (!st.took && this.min >= MEN_TAKE) {
+                if (!st.took && since >= MEN_TAKE) {
                     const item = this.hunted.find(i => !i.found && i.x != null);
                     st.took = true;
                     if (item) {
@@ -556,7 +569,7 @@
                 if (this.over)
                     return;
                 const st = this.story, blank = st.forgot?.[x], o = [], asked = st.answers[x] = st.answers[x] || [];
-                if (blank && this.questions(x).length) {
+                if (blank) {
                     const back = (key, cost) => ({ label: this.P(key), cost, hot: true, fn: () => {
                             this.pay(cost);
                             if (this.over)
@@ -582,27 +595,35 @@
                                 this.menuNPC(x, this.answer(x, i), ask);
                             } });
                     }
-                if (this.courting && !st.catAsked.includes(x))
-                    o.push({ label: this.P('cat_ask'), cost: 'topic', hot: true, fn: () => {
-                            this.pay('topic');
-                            if (!this.over)
-                                this.menuNPC(x, this.askCat(x), this.P('cat_ask'));
-                        } });
-                const seenItem = this.hunted.find(i => i.witness === x && i.x != null && !i.found);
-                o.push(...this.followWitness(x));
+                const seenItem = !blank && this.hunted.find(i => i.witness === x && i.x != null && !i.found);
+                const saw = blank ? [] : this.followWitness(x);
                 if (seenItem && (!st.told[x] || (st.witnessAware || {})[x] !== seenItem.id))
-                    o.push({ label: Localization.t('field.witness_' + x), cost: 'topic', fn: () => {
+                    saw.push({ label: this.witnessAsk(x), cost: 'topic', hot: !!this.c.men || this.c.play === 'cipher', fn: () => {
                             if (!st.told[x] || (seenItem && (st.witnessAware || {})[x] !== seenItem.id))
                                 this.pay('topic');
                             if (!this.over)
-                                this.menuNPC(x, this.witnessed(x), Localization.t('field.witness_' + x));
+                                this.menuNPC(x, this.witnessed(x), this.witnessAsk(x));
                         } });
+                const askCat = this.courting && !blank && !st.catAsked.includes(x) && { label: this.P('cat_ask'), cost: 'topic', hot: !this.witnessItem, fn: () => {
+                            this.pay('topic');
+                            if (!this.over)
+                                this.menuNPC(x, this.askCat(x), this.P('cat_ask'));
+                        } };
+                // Where the line at the top sends one to a witness, what he saw comes before everything else.
+                if (this.c.men || this.c.play === 'cipher')
+                    o.unshift(...saw);
+                else
+                    o.push(...saw);
+                if (askCat)
+                    o.push(askCat);
                 o.push({ label: Localization.t('game.free_conversation_1377'), cost: 'free', fn: () => this.ui.freeAsk(x) });
                 if (this.c.play !== 'rite' && asked.length && !blank && !st.cleared.includes(x))
                     o.push({ label: this.P(this.c.play === 'cipher' ? 'give' : 'accuse'), fn: () => this.confirm(x) });
                 o.push(this.leaving());
                 this.ui.dialog({ who: x, q, text: text || (blank ? this.P('forgot') : this.opening(x)), options: o });
             }
+            /** What to ask somebody who may have seen a piece: by its name where the night has one. */
+            witnessAsk(x) { return this.c.men ? this.P('ask_piece') : this.c.play === 'cipher' ? this.P('ask_scrap') : Localization.t('field.witness_' + x); }
             witnessed(x) {
                 const item = this.hunted.find(i => i.witness === x && i.x != null);
                 this.story.told[x] = true;

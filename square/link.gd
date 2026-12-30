@@ -12,6 +12,8 @@ const TO_HER = [["O senhor","A senhora"],["o senhor","a senhora"],[", sir",", ma
 const HERO = "Cláudio"
 const TILE = 32
 const FAR = 620. # a jump this long is a new game or a scene change, not a walk
+# The men in black are where they are said to be: they only walk for as long as they are being watched.
+const SLIPS = ["preto","preto2"]
 const HASTE = 1.5 # of their usual pace, when the lights go out and they move
 const RUN = 1.7 # Lu has a run of her own
 const BRISK = 92. # and never goes faster than this about the square, however long the way around a hedge is
@@ -355,7 +357,7 @@ func attend(square: Node, fresh: bool):
             settle(square,id)
         elif id != partner:
             attending[id] = cell
-            errand(square,id,home,1.)
+            errand(square,id,home,3. if SLIPS.has(id) else 1.)
 
 # Carmen's table or tent stands on the lawn beside her cell: she waits next to it, not a whole cell away.
 func place_of(square: Node, id: String, cell: Vector2i) -> Vector2:
@@ -407,6 +409,10 @@ func errands(square: Node, delta: float, who: String):
     for id in attending:
         var w: Dictionary = square.bank.walkers[id]
         if w.get("led",false): w.errand = false
+        elif w.errand and SLIPS.has(id) and id != who and not seen(square,w.at) and w.at.distance_to(place_of(square,id,attending[id])) > 100.:
+            w.at = place_of(square,id,attending[id])
+            w.shown = 0.
+            settle(square,id)
         elif w.errand:
             square.bank.move(w,delta,Vector2.INF,false)
             if w.way < 0:
