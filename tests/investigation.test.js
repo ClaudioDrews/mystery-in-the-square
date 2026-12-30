@@ -154,6 +154,7 @@ for (const {id} of S.STORIES) {
         assert.equal(g.step, 'truth');
         assert.equal(g.have.length, 0);
     }
+    g.pagesToRead = [];
     g.sceneLines(['A','B']);
     assert.deepEqual(S.restore(id,ui,g.save()).pagesToRead,['A','B']);
 }

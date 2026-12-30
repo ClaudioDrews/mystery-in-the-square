@@ -595,7 +595,7 @@
             chatter: g.chatter, hints: g.hints,
             items: [...lying.map(i => ({ x: i.x, y: i.y, art: window.Things.of(g, i) })), ...proof(g), ...(g.dropped || [])],
             guests: Object.fromEntries(Object.entries(g.guests || {}).filter(([, at]) => at.here).map(([x, at]) => [x, { x: at.x, y: at.y, name: nm(x), ghost: !!(at.ghost || at.shade), asked: at.asked || 0, fed: !!at.fed, ball: x === 'gato' && !!g.hunted?.some(i => i.how === 'cat' && !i.found) }])),
-            bait: g.lookout || null, screening: g.screening || null, omen: g.omen, company: g.quiet ? [] : g.company, stroll: !!g.stroll, escort: !!g.escort, guide: g.guide, coronel: g.coronel, ze: g.ze, miss: g.miss, names: g.names,
+            bait: g.lookout || null, screening: g.screening || null, omen: g.omen, company: g.quiet ? [] : g.company, stroll: !!g.stroll, crowd: !!g.crowd, escort: !!g.escort, guide: g.guide, coronel: g.coronel, ze: g.ze, miss: g.miss, names: g.names,
             fireflies: Stories.SECTIONS.period.includes(g.tale),
             scene: g.story ? g.landmark : { x: NODES[g.w.S].c[0], y: NODES[g.w.S].c[1], name: L("ui.map_scene") },
         });
@@ -782,7 +782,7 @@
     $('bBriefOk').onclick = closeBriefing;
     /** Everything written so far, in a panel of its own, so the bottom of the screen is not the only place to reread it. */
     function showScene() {
-        if (!game?.pagesToRead?.length || game.over || briefOpen()) return;
+        if (!game?.pagesToRead?.length || game.over || briefOpen() || $('ovPaper').classList.contains('on')) return;
         stopMove();
         const [line] = game.pagesToRead;
         const colon = line.indexOf(': ');
@@ -803,9 +803,11 @@
         saveNow();
     }
     $('sceneNext').onclick = () => {
+        if (!game.sceneBusy) return;
         ui.log(game.pagesToRead.shift(), 'npc');
         if (game.pagesToRead.length) return showScene();
         $('ovScene').classList.remove('on');
+        game.sceneOver?.();
         saveNow();
     };
     function renderHistory() {
@@ -1377,14 +1379,14 @@
     };
     /** A page as it lies in the hand. In runes nobody can read it. */
     const sheetHtml = ({ text, runes, signs, page }, art) => page != null ? `<div class="sheet drawn"><i class="drawing" role="img" aria-label="${esc(text)}" style="background-image:url(${window.DREAM.drawings});background-position:${page * 100 / 3}% 0"></i><div role="img" aria-label="${esc(T('strange.runes_label'))}">${window.Runes.page(page)}</div></div>` : `<div class="sheet${runes ? ' runes' : ''}"${runes ? ` role="img" aria-label="${esc(T('strange.runes_label'))}"` : ''}>${picture(art)}${runes ? signs ? window.Runes.order(signs) : window.Runes.html() : text.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
-    function openPaper({ title, text, runes, page, vision }, art) {
+    function openPaper({ title, text, runes, page, vision, note }, art) {
         stopMove();
         $('pTitle').textContent = title;
-        $('pBody').innerHTML = (vision ? `<img class="vision" alt="" src="${window.DREAM.vision}">` : '') + sheetHtml({ text, runes, page }, art);
+        $('pBody').innerHTML = (vision ? `<img class="vision" alt="" src="${window.DREAM.vision}">` : '') + (page != null ? [note, text].filter(Boolean).map(t => `<p class="told">${esc(t)}</p>`).join('') : '') + sheetHtml({ text, runes, page }, art);
         $('pBody').scrollTop = 0;
         $('ovPaper').classList.add('on');
     }
-    $('pClose').onclick = () => { $('ovPaper').classList.remove('on'); render(); };
+    $('pClose').onclick = () => { $('ovPaper').classList.remove('on'); render(); queueMicrotask(showScene); };
     // --- the sundial: a number in the hand goes to the place that is touched
     let inHand = null, tableSays = '';
     function openTable() { stopMove(); inHand = null; tableSays = ''; $('ovTable').classList.add('on'); renderTable(); }

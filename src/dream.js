@@ -54,7 +54,34 @@
                 this.guests = { emi: { x: 0, y: 0, here: false } };
                 return w;
             }
-            luArrive() { this.lu.rest = 2; }
+            /** Before the first step the two of them talk it over. */
+            luArrive() {
+                this.lu.rest = 2;
+                this.scene('open');
+            }
+            /** A conversation of the two, line by line: "C" and "L" are Cláudio and Lu, "M" whoever is played and "O" the other. */
+            scene(id, values) {
+                const swapped = Localization.lead === 'lu', names = { C: nm(swapped ? 'lu' : 'me'), L: nm(swapped ? 'me' : 'lu'), M: nm('me'), O: nm('lu') };
+                this.sceneLines(this.c.scenes[id].map(([token, line]) => (token ? names[token] + ': ' : '') + fill(line, { me: nm('me'), lu: nm('lu'), ...values })));
+            }
+            /** Close enough to have seen what he has just picked up. */
+            get together() { return far(this.p, this.ent.lu) <= 6; }
+            /** She comes up to see it, unless she is at the other end of the square. */
+            comesUp() {
+                if (far(this.p, this.ent.lu) > 9)
+                    return false;
+                this.luLeave();
+                if (far(this.p, this.ent.lu) > 1) {
+                    const occ = this.occupied();
+                    occ.delete(this.k(this.ent.lu));
+                    Object.assign(this.ent.lu, this.beside(this.p, occ));
+                }
+                this.lu.rest = 2;
+                return true;
+            }
+            remark(key, values) { this.ui.log(`${nm('lu')}: ${this.W(key, values)}`, 'npc'); }
+            /** People cross the square all night, as on the walk; not only two at a time. */
+            get crowd() { return true; }
             // --- where the search stands
             get statue() { return !!this.items.find(i => i.id === 'statue')?.found; }
             get pages() { return this.items.filter(i => i.id !== 'statue' && i.clue != null && i.found); }
@@ -94,12 +121,16 @@
                     st.answers[x] = [...said, i];
                     if (!st.first) {
                         st.first = x;
-                        this.ui.log(`${nm('lu')}: ${this.W('lu_others')}`, 'npc');
+                        this.remark('lu_first');
                     }
+                    else if (x === this.sleeper)
+                        this.remark('lu_sleeper', this.asleep);
                 }
                 this.menuNPC(x, this.answer(x, i), ask);
                 this.ui.update();
             }
+            /** The one without the dream, in the middle of a sentence and at the start of one. */
+            get asleep() { const who = this.the(this.sleeper); return { who, Who: who.replace(/^./, l => l.toUpperCase()) }; }
             /** Whoever sees the statuette runs. The first of them takes the lamps of the grove along. */
             show(x) {
                 if (this.over || this.story.ran[x] != null)
@@ -108,6 +139,7 @@
                 if (this.over)
                     return;
                 const st = this.story, occ = this.occupied();
+                const first = !Object.keys(st.ran).length;
                 st.ran[x] = this.min;
                 this.fled[x] = true;
                 if (this.lu.with === x || this.lu.goal?.x === x)
@@ -122,6 +154,8 @@
                     this.w.blackout[GROVE] = this.min;
                     this.blackout(GROVE);
                 }
+                if (first && this.together)
+                    this.remark('lu_ran');
                 this.checkDeath();
                 this.ui.update();
             }
@@ -154,6 +188,8 @@
                     return;
                 this.story.seen = true;
                 this.ui.log(this.W('dance'), 'warn');
+                if (this.together)
+                    this.remark('lu_dance');
                 this.ui.update();
             }
             drain(much) {
@@ -162,7 +198,8 @@
             }
             idle() {
                 super.idle();
-                if (this.over || this.busy || !this.seeing || !this.dancers)
+                this.sceneOver();
+                if (this.over || this.busy || this.sceneBusy || !this.seeing || !this.dancers)
                     return;
                 this.behold(true);
                 this.drain(COST.second * .7);
@@ -203,18 +240,24 @@
                     this.ui.log(this.W('vision_log', { n: COST.statue }), 'warn');
                     this.ui.paper({ title: this.W('statue'), text: `${this.W('statue_look')}\n\n${this.W('vision')}`, vision: true }, item);
                     this.checkDeath();
+                    if (!this.over)
+                        this.scene(this.comesUp() ? 'statue' : 'statue_alone');
                 }
-                else
-                    this.ui.paper(this.sheetOf(item));
+                else {
+                    const n = this.pages.length;
+                    this.ui.paper({ ...this.sheetOf(item), note: this.c.found[n - 1] });
+                    if (this.comesUp())
+                        this.scene('page' + n);
+                }
                 this.ui.update();
             }
             /** A page: a drawing, and under it signs that nobody reads tonight. */
-            sheetOf({ clue }) { return { title: this.W('page'), text: this.c.pages[clue - 1], page: clue - 1 }; }
+            sheetOf({ clue }) { return { title: this.W('page'), text: this.c.pages[clue - 1] + (clue === 1 && this.statue ? ' ' + this.W('page_same') : ''), page: clue - 1 }; }
             // --- the companion
             luExtras() {
                 const o = [];
                 if (this.complete)
-                    o.push({ label: this.W('tell'), hot: true, fn: () => { this.story.step = 'done'; this.win('told'); } });
+                    o.push({ label: this.W('tell'), hot: true, fn: () => this.tell() });
                 if (!this.story.told.lu)
                     o.push({ label: this.W('ask'), cost: 'topic', hot: !this.complete, fn: () => {
                             this.pay('topic');
@@ -224,6 +267,20 @@
                             this.luSay(this.W('ask'), this.W(Localization.lead === 'lu' ? 'dream_claudio' : 'dream_lu'));
                         } });
                 return o;
+            }
+            /** What they make of it is said first, all of it; only then does the view go to the fire. */
+            tell() {
+                this.story.step = 'telling';
+                this.ui.closeDialog();
+                this.scene('tell', this.asleep);
+                this.sceneOver();
+            }
+            /** The page calls it after the last line; a saved game in the middle of them goes on from there. */
+            sceneOver() {
+                if (this.over || this.story.step !== 'telling' || this.sceneBusy)
+                    return;
+                this.story.step = 'done';
+                this.win('told');
             }
             luNextText() { return this.W(!this.story.first ? 'lu_talk' : this.silent.length ? 'lu_others' : this.complete ? 'lu_tell' : 'lu_search'); }
             // --- Dr. Emi, who has one just like it
@@ -236,7 +293,7 @@
                     list.push({ title: this.W('statue'), lines: [], note: this.W('statue_look'), thing: true });
                 list.push({ title: this.P('d_said'), lines: NPCS.filter(x => answers[x]).flatMap(x => answers[x].map(i => [nm(x), this.answer(x, i), this.questions(x).find(q => q.i === i).ask])) });
                 for (const item of this.pages)
-                    list.push({ title: `${this.W('page')} ${item.clue}`, lines: [], sheet: this.sheetOf(item) });
+                    list.push({ title: `${this.W('page')} ${item.clue}`, lines: [], note: this.sheetOf(item).text, sheet: this.sheetOf(item) });
                 return list;
             }
             /** The fire goes on burning on the lawn, with the dance around it. */

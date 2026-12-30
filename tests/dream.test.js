@@ -104,7 +104,9 @@ function play(seed, show, gaze = 0, check = false) {
         g.talkLu();
         choose(g, X.tell);
         assert.ok(ui.result.win && g.omen.fire && g.omen.dancers >= 3 && ui.result.vision === 'dance' && ui.result.face === 'me');
-        assert.ok(ui.result.text[0].startsWith('Cláudio') && ui.result.text[1].startsWith('Lu'));
+        // They talk it over first, and only then comes the last page, with something else on it.
+        const said = ui.logs.slice(-c.scenes.tell.length - 3).join('\n');
+        assert.ok(said.includes('Cláudio: ') && said.includes('Lu: ') && said.includes(g.asleep.who) && !ui.result.text.some(t => said.includes(t)) && ui.result.text.length === 2);
     }
     else assert.ok(!ui.result.win);
     ok(ui.result.title); ui.result.text.forEach(ok);
@@ -165,6 +167,25 @@ assert.equal(sleepers.size, 5);
     const g = begin(8);
     g.talkLu(); choose(g, X.ask);
     assert.ok(g.ui.open.text.includes(X.dream_lu) && !offers(g, X.ask) && !offers(g, X.tell));
+}
+// The last conversation is read line by line, survives a saved game, and the night ends after its last line.
+{
+    const ui = page(); ui.scene = () => {};
+    let g = begin(8, ui);
+    assert.equal(g.pagesToRead.length, c.scenes.open.length);
+    g.pagesToRead = [];
+    for (const x of [...NPCS]) { g.story.first ||= x; g.story.answers[x] = ['dream', 0, 1, 2, 3]; }
+    g.items.filter(i => i.clue != null).forEach((i, n) => { g.p = { x: 16, y: 4 }; g.take(i); ok(ui.papers.at(-1).text); if (n) assert.equal(ui.papers.at(-1).note, c.found[n - 1]); });
+    g.pagesToRead = [];
+    g.tell();
+    g.idle();
+    assert.ok(!g.over && g.sceneBusy);
+    g.pagesToRead.shift();
+    g = Stories.restore(ID, ui, g.save());
+    assert.equal(g.pagesToRead.length, c.scenes.tell.length - 1);
+    g.pagesToRead = [];
+    g.sceneOver();
+    assert.ok(g.over && ui.result.win && ui.result.vision === 'dance');
 }
 // Dr. Emi says nothing of use, calms a little, and does not run from the statuette.
 {
