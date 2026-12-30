@@ -69,6 +69,7 @@ var clock := 0.
 var boarding := {} # who is going aboard: the way there, and how long since he got there
 var aboard := 0. # seconds
 var bare := false # nothing left to show
+var fire := preload("res://fire.gd").new() # of the shared dream
 
 func setup(where: Node):
     square = where
@@ -99,6 +100,7 @@ func setup(where: Node):
     pilot.draw.connect(paint_pilot)
     pilot.visible = false
     square.depth.add_child(pilot)
+    fire.setup(square,self)
     god.draw.connect(paint_god)
     god.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
     god.visible = false
@@ -125,6 +127,8 @@ func read(told, fresh: bool):
         sheets.clear()
     if landed: prepare(["disc","pilot","tarp"])
     if cult: prepare(["arm","deep","god"])
+    if omen.has("fire"): prepare(["fire","dance"])
+    fire.read(omen,fresh)
     if landed != saucer:
         saucer = landed
         lift = 0.
@@ -160,7 +164,7 @@ func green() -> float:
     return minf(1.,.62+.14*float(omen.get("deep",0)))
 
 func in_the_way(at: Vector2) -> bool:
-    return saucer and ((at-DISC)/FURROW).length() < 1.
+    return saucer and ((at-DISC)/FURROW).length() < 1. or fire.in_the_way(at)
 
 func block(on: bool):
     var paths: AStarGrid2D = square.link.paths
@@ -176,6 +180,8 @@ func advance(delta: float):
     var up: bool = cult and over() == "rise"
     risen = move_toward(risen,float(up),delta*(.22 if up else .8))
     if leaving(): depart(delta)
+    if over() == "dance": linger(delta)
+    fire.advance(delta)
     var busy: bool = cult or saucer or eerie > 0. or risen > 0. or not deep.is_empty()
     if not busy and bare: return
     bare = not busy
@@ -414,6 +420,13 @@ func depart(delta: float):
     gone += delta
     if gone >= AFTER and square.link.on(): square.link.host.event("away")
 
+# The last picture of the shared dream: the view goes to the fire and stays there; it burns on behind the last page.
+func linger(delta: float):
+    turn = minf(1.,turn+delta/clampf(square.hero.distance_to(fire.AT)/1000.,1.,3.4))
+    if turn < 1. or gone >= fire.LAST: return
+    gone += delta
+    if gone >= fire.LAST and square.link.on(): square.link.host.event("away")
+
 # The corner of the view, on its way from Cláudio to the saucer. It lies low in the picture, with
 # room to rise, and the view goes up a little after it.
 func watch(from: Vector2) -> Vector2:
@@ -421,7 +434,7 @@ func watch(from: Vector2) -> Vector2:
     # The view comes down again to the one who stayed.
     var up := smoothstep(0.,900.,height())*(1.-smoothstep(5.6,7.4,lift) if over() == "without" else 1.)
     var room := Vector2(0,square.view.y*.14+180.*up)
-    var to: Vector2 = (DISC-room-square.view*.5).clamp(Vector2.ZERO,square.extent-square.view)
+    var to: Vector2 = ((fire.AT-Vector2(0,40) if over() == "dance" else DISC-room)-square.view*.5).clamp(Vector2.ZERO,square.extent-square.view)
     return from.lerp(to,turn*turn*turn*(turn*(turn*6.-15.)+10.))
 
 func height() -> float:
@@ -526,6 +539,7 @@ func _draw():
         draw_texture_rect(halo,Rect2(at-Vector2(330,250),Vector2(660,340)),false,Color(.20,.85,.72,.10+.20*beat))
     # What light there is on the one left behind: the saucer's, and then a little of it that stays.
     if pilot.visible: draw_texture_rect(halo,Rect2(pilot.position-Vector2(120,130),Vector2(240,190)),false,Color(.25,.75,.66,.16+.30*(1.-smoothstep(200.,900.,height()))))
+    fire.light(self)
     if cult:
         for arm in arms:
             if arm.node.visible and arm.frame >= 1.:

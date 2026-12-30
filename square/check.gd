@@ -479,6 +479,7 @@ class Page:
     var ents := {"bento":Vector2i(30,13),"fiscal":Vector2i(9,4),"tereza":Vector2i(14,14),
         "guri":Vector2i(17,8),"leitor":Vector2i(16,18),"lu":Vector2i(17,21)}
     var unseen := []
+    var gone := []
     var weather := "fog"
     var lead := "claudio"
     var game := 1
@@ -502,7 +503,7 @@ class Page:
         return now
     func state() -> String:
         var people := {}
-        for id in ents: people[id] = {"x":ents[id].x,"y":ents[id].y,"vis":not id in unseen,"name":id,"near":false,"suspect":false}
+        for id in ents: people[id] = {"x":ents[id].x,"y":ents[id].y,"vis":not id in unseen and not id in gone,"gone":id in gone,"name":id,"near":false,"suspect":false}
         return JSON.stringify({"me":{"x":me.x,"y":me.y},"ents":people,"dark":dark,"rain":true,"weather":weather,"lang":"en","lead":lead,"game":game,"chatter":chatter,"guests":guests,"items":items,"omen":omen,"screening":screening,"stroll":stroll,"escort":escort,"guide":guide,"coronel":coronel,"ze":ze,"miss":miss,"fireflies":fireflies,"scene":{"x":17,"y":15,"name":"Scene"}})
     func step(x: int, y: int) -> String:
         steps.append(Vector2i(x,y))
@@ -1586,6 +1587,72 @@ func check_strange(scene: Node, page: Page, run: Callable):
     page.rev += 1
     run.call(.2)
     expect(strange.eerie == 0. and strange.risen == 0. and strange.deep.is_empty() and not strange.god.visible,"The next game knows nothing of it")
+    check_dream(scene,page,run)
+
+# The shared dream: whoever has seen the statuette runs off, the fire burns on the lawn, and they dance about it.
+func check_dream(scene: Node, page: Page, run: Callable):
+    var link = scene.link
+    var fire = scene.strange.fire
+    var tell := func(omen, fresh := false):
+        page.omen = omen
+        page.game += int(fresh)
+        page.rev += 1
+    var free := func() -> bool: return scene.open_at(fire.AT) and not link.paths.is_point_solid(Vector2i(fire.AT/32.))
+    expect(free.call(),"An open lawn")
+    for i in 24: expect(scene.open_at(fire.AT+Vector2.from_angle(i*TAU/24)*fire.RING),"Room for the dance at %d" % i)
+    page.me = Vector2i(17,7)
+    page.ents.bento = Vector2i(18,7)
+    tell.call({"kind":"cult","deep":0,"end":"","fire":false,"dancers":0},true)
+    run.call(1.)
+    expect(free.call() and not fire.node.visible,"No fire yet")
+    # He is asked, sees it, and stays until the conversation is over.
+    page.talk = "bento"
+    run.call(2.)
+    page.gone = ["bento"]
+    page.ents.bento = Vector2i(16,25)
+    page.dark.Q2 = true
+    tell.call({"kind":"cult","deep":1,"end":"","fire":true,"dancers":0})
+    run.call(1.)
+    expect(scene.actors["Seu Bento"].visible and scene.people["Seu Bento"].distance_to(scene.hero) < 200.,"Still there while he speaks")
+    page.talk = ""
+    var from: Vector2 = scene.people["Seu Bento"]
+    run.call(1.)
+    expect(scene.people["Seu Bento"].distance_to(from) > 120.,"He runs")
+    run.call(9.)
+    expect(scene.people["Seu Bento"] == link.NOWHERE and not scene.actors["Seu Bento"].visible and link.fleeing.is_empty(),"And is gone")
+    page.rev += 1
+    run.call(.2)
+    expect(scene.people["Seu Bento"] == link.NOWHERE,"And stays away")
+    expect(not free.call() and scene.crown.z > .5,"The fire burns, and takes the light around it")
+    # They come one by one, and the page hears when they are in the picture.
+    page.events.clear()
+    tell.call({"kind":"cult","deep":1,"end":"","fire":true,"dancers":2})
+    run.call(6.)
+    expect(fire.dancers.size() == 2 and not page.events.has("dance:1"),"They dance, out of sight")
+    for d in fire.dancers: expect(((d.at-fire.AT)/fire.RING).length() < 1.05,"In the ring")
+    link.place_hero(scene,link.spot(scene,Vector2i(10,17)))
+    run.call(1.)
+    expect(page.events.count("dance:1") == 1 and not page.events.has("dance:0"),"He sees them")
+    link.place_hero(scene,link.spot(scene,Vector2i(26,14)))
+    run.call(1.)
+    expect(page.events.count("dance:0") == 1,"And no longer")
+    # The last picture: the view goes there, and the fire burns on.
+    page.events.clear()
+    tell.call({"kind":"cult","deep":1,"end":"dance","fire":true,"dancers":3})
+    run.call(3.)
+    expect(fire.dancers.size() == 3 and not page.events.has("away"),"All of them, and time to look")
+    run.call(12.)
+    expect(page.events.count("away") == 1 and not page.events.has("dance:1") and fire.node.visible,"The last picture")
+    expect(scene.camera.position.distance_to(fire.AT) < 200.,"The view is at the fire: %s" % scene.camera.position)
+    # Loaded again with somebody gone: he is not there, and the dance goes on.
+    tell.call({"kind":"cult","deep":1,"end":"","fire":true,"dancers":1},true)
+    run.call(.2)
+    expect(scene.people["Seu Bento"] == link.NOWHERE and fire.dancers.size() == 1 and fire.dancers[0].come == 1.,"As it was left")
+    page.gone = []
+    page.dark.Q2 = false
+    tell.call(null,true)
+    run.call(.2)
+    expect(free.call() and fire.dancers.is_empty() and scene.crown == Vector3.ZERO and scene.actors["Seu Bento"].visible,"Nothing is left of it")
 
 # Whoever talks to Cláudio stands at his side, still, and goes back when he walks away.
 func check_talk(scene: Node, page: Page, run: Callable):

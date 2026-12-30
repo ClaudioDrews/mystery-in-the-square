@@ -29,6 +29,7 @@ dialogue and the interface are in JavaScript, in `../src`; `link.gd` is the side
 | `strange.gd`, `strange/`, `king.gd` | Nights of the cult and the saucer, and the King in Yellow |
 | `scenes.gd`, `scenes/` | Scenery of the campaigns |
 | `fireflies.gd` | Fireflies around the pond and over some lawns |
+| `fire.gd` | The green fire of the shared dream and whoever dances about it |
 | `snake.gd` | The boitatá: whoever is accused turns into it and flees |
 | `screening.gd`, `screening/`, `audience.gdshader` | The film on the wall of the Theatro, at the end of "The Last Screening" |
 | `cafe.gd`, `cafe/` | The table at the Mercado, at the end of "The croaking" |

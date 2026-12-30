@@ -125,7 +125,7 @@ var speaker := ""
 var atlas := false
 
 func lit_materials() -> Array:
-    return [floor_mat,figure_mat,piece_mat,tree_mat,fountain_mat,lamp_mat,bank_mat,ghost_mat,rain_mat,fog_mat,strange.mat,king_mat,king_ghost_mat,exu_mat,ze_mat,miss_mat,lambe_mat,carmen_mat,snake_mat]
+    return [floor_mat,figure_mat,piece_mat,tree_mat,fountain_mat,lamp_mat,bank_mat,ghost_mat,rain_mat,fog_mat,strange.mat,strange.fire.mat,strange.fire.robe,king_mat,king_ghost_mat,exu_mat,ze_mat,miss_mat,lambe_mat,carmen_mat,snake_mat]
 
 # Everything his light darkens; not himself.
 func shaded_materials() -> Array:
@@ -212,7 +212,7 @@ func _ready():
         m.set_shader_parameter("sectors",shares)
         m.set_shader_parameter("extent",extent)
     var rows := ImageTexture.create_from_image(front)
-    for m in [figure_mat,piece_mat,tree_mat,fountain_mat,lamp_mat,bank_mat,ghost_mat,strange.mat,king_mat,king_ghost_mat,exu_mat,ze_mat,miss_mat,lambe_mat,carmen_mat,snake_mat]:
+    for m in [figure_mat,piece_mat,tree_mat,fountain_mat,lamp_mat,bank_mat,ghost_mat,strange.mat,strange.fire.mat,strange.fire.robe,king_mat,king_ghost_mat,exu_mat,ze_mat,miss_mat,lambe_mat,carmen_mat,snake_mat]:
         m.set_shader_parameter("front",rows)
     var kinds := ImageTexture.create_from_image(mask)
     for m in [floor_mat,rain_mat]: m.set_shader_parameter("mask",kinds)
@@ -476,7 +476,7 @@ func open_at(at: Vector2) -> bool:
 func free_at(at: Vector2, from := Vector2.INF) -> bool:
     if not open_at(at): return false
     for id in people:
-        if link.escorting(id): continue
+        if link.escorting(id) or link.fleeing.has(id): continue
         if crowds(people[id],at,38.,from): return false
     var bench: Vector2 = bank.walkers[bank.SITTER].at if bank.walkers.has(bank.SITTER) else Vector2.INF
     return not crowds(bench,at,30.,from)
@@ -772,7 +772,7 @@ func sync_actors(delta: float):
     stood = places
     if stirred or strange.pilot.visible or scenes.king.here() or scenes.snake.here(): settled = false
     var still := true
-    var shown := ([strange.DISC]+([strange.pilot.position] if strange.pilot.visible else [])) if strange.turn > 0. else [scenes.king.position] if scenes.king.here() else [scenes.snake.middle()] if scenes.snake.here() else [] # nor does a crown hide the saucer as it leaves
+    var shown := [strange.fire.AT] if strange.fire.lit else ([strange.DISC]+([strange.pilot.position] if strange.pilot.visible else [])) if strange.turn > 0. else [scenes.king.position] if scenes.king.here() else [scenes.snake.middle()] if scenes.snake.here() else [] # nor does a crown hide the saucer as it leaves
     var canopy := near.grow(300)
     var under := places + shown
     for t in trees:
@@ -781,7 +781,7 @@ func sync_actors(delta: float):
         if not canopy.has_point(t.center): continue
         var clear := 1.
         for who in under:
-            var room := Vector2(190,150) if who == hero else Vector2(170,60) if who == strange.DISC else Vector2(20,40)
+            var room := Vector2(190,150) if who == hero else Vector2(170,60) if who == strange.DISC or who == strange.fire.AT else Vector2(20,40)
             var gap: float = ((who-Vector2(0,50)-t.center)/(t.half+room)).length()
             clear = minf(clear,smoothstep(.82,1.08,gap))
         var aim := lerpf(.10,1.,clear)
@@ -790,7 +790,7 @@ func sync_actors(delta: float):
         t.node.self_modulate.a = t.fade
         still = still and t.fade == aim
     settled = still
-    moving = camera.position != before or sectors.failing >= 0 or sectors.lid >= 0. or not settled or birds.airborne > 0 or strange.leaving() or scenes.stirring() or screening.on() or cafe.on() or finale.on()
+    moving = camera.position != before or sectors.failing >= 0 or sectors.lid >= 0. or not settled or birds.airborne > 0 or strange.leaving() or strange.over() == "dance" or scenes.stirring() or screening.on() or cafe.on() or finale.on()
     for body in actors.values():
         if not body.visible or not in_view(body.position): continue
         body.queue_redraw()

@@ -16,6 +16,8 @@ const FAR = 620. # a jump this long is a new game or a scene change, not a walk
 const SLIPS = ["preto","preto2","piloto"]
 const HASTE = 1.5 # of their usual pace, when the lights go out and they move
 const RUN = 1.7 # Lu has a run of her own
+const FLIGHT = 250. # the pace of whoever has seen the statuette (src/dream.js), and for how many seconds at most
+const FLIES = 7.
 const BRISK = 92. # and never goes faster than this about the square, however long the way around a hedge is
 const STROLL = 2.1 # seconds per cell when Lu walks about (src/game.js luStroll in the game)
 const NOWHERE = Vector2(-9000,-9000)
@@ -46,6 +48,7 @@ var young := false # Miss Orlanda has no title yet
 var haunted := "" # the ghost he is next to, as last told
 var visitor := "" # and the passer-by he may talk to
 var watched := false # the window of the hotel has him, as last told
+var fleeing := {} # regulars who run off for good -> seconds since they set out, -1 before
 var attending := {} # who came for a tale -> the cell the game has them in
 var lying := "[]" # what lies on the ground, as last told
 var guide := preload("res://guide.gd").new()
@@ -225,10 +228,26 @@ func converse(square: Node, who: String):
             elif far > 6.: send(square,who,goal,clampf(far/(1.3*square.bank.STROLLS[who][1]),HASTE,RUN))
             else: walking.erase(who)
     for id in visits.keys():
-        if id == partner or walking.has(id) or square.holds(id) or escorting(id): continue
+        if id == partner or walking.has(id) or square.holds(id) or escorting(id) or fleeing.has(id): continue
         if homes[id] == visits[id] and square.people[id].distance_to(square.hero) < LEFT_BEHIND: continue
         visits.erase(id)
         send(square,id,spot(square,homes[id],id),1.)
+
+# Out of the picture as fast as he can, as soon as the conversation lets him go; from then on he is not here.
+func flee(square: Node, delta: float):
+    for id in fleeing.keys():
+        if id == partner and fleeing[id] < 0.: continue
+        if fleeing[id] < 0.:
+            fleeing[id] = 0.
+            var e := entry(id)
+            send(square,id,spot(square,Vector2i(int(e.x),int(e.y)),id),1.)
+            square.bank.residents[id].pace = FLIGHT
+            homes.erase(id)
+            visits.erase(id)
+        fleeing[id] += delta
+        if square.actors[id].modulate.a > 0. and fleeing[id] < FLIES+1.: continue
+        fleeing.erase(id)
+        stay_away(square,id)
 
 func read(square: Node):
     var before = state.get("game")
@@ -247,6 +266,7 @@ func read(square: Node):
     if fresh:
         partner = ""
         visits.clear()
+        fleeing.clear()
         haunted = ""
         visitor = ""
         host.event("ghost:")
@@ -272,6 +292,10 @@ func read(square: Node):
         var e = state.ents.get(key)
         if not e:
             stay_away(square,id)
+            continue
+        if e.get("gone",false):
+            if fresh or not homes.has(id) and not fleeing.has(id): stay_away(square,id)
+            elif not fleeing.has(id): fleeing[id] = -1.
             continue
         var cell := Vector2i(int(e.x),int(e.y))
         var known = homes.get(id)
@@ -491,6 +515,7 @@ func frame(square: Node, delta: float):
     if who != "": square.speaker = who
     errands(square,delta,f[3])
     converse(square,who if who != "" else f[3] if attending.has(f[3]) else "")
+    flee(square,delta)
     escort(square,delta)
     haunt(square)
     # A ghost only speaks in the panel; it has no cell in the game.
@@ -529,7 +554,7 @@ func frame(square: Node, delta: float):
     for id in walking.keys():
         var w: Dictionary = square.bank.residents[id]
         # Nobody sees this part of the way: go on from where he comes into sight, or arrive.
-        while not seen(square,w.at) and w.way > 0:
+        while not fleeing.has(id) and not seen(square,w.at) and w.way > 0:
             w.at = w.route[w.next]
             if w.next == w.route.size()-1: w.way = -1
             elif seen(square,w.route[w.next+1]): break
@@ -542,6 +567,7 @@ func frame(square: Node, delta: float):
     for key in IDS:
         var id: String = IDS[key]
         var there: bool = seen(square,square.people[id]) if walking.has(id) else id == partner or square.holds(id) or entry(id).get("vis",false)
+        if fleeing.get(id,0.) > FLIES: there = false
         var body: Node2D = square.actors[id]
         body.modulate.a = move_toward(body.modulate.a,float(there),delta*2.5)
         body.visible = body.modulate.a > 0.

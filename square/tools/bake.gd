@@ -32,7 +32,7 @@ func _initialize():
     var walk := []
     for person in Bank.GUIDE.values(): walk.append(Bank.image_path(Bank.DIR+person.sheet))
     if not pack("walk",walk): return quit(1)
-    if not pack("cult",["res://strange/arm.png","res://strange/deep.png","res://strange/god.png"]): return quit(1)
+    if not pack("cult",["res://strange/arm.png","res://strange/dance.png","res://strange/deep.png","res://strange/fire.png","res://strange/god.png"]): return quit(1)
     if not pack("saucer",["res://strange/disc.png","res://strange/tarp.png","res://strange/pilot.png"]): return quit(1)
     for dir in ["screening","cafe","finale"]:
         var files := []
