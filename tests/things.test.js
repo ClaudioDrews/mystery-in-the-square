@@ -21,7 +21,8 @@ for (const c of E.CASES) {
 for (const [id, night] of [...Object.entries(period), ...Object.entries(strange.nights)])
     if (Things.CLUES[id]) {
         assert.equal(new Set(Things.CLUES[id]).size, Things.CLUES[id].length, `${id}: nothing drawn twice`);
-        if (night.clues) assert.equal(Things.CLUES[id].length, night.clues.length, id);
+        // Of the pages of the pilot's diary only three turn up in a night.
+        if (night.clues) assert.equal(Things.CLUES[id].length, night.play === 'missing' ? 3 : night.clues.length, id);
     }
     else assert.ok(!night.clues, `${id} has clues without drawings`);
 for (const [id, { clues }] of Object.entries(campaign.cases)) {

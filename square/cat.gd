@@ -1,6 +1,6 @@
 extends RefCounted
 # The black cat of the saucer's nights. He sits somewhere and waits to be found, on the second with a ball
-# that is a piece of it, on the third with his back to it; in a dark sector only his
+# that is a piece of it, on the third just there, where everybody passes; in a dark sector only his
 # eyes are seen from afar. He holds out a paw to whoever comes with nothing, and closes his eyes over a Churu.
 
 const WHO = "gato"

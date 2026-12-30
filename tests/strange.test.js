@@ -58,9 +58,10 @@ function deduce(g) {
         assert.deepEqual(all[0].order, g.story.order);
         return [all[0].liar];
     }
-    const left = Strange.candidates(Object.values(c.words), g.word, g.letters);
-    assert.equal(left.length, 1);
-    return NPCS.filter(x => c.words[x] === left[0]);
+    // The three pages against each of the five: none fits them all, most fit one, and somebody comes close.
+    const fits = x => g.story.pages.filter((page, i) => { assert.equal(said(x)[i], c.a[x][page]); return Strange.FITS[page].includes(x); }).length, score = NPCS.map(fits);
+    assert.ok(Math.max(...score) === 2 && score.filter(Boolean).length >= 4, score.join());
+    return ['gato'];
 }
 
 /** The booklet of the saucer: nobody reads it until the cat has had his Churu. */
@@ -139,8 +140,16 @@ const chosen = ids.filter(id => !process.env.ONLY || id === process.env.ONLY);
 assert.ok(chosen.length);
 for (const [id, c] of Object.entries(Strange.NIGHTS).filter(([id]) => chosen.includes(id))) {
     assert.ok(Stories.STORIES.some(s => s.id === id) && !E.CASES.some(s => s.id === id));
-    assert.deepEqual(Object.keys(c.reveal), NPCS);
-    assert.deepEqual(Object.keys(c.a), NPCS);
+    const cast = c.play === 'missing' ? [...NPCS, 'gato'] : NPCS;
+    assert.deepEqual(Object.keys(c.reveal), c.play === 'missing' ? ['gato'] : NPCS);
+    assert.deepEqual(Object.keys(c.a), cast);
+    if (c.play === 'missing') {
+        // It comes as a surprise: no text gives him away before he is named, nor to whoever loses.
+        const quiet = [c.title, c.blurb, c.lead, c.hint, c.disc, ...c.clues.flatMap(q => [q.name, q.look, q.ask]), ...NPCS.flatMap(x => c.a[x]), ...Object.values(Strange.NIGHTS.homens.reveal),
+            ...['goal_missing', 'done_missing', 'done_missing_again', 'thought_missing', 'page_rule', 'lead_page', 'lead_five', 'lu_say_missing', 'lu_say_again', 'wrong_sinais', ...['blackout', 'wrong', 'sanity', 'health'].map(k => `lost_${k}_sinais`)].map(k => tale('strange.' + k))];
+        quiet.forEach(line => assert.ok(!/\b(gatos?|cats?|miau|meow|patas?|paws?|ronron\w*|purr\w*|cauda|tail|pequeno|small)\b/i.test(line), 'it gives him away: ' + line));
+        assert.ok(c.clues.every(q => ok(q.look) === undefined) && c.a.gato.length === c.clues.length && NPCS.every(x => c.a[x].length === c.clues.length));
+    }
     const t = tally[id] = { won: 0, played: 0, dark: 0, minutes: [], who: new Set() };
     for (let seed = 1; seed <= 20; seed++) for (const sure of [true, false]) {
         const ui = page();
@@ -222,17 +231,29 @@ for (const [id, c] of Object.entries(Strange.NIGHTS).filter(([id]) => chosen.inc
         if (g.over) { t.dark++; ok(ui.result.title); ui.result.text.forEach(ok); continue; }
         const who = deduce(g);
         if (c.men) assert.deepEqual(NPCS.map(x => g.heard[x].filter((t, i) => t === c.a[x][i][0]).length).sort(), [0, 0, 1, 1, 3]);
-        if (c.play === 'cipher') { to(g, () => g.guests.gato); if (!g.over) { g.talkGuest('gato'); choose(g, P('name_show')); ui.closeDialog?.(); } if (g.over) { t.dark++; continue; } }
+        if (c.play === 'missing') {
+            // He says nothing of himself, and nobody sends anyone to him; but he can be asked like the rest.
+            assert.ok(!g.ui.logs.some(l => /\b(gato|cat)\b/i.test(l)), 'the square gives him away');
+            assert.ok(!/\b(gato|cat)\b/i.test(g.nextLead() + g.luNextText()));
+            if (seed % 2) {
+                to(g, () => g.guests.gato); if (g.over) { t.dark++; continue; }
+                g.talkGuest('gato');
+                for (const q of g.questions('gato')) if (!g.over) choose(g, q.ask);
+                if (g.over) { t.dark++; continue; }
+                assert.ok(g.diary().some(d => d.lines.some(l => l[0] === nm('gato'))));
+                ui.closeDialog();
+            }
+        }
         if (c.play !== 'rite') assert.equal(g.goal, P(c.men ? 'done_pieces' : 'done_' + c.play));
         assert.deepEqual(who, [g.story.culprit]);
         g.diary().forEach(s => { ok(s.title); s.lines.forEach(l => ok(l[1])); });
         const say = x => {
             if (c.play === 'rite') return choose(g, nm(x)), choose(g, P('sure_yes'));
-            to(g, () => g.ent[x]);
+            to(g, () => g.guests[x] || g.ent[x]);
             if (g.over) return;
-            g.talk(x);
+            x === 'gato' ? g.talkGuest(x) : g.talk(x);
             if (g.story.forgot?.[x]) choose(g, P('insist'));
-            if (!g.over) choose(g, P(c.play === 'cipher' ? 'give' : 'accuse')), choose(g, P('sure_yes'));
+            if (!g.over) choose(g, P('accuse')), choose(g, P('sure_yes'));
         };
         if (c.play === 'rite') {
             walk(g, p => p.x >= 14 && p.x <= 19 && p.y >= 11 && p.y <= 15);
@@ -255,7 +276,7 @@ for (const [id, c] of Object.entries(Strange.NIGHTS).filter(([id]) => chosen.inc
         say(who[0]);
         if (g.over && !ui.result.win) { t.dark++; continue; }
         assert.ok(g.over && ui.result.win && ui.result.vision && ui.result.face === (id === 'sinais' ? 'gato' : who[0]) && ui.result.vision === ({ balao: 'hop', homens: 'call', sinais: 'leave' }[id] || 'calm'));
-        if (id === 'sinais') assert.equal(ui.result.text.at(-1), c.coda[who[0]]);
+        if (id === 'sinais') assert.equal(ui.result.text.at(-1), c.coda[g.story.host]);
         ok(ui.result.title); ui.result.text.forEach(ok);
         t.won++; t.minutes.push(g.min); t.who.add(who[0]);
     }
@@ -268,10 +289,10 @@ for (const [id, c] of Object.entries(Strange.NIGHTS).filter(([id]) => chosen.inc
     // The cat is there whatever happens, and the men come with the tarpaulin.
     if (c.kind === 'saucer') assert.ok(g.guests.gato.here && !!g.guests.preto === (id !== 'sinais') && far(g.guests.gato, Strange.DISC) < 6);
 }
-// The second night by the line at the top alone: whoever it sends one to is there and has it to give, first in the list.
+// The second and the third night by the line at the top alone: whoever it sends one to is there and has it to give, first in the list.
 const led = { men: 0, done: 0 };
-if (chosen.includes('homens')) for (let seed = 1; seed <= 40; seed++) {
-    const ui = page(), g = Stories.create('homens', ui), P = (k, v) => g.P(k, v), seen = {};
+for (const id of ['homens', 'sinais'].filter(id => chosen.includes(id))) for (let seed = 1; seed <= 40; seed++) {
+    const ui = page(), g = Stories.create(id, ui), P = (k, v) => g.P(k, v), seen = {};
     g.start(seed * 7919); g.goLive();
     to(g, () => Strange.DISC); g.act(P('disc'));
     for (let guard = 0; guard < 80 && !g.over && !(g.complete && !g.silent.length); guard++) {
@@ -281,11 +302,11 @@ if (chosen.includes('homens')) for (let seed = 1; seed <= 40; seed++) {
         ok(lead);
         if (!at) {
             // Nobody in particular: anybody who has not been asked about the cat, or about the rest.
-            const cat = g.courting, x = NPCS.find(x => g.story.forgot[x] || (cat ? !g.story.catAsked.includes(x) : g.left(x).length));
+            const cat = g.courting, x = NPCS.find(x => g.story.forgot?.[x] || (cat ? !g.story.catAsked.includes(x) : g.left(x).length));
             assert.ok(x, why);
             to(g, () => g.ent[x]); if (g.over) break;
             g.talk(x);
-            if (g.story.forgot[x]) choose(g, P(g.news ? 'show_news' : 'insist'));
+            if (g.story.forgot?.[x]) choose(g, P(g.news ? 'show_news' : 'insist'));
             else choose(g, cat ? P('cat_ask') : g.left(x)[0].ask);
             continue;
         }
@@ -293,7 +314,7 @@ if (chosen.includes('homens')) for (let seed = 1; seed <= 40; seed++) {
         // The night went on during the walk: the line may say something else by now.
         g.aimed = null; g.nextLead();
         if (!g.aimed || far(g.aimed, at) > 0) continue;
-        const guest = ['preto', 'preto2', 'gato'].find(x => far(g.guests[x], at) === 0), x = NPCS.find(x => far(g.ent[x], at) === 0), item = g.hunted.find(i => !i.found && i.x === at.x && i.y === at.y);
+        const guest = ['preto', 'preto2', 'gato'].find(x => g.guests[x] && far(g.guests[x], at) === 0), x = NPCS.find(x => far(g.ent[x], at) === 0), item = g.hunted.find(i => !i.found && i.x === at.x && i.y === at.y);
         if (item) { if (item.how === 'dig') g.sniff(); else g.take(item); seen.item = 1; }
         else if (guest) {
             g.talkGuest(guest); assert.ok(ui.open && first().hot, why);
@@ -305,17 +326,17 @@ if (chosen.includes('homens')) for (let seed = 1; seed <= 40; seed++) {
             assert.ok(x, why);
             g.talk(x);
             assert.ok(first().hot && first().label !== P('cat_ask'), why + first().label);
-            if (!g.story.forgot[x] && g.witnessItem?.witness === x) { assert.equal(first().label, P('ask_piece'), why); seen.witness = 1; }
+            if (!g.story.forgot?.[x] && g.witnessItem?.witness === x) { assert.equal(first().label, g.witnessAsk(x), why); seen.witness = 1; }
             first().fn();
         }
         ui.closeDialog();
     }
     assert.ok(g.over || g.complete && !g.silent.length, 'the line at the top leads nowhere: ' + JSON.stringify([seed, g.min, g.nextLead()]));
-    if (!g.over) assert.ok(seen.witness && seen.lu && seen.cat, JSON.stringify([seed, seen]));
-    led.men += seen.men || 0; led.done += !g.over;
+    if (!g.over) assert.ok(seen.witness && (id === 'sinais' ? !seen.cat : seen.lu && seen.cat), JSON.stringify([seed, seen]));
+    led.men += seen.men || 0; led.done += !g.over && id === 'homens';
 }
 if (chosen.includes('homens')) assert.ok(led.men >= 5 && led.done >= 30, JSON.stringify(led));
 if (process.env.WHY) console.log(tally, led);
-for (const [id, t] of Object.entries(tally)) assert.ok(t.who.size === 5 && t.won >= 22, `${id}: ${JSON.stringify({ ...t, who: [...t.who] })}`);
+for (const [id, t] of Object.entries(tally)) assert.ok(t.who.size === (id === 'sinais' ? 1 : 5) && t.won >= 22, `${id}: ${JSON.stringify({ ...t, who: [...t.who] })}`);
 if (chosen.includes('balao')) assert.ok(pairs.size >= 5, 'always the same two mistakes: ' + [...pairs]);
 console.log(`PASS: strange nights (${language}): ${chosen.length} of ${ids.length} stories, one answer each; ` + Object.entries(tally).map(([id, t]) => `${id} ${t.won}/${t.played - (t.lost || 0)} in ${Math.round(Math.min(...t.minutes))}-${Math.round(Math.max(...t.minutes))} min`).join(', ') + '.');
