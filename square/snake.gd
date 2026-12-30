@@ -1,4 +1,4 @@
-extends Node2D
+extends RefCounted
 
 # The boitatá, the snake of fire (scenes.gd). Whoever is accused in "The light that ate eyes" turns into it, in
 # the place where they stand, and it winds away over the ground until nothing is left. It is as thin as a ghost and

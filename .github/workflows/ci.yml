@@ -12,3 +12,18 @@ jobs:
           node-version: '22'
       - run: npm test
       - run: npm run build:godot -- --page
+  square:
+    # The Pages workflow performs the same check on main before publication.
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      GODOT: 4.7.2
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the native square
+        run: |
+          bin=Godot_v$GODOT-stable_linux.x86_64
+          curl -fsSL -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot/releases/download/$GODOT-stable/$bin.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          mv "$RUNNER_TEMP/$bin" "$RUNNER_TEMP/godot"
+          PATH="$RUNNER_TEMP:$PATH" square/tools/check.sh

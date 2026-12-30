@@ -45,6 +45,7 @@ jobs:
           templates=~/.local/share/godot/export_templates/$GODOT.stable
           mkdir -p $templates && cp ~/godot/*.zip ~/godot/version.txt $templates/
           export PATH=~/godot:$PATH
+          square/tools/check.sh
           npm run build:godot
           test -s godot/square/index.wasm && test -s godot/square/index.pck
           test -s godot/square/art.pck && test -s godot/sound-worker.js
