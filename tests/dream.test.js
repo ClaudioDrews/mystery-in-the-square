@@ -6,7 +6,7 @@ const lead = require('../src/localization.js').lead = process.env.LEAD === 'lu' 
 const E = require('../src/engine.js');
 const { nm } = require('../src/game.js');
 const Stories = require('../src/stories.js');
-const { FIRE, GROVE, COST, RETURN, PAGES } = require('../src/dream.js');
+const { FIRE, GROVE, COST, RETURN, PAGES, CHORUS, REACH } = require('../src/dream.js');
 const Runes = require('../src/runes.js');
 const { language, strange, tale } = require('../src/localization.js');
 const { NPCS } = E, ID = 'sonho', FIRE_SIDE = { x: 10, y: 17 }, c = strange.nights[ID], X = c.texts;
@@ -19,6 +19,8 @@ const page = () => {
 };
 const begin = (seed, ui = page()) => { const g = Stories.create(ID, ui); g.start(seed); g.goLive(null, []); return g; };
 const choose = (g, label) => { const o = g.ui.open?.options.find(o => o.label === label); assert.ok(o, label + ' | ' + g.ui.open?.options.map(o => o.label).join(' / ')); o.fn(); };
+/** Everything found, the Ankh too, as if it had been dug up. */
+const found = g => { if (!g.ankh) g.items.push({ id: 'ankh', clue: PAGES + 1, how: 'dig', x: 10, y: 17, node: 'lixo' }); g.items.forEach(i => { if (i.clue != null) i.found = true; }); };
 const offers = (g, label) => !!g.ui.open?.options.some(o => o.label === label);
 /** What the picture of a phone holds around the player. */
 const look = g => { const on = Math.abs(g.p.x - FIRE.x) <= 2 && Math.abs(g.p.y - FIRE.y) <= 4 && g.omen.fire && g.omen.dancers > 0; if (on !== !!g.seeing) g.behold(on); };
@@ -45,8 +47,8 @@ function to(g, at) {
 }
 const ask = (g, x) => { to(g, () => g.ent[x]); if (!g.over) { g.talk(x); g.ui.shown = true; } return !g.over; };
 
-/** One night. `show`: to how many the statuette is shown; `gaze`: for how many beats of .7 s he goes to look at the dance. */
-function play(seed, show, gaze = 0, check = false) {
+/** One night. `careful`: he rests with the companion and with Dr. Emi when his sanity is low. `show`: to how many the statuette is shown; `gaze`: for how many beats of .7 s he goes to look at the dance. */
+function play(seed, show, gaze = 0, check = false, careful = false) {
     const ui = page();
     let g = begin(seed, ui), shown = 0;
     const again = () => { ui.closeDialog(); const s = g.save(); assert.ok(s); g = Stories.restore(ID, ui, s); look(g); };
@@ -60,8 +62,22 @@ function play(seed, show, gaze = 0, check = false) {
             if (g.over) break;
         }
         if (g.en < 20 && g.monster) g.useItem('monster');
+        if (careful && g.san < 60 && g.guests.emi.here && !g.story.emi?.includes('calm')) {
+            to(g, () => g.guests.emi); if (g.over) break;
+            g.talkGuest('emi'); choose(g, c.emi.calm[0]); ui.closeDialog();
+        }
         const near = g.itemNear;
         if (near?.clue != null) { g.take(near); ui.closeDialog(); continue; }
+        // The last page has told of the Ankh: to the fire, a look at it, and the dog.
+        if (g.seeking && far(g.p, g.ankh) > 1) {
+            to(g, () => FIRE_SIDE);
+            for (let i = 0; i < 8 && !g.over; i++) g.idle();
+            if (!g.over) g.act(X.look_fire);
+            if (!g.over) g.sniff();
+            if (!g.over) to(g, () => g.ankh);
+            continue;
+        }
+        if (g.seeking) { g.sniff(); assert.ok(g.over || g.ankh.found); continue; }
         const left = g.silent.sort((a, b) => far(g.p, g.ent[a]) - far(g.p, g.ent[b]));
         // Things as Christopher finds them, people as they come.
         if (left.length && (guard % 3 || g.hunted.every(i => i.found))) {
@@ -178,6 +194,7 @@ assert.equal(sleepers.size, 5);
     g.pagesToRead = [];
     for (const x of [...NPCS]) { g.story.first ||= x; g.story.answers[x] = ['dream', 0, 1, 2, 3]; }
     g.items.filter(i => i.clue != null).forEach((i, n) => { g.p = { x: 16, y: 4 }; g.take(i); ok(ui.papers.at(-1).text); if (n) assert.equal(ui.papers.at(-1).note, c.found[n - 1]); });
+    g.take(g.ankh);
     g.pagesToRead = [];
     g.tell();
     g.idle();
@@ -207,7 +224,7 @@ for (const id of ['open', 'tell']) {
     all(others[0]); now('others_more');
     others.forEach(all); all(g.sleeper); now('search');
     g.items.find(i => i.id === 'page0').found = true; now('search_more');
-    g.items.forEach(i => { if (i.clue != null) i.found = true; }); now('tell');
+    found(g); now('tell');
     assert.equal(new Set(said).size, said.length);
     for (const key of Object.keys(X).filter(k => /^(lu|think)_/.test(k) && !k.endsWith('_claudio'))) assert.ok(X[key + '_claudio'] && X[key + '_claudio'] !== X[key], key);
 }
@@ -226,6 +243,41 @@ for (const id of ['open', 'tell']) {
     beside(); assert.notEqual(ui.open.text, g.W('lu_dance')); assert.ok(!offers(g, X.show));
     choose(g, X.show_pages); beside();
     assert.ok(scenes === 2 && !offers(g, X.show_pages) && !offers(g, X.show_page));
+}
+// The fire can be examined from its edge: the fire itself, and then nobody, one of them or all of them.
+{
+    const ui = page(), g = begin(13, ui), offered = () => g.nearby().some(o => o.id === X.look_fire), look = () => { g.san = g.en = 100; g.act(X.look_fire); return ui.logs.at(-1); };
+    g.p = { x: 10, y: 17 }; assert.ok(!offered());
+    g.story.lit = true; assert.ok(offered());
+    assert.equal(look(), X.fire_none); assert.ok(ui.logs.includes(X.fire_look));
+    g.story.ran.bento = g.min - RETURN; assert.equal(look(), X.fire_one);
+    g.story.ran.guri = g.min - RETURN; assert.equal(look(), X.fire_many);
+    g.p = { x: 16, y: 5 }; assert.ok(!offered());
+}
+// Each page costs sanity. The last one shows the Ankh before it is read; the Ankh lies buried two steps from the fire,
+// only the dog finds it and only from near, and whoever is asked about it says where without saying it.
+for (let seed = 1; seed <= 30; seed++) {
+    const ui = page(); let g = begin(seed * 31, ui);
+    const pages = g.items.filter(i => i.id.startsWith?.('page'));
+    g.story.first = 'bento'; g.story.answers.bento = ['dream'];
+    pages.forEach((p, n) => {
+        const san = g.san = 90; assert.ok(!g.ankh && !g.story.lit);
+        g.take(p); assert.equal(g.san, san - COST.page); assert.equal(ui.papers.length, n < PAGES - 1 ? n + 1 : PAGES + 1);
+    });
+    const [vision, last] = ui.papers.slice(-2);
+    assert.ok(vision.vision === 'ankh' && vision.text === X.ankh_call && last.page != null && last.note === c.found[PAGES - 1]);
+    assert.ok(far(g.ankh, FIRE) === 2 && E.walkable(g.ankh.x, g.ankh.y) && !g.inSight(g.ankh) && g.isDark(GROVE) && g.omen.fire && g.omen.dancers === CHORUS);
+    assert.equal(g.nextLead(), X.goal_ankh);
+    g.items.find(i => i.id === 'statue').found = true;
+    g = Stories.restore(ID, ui, g.save());
+    g.p = { x: 16, y: 5 }; g.sniff(); assert.equal(ui.logs.at(-1), X.no_scent);
+    g.p = { x: 14, y: 16 }; g.san = 20; assert.deepEqual(g.hints, [c.bench.ankh]); g.san = 90;
+    g.talkLu(); choose(g, X.ask_ankh); assert.ok(ui.open.text.includes(X.hint_ankh) && g.luNextText() === X.hint_ankh && g.standing === 'ankh_more');
+    g.guests.emi.here = true; g.menuEmi('...'); choose(g, X.ask_ankh); assert.equal(ui.open.text, c.emi.ankh);
+    g.p = { x: 7, y: 18 }; assert.ok(far(g.p, g.ankh) <= REACH); g.sniff(); assert.ok(!g.ankh.found && !ui.logs.at(-1).includes(X.no_scent));
+    g.p = { x: 10, y: 17 }; g.sniff();
+    assert.ok(g.ankh.found && !g.seeking && ui.papers.at(-1).text === X.ankh_look && !g.hints.includes(c.bench.ankh) && g.stage === 'others');
+    g.menuEmi('...'); assert.ok(!offers(g, X.ask_ankh));
 }
 // Dr. Emi says nothing of use, calms a little, and does not run from the statuette.
 {
@@ -255,7 +307,7 @@ for (const id of ['open', 'tell']) {
     g.story.first = 'bento'; g.story.answers.bento = ['dream']; bench();
     for (const x of NPCS) g.story.answers[x] = ['dream', 0, 1, 2, 3];
     bench();
-    g.items.forEach(i => { if (i.clue != null) i.found = true; }); bench();
+    found(g); bench();
     assert.equal(new Set(all).size, 4, 'he has kept up with it');
     const before = g.words.Doceira.length;
     g.story.lit = true;
@@ -278,8 +330,8 @@ assert.equal(new Set(Object.values(Runes.ROUND).map(String)).size, syllables.siz
 for (let i = 0; i < PAGES; i++) assert.ok(!/undefined|NaN|[\u0b80-\u0bff]/.test(Runes.page(i)));
 
 const tally = {};
-for (const [name, show, gaze] of [['nobody', 0, 0], ['two', 2, 15], ['all', 5, 0], ['all, and looks', 5, 20]]) {
-    const all = tally[name] = Array.from({ length: 40 }, (_, i) => play((i + 1) * 104729 + 7, show, gaze, i < 10));
+for (const [name, show, gaze, careful] of [['nobody', 0, 0], ['two', 2, 15], ['all', 5, 0], ['all, and looks', 5, 20], ['one, with care', 1, 0, true], ['two, with care', 2, 0, true]]) {
+    const all = tally[name] = Array.from({ length: 40 }, (_, i) => play((i + 1) * 104729 + 7, show, gaze, i < 10, careful));
     if (process.env.WHY) {
         const won = all.filter(r => r.win), mean = k => Math.round(won.reduce((n, r) => n + r[k], 0) / won.length), why = {};
         all.forEach(r => { if (!r.win) why[r.why] = (why[r.why] || 0) + 1; });
@@ -287,5 +339,6 @@ for (const [name, show, gaze] of [['nobody', 0, 0], ['two', 2, 15], ['all', 5, 0
     }
 }
 const won = Object.values(tally).map(all => all.filter(r => r.win).length);
-assert.ok(won[0] >= 38 && won[1] >= 34 && won[2] >= 28 && won[3] >= 2 && won[3] <= 24, JSON.stringify(won));
+// Showing the statuette about is paid for: it takes rest to bear the ring at the end, and even so some nights are lost.
+assert.ok(won[0] >= 38 && won.slice(1, 4).every(n => n >= 1 && n <= 16) && won[4] >= 34 && won[5] >= 22, JSON.stringify(won));
 console.log(`PASS: the shared dream (${language}, as ${nm('me')}): of 40 nights won ${won.join(', ')}, with the statuette shown to ${Object.keys(tally).join('; ')}`);

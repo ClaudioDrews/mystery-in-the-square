@@ -45,7 +45,7 @@
         update() { render(); saveSoon(); },
         end(r) { if (!game.guided) dropSave(); r.vision ||= r.reveal?.vision; if (r.vision) behold(r); else showEnd(r); },
         freeAsk(x) { freeAsk(x); },
-        paper(p, item) { openPaper(p, item && window.Things.of(game, item)); },
+        paper(p, item) { papers.push([p, item && window.Things.of(game, item)]); if (!$('ovPaper').classList.contains('on')) nextPaper(); else $('pClose').textContent = L('field.next').toUpperCase(); },
         table() { openTable(); },
         read(id) {
             if (kept().reads.includes(id))
@@ -1379,14 +1379,19 @@
     };
     /** A page as it lies in the hand. In runes nobody can read it. */
     const sheetHtml = ({ text, runes, signs, page }, art) => page != null ? `<div class="sheet drawn"><i class="drawing" role="img" aria-label="${esc(text)}" style="background-image:url(${window.DREAM.drawings});background-position:${page * 100 / 3}% 0"></i><div role="img" aria-label="${esc(T('strange.runes_label'))}">${window.Runes.page(page)}</div></div>` : `<div class="sheet${runes ? ' runes' : ''}"${runes ? ` role="img" aria-label="${esc(T('strange.runes_label'))}"` : ''}>${picture(art)}${runes ? signs ? window.Runes.order(signs) : window.Runes.html() : text.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
+    // Papers that come together are read one after the other.
+    const papers = [];
+    const closeLabel = $('pClose').textContent;
+    function nextPaper() { openPaper(...papers.shift()); }
     function openPaper({ title, text, runes, page, vision, note }, art) {
         stopMove();
         $('pTitle').textContent = title;
-        $('pBody').innerHTML = (vision ? `<img class="vision" alt="" src="${window.DREAM.vision}">` : '') + (page != null ? [note, text].filter(Boolean).map(t => `<p class="told">${esc(t)}</p>`).join('') : '') + sheetHtml({ text, runes, page }, art);
+        $('pBody').innerHTML = (vision ? `<img class="vision ${vision}" alt="" src="${window.DREAM[vision]}">` : '') + (page != null ? [note, text].filter(Boolean).map(t => `<p class="told">${esc(t)}</p>`).join('') : '') + sheetHtml({ text, runes, page }, art);
+        $('pClose').textContent = papers.length ? L('field.next').toUpperCase() : closeLabel;
         $('pBody').scrollTop = 0;
         $('ovPaper').classList.add('on');
     }
-    $('pClose').onclick = () => { $('ovPaper').classList.remove('on'); render(); queueMicrotask(showScene); };
+    $('pClose').onclick = () => { if (papers.length) return nextPaper(); $('ovPaper').classList.remove('on'); render(); queueMicrotask(showScene); };
     // --- the sundial: a number in the hand goes to the place that is touched
     let inHand = null, tableSays = '';
     function openTable() { stopMove(); inHand = null; tableSays = ''; $('ovTable').classList.add('on'); renderTable(); }
@@ -1953,6 +1958,7 @@
         accuseFrom = null;
         boardOnlyPairs = false;
         ui.closeDialog();
+        papers.length = 0;
         ['ovIntro', 'ovEnd', 'ovDiary', 'ovItems', 'ovAccuse', 'ovCfg', 'ovLibrary', 'ovReplay', 'ovPaper', 'ovTable', 'ovBrief', 'ovHistory', 'ovScene'].forEach(id => $(id).classList.remove('on'));
         document.querySelectorAll('button[data-m]').forEach(x => x.classList.toggle('on', x.dataset.m === mode));
     }
@@ -2090,6 +2096,7 @@
     function showEnd(r) {
         stopMove();
         coach();
+        papers.length = 0;
         ['ovDiary', 'ovAccuse', 'ovCfg', 'ovItems', 'ovTable', 'ovPaper'].forEach(id => $(id).classList.remove('on'));
         directSelected = null;
         accuseFrom = null;

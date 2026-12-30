@@ -1,17 +1,19 @@
 /* The first night of the cult: everybody is said to have had the same dream, and one of the five did not. Nobody is
- * accused. The five are asked, a statuette and four pages are found, and whoever is shown the statuette runs off and
+ * accused. The five are asked, a statuette and four pages are found, the last page tells of an Ankh buried by the fire, and whoever is shown the statuette runs off and
  * comes back in a hood, to dance around a green fire. A class on top of the strange nights (strange.js); its texts
  * are in "strange.nights.sonho" of the locales, and the square draws the fire (square/fire.gd). */
 (function(root) {
     'use strict';
     // The lawn beside the path, in the sector of the statue of Simões Lopes Neto, and that sector.
     const FIRE = { x: 11, y: 19 }, GROVE = 'Q2';
-    // What it all costs, in sanity: finding the statuette, each one who runs, and the dance, for each dancer, by the
+    // What it all costs, in sanity: finding the statuette, each page, each one who runs, and the dance, for each dancer, by the
     // second while he only looks and by the minute while he does something else.
-    const COST = { statue: 8, flight: 9, second: .3, minute: 1.2 };
+    const COST = { statue: 8, page: 4, flight: 9, second: .3, minute: 1.2 };
     const RETURN = 5; // minutes until whoever ran is back among the dancers
     const TIRED = 12; // energy at which the page warns that the night ends with it
-    const CHORUS = 3; // how many dance in the last picture, at the least
+    const CHORUS = 3; // how many dance once the last page is found, and in the last picture, at the least
+    const REACH = 6; // steps from which the dog smells the Ankh, and no farther
+    const ROUND = 4; // steps from which the fire can be examined
     const PAGES = 4;
 
     /** The class of this night. */
@@ -88,15 +90,22 @@
             /** The man on the bench has a mind of his own: the next step, in his manner. */
             benchSays() {
                 const B = this.c.bench;
+                if (this.seeking)
+                    return [B.ankh];
                 return [...this.dancers ? [B.dance] : [], ...this.story.lit ? [B.fire] : [], ...B[this.stage], B.always];
             }
+            /** Of the chanting he complains however the player feels. */
+            get hints() { const said = super.hints; return said.length && this.seeking ? this.benchSays() : said; }
             // --- where the search stands
             get statue() { return !!this.items.find(i => i.id === 'statue')?.found; }
-            get pages() { return this.items.filter(i => i.id !== 'statue' && i.clue != null && i.found); }
+            get pages() { return this.items.filter(i => i.id.startsWith?.('page') && i.found); }
+            /** The Ankh is there only from the moment the last page tells of it. */
+            get ankh() { return this.items.find(i => i.id === 'ankh'); }
+            get seeking() { return !!this.ankh && !this.ankh.found; }
             /** Who slept without the dream, known only once somebody has told it. */
             get sleeper() { return this.story.first && this.story.awake.find(x => x !== this.story.first); }
-            get complete() { return !!this.story.first && !this.silent.length && this.statue && this.pages.length === PAGES; }
-            get stage() { return !this.story.first ? 'talk' : this.silent.length ? 'others' : this.complete ? 'tell' : 'search'; }
+            get complete() { return !!this.story.first && !this.silent.length && this.statue && this.pages.length === PAGES && !!this.ankh?.found; }
+            get stage() { return this.seeking ? 'ankh' : !this.story.first ? 'talk' : this.silent.length ? 'others' : this.complete ? 'tell' : 'search'; }
             get goal() { return this.W(this.stage === 'talk' ? 'goal' : 'goal_' + this.stage); }
             /** Only the way to the companion is ever pointed at: nobody says where anything lies. */
             nextLead() { return this.goal + (this.complete ? this.bearing(this.ent.lu) : ''); }
@@ -183,7 +192,7 @@
                     this.ui.log(this.W('fire'), 'warn');
             }
             // --- the dance
-            get dancers() { return Object.values(this.story.ran).filter(at => this.min - at >= RETURN).length; }
+            get dancers() { return Math.max(this.story.called ? CHORUS : 0, Object.values(this.story.ran).filter(at => this.min - at >= RETURN).length); }
             get omen() {
                 const { lit } = this.story, end = this.last === 'dance';
                 return { ...super.omen, fire: lit || end, dancers: end ? Math.max(CHORUS, Object.keys(this.story.ran).length) : this.dancers };
@@ -235,7 +244,43 @@
                 this.story.tired = this.en <= TIRED;
             }
             // --- what lies about
-            clueText(item) { return this.W(item.id === 'statue' ? 'statue_got' : 'page_got', { n: this.pages.length }); }
+            clueText(item) { return this.W(item.id === 'statue' ? 'statue_got' : item.id === 'ankh' ? 'ankh_got' : 'page_got', { n: this.pages.length }); }
+            get noScent() { return this.W('no_scent'); }
+            things() {
+                const list = super.things();
+                if (this.story.lit && far(this.p, FIRE) <= ROUND)
+                    list.unshift({ label: this.W('look_fire'), cost: 'examine', fn: () => this.lookAtFire() });
+                return list;
+            }
+            /** The fire, and then whoever is around it. */
+            lookAtFire() {
+                this.ui.closeDialog();
+                this.pay('examine');
+                if (this.over)
+                    return;
+                this.sceneLines([this.W('fire_look'), this.W(this.seeking ? 'fire_chant' : this.dancers > 1 ? 'fire_many' : this.dancers ? 'fire_one' : 'fire_none')]);
+                this.ui.update();
+            }
+            /** The last page shows the Ankh before it lets itself be read. From then on it lies buried two steps from
+             *  the fire, and the fire has its ring, whoever was shown the statuette. */
+            callAnkh() {
+                const st = this.story, taken = new Set(this.items.filter(i => !i.found && i.x != null).map(i => this.k(i))), spots = [];
+                for (let y = FIRE.y - 2; y <= FIRE.y + 2; y++)
+                    for (let x = FIRE.x - 2; x <= FIRE.x + 2; x++)
+                        if (far({ x, y }, FIRE) === 2 && E.walkable(x, y))
+                            spots.push({ x, y });
+                const free = spots.filter(at => !taken.has(this.k(at))), at = (free.length ? free : spots)[this.w.seed % (free.length || spots.length)];
+                this.items.push({ id: 'ankh', clue: PAGES + 1, quest: true, kind: 'quest', how: 'dig', reach: REACH, found: false, node: 'lixo', ...at });
+                if (!this.isDark(GROVE)) {
+                    this.w.blackout[GROVE] = this.min;
+                    this.blackout(GROVE);
+                }
+                st.called = true;
+                st.back = this.dancers;
+                this.remark(null);
+                this.ui.log(this.W('chant'), 'warn');
+                this.ui.paper({ title: this.W('ankh'), text: this.W('ankh_call'), vision: 'ankh' });
+            }
             take(item) {
                 if (item.clue == null)
                     return super.take(item);
@@ -244,10 +289,19 @@
                 if (item.id === 'statue') {
                     this.san -= COST.statue;
                     this.ui.log(this.W('vision_log', { n: COST.statue }), 'warn');
-                    this.ui.paper({ title: this.W('statue'), text: `${this.W('statue_look')}\n\n${this.W('vision')}\n\n${this.W('vision_back')}`, vision: true }, item);
+                    this.ui.paper({ title: this.W('statue'), text: `${this.W('statue_look')}\n\n${this.W('vision')}\n\n${this.W('vision_back')}`, vision: 'vision' }, item);
                     this.checkDeath();
                 }
+                else if (item.id === 'ankh')
+                    this.ui.paper({ title: this.W('ankh'), text: this.W('ankh_look') }, item);
                 else {
+                    this.san -= COST.page;
+                    this.ui.log(this.W('page_log', { n: COST.page }), 'warn');
+                    this.checkDeath();
+                    if (this.over)
+                        return;
+                    if (this.pages.length === PAGES)
+                        this.callAnkh();
                     this.ui.paper({ ...this.sheetOf(item), note: this.c.found[this.pages.length - 1] });
                 }
                 this.ui.update();
@@ -259,6 +313,14 @@
                 const o = [];
                 if (this.complete)
                     o.push({ label: this.W('tell'), hot: true, fn: () => this.tell() });
+                if (this.seeking)
+                    o.push({ label: this.W('ask_ankh'), cost: 'topic', hot: true, fn: () => {
+                            this.pay('topic');
+                            if (this.over)
+                                return;
+                            this.story.told.ankh = true;
+                            this.luSay(this.W('ask_ankh'), this.W('hint_ankh'));
+                        } });
                 // What was found is talked over when the player brings it to the companion.
                 const { told } = this.story, n = this.pages.length, bring = (label, scene, done) => o.push({ label: this.W(label), cost: 'topic', hot: !this.complete, fn: () => {
                         this.pay('topic');
@@ -298,21 +360,27 @@
             }
             /** Where the search stands for the two of them: what is said has to fit what has been heard so far. */
             get standing() {
-                const { answers, first } = this.story, heard = NPCS.filter(x => answers[x]);
+                const { answers, first, told } = this.story, heard = NPCS.filter(x => answers[x]);
+                if (this.stage === 'ankh' && told.ankh)
+                    return 'ankh_more';
                 if (this.stage === 'others')
                     return 'others_' + (heard.some(x => this.left(x).length) ? 'half' : heard.length === 1 ? 'one' : heard.some(x => x !== first && x !== this.sleeper) ? 'more' : 'sleeper');
                 return this.stage === 'search' && this.pages.length && this.pages.length < PAGES ? 'search_more' : this.stage;
             }
             luGreeting() { return this.lu.trust < 45 ? super.luGreeting() : this.W('lu_' + this.standing, this.sleeper && this.asleep); }
-            luNextText() { return this.W('think_' + this.standing, this.sleeper && this.asleep); }
+            luNextText() { return this.seeking ? this.W('hint_ankh') : this.W('think_' + this.standing, this.sleeper && this.asleep); }
             // --- Dr. Emi, who has one just like it
             emiText(text) { return text; }
-            emiExtras() { return this.statue ? [['statue', this.W('show'), () => this.c.emi.statue]] : []; }
+            emiExtras() {
+                return [...this.seeking ? [['ankh', this.W('ask_ankh'), () => this.c.emi.ankh]] : [], ...this.statue ? [['statue', this.W('show'), () => this.c.emi.statue]] : []];
+            }
             // --- what is written down
             diary() {
                 const { answers } = this.story, list = [];
                 if (this.statue)
                     list.push({ title: this.W('statue'), lines: [], note: this.W('statue_look'), thing: true });
+                if (this.ankh)
+                    list.push({ title: this.W('ankh'), lines: [], note: this.W(this.seeking ? 'ankh_call' : 'ankh_look'), thing: true });
                 list.push({ title: this.P('d_said'), lines: NPCS.filter(x => answers[x]).flatMap(x => answers[x].map(i => [nm(x), this.answer(x, i), this.questions(x).find(q => q.i === i).ask])) });
                 for (const item of this.pages)
                     list.push({ title: `${this.W('page')} ${item.clue}`, lines: [], note: this.sheetOf(item).text, sheet: this.sheetOf(item) });
@@ -329,7 +397,7 @@
             }
         };
     }
-    const api = { dream, FIRE, GROVE, COST, RETURN, PAGES };
+    const api = { dream, FIRE, GROVE, COST, RETURN, PAGES, CHORUS, REACH };
     if (typeof module !== 'undefined' && module.exports)
         module.exports = api;
     else

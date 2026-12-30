@@ -5706,7 +5706,7 @@
           "tell": "Contar para {lu} o que encontraste",
           "lu_talk": "Vamos perguntar pra eles, um de cada vez. Eu começaria por quem tá com a pior cara. O problema é escolher.",
           "lu_search": "Já ouvimos todo mundo, e ainda tá faltando alguma coisa. Olha o Christopher: não tira o focinho do chão. Eu ia atrás dele.",
-          "lu_tell": "Tá, {me}, para um pouco. Cinco pessoas, quatro páginas que ninguém lê e essa coisa no teu bolso. Me conta do começo, que eu não tô conseguindo juntar.",
+          "lu_tell": "Tá, {me}, para um pouco. Cinco pessoas, quatro páginas que ninguém lê, uma cruz do Egito e essa coisa no teu bolso. Me conta do começo, que eu não tô conseguindo juntar.",
           "statue": "Estatueta de osso",
           "statue_look": "Cabe na palma da mão. É de osso, amarelada, polida por muitos dedos. Tem corpo de gente, encolhido, e um polvo onde devia haver um rosto. A noite está fria, e ela está morna, como se alguém acabasse de largar.",
           "statue_got": "No caminho do Theatro, achaste uma estatueta de osso.",
@@ -5761,7 +5761,27 @@
           "lu_dance_claudio": "Não olha muito praquela roda, {me}. Eu já tava batendo o pé no ritmo, e nem música tem.",
           "show_page": "Mostrar a página",
           "show_pages": "Mostrar as páginas",
-          "vision_back": "Quando a praça volta, Christopher está sentado em cima do teu pé, com todo o peso que tem, como quem segura um balão. Alguém nesta praça deve saber o que é isto. O jeito de descobrir é mostrar."
+          "vision_back": "Quando a praça volta, Christopher está sentado em cima do teu pé, com todo o peso que tem, como quem segura um balão. Alguém nesta praça deve saber o que é isto. O jeito de descobrir é mostrar.",
+          "goal_ankh": "Encontra o Ankh.",
+          "ankh": "Ankh",
+          "ankh_call": "Encontre o Ankh ou enlouqueça.",
+          "ask_ankh": "Sabes onde eu encontro um Ankh?",
+          "hint_ankh": "Às vezes é preciso perder um pouco de sanidade para não enlouquecer completamente.",
+          "page_log": "As letras se mexem quando desvias o olho. (−{n} sanidade)",
+          "chant": "Do gramado do Simões Lopes Neto vem um canto baixo. Os de capuz dançam em volta do fogo verde e agora cantam, numa língua sem um único som que conheças.",
+          "ankh_got": "Desenterraste o Ankh. O canto para no meio de uma nota. A dança, não.",
+          "ankh_look": "Uma cruz com uma argola em cima, como as do Egito, de bronze esverdeado, do tamanho da tua mão. Tem terra nas gravações, e a terra em volta não tinha marca de pá. É fria e pesada. Desde que a seguras, a tua mão não treme.",
+          "no_scent": "Christopher fareja, fareja, senta e olha para longe. O que falta não está perto daqui.",
+          "look_fire": "Examinar a fogueira",
+          "fire_look": "Chegas a mão perto do fogo verde, e ela não esquenta. A lenha está inteira, sem uma marca de queimado. As chamas se inclinam para o teu lado, e não há vento. Christopher fica atrás das tuas pernas.",
+          "fire_none": "Não há ninguém em volta. Mas a grama está amassada num círculo perfeito, por muitos pés descalços, e as marcas são de agora.",
+          "fire_one": "Uma pessoa só dança em volta do fogo, de manto preto, descalça. Ela passa tão perto que o manto roça no teu braço. Procuras o rosto dentro do capuz e encontras só o verde das chamas. O jeito de andar, esse tu conheces: é de alguém daqui da praça.",
+          "fire_many": "Os de capuz giram todos para o mesmo lado, descalços, sem esbarrar e sem cansar. Tentas contar quantos são e, a cada volta, perdes a conta no mesmo lugar. Entre um manto e outro há um espaço vazio, do tamanho exato de uma pessoa. Quando chegas perto, ele para na tua frente.",
+          "fire_chant": "Os de capuz giram e cantam baixinho, todos com a mesma voz. Não entendes uma palavra, mas sabes qual vem depois. Entre um manto e outro há um espaço vazio, do tamanho exato de uma pessoa. Cada vez que ele passa por ti, demora um pouco mais.",
+          "lu_ankh": "{me}, que cara é essa? O que foi que tu viu naquela página?",
+          "lu_ankh_claudio": "Que foi, {me}? Tu ficou parada, olhando pro nada. Até o Christopher estranhou.",
+          "lu_ankh_more": "Ainda não achou? Eu tô contigo, {me}. Com medo, mas tô.",
+          "lu_ankh_more_claudio": "Nada ainda? Vamos lá, {me}. Quanto antes a gente achar, antes a gente vai pra casa."
         },
         "end": [
           "A fogueira continua acesa no gramado. Ninguém põe lenha, e ela não baixa. Em volta, os de capuz completam mais uma volta e começam outra, descalços na grama molhada, sem cantar e sem cansar. Nenhum pé faz barulho.",
@@ -5789,7 +5809,8 @@
             "Ficar um pouco com ele",
             "Ele não explica nada. Senta contigo na beira da fonte e fala de um boteco que fechou. Quando percebes, estás respirando devagar."
           ],
-          "statue": "Bah, tenho uma igual em casa, no armário das coisas de RPG. A minha é de resina. Essa está melhor acabada."
+          "statue": "Bah, tenho uma igual em casa, no armário das coisas de RPG. A minha é de resina. Essa está melhor acabada.",
+          "ankh": "A resposta pode estar no coração da loucura."
         },
         "found": [
           "Uma folha solta, grossa como couro, de um papel que ninguém fabrica há muito tempo. Está seca, embora tudo em volta esteja molhado. Que figura é esta? E que língua é esta embaixo, toda em curvas, sem um único traço reto?",
@@ -6038,6 +6059,18 @@
               "E a estatueta tem a cara dele. A página também."
             ],
             [
+              "L",
+              "E essa cruz do Egito, enterrada do lado da fogueira? Quem é que enterra isso numa praça de Pelotas?"
+            ],
+            [
+              "C",
+              "Alguém que não queria que achassem."
+            ],
+            [
+              "L",
+              "Ou que queria."
+            ],
+            [
               "C",
               "Tá. Agora eu fiquei preocupado. Amanhã a gente procura alguém que saiba ler isso."
             ],
@@ -6188,7 +6221,8 @@
           ],
           "always": "Se eu sonhei? Eu não durmo. Fico de olhos fechados, conferindo.",
           "fire": "Fogo verde. No meu tempo era vermelho, e já dava trabalho.",
-          "dance": "Estão dançando ali no gramado, e música, nada. Já vi casamento assim. Não acabou bem."
+          "dance": "Estão dançando ali no gramado, e música, nada. Já vi casamento assim. Não acabou bem.",
+          "ankh": "Os cânticos dessa ciranda em volta da fogueira estão me enlouquecendo."
         }
       },
       "mare": {

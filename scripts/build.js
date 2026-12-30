@@ -10,8 +10,8 @@ const script = value => `<script>\n${value.replace(/<\/script/gi,'<\\/script')}\
 const portraits = Object.fromEntries(['me','lu','bento','fiscal','tereza','guri','leitor','atriz','dama','antonio','coronel','orlanda','tipografo','catador','acendedor','jornaleiro','irma','bacharel','rimadora','momo','doceira','gauderio','herdeiro','vigia','ramiro','soprano','poeta','barqueiro','vedete','simoes','preto','preto2','samman','sapo','carmen','emi','osiris','hensen','rosa','rei','notarial','capanga','estagiario','menendez','terminal','noemia','flavio','jarra','gato','piloto'].map(x => [x, 'data:image/webp;base64,' + fs.readFileSync(path.join(root, `src/portraits/${x}.webp`)).toString('base64')]));
 // The things on the ground, small, for the album and the papers of the painted page.
 const things = { ...JSON.parse(fs.readFileSync(path.join(root, 'src/things.json'))), sheet: 'data:image/webp;base64,' + fs.readFileSync(path.join(root, 'src/things.webp')).toString('base64') };
-// The night of the shared dream: the four drawings side by side, and what the statuette shows.
-const dream = Object.fromEntries(['drawings', 'vision'].map(x => [x, 'data:image/webp;base64,' + fs.readFileSync(path.join(root, `src/${x}.webp`)).toString('base64')]));
+// The night of the shared dream: the four drawings side by side, what the statuette shows and what the last page does.
+const dream = Object.fromEntries(['drawings', 'vision', 'ankh'].map(x => [x, 'data:image/webp;base64,' + fs.readFileSync(path.join(root, `src/${x}.webp`)).toString('base64')]));
 const sound = name => 'data:audio/mpeg;base64,' + fs.readFileSync(path.join(root, `src/sounds/${name}.mp3`)).toString('base64');
 const sounds = { roost: ['roost-1','roost-2','roost-3'].map(sound), thunder: [sound('thunder')] };
 // Music is streamed from files beside the page.

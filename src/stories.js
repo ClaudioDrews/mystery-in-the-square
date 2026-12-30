@@ -142,18 +142,20 @@
             this.pay('sniff');
             if (this.over)
                 return;
-            const left = this.hunted.filter(i => !i.found), near = left.filter(i => i.x != null).sort((a, b) => this.steps(a) - this.steps(b))[0];
+            const left = this.hunted.filter(i => !i.found), near = left.filter(i => i.x != null && (i.reach == null || this.steps(i) <= i.reach)).sort((a, b) => this.steps(a) - this.steps(b))[0];
             if (!near)
-                return this.ui.log(S(left.length ? 'sniff_none' : 'sniff_done'), 'dim');
+                return this.ui.log(left.length ? this.noScent : S('sniff_done'), 'dim');
             const n = this.steps(near), arrow = n ? this.ui.arrow?.(near.x - this.p.x, near.y - this.p.y) || '' : '';
             if (n <= 1) {
                 if (near.how === 'dig')
                     this.ui.log(S('dug'), 'clue');
                 return this.take(near);
             }
-            this.ui.log(near.how === 'dig' && n <= 4 ? S('sniff_dig', { n, arrow }) : S('sniff_far', { place: NODES[near.node].locationPhrase, n, arrow }), 'hint');
+            this.ui.log(near.how === 'dig' && n <= (near.reach ?? 4) ? S('sniff_dig', { n, arrow }) : S('sniff_far', { place: NODES[near.node].locationPhrase, n, arrow }), 'hint');
             this.ui.update();
         }
+        /** What the dog says when something is still missing and he smells none of it. An item with a "reach" is smelt only from that near. */
+        get noScent() { return S('sniff_none'); }
         steps(at) { return far(this.p, at); }
         note(x, text) { if (!this.story.notes.some(n => n.x === x && n.text === text)) this.story.notes.push({ x, text }); }
         // --- talk, without a model

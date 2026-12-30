@@ -5754,7 +5754,7 @@
           "tell": "Tell {lu} what you found",
           "lu_talk": "Let's ask them, one at a time. I'd start with whoever looks worst. The hard part is choosing.",
           "lu_search": "We've heard everybody, and something's still missing. Look at Christopher: he won't lift his nose off the ground. I'd follow him.",
-          "lu_tell": "Okay, {me}, stop for a minute. Five people, four pages nobody can read, and that thing in your pocket. Tell me from the beginning, because I can't put it together.",
+          "lu_tell": "Okay, {me}, stop for a minute. Five people, four pages nobody can read, a cross from Egypt, and that thing in your pocket. Tell me from the beginning, because I can't put it together.",
           "statue": "Bone statuette",
           "statue_look": "It fits in the palm of a hand. It is bone, yellowed, polished by many fingers. It has the body of a person, huddled up, and an octopus where there should be a face. The night is cold, and it is warm, as if somebody had just let go of it.",
           "statue_got": "On the path of the Theatro you found a bone statuette.",
@@ -5809,7 +5809,27 @@
           "lu_dance_claudio": "Don't look at that ring too long, {me}. I was already tapping my foot, and there isn't even any music.",
           "show_page": "Show the page",
           "show_pages": "Show the pages",
-          "vision_back": "When the square comes back, Christopher is sitting on your foot with all the weight he has, like someone holding down a balloon. Somebody in this square must know what this is. The way to find out is to show it."
+          "vision_back": "When the square comes back, Christopher is sitting on your foot with all the weight he has, like someone holding down a balloon. Somebody in this square must know what this is. The way to find out is to show it.",
+          "goal_ankh": "Find the Ankh.",
+          "ankh": "Ankh",
+          "ankh_call": "Find the Ankh or go mad.",
+          "ask_ankh": "Do you know where I can find an Ankh?",
+          "hint_ankh": "Sometimes you have to lose a little sanity so as not to go completely mad.",
+          "page_log": "The letters move when you look away. (−{n} sanity)",
+          "chant": "A low chant comes from the lawn of Simões Lopes Neto. The hooded ones are dancing around the green fire and now they sing, in a language without a single sound you know.",
+          "ankh_got": "You have dug up the Ankh. The chant stops in the middle of a note. The dance does not.",
+          "ankh_look": "A cross with a loop on top, like the ones from Egypt, in greenish bronze, the size of your hand. There is earth in the engravings, and the ground around it had no mark of a shovel. It is cold and heavy. Since you took hold of it, your hand has not been shaking.",
+          "no_scent": "Christopher sniffs, sniffs, sits down and looks into the distance. What is missing is not near here.",
+          "look_fire": "Examine the bonfire",
+          "fire_look": "You hold your hand close to the green fire, and it does not get warm. The wood is whole, without a single burn mark. The flames lean towards you, and there is no wind. Christopher stays behind your legs.",
+          "fire_none": "There is nobody around it. But the grass is trodden down in a perfect circle, by many bare feet, and the marks are fresh.",
+          "fire_one": "A single person is dancing around the fire, in a black robe, barefoot. They pass so close that the robe brushes your arm. You look for the face inside the hood and find only the green of the flames. The walk is one you know: it belongs to somebody from this square.",
+          "fire_many": "The hooded ones all turn the same way, barefoot, never bumping into each other and never tiring. You try to count them and, on every turn, you lose count at the same place. Between two of the robes there is an empty space, exactly the size of a person. When you come close, it stops in front of you.",
+          "fire_chant": "The hooded ones turn and sing under their breath, all with the same voice. You do not understand a word, but you know which one comes next. Between two of the robes there is an empty space, exactly the size of a person. Each time it passes you, it lingers a little longer.",
+          "lu_ankh": "{me}, what's that face? What did you see in that page?",
+          "lu_ankh_claudio": "What is it, {me}? You just stood there staring at nothing. Even Christopher noticed.",
+          "lu_ankh_more": "Still haven't found it? I'm with you, {me}. Scared, but I'm with you.",
+          "lu_ankh_more_claudio": "Nothing yet? Come on, {me}. The sooner we find it, the sooner we go home."
         },
         "end": [
           "The bonfire is still burning on the lawn. Nobody adds wood, and it does not die down. Around it the hooded ones finish one more turn and begin another, barefoot on the wet grass, without singing and without tiring. Not one foot makes a sound.",
@@ -5837,7 +5857,8 @@
             "Stay with him for a while",
             "He explains nothing. He sits with you on the edge of the fountain and talks about a bar that closed down. Before you know it, you are breathing slowly."
           ],
-          "statue": "Bah, I have one just like it at home, in the cupboard with my RPG things. Mine is resin. This one is better made."
+          "statue": "Bah, I have one just like it at home, in the cupboard with my RPG things. Mine is resin. This one is better made.",
+          "ankh": "The answer may be in the heart of madness."
         },
         "found": [
           "A loose sheet, thick as leather, of a paper nobody has made for a long time. It is dry, although everything around it is wet. What figure is this? And what language is this underneath, all curves, without a single straight stroke?",
@@ -6086,6 +6107,18 @@
               "And the statuette has his face. So does the page."
             ],
             [
+              "L",
+              "And that cross from Egypt, buried next to the fire? Who buries a thing like that in a square in Pelotas?"
+            ],
+            [
+              "C",
+              "Somebody who didn't want it found."
+            ],
+            [
+              "L",
+              "Or who did."
+            ],
+            [
               "C",
               "Okay. Now I'm worried. Tomorrow we find somebody who can read this."
             ],
@@ -6236,7 +6269,8 @@
           ],
           "always": "Did I dream it? I don’t sleep. I keep my eyes closed and check on things.",
           "fire": "A green fire. In my day they were red, and that was trouble enough.",
-          "dance": "They’re dancing over there on the lawn, and not a note of music. I’ve seen weddings like that. They didn’t end well."
+          "dance": "They’re dancing over there on the lawn, and not a note of music. I’ve seen weddings like that. They didn’t end well.",
+          "ankh": "The chanting of that ring around the bonfire is driving me mad."
         }
       },
       "mare": {
