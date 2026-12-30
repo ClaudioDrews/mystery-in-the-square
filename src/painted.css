@@ -334,3 +334,8 @@ body:has(#app.paint){background:#05060a}
 }
 /* What a discovery means is read whole, also in a low window. */
 #app.paint.desk #dlg:has(.learn) #dlgText{max-height:max(21vh,calc(170px / var(--ts)))}
+
+/* The tutorial scrolls instead of covering the controls of a small phone. */
+@media (orientation:portrait) and (max-height:680px){
+ #app.paint.world.touring:not(.desk) #coach{max-height:calc(100dvh - var(--top-height,96px) - 260px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;font-size:13px;line-height:1.35}
+}

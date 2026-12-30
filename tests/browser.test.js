@@ -83,8 +83,7 @@ async function touch(browser) {
         const coach = await page.locator('#coach').boundingBox(), main = await page.locator('#bA').boundingBox(), pad = await page.locator('#pad').boundingBox();
         for (const box of [main, pad])
             assert.ok(box.x >= 0 && box.x + box.width <= width && box.y + box.height <= height, 'controls outside viewport');
-        // To do: at 320 px the tutorial still covers the top of the controls.
-        for (const box of width > 320 ? [main, pad] : [])
+        for (const box of [main, pad])
             assert.ok(coach.y + coach.height <= box.y || coach.x >= box.x + box.width || box.x >= coach.x + coach.width, 'tutorial overlaps controls');
     }
     await page.tap('#coachLeave');
