@@ -148,7 +148,8 @@ const GROUP = Vector2i(4,7)
 const HALT = Vector2(6,22) # seconds
 const PATIENCE = 12. # seconds beside Cláudio, on top of LINGER, before they go on
 const HAUNT = Vector2(50,140) # seconds between two ghosts
-var free := false # whether tonight is the walk
+var free := false # whether people cross all the time: on the walk, and on a night that asks for it ("crowd")
+var crowd := false # such a night, where only the ghosts of its company come
 var coming: Array = [] # [who, gate, seconds left] of the group on its way
 var spirits: Array = [] # which ghosts are still to come
 var chill := 60.
@@ -250,7 +251,7 @@ func visits(delta: float, hero: Vector2, seen: Callable):
 
 # Who may cross the square on the walk.
 func strollers() -> Array:
-    return walkers.keys().filter(func(id): return not walkers[id].seat and not walkers[id].tale and not walkers[id].ghost and not walkers[id].guide)
+    return walkers.keys().filter(func(id): return not walkers[id].seat and not walkers[id].tale and not walkers[id].ghost and not walkers[id].guide and not called(walkers[id]))
 
 func parade(delta: float, hero: Vector2, seen: Callable):
     var about := 0
@@ -291,7 +292,7 @@ func parade(delta: float, hero: Vector2, seen: Callable):
         chill = randf_range(HAUNT.x,HAUNT.y)
         if walkers.values().any(func(w): return (w.ghost or w.guide) and w.shown > 0.): return
         if spirits.is_empty():
-            spirits = walkers.keys().filter(func(id): return walkers[id].ghost and not walkers[id].tale and not walkers[id].guide)
+            spirits = walkers.keys().filter(func(id): return walkers[id].ghost and not walkers[id].tale and not walkers[id].guide and (not crowd or company == null or company.has(id)))
             spirits.shuffle()
         for id in spirits:
             if not arrive(walkers[id],hero,seen): continue

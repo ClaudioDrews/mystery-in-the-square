@@ -491,6 +491,7 @@ class Page:
     var omen = null
     var screening = null
     var stroll := false
+    var crowd := false
     var escort := false
     var guide = null
     var coronel = null
@@ -504,7 +505,7 @@ class Page:
     func state() -> String:
         var people := {}
         for id in ents: people[id] = {"x":ents[id].x,"y":ents[id].y,"vis":not id in unseen and not id in gone,"gone":id in gone,"name":id,"near":false,"suspect":false}
-        return JSON.stringify({"me":{"x":me.x,"y":me.y},"ents":people,"dark":dark,"rain":true,"weather":weather,"lang":"en","lead":lead,"game":game,"chatter":chatter,"guests":guests,"items":items,"omen":omen,"screening":screening,"stroll":stroll,"escort":escort,"guide":guide,"coronel":coronel,"ze":ze,"miss":miss,"fireflies":fireflies,"scene":{"x":17,"y":15,"name":"Scene"}})
+        return JSON.stringify({"me":{"x":me.x,"y":me.y},"ents":people,"dark":dark,"rain":true,"weather":weather,"lang":"en","lead":lead,"game":game,"chatter":chatter,"guests":guests,"items":items,"omen":omen,"screening":screening,"stroll":stroll,"crowd":crowd,"escort":escort,"guide":guide,"coronel":coronel,"ze":ze,"miss":miss,"fireflies":fireflies,"scene":{"x":17,"y":15,"name":"Scene"}})
     func step(x: int, y: int) -> String:
         steps.append(Vector2i(x,y))
         me = Vector2i(x,y)
@@ -1648,6 +1649,16 @@ func check_dream(scene: Node, page: Page, run: Callable):
     tell.call({"kind":"cult","deep":1,"end":"","fire":true,"dancers":1},true)
     run.call(.2)
     expect(scene.people["Seu Bento"] == link.NOWHERE and fire.dancers.size() == 1 and fire.dancers[0].come == 1.,"As it was left")
+    # All the while people pass by, in the picture too.
+    page.crowd = true
+    tell.call(page.omen,true)
+    var passers := {}
+    for i in 180:
+        run.call(.5)
+        for id in scene.bank.strollers():
+            if scene.bank.walkers[id].here and link.seen(scene,scene.bank.walkers[id].at): passers[id] = true
+    expect(passers.size() >= 2,"Passers-by: %s" % [passers.keys()])
+    page.crowd = false
     page.gone = []
     page.dark.Q2 = false
     tell.call(null,true)

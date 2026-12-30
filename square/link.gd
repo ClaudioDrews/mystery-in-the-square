@@ -333,7 +333,8 @@ func read(square: Node):
     square.bank.hints = state.get("hints",[])
     # Not everybody is about every night.
     square.bank.company = state.get("company")
-    square.bank.free = state.get("stroll",false)
+    square.bank.crowd = state.get("crowd",false)
+    square.bank.free = state.get("stroll",false) or square.bank.crowd
     square.pane.tonight = square.bank.company == null or square.bank.company.has("window")
     if fresh:
         square.settle_weather()
@@ -715,7 +716,7 @@ func haunt(square: Node):
     # While they talk nobody walks off.
     if panel and visitor != "": return
     var close := company(square)
-    if close not in VISITORS.values() and not (square.bank.free and close in PASSERS.values()): close = ""
+    if close not in VISITORS.values() and not (square.bank.free and not square.bank.crowd and close in PASSERS.values()): close = ""
     if close == visitor: return
     visitor = close
     host.event("near:"+close)
