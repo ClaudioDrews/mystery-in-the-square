@@ -1497,6 +1497,39 @@ func check_strange(scene: Node, page: Page, run: Callable):
         print("Left behind, from %s: %.1f s, he runs %d px, view changes pace by %.1f px a frame at most" % [cell,time,strange.lane.from.distance_to(strange.lane.to),jerk])
         expect(came and under < 190. and strange.height() > 600. and strange.lane.from.distance_to(strange.lane.to) > 240.,"He does not come running")
         expect(time > 10. and time < 20. and jerk < 6. and page.events.count("away") == 1,"The scene of the one left behind")
+    # The third night: the pilot by the saucer in plain sight, with his mate; he comes along, and he and the cat go to the saucer.
+    var flier: Dictionary = scene.bank.walkers.piloto
+    var cat: Dictionary = scene.bank.walkers.gato
+    page.me = Vector2i(21,16)
+    page.omen = {"kind":"saucer","deep":0,"end":""}
+    page.guests = {"gato":{"x":18,"y":15,"name":"Cat","fed":true},"piloto":{"x":25,"y":17,"name":"Pilot"},"flavio":{"x":28,"y":13,"name":"F"},"rimadora":{"x":31,"y":5,"name":"J"},"ramiro":{"x":7,"y":4,"name":"R"}}
+    page.game += 1
+    page.rev += 1
+    var poses := {}
+    for i in 300:
+        scene._process(1./30)
+        poses[flier.act.frame] = true
+        expect(flier.act.row == 3,"He stands with his mate")
+    for id in page.guests: expect(scene.bank.walkers[id].here and scene.bank.walkers[id].shown > .9,"Not there on the third night: %s" % id)
+    expect(poses.size() >= 4 and scene.open_at(flier.at) and absf(flier.at.x-strange.DISC.x) > 100. and flier.at.y > strange.DISC.y-30.,"The pilot is hidden by the saucer")
+    page.guests.piloto = {"x":19,"y":16,"name":"Pilot"}
+    page.rev += 1
+    var going := false
+    for i in 300:
+        scene._process(1./30)
+        going = going or flier.moving
+    expect(going and flier.at.distance_to(link.middle(scene,Vector2i(19,16))) < 130.,"He walks to where he is wanted")
+    page.guests.gato = {"x":22,"y":16,"name":"Cat","fed":true}
+    page.guests.piloto = {"x":25,"y":17,"name":"Pilot"}
+    page.rev += 1
+    run.call(6.)
+    expect(cat.at.distance_to(link.middle(scene,Vector2i(22,16))) < 130. and cat.shown > .9,"The cat is by the hatch")
+    page.guests = {}
+    page.omen = {"kind":"saucer","deep":0,"end":"leave"}
+    page.rev += 1
+    run.call(1.)
+    expect(flier.shown == 0. and cat.shown == 0.,"They are aboard")
+    page.guests = {}
     # The cult: green lamps, people of the water only in the dark, and never close to him for long.
     page.omen = {"kind":"cult","deep":0,"end":""}
     page.me = Vector2i(5,14)

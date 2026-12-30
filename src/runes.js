@@ -18,6 +18,8 @@
 若有人问你是哪家的，请离开。没有简短的回答。
 
 背面手写：他们坐在一起不说话。查明有何用处。`;
+    // The service order of the last night, torn between one sign and the next.
+    const ORDER = `把黑猫带回家`;
     const SIGNS = {
         如: 'M1 4L9 7M1 13L5 7M5 4L9 1', 何: 'M1 4L5 10M1 4L9 7M5 7L9 10', 冒: 'M1 1L9 4M1 4L9 13M1 13L9 1', 充: 'M1 4L9 7M1 13L5 7M5 1L5 7',
         本: 'M1 10L5 4M5 1L5 13M5 4L9 10', 地: 'M1 4L9 7M1 10L5 7M5 7L5 13', 居: 'M1 4L9 10M1 10L9 13M1 13L9 1', 民: 'M1 4L9 13M1 13L5 10M5 1L5 7',
@@ -44,13 +46,16 @@
         没: 'M1 4L9 13M5 1L5 7M5 1L9 7', 简: 'M1 1L9 7M1 4L5 7M1 10L9 7', 短: 'M1 4L9 1M1 7L9 4M5 4L5 13', 回: 'M1 1L1 13M1 13L9 10M5 10L9 4',
         答: 'M1 1L9 10M1 7L9 10M5 4L9 1', 背: 'M1 1L9 13M1 4L5 10M1 10L9 4', 面: 'M1 4L9 13M1 7L5 4M1 13L9 1', 手: 'M1 7L5 10M5 1L5 13M5 10L9 7',
         写: 'M1 1L9 10M1 10L9 1M5 13L9 10', 坐: 'M1 7L5 1M5 1L5 13M5 4L9 7', 在: 'M1 1L9 4M1 7L5 4M1 7L5 13', 起: 'M1 1L5 7M1 10L9 4M1 10L9 13',
-        话: 'M1 1L9 10M1 13L9 4M5 13L9 10', 查: 'M1 7L5 4M1 13L5 10M5 1L5 13M5 4L9 7', 处: 'M1 1L5 4M1 7L9 4M1 13L5 7'
+        话: 'M1 1L9 10M1 13L9 4M5 13L9 10', 查: 'M1 7L5 4M1 13L5 10M5 1L5 13M5 4L9 7', 处: 'M1 1L5 4M1 7L9 4M1 13L5 7', 把: 'M1 4L9 1M1 10L5 4M1 13L9 1',
+        黑: 'M1 1L9 13M1 13L9 1M5 1L5 10', 猫: 'M1 4L9 7M1 7L9 10M5 1L5 7', 带: 'M1 7L5 1M5 1L5 13M5 1L9 7'
     };
     const DOT = 'M3 12L5 14M5 12L3 14';
     const draw = d => `<svg class="rune" viewBox="0 0 10 15"><path d="${d}"/></svg>`;
     /** The whole page, one paragraph for each of the guide. */
     const html = () => TEXT.split('\n\n').map(p => `<p>${p.match(/[\u4e00-\u9fff][^\u4e00-\u9fff]?/g).map(([c, end]) => `<span>${draw(SIGNS[c])}${end ? draw(DOT) : ''}</span>`).join('<wbr>')}</p>`).join('');
-    const api = { html, TEXT, SIGNS };
+    /** The service order, with a gap for each sign still missing. */
+    const order = found => '<p class="order">' + [...ORDER].map((c, i) => `<span${found.includes(i) ? '>' + draw(SIGNS[c]) : ' class="gap">'}</span>`).join('') + '</p>';
+    const api = { html, order, TEXT, ORDER, SIGNS };
     if (typeof module !== 'undefined' && module.exports)
         module.exports = api;
     else

@@ -86,6 +86,8 @@ const TALE = {
     "capanga": {"sheet":"capanga", "pace":62., "stride":90.},
     "estagiario": {"sheet":"estagiario", "pace":70., "stride":66., "size":.8}, # a small lad with a big head
     "menendez": {"sheet":"menendez", "pace":58., "stride":88.},
+    "flavio": {"sheet":"flavio", "pace":74., "stride":92.},
+    "piloto": {"sheet":"piloto", "pace":70., "stride":88.}, # strange.gd decides his poses
     "gato": {"sheet":"gato", "pace":0., "stride":60., "still":true}, # cat.gd decides his poses
     "jarra": {"sheet":"jarra", "pace":0., "stride":60.}, # drawn by scenes.gd in the place of the regulars
 }
@@ -505,7 +507,7 @@ func act(body: Node2D, w: Dictionary, time: float):
     if w.moving:
         row = 0 if w.heading == 0 else 1 if w.heading > 0 else 2
         frame = int(w.phase*w.rows[w.names[row]])%int(w.rows[w.names[row]])
-        turned = -1. if row == 0 and w.left else 1.
+        turned = -1. if w.left and (row == 0 or w.act.get("profile",false)) else 1.
     body.draw_set_transform(Vector2(0,0. if w.moving else -.45*sin(time*2.8)),0,Vector2(turned,1.))
     stamp(body,w,frame,row)
     if w.act.box != null:

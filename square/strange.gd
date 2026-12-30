@@ -23,6 +23,10 @@ const TOO_LATE = [ # seconds, row, column, how high he jumps
 const STAYS = {"hop":5.6,"call":8.4,"tarp":4.2}
 # Where they stand when the view comes to the saucer at the end, from its middle.
 const MARKS = {"gato":Vector2(98,112), "preto":Vector2(-82,94), "preto2":Vector2(-142,98)}
+# The pilot among the people of the square, on the last night: row and frame, and for how long. A sip now and then.
+const WHO = "piloto"
+const SIPS = [[3.2,4],[.35,5],[1.7,6],[.35,5],[2.6,4],[1.8,0],[1.2,1],[1.6,0]]
+const SAYS = [[.9,0],[1.1,3],[1.3,0],[.9,1]]
 const PORTS = [Vector2(-160,-150),Vector2(-132,-135),Vector2(-72,-122),Vector2(24,-120),Vector2(12,-91)]
 const REACH = 150. # how close to one of the water before it runs
 const MOST = 3
@@ -166,10 +170,22 @@ func advance(delta: float):
     if god.visible:
         god.position = square.camera.position
         god.queue_redraw()
+    if square.bank.walkers[WHO].here: stands(square.bank.walkers[WHO])
     if saucer and square.in_view(DISC):
         disc.queue_redraw()
         smoke.queue_redraw()
     queue_redraw()
+
+func stands(w: Dictionary):
+    var poses: Array = SAYS if square.dialogue and square.speaker == WHO else SIPS
+    var at := fmod(clock,poses.reduce(func(sum,pose): return sum+pose[0],0.))
+    var frame := 0
+    for pose in poses:
+        at -= pose[0]
+        if at < 0.:
+            frame = pose[1]
+            break
+    w.act = {"row":3, "frame":frame, "side":1., "box":null, "profile":true}
 
 # --- Arms: bubbles first, then up, swaying for a while, down again.
 func reach(arm: Dictionary, delta: float):

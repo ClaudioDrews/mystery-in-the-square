@@ -60,7 +60,7 @@ def carve(char, taken):
 
 
 source = SOURCE.read_text()
-text = re.search(r'const TEXT = `(.*?)`', source, re.S)[1]
+text = ''.join(re.search(rf'const {name} = `(.*?)`', source, re.S)[1] for name in ('TEXT', 'ORDER'))
 taken, signs = set(), {}
 for char in dict.fromkeys(re.findall(r'[\u4e00-\u9fff]', text)):
     signs[char] = carve(char, taken)

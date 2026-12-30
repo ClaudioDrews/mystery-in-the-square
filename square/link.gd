@@ -13,7 +13,7 @@ const HERO = "Cláudio"
 const TILE = 32
 const FAR = 620. # a jump this long is a new game or a scene change, not a walk
 # The men in black are where they are said to be: they only walk for as long as they are being watched.
-const SLIPS = ["preto","preto2"]
+const SLIPS = ["preto","preto2","piloto"]
 const HASTE = 1.5 # of their usual pace, when the lights go out and they move
 const RUN = 1.7 # Lu has a run of her own
 const BRISK = 92. # and never goes faster than this about the square, however long the way around a hedge is
@@ -349,7 +349,7 @@ func attend(square: Node, fresh: bool):
         # even when it is to be alive again.
         # At the end they wait by the saucer: the view gets there before anybody could walk.
         var finale: bool = square.strange.leaving() and square.strange.MARKS.has(id)
-        var appears: bool = finale or (ghost or was) and w.here and w.at.distance_to(home) > FAR and not seen(square,w.at)
+        var appears: bool = finale or (ghost or was) and w.here and w.at.distance_to(home) > FAR and not seen(square,w.at) or id == square.cat.WHO and w.here and attending.get(id) != cell
         if fresh or not w.here or appears:
             attending[id] = cell
             w.merge({"here":true,"stay":1e9,"at":home,"errand":false},true)

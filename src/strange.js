@@ -1,7 +1,7 @@
 /* The strange nights: a cult that calls something up out of the water, and a saucer on the lawn. In all
  * but the last one of the five regulars is not what they seem. Every story is another puzzle with a single
  * answer: compare dreams, match three signs, put pages in order, spot who is not from here, and find
- * out that it is none of them. Texts are in the "strange" part of the locales. The page and Godot learn from "omen" how it looks. */
+ * out by asking eight people that it is none of them. Texts are in the "strange" part of the locales. The page and Godot learn from "omen" how it looks. */
 (function(root) {
     'use strict';
     const node = typeof module !== 'undefined' && module.exports;
@@ -23,13 +23,8 @@
     const BASIN = { x0: 15, y0: 12, x1: 18, y1: 14 };
     // Which piece of the second night is round.
     const BALL = 2;
-    // The last night: which of the five each page of the diary could be about. All of them fit the cat.
-    const FITS = [['bento', 'leitor'], ['guri'], ['fiscal', 'leitor'], ['tereza', 'guri'], ['bento'], ['fiscal', 'tereza']];
-    /** Three pages that no one of the five fits, though at least four fit one of them and somebody fits two. */
-    const TRIPLES = FITS.flatMap((_, a) => FITS.flatMap((_, b) => FITS.map((_, c) => [a, b, c]))).filter(([a, b, c]) => a < b && b < c).filter(three => {
-        const all = three.flatMap(i => FITS[i]), who = [...new Set(all)], most = Math.max(...who.map(x => all.filter(y => y === x).length));
-        return who.length >= 4 && most === 2;
-    });
+    // The last night: who comes besides the five to be asked, and how many of the eight the companion takes on, at how many minutes each.
+    const MORE = ['rimadora', 'flavio', 'ramiro'], SHARE = 4, INTERVIEW = 8;
 
     /** Every order of a list. */
     const orders = list => list.length < 2 ? [list] : list.flatMap((x, i) => orders([...list.slice(0, i), ...list.slice(i + 1)]).map(rest => [x, ...rest]));
@@ -70,12 +65,15 @@
             K(key, values) { return this.P(`${key}_${this.c.kind}`, values); }
             /** And one that belongs to this night alone, if it has one. */
             own(key, values) { return Localization.told(`strange.${key}_${this.tale}`) ? this.P(`${key}_${this.tale}`, values) : this.K(key, values); }
-            text(key) { return key === 'context' ? this.c.blurb : key === 'title' ? this.c.title : key === 'open' ? fill(this.c.lead, { me: nm('me'), lu: nm('lu') }) : key === 'open_hint' ? this.c.hint : this.P(key); }
+            text(key) { return key === 'context' ? this.c.blurb : key === 'title' ? this.c.title : key === 'open' ? fill(this.c.lead, { me: nm('me'), lu: nm('lu') }) : key === 'open_hint' ? this.c.play !== 'missing' || !this.story || this.story.step === 'look' ? this.c.hint : this.sharing.length ? this.P('hint_team') : '' : this.P(key); }
             get landmark() { return this.cult ? { x: 17, y: 11, name: NODES.monu.name } : { ...DISC, name: this.P('disc_name') }; }
             get progress() {
                 const { play } = this.c, all = this.hunted.length;
                 if (this.c.men && this.complete)
                     return { label: this.P('hud_local'), text: `${NPCS.filter(x => !this.left(x).length).length}/5` };
+                if (play === 'missing')
+                    return ['look', 'gather'].includes(this.story.step) ? { label: this.P('hud_missing'), text: this.P('hud_count', { n: this.story.step === 'look' ? 0 : this.cast.filter(x => !this.left(x).length).length, all: this.cast.length, k: this.have.length }) }
+                        : { label: this.P('hud_page'), text: `${this.story.step === 'sixth' ? 5 : 6}/6` };
                 if (this.story.step === 'cat')
                     return { label: this.P('hud_cat'), text: `${+!!this.story.churu}/2` };
                 if (this.story.step === 'look' && !this.questions(NPCS[0]).length)
@@ -102,8 +100,10 @@
                 if (c.men)
                     // The round one is with the cat, and nobody but he gives it back.
                     Object.assign(this.items[BALL], { x: null, y: null, how: 'cat' });
-                if (c.play === 'missing')
-                    this.guests = { gato: { ...this.freeOf(HOME, occ), here: true, fed: true } };
+                if (c.play === 'missing') {
+                    this.guests = { gato: { ...this.freeOf(HOME, occ), here: true, fed: true }, piloto: { ...this.freeOf(GUARD, occ), here: true } };
+                    MORE.forEach((x, i) => { this.guests[x] = { ...this.placeIn(places[(clues.length + i) % places.length], occ), here: true }; });
+                }
                 if (c.sheet || c.men) {
                     // Far enough from where he starts not to be the first thing he sees; two of the five have seen him.
                     const spot = dice.pick(SPOTS.map((at, i) => i).filter(i => !occ.has(this.k(SPOTS[i])) && far(SPOTS[i], this.p) > 5));
@@ -146,13 +146,13 @@
                 }
                 if (play === 'rite')
                     return riddle(dice, NPCS, culprit);
-                // Whose life the cat goes on being part of is only a matter of taste.
-                return { pages: dice.shuffle(dice.pick(TRIPLES)), host: others[0] };
+                // Which sign of the order is on which scrap, and whom the companion is asking.
+                return { signs: dice.shuffle([0, 1, 2, 3, 4, 5]), team: { queue: [], who: null, since: 0, n: 0 } };
             }
             get clues() {
                 const { play, clues } = this.c;
                 if (play === 'missing')
-                    return this.story.pages.map(i => clues[i]);
+                    return Array.from({ length: 5 }, () => ({ kind: 'quest', name: this.P('scrap_name'), look: this.P('scrap_look') }));
                 return (clues || []).map((clue, i) => ({ ...clue, tide: this.tale === 'mare' && i > 0 }));
             }
             get hunted() { return this.items.filter(i => i.clue != null); }
@@ -176,14 +176,20 @@
                 const { kind } = this.c;
                 return { kind, deep: 4 - this.litCount(), end: this.last || '' };
             }
-            // --- what can be asked of each of the five
+            /** Everybody who can be asked what this night is about. */
+            get cast() { return this.c.play === 'missing' ? [...NPCS, ...MORE] : NPCS; }
+            /** Somebody in the middle of a sentence. */
+            the(x) { return NPCS.includes(x) ? Localization.t('game.the_' + x) : nm(x); }
+            // --- what can be asked of each of them
             questions(x) {
                 const { play, details, topics, ask } = this.c, found = i => this.items.some(o => o.clue === i && o.found);
                 if (this.story.step === 'look' || this.story.step === 'cat')
                     return [];
                 if (play === 'dream')
                     return details.map((d, i) => ({ i, ask: d.ask })).filter(({ i }) => i < 2 || this.c.clues.some((clue, n) => clue.opens === i && found(n)));
-                if (play === 'signs' || play === 'missing')
+                if (play === 'missing')
+                    return this.c.asks.map((ask, i) => ({ i, ask }));
+                if (play === 'signs')
                     return this.clues.map((clue, i) => ({ i, ask: clue.ask })).filter(({ i }) => found(i));
                 if (play === 'local')
                     return topics.map((t, i) => ({ i, ask: t.ask }));
@@ -199,24 +205,48 @@
                     const { rule, a: p, b } = this.story.said[x];
                     return this.capital(fill(a[x], { s: fill(say[rule], { a: pages[p], b: pages[b] }) }));
                 }
-                return play === 'missing' ? a[x][this.story.pages[i]] : a[x][i][+odd];
+                return play === 'missing' ? a[x][i] : a[x][i][+odd];
             }
             /** A word put into a sentence may come to stand at the start of one. */
             capital(text) { return text.replace(/(^|[.!?]\s+)(\p{Ll})/gu, (_, before, l) => before + l.toUpperCase()); }
             left(x) { return this.questions(x).filter(({ i }) => !this.story.answers[x]?.includes(i)); }
             /** Who still has something to answer. */
-            get silent() { return NPCS.filter(x => !this.story.cleared.includes(x) && this.left(x).length); }
+            get silent() { return this.cast.filter(x => (this.c.play === 'missing' || !this.story.cleared.includes(x)) && this.left(x).length); }
             get complete() { return !this.hunted.some(i => !i.found); }
             get goal() {
                 const { step, churu } = this.story;
+                if (this.c.play === 'missing')
+                    return this.lastGoal;
                 if (step === 'cat')
                     return this.P(churu ? 'goal_churu' : 'goal_cat');
                 if (step === 'gather' && this.c.men && (!this.complete || this.silent.length))
                     return this.nextPiece();
                 // Everything has been found and asked: what is left is to compare.
                 if (step === 'gather' && this.c.play !== 'rite' && this.complete && !this.silent.length)
-                    return this.P(this.c.men ? 'done_pieces' : 'done_' + this.c.play + (this.c.play === 'missing' && this.story.tries ? '_again' : ''));
+                    return this.P(this.c.men ? 'done_pieces' : 'done_' + this.c.play);
                 return this.P('goal_' + (step === 'look' ? 'look' : step === 'name' ? 'name' : this.c.play));
+            }
+            get lastGoal() {
+                const { step, read } = this.story, item = this.items.find(i => i.id === 'churu');
+                return step === 'look' ? this.P('goal_meet') : step === 'gather' ? this.P('goal_missing') : step === 'churu' ? this.P('lead_churu', { place: NODES[item.node].locationPhrase })
+                    : step === 'done' ? '' : this.P(step === 'page' && read ? 'lead_said' : 'lead_' + step);
+            }
+            /** Where the line at the top points on the last night: the scrap somebody has seen, whoever is closest and has not been asked, and then one thing after another. */
+            lastLead() {
+                const { step, told, team } = this.story, item = this.items.find(i => i.id === 'churu');
+                if (step === 'done')
+                    return '';
+                if (step !== 'gather')
+                    return this.goal + this.bearing(step === 'home' ? DISC : step === 'churu' ? item : this.guests[step === 'page' ? 'gato' : 'piloto']);
+                const missing = this.hunted.filter(i => !i.found), seen = missing.find(i => told[i.witness]), [who] = this.unasked.sort((a, b) => far(this.p, this.at(a)) - far(this.p, this.at(b)));
+                if (seen)
+                    return this.itemLead(seen);
+                if (who)
+                    return this.P('lead_talk', { who: this.the(who) }) + this.bearing(this.at(who));
+                const asked = missing.find(i => i.witness !== team.who);
+                if (asked)
+                    return this.P('lead_scrap', { who: this.the(asked.witness) }) + this.bearing(this.at(asked.witness));
+                return this.P('lead_wait', { who: this.the(team.who) });
             }
             /** The second night, one thing after another: the pieces, wherever they are, and then the five. */
             nextPiece() {
@@ -232,6 +262,8 @@
             /** At the top: what to do, and with whom. */
             nextLead() {
                 const { step, told, forgot, churu, sighted, catAsked } = this.story, item = this.witnessItem, { men, play } = this.c;
+                if (play === 'missing')
+                    return this.lastLead();
                 if (this.courting && (!men || !item && !this.hunted.some(i => i.how === 'men' && !i.found))) {
                     if (!churu)
                         return this.goal + this.bearing(this.ent.lu);
@@ -239,7 +271,7 @@
                         return this.P('goal_cat_known', { place: T('strange.cat_spots')[this.story.spot] }) + this.bearing(this.guests.gato);
                     return this.goal;
                 }
-                if (step !== 'gather' || !men && play !== 'missing')
+                if (step !== 'gather' || !men)
                     return super.nextLead();
                 const at = x => this.bearing(this.at(x)), the = x => Localization.t('game.the_' + x);
                 if (this.hunted.some(i => i.how === 'men' && !i.found))
@@ -247,11 +279,11 @@
                 if (item && forgot?.[item.witness])
                     return this.P('goal_forgot', { who: nm(item.witness) }) + at(item.witness);
                 if (item)
-                    return told[item.witness] ? this.itemLead(item) : this.P(men ? 'lead_piece' : 'lead_page', { who: the(item.witness) }) + at(item.witness);
+                    return told[item.witness] ? this.itemLead(item) : this.P('lead_piece', { who: the(item.witness) }) + at(item.witness);
                 if (!this.complete)
                     return this.goal;
-                const who = men && this.silent.find(x => forgot[x]) || this.silent[0];
-                return !who ? this.goal : (men ? this.goal : this.P('lead_five', { who: the(who) })) + at(who);
+                const who = this.silent.find(x => forgot[x]) || this.silent[0];
+                return this.goal + (who ? at(who) : '');
             }
             /** Whether there is still something to be had from the cat, for a Churu. */
             get courting() { return this.story.step === 'cat' || this.story.step === 'gather' && this.hunted.some(i => i.how === 'cat' && !i.found); }
@@ -260,7 +292,11 @@
             get atBasin() { const { x, y } = this.p; return this.cult && x >= BASIN.x0 - 1 && x <= BASIN.x1 + 1 && y >= BASIN.y0 - 1 && y <= BASIN.y1 + 1; }
             things() {
                 const list = super.things();
-                if (this.atDisc)
+                if (this.atDisc && this.story.step === 'home')
+                    list.unshift({ main: true, label: this.P('bye'), fn: () => { this.story.step = 'done'; this.win('home'); } });
+                else if (this.atDisc && this.c.play === 'missing')
+                    list.push({ label: this.P('disc'), fn: () => { this.ui.log(this.c.disc, 'dim'); this.ui.update(); } });
+                else if (this.atDisc)
                     list[this.story.step === 'look' ? 'unshift' : 'push']({ main: this.story.step === 'look', label: this.P('disc'), cost: this.story.step === 'look' ? 'examine' : undefined, fn: () => this.lookAtDisc() });
                 if (this.atBasin && this.c.play === 'rite' && this.complete)
                     list.unshift({ main: true, label: this.P(this.story.step === 'name' ? 'rite_name' : 'rite'), fn: () => this.story.step === 'name' ? this.askLiar() : this.recite([]) });
@@ -291,6 +327,8 @@
             /** In the writing of the saucer until the cat has been over it. */
             get booklet() { const { title, text } = this.c.sheet, runes = this.story.step === 'cat'; return { title: runes ? this.P('booklet') : title, text, runes }; }
             luExtras() {
+                if (this.c.play === 'missing')
+                    return this.sharing.length ? [{ label: this.P('team_ask'), hot: true, fn: () => this.share(this.P('team_who')) }] : [];
                 if (!this.courting || this.story.churu)
                     return [];
                 return [{ label: this.P('churu_ask'), cost: 'topic', hot: true, fn: () => {
@@ -339,25 +377,171 @@
                 this.ui.dialog({ who: 'gato', q, text: text || this.P(st.step === 'look' ? 'cat_before' : st.step === 'cat' ? st.churu ? 'cat_smells' : 'cat_waits' : 'cat_after'), options: o });
                 this.ui.update();
             }
-            /** On the last night he is only there. Nothing points to him; whoever asks him what the five were asked gets his answer. */
+            // --- the last night: eight people to ask, with the companion's help, and an order in six pieces
+            /** Whom nobody is asking yet. */
+            get unasked() { const { who, queue } = this.story.team; return this.silent.filter(x => x !== who && !queue.includes(x)); }
+            /** Whom the companion can still take on. */
+            get sharing() { return this.story.step === 'gather' && this.story.team.n < SHARE ? this.unasked : []; }
+            share(text) {
+                const { team } = this.story;
+                this.ui.dialog({ who: 'lu', text, options: [...this.sharing.map(x => ({ label: nm(x), fn: () => {
+                        if (!this.sharing.includes(x))
+                            return this.ui.closeDialog();
+                        team.queue.push(x);
+                        team.n++;
+                        if (!team.who)
+                            this.nextInterview();
+                        this.share(this.P(this.sharing.length ? 'team_more' : 'team_full', { who: nm(this.sharing.length ? x : team.who) }));
+                        this.ui.update();
+                    } })), { label: this.P('team_ok'), leave: true, fn: () => this.ui.closeDialog() }] });
+            }
+            nextInterview() {
+                const { team } = this.story;
+                this.luLeave();
+                do
+                    team.who = team.queue.shift() || null;
+                while (team.who && !this.left(team.who).length);
+                team.since = this.min;
+            }
+            /** The companion stands by whoever is being asked, and has all four answers after a while. */
+            interviewing() {
+                const st = this.story, { team } = st, x = team.who;
+                if (!x)
+                    return;
+                if (!this.left(x).length)
+                    return this.nextInterview();
+                if (this.min - team.since < INTERVIEW)
+                    return;
+                st.answers[x] = this.questions(x).map(({ i }) => i);
+                this.ui.log(this.P('team_done', { who: nm(x) }), 'clue');
+                const item = this.hunted.find(i => i.witness === x && !i.found);
+                if (item && !st.told[x]) {
+                    this.witnessed(x);
+                    this.ui.log(this.P('team_saw', { who: nm(x), place: NODES[item.node].locationPhrase }), 'clue');
+                }
+                this.nextInterview();
+                this.settled();
+            }
+            luStroll() {
+                const x = this.story.team?.who;
+                if (this.c.play !== 'missing' || !x && this.story.step !== 'home')
+                    return super.luStroll();
+                if (!x || ++this.lu.beat % 2)
+                    return;
+                const to = this.at(x), at = this.ent.lu, way = this.luRoute((a, b) => far({ x: a, y: b }, to) <= 1);
+                if (!way?.first)
+                    return;
+                this.ent.lu = { x: at.x + way.first[0], y: at.y + way.first[1] };
+                this.npcNode.lu = E.nodeAt(this.ent.lu.x, this.ent.lu.y) || this.npcNode.lu;
+                this.ui.update();
+            }
+            /** All eight asked, five scraps found, and nobody wrong: only now does the pilot come with the sixth. */
+            settled() {
+                const st = this.story;
+                if (this.over || this.c.play !== 'missing' || st.step !== 'gather' || !this.complete || this.silent.length)
+                    return;
+                st.step = 'sixth';
+                Object.assign(st.team, { who: null, queue: [] });
+                this.ui.log(this.P('nobody'), 'clue');
+                this.bring('piloto', this.p);
+                this.ui.log(this.P('pilot_back'), 'npc');
+                this.ui.update();
+            }
+            /** A guest comes to stand by somebody or something. */
+            bring(x, at) {
+                const occ = this.occupied();
+                occ.add(this.k(this.p));
+                Object.assign(this.guests[x], this.beside(at, occ), { here: true });
+            }
+            /** The pilot comes along to the one who can read the order: where the player was three steps ago, never in the way. */
+            followed() {
+                const trail = this.story.trail = [...this.story.trail || [], { ...this.p }].filter((at, i, all) => !i || this.k(at) !== this.k(all[i - 1])).slice(-4);
+                if (trail.length > 3 && !this.occupied().has(this.k(trail[0])) && this.k(trail[0]) !== this.k(this.p))
+                    Object.assign(this.guests.piloto, trail[0]);
+            }
+            menuPilot(text, q) {
+                const st = this.story, o = [], say = (key, then) => o.push({ label: this.P(key), hot: true, fn: () => then(this.P(key)) });
+                if (st.step === 'look' && !st.met)
+                    say('pilot_how', ask => { st.met = true; this.menuPilot(this.P('pilot_rule'), ask); });
+                else if (st.step === 'look')
+                    say('pilot_yes', ask => {
+                        st.step = 'gather';
+                        st.since = this.min;
+                        this.ui.log(this.P('plan'), 'hint');
+                        this.ui.log(this.P('plan_lu'), 'npc');
+                        this.menuPilot(this.P('pilot_thanks'), ask);
+                        this.ui.update();
+                    });
+                else if (st.step === 'sixth')
+                    say('pilot_read', ask => {
+                        const occ = this.occupied(), near = PLACES.filter(n => !this.isDark(NODES[n].q) && far(this.p, { x: NODES[n].c[0], y: NODES[n].c[1] }) > 4), node = this.dice.pick(near.length ? near : PLACES);
+                        occ.add(this.k(this.p));
+                        this.items.push({ id: 'churu', kind: 'quest', quest: true, how: 'ground', found: false, node, ...this.cellIn(node, occ) });
+                        st.step = 'churu';
+                        this.guests.gato.fed = false;
+                        this.ui.log(this.P('churu_lost', { place: NODES[node].locationPhrase }), 'npc');
+                        this.menuPilot(this.P('pilot_go'), ask);
+                        this.ui.update();
+                    });
+                else
+                    o.push({ label: this.P('pilot_talk'), cost: 'topic', fn: () => {
+                            this.pay('topic');
+                            if (!this.over)
+                                this.menuPilot(this.next('piloto', T('chat.piloto')), this.P('pilot_talk'));
+                        } });
+                o.push(this.leaving());
+                this.ui.dialog({ who: 'piloto', q, text: text || (st.step === 'look' ? this.P(st.met ? 'pilot_rule' : 'pilot_who') : st.step === 'gather' ? this.P('pilot_again') : st.step === 'sixth' ? this.P('pilot_sixth') : st.step === 'home' ? this.P('pilot_home') : T('call.piloto')), options: o });
+                this.ui.update();
+            }
+            /** The order as far as it has been put together: in runes until the cat has been over it. */
+            get order() {
+                const { step, signs, read } = this.story, all = step !== 'look' && step !== 'gather';
+                return { title: this.P('order'), text: read ? this.P('order_text') : this.P('scrap_look'), runes: !read, signs: signs.filter((_, i) => all || this.items.some(o => o.clue === i && o.found)) };
+            }
+            /** On the last night he is only there, and nothing points to him, until there is something to read. */
             menuStray(text, q) {
-                const st = this.story, asked = st.answers.gato = st.answers.gato || [], o = [];
-                const say = (label, answer, then) => o.push({ label, cost: 'topic', fn: () => {
-                        this.pay('topic');
+                const st = this.story, o = [], say = (key, then) => o.push({ label: this.P(key), cost: key === 'page_give' ? 'trade' : undefined, hot: true, fn: () => then(this.P(key)) });
+                if (st.step === 'page' && !st.read)
+                    say('page_give', ask => {
+                        this.pay('trade');
                         if (this.over)
                             return;
-                        then?.();
-                        this.menuStray(answer(), label);
-                    } });
-                for (const { i, ask } of this.questions('gato'))
-                    if (!asked.includes(i))
-                        say(ask, () => this.answer('gato', i), () => asked.push(i));
-                say(this.P('cat_pet'), () => this.next('gato', T('chat.gato')));
-                if (st.step === 'gather' && this.complete)
-                    o.push({ label: this.P('accuse'), fn: () => this.confirm('gato') });
-                o.push(this.leaving());
-                this.ui.dialog({ who: 'gato', q, text: text || this.P('cat_idle'), options: o });
+                        st.read = 1;
+                        this.guests.gato.fed = true;
+                        this.menuStray(this.P('page_read'), ask);
+                    });
+                else if (st.step === 'page' && st.read === 1)
+                    say('page_you', ask => { st.read = 2; this.menuStray(this.P('page_late'), ask); });
+                else if (st.step === 'page')
+                    say('page_home', () => this.goHome());
+                else {
+                    o.push({ label: this.P('cat_pet'), cost: 'topic', fn: () => {
+                            this.pay('topic');
+                            if (!this.over)
+                                this.menuStray(this.next('gato', T('chat.gato')), this.P('cat_pet'));
+                        } });
+                }
+                if (st.step !== 'page' || !st.read)
+                    o.push(this.leaving());
+                this.ui.dialog({ who: 'gato', q, text: text || this.P(st.step === 'home' ? 'cat_home2' : st.step !== 'page' ? 'cat_idle' : st.read === 2 ? 'page_late' : st.read ? 'page_read' : 'page_hungry'), options: o });
                 this.ui.update();
+            }
+            /** They all go to the saucer; from here on nothing can go wrong any more. */
+            goHome() {
+                this.story.step = 'home';
+                this.ui.closeDialog();
+                this.luLeave();
+                const occ = this.occupied();
+                occ.add(this.k(this.p));
+                Object.assign(this.guests.gato, this.freeOf(FAREWELL, occ));
+                this.bring('piloto', { x: DISC.x + 2, y: DISC.y });
+                this.ent.lu = this.beside(FAREWELL[0], this.occupied().add(this.k(this.p)));
+                this.ui.log(this.P('home_log'), 'npc');
+                this.ui.update();
+            }
+            lose(why) {
+                if (this.story.step !== 'home')
+                    super.lose(why);
             }
             /** On the second night he keeps the round piece. */
             menuBall(text, q) {
@@ -393,6 +577,12 @@
                 return `${this.clues[item.clue].name}. ${this.look(item.clue)}`;
             }
             take(item) {
+                if (item.id === 'churu') {
+                    item.found = true;
+                    this.story.step = 'page';
+                    this.ui.log(this.P('churu_got'), 'clue');
+                    return this.ui.update();
+                }
                 if (item.clue == null && item.id !== 'news')
                     return super.take(item);
                 item.found = true;
@@ -406,9 +596,8 @@
                 this.ui.log(this.clueText(item), 'clue');
                 if (this.c.men && this.have.length === 1)
                     this.ui.log(this.P('piece_rule'), 'hint');
-                if (this.c.play === 'missing' && this.have.length === 1)
-                    this.ui.log(this.P('page_rule'), 'hint');
                 this.ui.update();
+                this.settled();
             }
             look(i) { return this.clues[i].look; }
             // --- the night goes on
@@ -419,6 +608,8 @@
                     this.menAtWork();
                 if (this.c.emi)
                     this.emiComes();
+                if (this.c.play === 'missing')
+                    this.interviewing();
             }
             /** The water leaves the second thing after a while and the third with the first lamps that go out. */
             rise() {
@@ -523,6 +714,8 @@
             }
             move(dx, dy) {
                 super.move(dx, dy);
+                if (this.c.play === 'missing' && ['churu', 'page'].includes(this.story.step))
+                    this.followed();
                 const q = this.quadAt(this.p), been = this.story.been = this.story.been || {};
                 if (this.cult && !this.over && this.isDark(q) && !been[q]) {
                     been[q] = true;
@@ -537,6 +730,10 @@
                     return this.menuEmi(text, q);
                 if (x === 'gato')
                     return this.menuCat(text, q);
+                if (x === 'piloto')
+                    return this.menuPilot(text, q);
+                if (this.cast.includes(x))
+                    return this.menuNPC(x, text, q);
                 const item = this.hunted.find(i => i.how === 'men' && !i.found), o = [];
                 const give = (key, answer, pay) => ({ label: this.P(key), cost: 'trade', hot: true, fn: () => {
                         this.pay('trade');
@@ -559,6 +756,7 @@
                 this.ui.dialog({ who: x, q, text: text || T('call.' + x), options: o });
             }
             // --- the five
+            opening(x) { return NPCS.includes(x) ? super.opening(x) : this.callOf(x); }
             greeting(x) {
                 const lines = GREET[this.c.kind][x];
                 return lines && !this.story.told['hi ' + x] ? (this.story.told['hi ' + x] = true, lines[(this.w.seed + NPCS.indexOf(x)) % lines.length]) : super.greeting(x);
@@ -591,6 +789,10 @@
                                     return;
                                 if (!asked.includes(i))
                                     asked.push(i);
+                                if (this.c.play === 'missing' && !this.left(x).length) {
+                                    this.ui.log(this.P('all_right', { who: nm(x) }), 'clue');
+                                    this.settled();
+                                }
                                 this.menuNPC(x, this.answer(x, i), ask);
                             } });
                     }
@@ -615,14 +817,15 @@
                     o.push(...saw);
                 if (askCat)
                     o.push(askCat);
-                o.push({ label: Localization.t('game.free_conversation_1377'), cost: 'free', fn: () => this.ui.freeAsk(x) });
-                if (this.c.play !== 'rite' && asked.length && !blank && !st.cleared.includes(x))
+                if (NPCS.includes(x))
+                    o.push({ label: Localization.t('game.free_conversation_1377'), cost: 'free', fn: () => this.ui.freeAsk(x) });
+                if (this.c.play !== 'rite' && st.step === 'gather' && asked.length && !blank && !st.cleared.includes(x))
                     o.push({ label: this.P('accuse'), fn: () => this.confirm(x) });
                 o.push(this.leaving());
                 this.ui.dialog({ who: x, q, text: text || (blank ? this.P('forgot') : this.opening(x)), options: o });
             }
             /** What to ask somebody who may have seen a piece: by its name where the night has one. */
-            witnessAsk(x) { return this.c.men ? this.P('ask_piece') : this.c.play === 'missing' ? this.P('ask_page') : Localization.t('field.witness_' + x); }
+            witnessAsk(x) { return this.c.men ? this.P('ask_piece') : this.c.play === 'missing' ? this.P('ask_scrap') : Localization.t('field.witness_' + x); }
             witnessed(x) {
                 const item = this.hunted.find(i => i.witness === x && i.x != null);
                 this.story.told[x] = true;
@@ -643,13 +846,16 @@
             confirm(x) {
                 this.ui.dialog({ who: x, text: this.P('sure', { who: nm(x) }), options: [
                         { label: this.P('sure_yes'), hot: true, fn: () => this.nameOne(x) },
-                        { label: this.P('sure_no'), fn: () => this.c.play === 'rite' ? this.askLiar() : x === 'gato' ? this.menuStray() : this.menuNPC(x, null) }
+                        { label: this.P('sure_no'), fn: () => this.c.play === 'rite' ? this.askLiar() : this.menuNPC(x, null) }
                     ] });
             }
             nameOne(x) {
                 const st = this.story;
                 if (this.over || st.cleared.includes(x))
                     return;
+                // The last scrap may have turned up in the meantime: by then nobody is accused any more.
+                if (this.c.play === 'missing' && st.step !== 'gather')
+                    return this.ui.closeDialog();
                 if (x === st.culprit) {
                     st.step = 'done';
                     return this.win('named');
@@ -700,11 +906,19 @@
             // --- the companion, who knows where the search stands
             luGreeting() { return this.lu.trust < 45 ? super.luGreeting() : this.luNextText(); }
             luNextText() {
+                if (this.c.play === 'missing')
+                    return this.luLast();
                 const { step } = this.story, [who] = this.silent, missing = this.hunted.filter(i => !i.found);
                 const key = step === 'look' ? 'lu_look' : step === 'cat' ? this.story.churu ? 'lu_churu' : 'lu_cat' : step === 'name' ? 'lu_name' : missing.some(i => i.how === 'men') ? 'lu_men' : missing.some(i => i.x != null) ? 'lu_find' : missing.some(i => i.how === 'cat') ? this.story.churu ? 'lu_churu' : 'lu_ball' : who ? 'lu_ask' : missing.length ? 'lu_tide' : this.c.play === 'rite' ? 'lu_rite' : 'lu_say';
-                if (key === 'lu_say' && this.c.play === 'missing')
-                    return this.P(this.story.tries ? 'lu_say_again' : 'lu_say_missing');
                 return (key === 'lu_find' && this.witnessHint()) || this.P(key, { who: who && nm(who) });
+            }
+            luLast() {
+                const { step, team } = this.story, item = this.items.find(i => i.id === 'churu'), [who] = this.unasked;
+                if (step === 'gather' && team.who)
+                    return this.P('team_busy', { who: nm(team.who) });
+                if (step === 'gather')
+                    return this.sharing.length ? this.P('lu_say_missing') : this.complete && who ? this.P('lu_ask', { who: nm(who) }) : this.witnessHint() || this.P('lu_scraps');
+                return this.P({ look: 'lu_look_missing', sixth: 'lu_sixth', churu: 'lu_churu2', page: 'lu_page' }[step] || 'lu_home', { place: item && NODES[item.node].locationPhrase });
             }
             benchSays() { return [this.luNextText().replace(/^"|"$/g, '')]; }
             diary() {
@@ -712,10 +926,12 @@
                 const list = [{ title: this.P('d_clues'), lines: this.have.map(({ clue: i }) => [this.clues[i].name, this.look(i)]) }];
                 if (this.c.sheet)
                     list.splice(0, 1, ...(step === 'look' ? [] : [{ title: this.booklet.title, lines: step === 'cat' && this.story.churu ? [[this.P('churu'), this.P('churu_look')]] : [], sheet: this.booklet }]));
+                if (this.c.play === 'missing')
+                    list.splice(0, 1, ...(this.order.signs.length ? [{ title: this.order.title, lines: step === 'page' && !this.story.read ? [[this.P('churu'), this.P('churu_look')]] : [], sheet: this.order }] : []));
                 if (this.news)
                     list[0].lines.push([this.P('news_name'), this.P('news_look')]);
-                const asks = new Map(NPCS.flatMap(x => this.questions(x)).map(({ i, ask }) => [i, ask]));
-                list.push({ title: this.P('d_said'), lines: [...asks].flatMap(([i, ask]) => [...NPCS, 'gato'].filter(x => this.story.answers[x]?.includes(i)).map((x, n) => [nm(x), this.answer(x, i), n ? '' : ask])) });
+                const asks = new Map(this.cast.flatMap(x => this.questions(x)).map(({ i, ask }) => [i, ask]));
+                list.push({ title: this.P('d_said'), note: this.c.play === 'missing' ? this.P('wrong_count', { n: 0 }) : '', lines: [...asks].flatMap(([i, ask]) => this.cast.filter(x => this.story.answers[x]?.includes(i)).map((x, n) => [nm(x), this.answer(x, i), n ? '' : ask])) });
                 list.push({ title: S('d_notes'), lines: this.story.notes.map(n => [nm(n.x), n.text]) });
                 return list;
             }
@@ -731,21 +947,23 @@
             gatherRound(win) {
                 const occ = this.occupied(), come = (x, at) => { this.guests[x] = { ...this.guests[x], ...this.freeOf(at, occ), here: true }; };
                 occ.add(this.k(this.p));
-                // Whoever loses the last night is not told who it was.
-                if (win || this.c.play !== 'missing')
+                // On the last night they are aboard, and whoever loses it is not told who it was: the pilot is late (strange.gd).
+                if (this.c.play !== 'missing')
                     come('gato', FAREWELL);
+                else
+                    Object.assign(this.guests.piloto, { here: false }), win && Object.assign(this.guests.gato, { here: false });
                 if (!win && this.last === 'tarp')
                     MEN.forEach(x => come(x, GUARD));
             }
             ending(win, why) {
-                const { culprit, last, host } = this.story, { reveal, end, coda } = this.c, who = nm(culprit), names = { who, lu: nm('lu'), me: nm('me') };
+                const { culprit, last } = this.story, { reveal, end, coda } = this.c, who = nm(culprit), names = { who, lu: nm('lu'), me: nm('me') };
                 return { face: !win ? 'lu' : culprit, vision: this.last, title: win ? this.P('end_title', { who }) : this.own('lost_title'),
-                    text: win ? [host ? fill(reveal[culprit], names) : `${who}: ${reveal[culprit]}`, fill(end, names), fill(typeof coda === 'string' ? coda : coda[host || culprit], names)] : [this.own('lost_' + why, { who: last && Localization.t('game.the_' + last) })] };
+                    text: win ? [typeof reveal === 'string' ? reveal : `${who}: ${reveal[culprit]}`, fill(end, names), fill(typeof coda === 'string' ? coda : coda[culprit], names)] : [this.own('lost_' + why, { who: last && this.the(last) })] };
             }
         }
         return Object.fromEntries(Object.keys(NIGHTS).map(id => [id, Night]));
     }
-    const api = { load: () => load(root), NIGHTS, DISC, SPOTS, kinds, readings, FITS, TRIPLES };
+    const api = { load: () => load(root), NIGHTS, DISC, SPOTS, kinds, readings, MORE };
     if (node)
         module.exports = api;
     else

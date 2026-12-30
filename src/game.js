@@ -17,7 +17,7 @@
         return text.replace(/\b(their|them|they)\b/gi, w => w[0] === 'T' ? cap(say[w.toLowerCase()]) : say[w]);
     };
     // Whoever comes only for some of the cases (E.CAST).
-    const GUESTS = Object.fromEntries(['tipografo', 'catador', 'acendedor', 'jornaleiro', 'irma', 'bacharel', 'rimadora', 'momo', 'doceira', 'gauderio', 'herdeiro', 'vigia', 'ramiro', 'soprano', 'poeta', 'barqueiro', 'vedete', 'preto', 'preto2', 'samman', 'sapo', 'carmen', 'emi', 'osiris', 'hensen', 'rosa', 'rei', 'notarial', 'capanga', 'estagiario', 'menendez', 'terminal', 'gato'].map(x => [x, Localization.tale('name.' + x)]));
+    const GUESTS = Object.fromEntries(['tipografo', 'catador', 'acendedor', 'jornaleiro', 'irma', 'bacharel', 'rimadora', 'momo', 'doceira', 'gauderio', 'herdeiro', 'vigia', 'ramiro', 'soprano', 'poeta', 'barqueiro', 'vedete', 'preto', 'preto2', 'samman', 'sapo', 'carmen', 'emi', 'osiris', 'hensen', 'rosa', 'rei', 'notarial', 'capanga', 'estagiario', 'menendez', 'terminal', 'gato', 'piloto'].map(x => [x, Localization.tale('name.' + x)]));
     GUESTS.simoes = Localization.tale('name.simoes');
     // The bench where Simões Lopes Neto sits in bronze, at the corner of Rua XV and Lobo da Costa.
     const STATUE = { x: 4, y: 22 };
@@ -388,7 +388,7 @@
     // the window of the hotel. ALSO: the same person as the guest of a case, who is not in two places.
     const HAUNTS = ['Atriz', 'Dama da Vela', 'window'];
     const WANDERERS = ['Ramiro Milonga', 'Perna de Pau', 'Gaudério', 'Herdeiro', 'Doceira', 'Vigia', ...Object.values(VISITORS), ...HAUNTS];
-    const ALSO = { 'Ramiro Milonga': 'ramiro', 'Gaudério': 'gauderio', Herdeiro: 'herdeiro', Doceira: 'doceira', Vigia: 'vigia', 'Seu Menéndez': 'menendez' };
+    const ALSO = { 'Ramiro Milonga': 'ramiro', 'Gaudério': 'gauderio', Herdeiro: 'herdeiro', Doceira: 'doceira', Vigia: 'vigia', 'Seu Menéndez': 'menendez', 'Dr. Flávio': 'flavio' };
     const GHOST_SAYS = Object.fromEntries(Object.keys(GHOSTS).map(x => [x, [0, 1, 2, 3].map(i => L(`game.ghost_${x}_${i}`))]));
     // Shiny cowbirds (Molothrus bonariensis) come at dusk in their hundreds to the trees by the playground. A cell of the map.
     const ROOST = { x: 32, y: 16 };

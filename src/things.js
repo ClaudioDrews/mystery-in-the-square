@@ -15,7 +15,7 @@
         mare: ['tiara', 'wet_shoe', 'tide_table'],
         livro: ['old_page', 'page_key', 'page_guardian', 'page_blank'],
         homens: ['bright_metal', 'purple_beam', 'sphere'],
-        sinais: ['cipher_scrap', 'cipher_scrap2', 'cipher_scrap3'],
+        sinais: ['cipher_scrap', 'cipher_scrap2', 'cipher_scrap3', 'cipher_scrap4', 'cipher_scrap5'],
         // The campaigns call their clues by name.
         sapos: { letter: 'cigarette_receipt', dye: 'dye_vial', toy: 'windup_frog', glitter: 'glitter_jar', print: 'webbed_print' },
         amarelo: { act1_mask: 'script_mask', act1_hour: 'script_hour', act1_curtain: 'script_curtain', act2_a: 'script_stained', act2_b: 'script_king' },
@@ -62,7 +62,7 @@
             return CASES[game.w.scenario.id]?.[game.w.scenario.objects.indexOf(game.w.object) + 1] || PAPER;
         if (item.id === 'case')
             return CASES[game.w.scenario.id]?.[0] || PAPER;
-        return { reel: 'film_canister', half_1: 'torn_note', half_2: 'torn_note_end', news: 'newspaper', verse: 'glass_ring_paper' }[item.id] || ODDS[item.id] || PAPER;
+        return { reel: 'film_canister', half_1: 'torn_note', half_2: 'torn_note_end', news: 'newspaper', churu: 'churu', verse: 'glass_ring_paper' }[item.id] || ODDS[item.id] || PAPER;
     }
     /** The drawing at the crime scene, or null for tales and collected evidence. */
     function evidence(game) {
@@ -70,7 +70,7 @@
         return (!game.story || game.here) && !game.found.obj && i >= 0 && CASES[scenario.id]?.[i + 1] || null;
     }
     const api = { ODDS, CLUES, NUMBERS, CASES, PAPER, of, evidence,
-        all: () => [...new Set([...ODDS, ...Object.values(CLUES).flatMap(c => Object.values(c)), ...NUMBERS, ...Object.values(CASES).flat(), PAPER, 'torn_note', 'torn_note_end', 'newspaper', 'glass_ring_paper', 'tied_shoe'])] };
+        all: () => [...new Set([...ODDS, ...Object.values(CLUES).flatMap(c => Object.values(c)), ...NUMBERS, ...Object.values(CASES).flat(), PAPER, 'torn_note', 'torn_note_end', 'newspaper', 'glass_ring_paper', 'tied_shoe', 'churu'])] };
     if (typeof module !== 'undefined' && module.exports)
         module.exports = api;
     else

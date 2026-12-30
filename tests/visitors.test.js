@@ -42,8 +42,9 @@ for (const lead of ['claudio', 'lu']) {
         visit(g, 'noemia', ui, lead);
         assert.ok(g.counsels.length && g.counsels.slice(0, -1).every(c => c.met), 'no new advice until the last has been used');
         visit(g, 'flavio', ui, lead);
-        assert.equal(g.met.flavio.asked, 3, 'three questions a night');
-        assert.equal(ui.last.options.length, 1);
+        // Where he is one of those to be asked he does not pass by as well.
+        assert.equal(g.met.flavio?.asked, g.guests.flavio ? undefined : 3, 'three questions a night');
+        if (!g.guests.flavio) assert.equal(ui.last.options.length, 1);
         visit(g, 'menendez', ui, lead);
         if (g.met.menendez && !g.over) assert.ok(g.met.menendez.snack && g.en <= 100, 'one snack');
         if (spoilt && g.en >= 15 && !g.over && Math.min(g.san, g.hp) >= 35) assert.ok(g.counsels[0].met, 'eaten: the advice makes sense');

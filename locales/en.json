@@ -3011,18 +3011,68 @@
     "strange.goal_rite": "Find the four pages, hear all five about the order and read them beside the fountain. One person is lying.",
     "strange.goal_name": "Beside the fountain, say who lied about the order of the pages.",
     "strange.goal_local": "Talk to the five about the four things in the guide. Whoever is from here answers like it. Whoever came in the saucer puts on a good act, but not in everything.",
-    "strange.hud_missing": "Pages",
-    "strange.goal_missing": "Find the three pages of the pilot’s diary and ask all five about each one. They speak of whoever the saucer is calling.",
-    "strange.ask_page": "Did you see a page blow past?",
-    "strange.lead_page": "Find the pages of the pilot’s diary. {who} may have seen one.",
-    "strange.lead_five": "Ask all five about the pilot’s pages. Still to hear: {who}.",
-    "strange.done_missing": "You have all three pages and have heard all five. Open the diary, compare, and say it face to face to whoever fits all three.",
-    "strange.done_missing_again": "Open the diary and check the three pages, answer by answer. Who has not been asked yet?",
-    "strange.thought_missing": "{me}: “The pilot borrowed a face and nobody noticed. Whoever has been here for forty years must be far better at it. It could be any of the five.”",
-    "strange.page_rule": "{me}: “The pages all speak of the same creature. We ask all five, and compare.”",
+    "strange.hud_missing": "Interviews",
+    "strange.hud_count": "{n}/{all} · scraps {k}/5",
+    "strange.hud_page": "Order",
+    "strange.goal_meet": "Talk to the pilot, beside the saucer.",
+    "strange.goal_missing": "Interview all eight: four questions each. And find the five scraps of the order lying around the square.",
+    "strange.hint_team": "You can ask {lu} to interview some of the eight.",
+    "strange.lead_talk": "Interview all eight and find the scraps of the order. Close by: {who}.",
+    "strange.lead_wait": "You have done your share of the interviews. {lu} is still talking to {who}.",
+    "strange.lead_scrap": "A scrap of the order is missing. {who} may have seen it.",
+    "strange.lead_sixth": "Nobody got anything wrong. Talk to the pilot, who has come running back.",
+    "strange.lead_churu": "Find the Churu that {lu} dropped {place}.",
+    "strange.lead_page": "Take the order and the Churu to the black cat, between the saucer and the fountain.",
+    "strange.lead_said": "Talk to the black cat.",
+    "strange.lead_home": "Go with the cat and the pilot to the saucer.",
+    "strange.ask_scrap": "Did you see a scrap of paper blow past?",
+    "strange.scrap_name": "Scrap of the order",
+    "strange.scrap_look": "A piece of paper that will not crumple, with a single rune. It fits the others.",
+    "strange.order": "Service order",
+    "strange.order_text": "Bring the black cat home.",
+    "strange.wrong_count": "Wrong answers, marked in yellow: {n}.",
+    "strange.pilot_who": "“The saucer is ready. But I did not come for the ride. I came to fetch one of ours. Got off here forty years ago, took on the looks of somebody local and blended in. Which looks, I don’t know. Will you help me?”",
+    "strange.pilot_how": "How can we tell who it is?",
+    "strange.pilot_rule": "“We studied the same guide. Out of every four questions about life here, two will come out wrong. I tried it on myself: I got two wrong. And there is the service order, which says who it is. It tore in the crash, into six pieces, and the wind scattered them.”",
+    "strange.pilot_yes": "Say: “We’ll help.”",
+    "strange.pilot_thanks": "“Thank you. I’ll stay here and keep an eye on the saucer. If I find a piece nearby, I’ll bring it to you.”",
+    "strange.plan": "{me}: “Eight people in the square, four questions each. Whoever gets two wrong is the one. Anything wrong, I’ll mark in yellow in the diary.”",
+    "strange.plan_lu": "{lu}: “Tell me who to talk to, and I’ll do interviews too. Half each?”",
+    "strange.pilot_again": "“Four questions each. Ours gets two wrong. And the pieces of the order are out there.” The pilot sips the mate with care, without stirring.",
+    "strange.pilot_talk": "Make conversation",
+    "strange.team_ask": "Ask for help with an interview",
+    "strange.team_who": "\"Who shall I talk to? I can manage four.\"",
+    "strange.team_more": "\"Done: {who}. Anybody else?\"",
+    "strange.team_full": "\"That’s my four. I’ll start with {who}.\"",
+    "strange.team_ok": "That’s all",
+    "strange.team_busy": "\"I’m interviewing {who}. I’ll tell you everything afterwards.\"",
+    "strange.team_done": "{lu} has finished interviewing {who}: four answers, none of them wrong. It is all in the diary.",
+    "strange.team_saw": "{lu}: “And {who} saw a scrap of paper blowing {place}.”",
+    "strange.all_right": "Interview with {who}: four answers, none of them wrong.",
+    "strange.nobody": "{me}: “Eight interviews, and not one answer in yellow. Nobody got anything wrong. Then it’s none of them.”",
+    "strange.pilot_back": "The pilot comes running across the square, a paper in one hand and the mate in the other.",
+    "strange.pilot_sixth": "“I found the last piece! It was under my seat.” The pilot puts the six together, and the runes fit. Then stares at the page, without blinking. “I can’t read. I only fly. The one who read for the two of us is the one I came to fetch.”",
+    "strange.pilot_read": "Say: “I know a translator.”",
+    "strange.pilot_go": "“A translator? Here?” The pilot looks at the runes, looks at you, and tucks the hope away under the poncho. “I’m coming too.”",
+    "strange.churu_lost": "{lu}: “The translator charges in Churu, and mine fell out of my pocket {place}. Let’s go and get it.”",
+    "strange.page_give": "Give him the Churu for a translation",
+    "strange.page_hungry": "The black cat looks at the page. Then at the Churu. He starts with the Churu.",
+    "strange.page_read": "The Churu lasts eleven seconds. The cat puts a paw on the page and runs a claw under each rune, more slowly than last time. When he is done he pushes the order towards you. Now it can be read: “Bring the black cat home.”",
+    "strange.page_you": "Say: “It’s you.”",
+    "strange.page_late": "The black cat stares at you. And then, for the first time in forty years, he opens his mouth to speak. “You took your time coming for me.” The pilot drops the mate.",
+    "strange.page_home": "Take them both to the saucer",
+    "strange.home_log": "The cat vanishes into the dark, as he knows how to. The pilot runs after him. {lu} is already on the way to the saucer.",
+    "strange.bye": "Say goodbye",
+    "strange.pilot_home": "“Forty years,” says the pilot. “And there I was, asking a lamp post.”",
+    "strange.cat_home2": "The black cat is sitting in front of the hatch, looking like somebody waiting for the door to be opened.",
+    "strange.lu_look_missing": "\"Go and talk to the pilot, {me}. Over there, beside the saucer.\"",
+    "strange.lu_say_missing": "\"There are eight of them, {me}, four questions each. Give me some names, and we’ll be done in half the time.\"",
+    "strange.lu_scraps": "\"There are scraps of the order missing. The usual five see everything that blows across this square. Ask them.\"",
+    "strange.lu_sixth": "\"Nobody got anything wrong. Not a thing. The pilot’s back, let’s hear what this is about.\"",
+    "strange.lu_churu2": "\"My Churu fell {place}. Without it the translator won’t even look at us.\"",
+    "strange.lu_page": "\"The cat is between the saucer and the fountain. Come on, before he changes his mind, or his spot.\"",
+    "strange.lu_home": "\"To the saucer, {me}. I want to see this up close.\"",
     "strange.cat_idle": "The black cat is sitting on the warm paving with his tail around his paws. He and Christopher are pretending not to know each other.",
-    "strange.lu_say_missing": "\"We’ve heard all five. Take a good look at the diary, {me}, one page at a time. Who fits all three?\"",
-    "strange.lu_say_again": "\"Everyone here falls short somewhere, {me}. Who was it we didn’t ask?\"",
     "strange.ask_piece": "Did you see a piece of the saucer fall?",
     "strange.goal_cat_known": "The black cat is {place}. Take him the Churu.",
     "strange.lead_piece": "Find the pieces of the saucer before the men in black do. {who} may have seen one.",
@@ -3074,7 +3124,7 @@
     "strange.cat_translates": "The Churu lasts eleven seconds. The cat licks his paw, turns the booklet upside down, which was the right way up, and runs a claw under each line. You could not explain how, but now it can be read. Christopher looks the other way, his dignity wounded.",
     "strange.cat_done": "The booklet is translated: it is a visitor's guide. It is in the diary.",
     "strange.cat_read": "Read the translation",
-    "strange.wrong_sinais": "{who} looks at the saucer, searches for some trace of longing and finds none. Wrong. The light on the hull falters, and a whole sector goes dark. (−25 sanity) “Everyone here falls short somewhere,” says {lu}. “Who was it we didn’t ask?” There is one more chance.",
+    "strange.wrong_sinais": "{who} counts five fingers on each hand and shows you, one by one. Wrong. The light on the hull falters, and a whole sector goes dark. (−25 sanity) Better to interview before accusing. There is one more chance.",
     "strange.goal_men": "The men in black have put a piece in their briefcase. Talk to them: you can sign their paper or, if you have one, trade a Monster for it.",
     "strange.goal_ball": "The black cat has the round piece, and he does not work for free. Talk to {lu} and ask for a Churu.",
     "strange.goal_ball_churu": "Find the black cat and trade the Churu for the sphere. Somebody in the square may have seen where he is.",
@@ -3093,10 +3143,10 @@
     "strange.lost_title_sinais": "Nobody answered",
     "strange.lost_blackout_balao": "The last lamp goes out. When the light comes back, two fellows in black suits have just finished stretching a tarpaulin over the saucer. “What saucer?” asks {lu}, with a smile that is not {lu}’s. The black cat sits down in front of the tarpaulin and looks at the two of them. He is the one witness they cannot persuade.",
     "strange.lost_blackout_homens": "The last lamp goes out. When the light comes back, the pieces are in the briefcase of the men in black, and the saucer is under a tarpaulin. “What pieces?” asks {lu}, with a smile that is not {lu}’s. On a bench, somebody in a poncho is looking at the tarpaulin. The black cat sits down beside them and asks for nothing in return. It is a first.",
-    "strange.lost_blackout_sinais": "The last lamp goes out, and the saucer waits no longer. The pilot had gone to call on the far side of the square, and comes back late, running. When the light returns the lawn is smooth. “What saucer?” asks {lu}, with a smile that is not {lu}’s. On a bench, somebody in a poncho is looking up. Whoever they came to fetch is still in the square. You walked past all night long.",
+    "strange.lost_blackout_sinais": "The last lamp goes out, and the saucer waits no longer. The pilot had gone to search the far side of the square, and comes back late, running. When the light returns the lawn is smooth. “What saucer?” asks {lu}, with a smile that is not {lu}’s. On a bench, somebody in a poncho is looking up. Whoever they came to fetch is still in the square.",
     "strange.lost_wrong_balao": "It was not {who} either. Whoever it was saw it all from afar and has changed faces again. Two men in black cover the saucer with a tarpaulin, write your name in a notebook and then cross it out. Tomorrow nobody will remember. You will, a little, when the radio hisses. The black cat will remember everything, but he charges for it.",
     "strange.lost_wrong_homens": "It was not {who} either. Whoever it was stood ten steps away, waiting for you, and the men in black got there first. They cover the saucer with a tarpaulin, write your name in a notebook and then cross it out. The black cat sits down on their briefcase, with the pieces inside, and will not move. It takes them half an hour to talk him round. It is all the delay he could arrange.",
-    "strange.lost_wrong_sinais": "It wasn’t {who} either. The saucer grows tired of calling and leaves in such a hurry that it forgets its pilot, who comes running, arms wide open. Afterwards the pilot sits down on the kerb, diary in lap, and reads the three pages again. “It’s all here,” says the pilot. “I described it perfectly.”",
+    "strange.lost_wrong_sinais": "It wasn’t {who} either. The saucer grows tired of calling and leaves in such a hurry that it forgets its pilot, who comes running, arms wide open. Afterwards the pilot sits down on the kerb and spreads out the scraps of the order. Nobody ever got to read it.",
     "strange.lost_sanity_balao": "You explain to the lamp post, very clearly, that the thing is a balloon. The lamp post agrees. Two men in black agree even more, and pull a tarpaulin over the saucer. {lu} calls a taxi, and there is already somebody in the front seat, with a borrowed face, who does not say where they are going. The black cat watches you from the pavement, with pity and without surprise.",
     "strange.lost_sanity_homens": "You sign that it was a balloon. You sign again, unasked, on the paper, on the bench and on the lamp post. The men in black put the pieces away, cover the saucer with a tarpaulin and give you the pen as a souvenir. The black cat rubs a paw over the last signature until it smears. It is what he can do.",
     "strange.lost_sanity_sinais": "The five signs begin to make sense, and the sense is your name. You answer. {lu} leads you away by the arm. The saucer goes up with nobody in it, and the pilot comes running, too late. The one they were looking for watches it all from close by, and makes no comment.",
@@ -3104,12 +3154,23 @@
     "strange.lost_health_homens": "Your legs give out before the questions do. Two men in black help you lie down, very gently, and keep the pieces, more gently still. Behind them a tarpaulin covers the saucer. {lu} says they were the paramedics, without looking at you. The black cat still has one claw in a corner of the tarpaulin.",
     "strange.lost_health_sinais": "Your legs give out in the middle of the lawn. The last thing you see is a very white light, going up, and somebody in a poncho running after it. {lu} says it was the ambulance, without looking at you.",
     "name.gato": "Black cat",
+    "name.piloto": "Pilot",
+    "name.flavio": "Dr. Flávio",
     "role.gato": "Interpreter",
+    "role.piloto": "Passing through, for three nights now",
+    "role.flavio": "Lawyer",
     "call.gato": "Meow.",
+    "call.piloto": "“Good evening. Sorry about the face. It’s mine.”",
+    "call.flavio": "Good evening. Be brief, and I shall be brief.",
     "chat.gato": [
       "Three strokes, accepted. At the fourth he checks that the hand is still yours.",
       "He purrs for four seconds. He notices, and stops.",
       "He closes his eyes. Christopher closes his too, not knowing what else to do."
+    ],
+    "chat.piloto": [
+      "“I have got the hang of this mate. I no longer stir the straw.”",
+      "“Yesterday a gentleman asked me what family I was from. I left, as the guide says.”",
+      "“The hardest thing here is not the gravity. It is turning down a second helping.”"
     ],
     "strange.lu_look": "\"The saucer, {me}! First the saucer! Sorry. The saucer, please.\"",
     "strange.lu_find": "\"There are still things lying about. Ask people, or let Christopher sniff. His hair is standing on end, but he’s working.\"",
@@ -6137,10 +6198,10 @@
         },
         "reveal": {
           "bento": "It’s me, from the other night. I changed faces at the door, without waking the owner. The men in black asked me three times if I was me, and I said I only minded the entrance. I didn’t come for the ride, you know. I came to fetch someone. Someone who went out long ago and never came back. And I was the one minding the door.",
-          "fiscal": "I correct the record: the face is another, the pilot is the same. True purpose of the journey: search for a crew member, absent without leave for many years. The form asks for a description. I wrote “comes when it suits”. I wrote “does not obey”. For “is missed” there was no box, and I had to draw one by hand.",
+          "fiscal": "I correct the record: the face is another, the pilot is the same. True purpose of the journey: search for a crew member, absent without leave for many years. The form asks for a description. I wrote “height: variable”. I wrote “languages: several”. For “is missed” there was no box, and I had to draw one by hand.",
           "tereza": "Another face, my dear, and the knee came with it again. I didn’t crash for the fun of it. I came because of someone who used to travel at my side, and who got down one day to look at the grass. I kept the place. Nobody else has sat there, and it is a long journey.",
           "guri": "Me again, boss. New face, borrowed, the owner’s asleep. The truth? It wasn’t a joyride. We stopped here once, opened the hatch for two minutes, and one of ours was gone. Forty years travelling just to come back and call properly.",
-          "leitor": "I am the same as the other night, with another face and another newspaper. I came because of a notice. “Missing: does not answer when called.” I was the one who placed it. It got here forty years late, and nobody replied."
+          "leitor": "I am the same as the other night, with another face and another newspaper. I came because of a notice. “Wanted: whoever used to travel with me.” I was the one who placed it. It got here forty years late, and nobody replied."
         },
         "end": "{lu} throws a coat over the pilot, and the three of you cross the square whistling, like people with no secret. You pass within a yard of the men in black. One of them sees it all, face to face, and bends down to tie a shoe that has no laces. The three pieces slide into their sockets, and the whole hull lights up. The saucer does not rise. It lights five signs, one by one, goes out and starts again. “It doesn’t want to leave,” says {lu}. “It’s calling someone.”",
         "coda": "From their report, stamped: “Balloon. Two witnesses, a dog and a cat. Recommend forgetting the dog.” Below, in pencil, in another hand: “I could not. And the cat took the pen.”"
@@ -6149,109 +6210,69 @@
         "kind": "saucer",
         "play": "missing",
         "title": "One Short on Board",
-        "blurb": "It is the third night. The saucer is whole and could leave, but it does not. Five signs light up and go out on the hull, over and over, like someone calling from the front door. One of the crew got off in this square many years ago and never came back. Whoever it is, they are still here, pretending not to hear.",
-        "lead": "{lu} speaks softly, one hand on the metal. \"It didn’t crash, {me}. It came to fetch someone. Watch the light: always the same five signs, no shouting, the way you call from the door at supper time. Somebody in this square is not from here and has never told a soul. Let’s find them, before its light runs out.\"",
-        "hint": "Examine the saucer. Around the square lie three pages of the pilot’s diary, and each says something about the one who stayed.",
-        "disc": "On the hull, five signs light up one by one, go out and start again. Each time the pause is a little longer. On the seat lies the pilot’s diary, with three pages missing, gone with the wind. On the last one left is written: “Forty years. After learning to live like the locals, nobody is likely to notice the difference.”",
-        "clues": [
-          {
-            "kind": "paper",
-            "name": "Page of the pilot’s diary",
-            "look": "“Always took the night shift. Slept by day, and woe to anyone who made a noise.”",
-            "ask": "What time do you usually sleep?"
-          },
-          {
-            "kind": "paper",
-            "name": "Page of the pilot’s diary",
-            "look": "“Never paid for a meal, and never went hungry. Someone always turned up to serve.”",
-            "ask": "Who pays for your supper?"
-          },
-          {
-            "kind": "paper",
-            "name": "Page of the pilot’s diary",
-            "look": "“Nobody knows where home is. When asked, looks the other way.”",
-            "ask": "Do you live around here?"
-          },
-          {
-            "kind": "paper",
-            "name": "Page of the pilot’s diary",
-            "look": "“Hears very well. But, when called, pretends it was nothing.”",
-            "ask": "Did you hear me calling, a moment ago?"
-          },
-          {
-            "kind": "paper",
-            "name": "Page of the pilot’s diary",
-            "look": "“Came from far away and never explained why. Today they all swear the square was never without.”",
-            "ask": "Are you really from Pelotas?"
-          },
-          {
-            "kind": "paper",
-            "name": "Page of the pilot’s diary",
-            "look": "“Has a horror of getting wet. A single drop, and the outing is over.”",
-            "ask": "And if it starts to rain?"
-          }
+        "blurb": "It is the third night. The saucer is mended and could leave, but the pilot will not go alone. The pilot came to fetch one of their own, who got off in this square forty years ago and stayed, looking like somebody from here. Nobody ever suspected.",
+        "lead": "{lu} points with their chin, so as not to point with a finger. \"Over there, {me}, beside the saucer. Poncho, mate in hand, no disguise at all. The ship was mended last night and could have gone. It’s us they’re waiting for. Go and talk, before somebody asks for a photo.\"",
+        "hint": "The pilot is beside the saucer. Go and talk.",
+        "disc": "The saucer is whole. On the hull, five signs light up one by one, go out and start again, like someone calling from the front door. The hatch is open, and on the dashboard the mate is still hot.",
+        "asks": [
+          "How about this damp?",
+          "Which is the beach here?",
+          "What do you call a bread roll around here?",
+          "Who was Simões Lopes Neto?"
         ],
         "a": {
           "bento": [
-            "“In the daytime. Thirty-one years on the door, and the body never unlearnt it. At ten at night I’m wide awake. At ten in the morning, don’t count on me.”",
-            "“I do. A packed meal, made at home, every day. I don’t like owing favours.”",
-            "“I do. General Osório Street, above the hardware shop, second floor. Ring the bell. I’ll come down.”",
-            "“I did, and I put my hand up. A doorman who doesn’t answer the first time never gets to the second.”",
-            "“Everybody thinks I’ve always been here. No. I came from far away.” Seu Bento looks at the street. “Why, I don’t say. They’ve even given up asking.”",
-            "“If it rains, you get wet. I spent thirty-one years under a leak. Water doesn’t move me from my post.”"
+            "Thirty-one years on the door, and I never saw an umbrella dry. Here they just rest.",
+            "Laranjal. On Sundays I take the bus, sit on the sand and drink my mate. It isn’t the sea, it’s a lagoon. Nobody corrects you.",
+            "Cacetinho. I came from São Paulo asking for French bread. It took the girl at the bakery a month to forgive me.",
+            "João Simões? He’s over there, sitting down. He wrote the gaucho tales. I say good evening every time, and he has never complained."
           ],
           "fiscal": [
-            "“At eleven p.m., with the paperwork up to date. At six I am on my feet. The day is for working, though I appear to be the only one who practises it.”",
-            "“The consumer himself. I have kept every receipt for nineteen years, sweets included.”",
-            "“Confidential.” He looks the other way. “And there is no use following me. It has been tried, and nobody found out a thing.”",
-            "“I heard, and I answered at once. It is the office next door that leaves calls unanswered.”",
-            "“Born at the Santa Casa hospital, at eight o’clock sharp. I carry the certificate with me, duly notarised.”",
-            "“I withdraw at the first drop. I once left a fine half written because of a drizzle.” He shudders. “I detest getting wet.”"
+            "Eighty-seven per cent at nine p.m. The paper of my book curls. I have already fined the wall of my own house, for seepage.",
+            "Laranjal. On the shore of the Lagoa dos Patos, with irregular parking on both sides.",
+            "Cacetinho. It is sold by the kilo. Whoever insists on ordering by the unit is hiding something.",
+            "A writer, born in Pelotas in 1865. Gaucho tales. The statue’s paperwork is in order."
           ],
           "tereza": [
-            "“I go to bed early, my dear, and by five I’ve made the coffee. Tonight is an exception: we don’t have visitors every night.”",
-            "“I pay for mine, my dear, and for other people’s too. Whoever comes to my house hungry leaves with a parcel.”",
-            "“Just there on the corner, my dear, the house with the green window. The door is never locked. Drop in!”",
-            "“I heard you the first time, my dear. I just pretend I don’t, to see if they’ll call again. At eighty-nine one takes one’s fun where one can.”",
-            "“I was born three blocks from here, my dear. The farthest I ever went was Laranjal beach, and I came back homesick.”",
-            "“Heaven forbid, my dear! With my hair done? One drop and I run for the awning, and I don’t come out till the next day.”"
+            "My dear, I hung out a sheet on Tuesday and took it in the following month. Damp. My knee knows before the radio does.",
+            "Laranjal, my dear. I was proposed to on the pier there. It was so windy I said yes without hearing the question.",
+            "Cacetinho, nice and warm, with butter. I have two. The third is a secret.",
+            "The one with the legends, my dear. I used to read the Salamanca of Jarau to put the little ones to sleep. The one who couldn’t sleep was me."
           ],
           "guri": [
-            "“Midnight, boss. By seven I’m up, selling three-bedroom dreams.”",
-            "“Pay, as in pay... never, boss. Mum makes supper, Dona Tereza saves me a sweet, the lads ask me to the barbecue. It’s called networking.”",
-            "“With my mum, boss, right round the corner. The address is on my card. I just put ‘penthouse’.”",
-            "“Heard it all, boss. Just pretended I hadn’t. Answer straight away and you look desperate.”",
-            "“Born and bred, boss. Mum has the photo of my christening at the Cathedral. I came out blinking.”",
-            "“A shower in the rain is free, boss! I had one right here last week, in my good shirt.”"
+            "Not damp, boss. In the ad I put ‘natural climate control’.",
+            "Laranjal, boss. I’ve got a plot there, right on the sand. Sometimes the sand moves, and the plot goes with it.",
+            "Cacetinho, of course. With mortadella it counts as a business lunch.",
+            "The guy in the statue, boss. Gaucho tales, Blau Nunes. He came up in the exam. I went down in it."
           ],
           "leitor": [
-            "“In the morning. Since the machine took over my counter, I read until the sun comes up and sleep until it goes away. Nobody has complained.”",
-            "“I do, with what was left of my severance. I count the coins twice, out of a cashier’s habit.”",
-            "“In the property section.” He raises the newspaper to his eyes and waits for the question to go away. “Nobody knows, and so nobody sends bills.”",
-            "“I heard, and I answered. All those years at the counter. Somebody calls, and the arm goes up by itself.”",
-            "“From here. My grandfather used to read the paper on this bench, and he was already complaining.”",
-            "“I stay where I am. The paper gets wet, and some of the news is the better for it.”"
+            "The paper arrives dry, and by ten at night you can model with it. I made an ashtray out of the business section.",
+            "Laranjal. I spent years at the counter looking at it on the bank’s calendar. I thought it was the sea. It was a lagoon.",
+            "Cacetinho. It’s gone up again. Page four, no picture.",
+            "Simões Lopes Neto. Opened a business, went under, wrote, and nobody read him until later. The only businessman here I respect."
           ],
-          "gato": [
-            "He looks at the moon, yawns and stretches, like somebody who has only just got up.",
-            "He looks at your pocket. Then at the popcorn cart. He has a tab all over the square, and nobody has ever been paid.",
-            "He looks the other way.",
-            "One ear turns towards you. Only the ear.",
-            "He looks up. It is a while before he looks down again.",
-            "He looks at the fountain and takes two steps back, with his dignity intact."
+          "rimadora": [
+            "Here the notebook gets wet before I’ve cried on it. I wrote a verse about that. It went mouldy.",
+            "Laranjal. I did a rhyme battle on the pier once. The wind won.",
+            "Cacetinho. Rhymes with vizinho, with caminho, and with the change, which always comes up short.",
+            "Simões? Put the way people talk on paper back when that was ugly. Won the battle, only the audience turned up later."
+          ],
+          "flavio": [
+            "A matter of common knowledge. And common knowledge requires no proof: article 374 of the Code of Civil Procedure.",
+            "Laranjal. They say beach, it’s a lake. They say lake, it’s a lagoon. I wouldn’t take it to court.",
+            "Cacetinho. I once asked for French bread, in 1998. The bakery still talks about it.",
+            "A writer. He died poor, and now everything is named after him. Posterity pays late, and without interest."
+          ],
+          "ramiro": [
+            "It’s what makes a string just sad enough. Without the damp I’d be playing samba.",
+            "Laranjal, in winter. Only the wind, a dog and me. It’s my best audience.",
+            "Cacetinho. I buy it in the morning and eat it in the afternoon. In between I write a verse about the wait.",
+            "That one, on the bench. He listened to people talk and wrote it down the same. That’s a milonga, only with a guitar."
           ]
         },
-        "reveal": {
-          "gato": "The black cat looks at you. He looks at the saucer. The tip of his tail taps the ground five times, once for each sign. Then he gets up, has a long stretch and crosses the lawn in no hurry, like somebody who has always known the way. The five signs light up all together and stop blinking. “The booklet,” says {lu}, slowly. “The sphere that purred. He has been telling us since the first night.”"
-        },
-        "end": "He goes into the saucer. The hatch closes. The hatch opens. The cat comes out, looks both ways and sits down. The hatch waits. The cat goes in. Just as it is about to close, he comes out again. “Ah,” says {lu}. “He really is a cat.” Inside, somebody laughs. A three-fingered hand scratches him behind the ears, lingers, and lets go. The saucer takes off slowly, with its hatch ajar.",
-        "coda": {
-          "bento": "Bento now sits at the end of the bench, with a space beside him. At ten the cat checks the square, takes the space, and the two of them stand guard till late. In the flower bed the city planted pansies. Now and then a light passes slowly, very high up, and only one of the two looks at it.",
-          "fiscal": "In his blank book of fines, below mate leaves, light bulb and bread, the inspector wrote “Churu”. He crossed it out, as unbecoming to the office. Then he wrote it again. In the flower bed the city planted pansies, and he authorised, in writing, that a cat might sleep on them.",
-          "tereza": "Dona Tereza put one more saucer on the table by the window. He comes on Thursdays. On other nights she leaves the window ajar, unlatched, just as the hatch was. In the flower bed the city planted pansies.",
-          "guri": "Guri called home. “Mum, can I bring a friend to dinner? He’s not from here.” The cat went, ate, said no thank you and went back to the square. The picture on the phone is all black now, with two green dots and, in the corner, a light that Guri swears is not a lamp post.",
-          "leitor": "The next day’s paper carried a small notice: “Found. Doing well. Has decided to stay.” Nobody at the paper knew who had paid for it. The Reader cut it out, put it inside the novel with no last page, and says that now the book ends."
-        }
+        "reveal": "“You took your time coming for me.” It was all the cat said. And he crossed the square ahead of everyone, with his tail in the air.",
+        "end": "The hatch opens before anybody can knock. The cat goes in first and lies down on the only seat. The pilot looks at him, looks at you, and settles on the floor. The hatch closes. The hatch opens. The cat comes out, picks up the empty Churu sachet and goes in again. “He really is a cat,” says {lu}. Through the gap, a three-fingered hand waves goodbye. This time, it is goodbye. The saucer rises slowly, with its five signs alight.",
+        "coda": "A round hole was left in the lawn, and the city planted it with pansies. Every Thursday somebody leaves an open Churu among the flowers. By morning only the sachet is left. The Inspector looked into it and concluded that it was the wind."
       }
     },
     "greet": {
