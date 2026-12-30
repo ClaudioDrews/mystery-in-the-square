@@ -158,6 +158,40 @@ async function recovery(browser) {
     console.log('PASS: retry after missing page, missing case art and WebGL loss, mobile eco mode');
 }
 
+/** A slow square leaves the title screen alone, and starting over keeps what was downloaded. */
+async function slowSquare(browser) {
+    const page = await browser.newPage({ isMobile: true, hasTouch: true, viewport: { width: 390, height: 844 } });
+    page.setDefaultTimeout(60000);
+    const large = [];
+    page.on('request', r => {
+        const file = new URL(r.url()).pathname.split('/').pop();
+        if (/\.(pck|wasm)$/.test(file)) large.push(file);
+    });
+    const url = home.replace('127.0.0.1', 'game.localhost'); // the cache is off on 127.0.0.1
+    const cached = () => page.evaluate(async () => (await (await caches.open('mystery-square')).keys()).length);
+    await page.goto(url + '#en');
+    await page.waitForFunction(() => document.getElementById('loadNote').hidden);
+    while (await cached() < 3) await page.waitForTimeout(200);
+    // The next visit finds the files but never gets the loader.
+    large.length = 0;
+    await page.route('**/square/index.js', () => {}, { times: 1 });
+    await page.reload();
+    await page.waitForSelector('#retrySquare');
+    assert.ok(await page.evaluate(() => !document.getElementById('app').inert), 'the title still answers');
+    await page.tap('#bCfg1');
+    assert.ok(await page.locator('#ovCfg.on').isVisible(), 'settings open while the square is slow');
+    await page.tap('#retrySquare');
+    await page.waitForFunction(() => document.getElementById('recovery').hidden && !document.getElementById('app').inert);
+    // The loader takes its bar away once Godot runs.
+    await page.waitForFunction(() => {
+        const square = document.querySelector('.world3d iframe').contentDocument;
+        return square?.querySelector('canvas') && !square.getElementById('status-progress') && document.getElementById('loadNote').hidden;
+    });
+    assert.deepEqual(large, [], 'starting over downloads nothing again');
+    await page.close();
+    console.log('PASS: a slow square leaves the menus alone and keeps its downloads');
+}
+
 async function touch(browser) {
     const page = await browser.newPage({ isMobile: true, hasTouch: true, viewport: { width: 360, height: 675 } });
     await withoutGodot(page);
@@ -459,6 +493,7 @@ async function library(browser, language) {
         await audio(browser, false);
         await audio(browser, true);
         await recovery(browser);
+        await slowSquare(browser);
     } finally {
         await browser.close();
         server.close();

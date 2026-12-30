@@ -61,7 +61,7 @@
         let lead = null;
         // Tell how the loading goes: on a phone it is a long download, and it may fail.
         let listened = false, alive = false, stopped = false, destroyed = false, watch, timer;
-        let retryAsset = false;
+        let retryAsset = false, broken = 0; // how many times in a row the engine gave up
         let pending = '', required = '', progress = 0, changed = Date.now(), attempt = 0;
         const loaded = new Set();
         const status = (what, detail = '') => onStatus(what, detail, text => { cover.textContent = text; });
@@ -85,7 +85,10 @@
                 const page = frame.contentDocument;
                 const bar = page?.getElementById('status-progress'), note = page?.getElementById('status-notice');
                 share = bar && bar.max > 1 ? bar.value / bar.max : 0;
-                if (note?.style.display === 'block') return fail('failed', note.textContent);
+                if (note?.style.display === 'block') {
+                    broken++;
+                    return fail('failed', note.textContent);
+                }
             } catch { /* A network error page may be cross-origin. */ }
             if (share > progress) {
                 progress = share;
@@ -109,7 +112,8 @@
             current.addEventListener('error', () => { if (fresh()) fail('unavailable'); });
             changed = Date.now();
             watch = setInterval(check, 500);
-            current.src = 'square/index.html' + (reload ? '?retry=' + attempt : '');
+            // A new address, or the browser may repeat the page that failed.
+            current.src = 'square/index.html' + (attempt ? (reload ? '?retry=' : '?again=') + attempt : '');
         }
         function loadPack(name) {
             const current = frame;
@@ -194,6 +198,7 @@
                         }, { once: true });
                     }
                     alive = true;
+                    broken = 0;
                     status('ready');
                     if (state) cover.remove();
                 }
@@ -248,7 +253,8 @@
                     retryAsset = stopped = false;
                     return loadPack(pending);
                 }
-                const bypass = !alive && !pending;
+                // What has been downloaded is good, unless the engine fails with it twice.
+                const bypass = broken > 1;
                 attempt++;
                 clearTimeout(timer);
                 clearInterval(watch);

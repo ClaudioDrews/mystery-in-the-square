@@ -22,7 +22,8 @@
             if (remote && window.caches) {
                 store = await caches.open('mystery-square');
                 const kept = await store.match(url.href);
-                if (kept && !location.search.includes('retry')) {
+                // The bridge asks for fresh files with 'retry'. The packs of a case are checked here instead.
+                if (kept && (validate || !location.search.includes('retry'))) {
                     if (!validate) return kept;
                     try { return await validate(kept); }
                     catch { await store.delete(url.href); }
