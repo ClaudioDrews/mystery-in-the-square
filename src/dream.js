@@ -65,22 +65,17 @@
                 const swapped = Localization.lead === 'lu', names = { C: nm(swapped ? 'lu' : 'me'), L: nm(swapped ? 'me' : 'lu'), M: nm('me'), O: nm('lu') };
                 this.sceneLines((swapped && this.c.scenes[id + '_lu'] || this.c.scenes[id]).map(([token, line]) => (token ? names[token] + ': ' : '') + fill(line, { me: nm('me'), lu: nm('lu'), ...values })));
             }
-            /** Close enough to have seen what he has just picked up. */
-            get together() { return far(this.p, this.ent.lu) <= 6; }
-            /** She comes up to see it, unless she is at the other end of the square. */
-            comesUp() {
-                if (far(this.p, this.ent.lu) > 9)
-                    return false;
-                this.luLeave();
-                if (far(this.p, this.ent.lu) > 1) {
-                    const occ = this.occupied();
-                    occ.delete(this.k(this.ent.lu));
-                    Object.assign(this.ent.lu, this.beside(this.p, occ));
+            /** What the companion will have to say about the last thing that happened, once spoken to. Between the first
+             *  conversation and the last one nobody interrupts the player. */
+            remark(key) { this.story.news = key; }
+            talkLu() {
+                const { news } = this.story;
+                if (news && !this.luText && this.lu.trust >= 45) {
+                    this.luText = this.W(news, this.sleeper && this.asleep);
+                    this.story.news = null;
                 }
-                this.lu.rest = 2;
-                return true;
+                super.talkLu();
             }
-            remark(key, values) { this.ui.log(`${nm('lu')}: ${this.W(key, values)}`, 'npc'); }
             /** More people pass by than on other nights, and all of them talk of the dream. */
             get crowd() { return true; }
             /** What each of them says, by the name in the square: of the fire and of the dance too, once there are any. */
@@ -135,8 +130,8 @@
                         st.first = x;
                         this.remark('lu_first');
                     }
-                    else if (x === this.sleeper)
-                        this.remark('lu_sleeper', this.asleep);
+                    else
+                        this.remark(x === this.sleeper ? 'lu_sleeper' : null);
                 }
                 this.menuNPC(x, this.answer(x, i), ask);
                 this.ui.update();
@@ -166,7 +161,7 @@
                     this.w.blackout[GROVE] = this.min;
                     this.blackout(GROVE);
                 }
-                if (first && this.together)
+                if (first)
                     this.remark('lu_ran');
                 this.checkDeath();
                 this.ui.update();
@@ -200,8 +195,7 @@
                     return;
                 this.story.seen = true;
                 this.ui.log(this.W('dance'), 'warn');
-                if (this.together)
-                    this.remark('lu_dance');
+                this.remark('lu_dance');
                 this.ui.update();
             }
             drain(much) {
@@ -250,16 +244,11 @@
                 if (item.id === 'statue') {
                     this.san -= COST.statue;
                     this.ui.log(this.W('vision_log', { n: COST.statue }), 'warn');
-                    this.ui.paper({ title: this.W('statue'), text: `${this.W('statue_look')}\n\n${this.W('vision')}`, vision: true }, item);
+                    this.ui.paper({ title: this.W('statue'), text: `${this.W('statue_look')}\n\n${this.W('vision')}\n\n${this.W('vision_back')}`, vision: true }, item);
                     this.checkDeath();
-                    if (!this.over)
-                        this.scene(this.comesUp() ? 'statue' : 'statue_alone');
                 }
                 else {
-                    const n = this.pages.length;
-                    this.ui.paper({ ...this.sheetOf(item), note: this.c.found[n - 1] });
-                    if (this.comesUp())
-                        this.scene('page' + n);
+                    this.ui.paper({ ...this.sheetOf(item), note: this.c.found[this.pages.length - 1] });
                 }
                 this.ui.update();
             }
@@ -270,6 +259,19 @@
                 const o = [];
                 if (this.complete)
                     o.push({ label: this.W('tell'), hot: true, fn: () => this.tell() });
+                // What was found is talked over when the player brings it to the companion.
+                const { told } = this.story, n = this.pages.length, bring = (label, scene, done) => o.push({ label: this.W(label), cost: 'topic', hot: !this.complete, fn: () => {
+                        this.pay('topic');
+                        if (this.over)
+                            return;
+                        done();
+                        this.ui.closeDialog();
+                        this.scene(scene);
+                    } });
+                if (this.statue && !told.statue)
+                    bring('show', 'statue', () => { told.statue = true; });
+                if (n > (told.pages || 0))
+                    bring(n > 1 ? 'show_pages' : 'show_page', 'page' + n, () => { told.pages = n; });
                 if (!this.story.told.lu)
                     o.push({ label: this.W('ask'), cost: 'topic', hot: !this.complete, fn: () => {
                             this.pay('topic');

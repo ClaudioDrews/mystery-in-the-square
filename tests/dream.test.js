@@ -211,6 +211,22 @@ for (const id of ['open', 'tell']) {
     assert.equal(new Set(said).size, said.length);
     for (const key of Object.keys(X).filter(k => /^(lu|think)_/.test(k) && !k.endsWith('_claudio'))) assert.ok(X[key + '_claudio'] && X[key + '_claudio'] !== X[key], key);
 }
+// Between the first conversation and the last one the companion speaks only when spoken to, and then of what has happened.
+{
+    const ui = page(), g = begin(12, ui); let scenes = 0; const plays = g.sceneLines;
+    g.sceneLines = function (lines) { scenes++; return plays.call(this, lines); };
+    const other = nm('lu') + ': ', count = () => ui.logs.filter(l => l.startsWith(other)).length, before = count(), beside = () => { g.p = g.beside(g.ent.lu, g.occupied()); ui.closeDialog(); g.talkLu(); };
+    const x = g.story.awake[1], y = g.sleeper || g.story.awake[0];
+    for (const who of [x, y]) { g.menuNPC(who); choose(g, X.ask); }
+    g.items.filter(i => ['statue', 'page0', 'page1'].includes(i.id)).forEach(i => g.take(i));
+    g.san = 100; g.show(x); g.story.ran[x] = g.min - RETURN; g.behold(true); g.behold(false);
+    assert.ok(scenes === 0 && count() === before, 'nobody interrupts');
+    beside(); assert.equal(ui.open.text, g.W('lu_dance'));
+    choose(g, X.show); assert.equal(scenes, 1);
+    beside(); assert.notEqual(ui.open.text, g.W('lu_dance')); assert.ok(!offers(g, X.show));
+    choose(g, X.show_pages); beside();
+    assert.ok(scenes === 2 && !offers(g, X.show_pages) && !offers(g, X.show_page));
+}
 // Dr. Emi says nothing of use, calms a little, and does not run from the statuette.
 {
     const ui = page(), g = begin(9, ui);

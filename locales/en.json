@@ -5772,7 +5772,7 @@
           "lu_first": "Fish men! Just like what they've been saying down in Z3. Don't tell the others, okay? I want to see if they say the same thing on their own.",
           "lu_sleeper": "See? It wasn't everybody! {Who} dreamt something else. That should calm me down, right? So why doesn't it?",
           "lu_ran": "Did you see that face? Nobody runs like that from a knick-knack, {me}. Put it away. No, don't show me!",
-          "lu_dance": "Stop looking, {me}! I know the way one of them walks. I don't even want to know whose it is.",
+          "lu_dance": "Don't go staring at that ring, {me}! I know the way one of them walks. I don't even want to know whose it is.",
           "page_same": "It is the same face as the statuette. Even the position of the hands.",
           "lu_talk_claudio": "We ask them one at a time and we go home early. That's the plan. It's probably nothing.",
           "lu_others_one": "One person doesn't prove anything, {me}. Maybe it was a heavy dinner. If the next one says fish, then you can start worrying about me.",
@@ -5806,7 +5806,10 @@
           "lu_first_claudio": "Fish, stars, an octopus. I blame dinner. Just don't tell the others. If they say the same thing, that's another matter.",
           "lu_sleeper_claudio": "I said it was a rumour. {Who} dreamt something else, like a normal person. Now we just have to explain the rest.",
           "lu_ran_claudio": "I've never seen anybody in this square run. Not even for a bus. Put that away, {me}.",
-          "lu_dance_claudio": "Don't look too long, {me}. I was already tapping my foot, and there isn't even any music."
+          "lu_dance_claudio": "Don't look at that ring too long, {me}. I was already tapping my foot, and there isn't even any music.",
+          "show_page": "Show the page",
+          "show_pages": "Show the pages",
+          "vision_back": "When the square comes back, Christopher is sitting on your foot with all the weight he has, like someone holding down a balloon. Somebody in this square must know what this is. The way to find out is to show it."
         },
         "end": [
           "The bonfire is still burning on the lawn. Nobody adds wood, and it does not die down. Around it the hooded ones finish one more turn and begin another, barefoot on the wet grass, without singing and without tiring. Not one foot makes a sound.",
@@ -5879,60 +5882,54 @@
           ],
           "statue": [
             [
+              "C",
+              "Lu, look at this. When I picked it up, the square was gone. I was underwater, in a city."
+            ],
+            [
               "L",
-              "Cláudio. Cláudio! I've been calling you for a whole minute."
+              "And you tell me that as calmly as that?"
             ],
             [
               "C",
-              "I was underwater. There was a city."
+              "Well, it passed."
             ],
             [
               "L",
-              "You were right here, standing still, with that thing in your hand. I even checked your shoes. They're dry."
+              "Cláudio, this thing is warm. Who was holding it before you?"
             ],
             [
               "C",
-              "Somebody in this square must know what this is."
+              "I hadn't thought of that."
             ],
             [
               "L",
-              "Then let them tell you their dream first, and show it to them after. I'll stay a little further back, okay? Just in case."
+              "Right. Now we'll both be thinking about it."
             ]
           ],
           "statue_lu": [
             [
+              "L",
+              "Cláudio, look at this. I picked it up off the ground, and the square was gone! I was underwater. There was a city. There was a door!"
+            ],
+            [
               "C",
-              "Lu. Can you hear me?"
+              "Did you have dinner today?"
             ],
             [
               "L",
-              "I was underwater. There was a city, Cláudio. There was a door!"
+              "Cláudio!"
             ],
             [
               "C",
-              "You were right here, standing still, with that in your hand. It's probably nothing."
+              "Okay. Let me see. It's warm. That must be your pocket."
             ],
             [
               "L",
-              "You've gone pale."
+              "It was already warm on the ground."
             ],
             [
               "C",
-              "It's the light. Somebody in this square must know what this is. Let them tell you their dream first, and show it to them after."
-            ]
-          ],
-          "statue_alone": [
-            [
-              "",
-              "When the square comes back, Christopher is sitting on your foot with all the weight he has, like someone holding down a balloon."
-            ],
-            [
-              "M",
-              "A city. There was a city, and a door."
-            ],
-            [
-              "",
-              "He does not argue. Somebody in this square must know what this is. The way to find out is to show it."
+              "Then you keep it."
             ]
           ],
           "page1": [

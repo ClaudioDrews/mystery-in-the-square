@@ -5724,7 +5724,7 @@
           "lu_first": "Homem-peixe! Igualzinho ao que andam falando na Z3. Não conta pros outros, tá? Quero ver se eles falam a mesma coisa sozinhos.",
           "lu_sleeper": "Viu? Não foi todo mundo! {Who} sonhou outra coisa. Era pra eu ficar tranquila, né? Então por que eu não tô?",
           "lu_ran": "Tu viu a cara? Ninguém corre assim de um bibelô, {me}. Guarda isso. Não, não me mostra!",
-          "lu_dance": "Para de olhar, {me}! Eu conheço o jeito de andar de um deles. Não quero nem saber de quem é.",
+          "lu_dance": "Não fica olhando praquela roda, {me}! Eu conheço o jeito de andar de um deles. Não quero nem saber de quem é.",
           "page_same": "É o mesmo rosto da estatueta. Até a posição das mãos.",
           "lu_talk_claudio": "A gente pergunta pra um de cada vez e vai embora cedo. Esse é o plano. Não deve ser nada demais.",
           "lu_others_one": "Um só ainda não prova nada, {me}. Vai que comeu pesado. Se o próximo falar em peixe, aí tu pode te preocupar comigo.",
@@ -5758,7 +5758,10 @@
           "lu_first_claudio": "Peixe, estrela, polvo. Eu culpo a janta. Só não conta pros outros. Se eles falarem igual, aí é outra conversa.",
           "lu_sleeper_claudio": "Eu disse que era boato. {Who} sonhou outra coisa, como gente normal. Só falta explicar o resto.",
           "lu_ran_claudio": "Eu nunca vi ninguém desta praça correr. Nem pra pegar ônibus. Guarda isso, {me}.",
-          "lu_dance_claudio": "Não olha muito, {me}. Eu já tava batendo o pé no ritmo, e nem música tem."
+          "lu_dance_claudio": "Não olha muito praquela roda, {me}. Eu já tava batendo o pé no ritmo, e nem música tem.",
+          "show_page": "Mostrar a página",
+          "show_pages": "Mostrar as páginas",
+          "vision_back": "Quando a praça volta, Christopher está sentado em cima do teu pé, com todo o peso que tem, como quem segura um balão. Alguém nesta praça deve saber o que é isto. O jeito de descobrir é mostrar."
         },
         "end": [
           "A fogueira continua acesa no gramado. Ninguém põe lenha, e ela não baixa. Em volta, os de capuz completam mais uma volta e começam outra, descalços na grama molhada, sem cantar e sem cansar. Nenhum pé faz barulho.",
@@ -5831,60 +5834,54 @@
           ],
           "statue": [
             [
+              "C",
+              "Lu, olha isso. Quando eu peguei, a praça sumiu. Eu tava debaixo d’água, numa cidade."
+            ],
+            [
               "L",
-              "Cláudio. Cláudio! Faz um minuto que eu tô te chamando."
+              "E tu me conta isso com essa calma?"
             ],
             [
               "C",
-              "Eu tava debaixo d’água. Tinha uma cidade."
+              "É que passou."
             ],
             [
               "L",
-              "Tu tava aqui, parado, com essa coisa na mão. Eu olhei até os teus sapatos. Tão secos."
+              "Cláudio, essa coisa tá morna. Quem é que tava segurando antes de ti?"
             ],
             [
               "C",
-              "Alguém nesta praça deve saber o que é isso."
+              "Eu não tinha pensado nisso."
             ],
             [
               "L",
-              "Então deixa eles contarem o sonho primeiro, e depois tu mostra. Eu fico um pouco mais pra trás, tá? Só por precaução."
+              "Pois é. Agora nós dois vamos pensar."
             ]
           ],
           "statue_lu": [
             [
+              "L",
+              "Cláudio, olha isso. Eu peguei do chão, e a praça sumiu! Eu tava debaixo d’água. Tinha uma cidade. Tinha uma porta!"
+            ],
+            [
               "C",
-              "Lu. Tu tá me ouvindo?"
+              "Tu jantou hoje?"
             ],
             [
               "L",
-              "Eu tava debaixo d’água. Tinha uma cidade, Cláudio. Tinha uma porta!"
+              "Cláudio!"
             ],
             [
               "C",
-              "Tu tava aqui, parada, com isso na mão. Não deve ser nada demais."
+              "Tá. Deixa eu ver. Tá morna. Deve ser do teu bolso."
             ],
             [
               "L",
-              "Tu tá pálido."
+              "Ela já tava morna no chão."
             ],
             [
               "C",
-              "É a luz. Alguém nesta praça deve saber o que é isso. Deixa eles contarem o sonho primeiro, e depois tu mostra."
-            ]
-          ],
-          "statue_alone": [
-            [
-              "",
-              "Quando a praça volta, Christopher está sentado em cima do teu pé, com todo o peso que tem, como quem segura um balão."
-            ],
-            [
-              "M",
-              "Uma cidade. Tinha uma cidade, e uma porta."
-            ],
-            [
-              "",
-              "Ele não discute. Alguém nesta praça deve saber o que é isto. O jeito de descobrir é mostrar."
+              "Então fica com ela tu."
             ]
           ],
           "page1": [
