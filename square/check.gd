@@ -1132,6 +1132,57 @@ func check_scenes(scene: Node, page: Page, run: Callable):
                 expect(row.r8 == 0 and row.g8 == 0,"A hatch behind a bush: %s" % p.at)
                 for t in scene.trees: expect(((spot-t.center)/t.half).length() > 1.,"A hatch behind a tree: %s" % p.at)
         for l in scene.lamps: expect(absf(l.position.x-p.at.x) > 70. or p.at.y+30. < l.position.y-l.height or p.at.y-80. > l.position.y,"A hatch under a lamp: %s" % p.at)
+    # The intern: he carries his box, drops it when he sees the player, stamps, and is himself in a conversation.
+    var lad = scene.intern
+    var him: Dictionary = scene.bank.walkers.estagiario
+    var left_at: Vector2i = page.me
+    page.me = Vector2i(20,14)
+    page.guests = {"estagiario":{"x":20,"y":13,"name":"Intern","asked":0}}
+    night.call(null)
+    expect(lad.part == "carry" and him.act.row == 1 and him.act.box == null,"The intern has his box in his arms")
+    var parts := []
+    for i in 50:
+        run.call(.1)
+        if parts.is_empty() or parts[-1] != lad.part: parts.append(lad.part)
+    expect(parts == ["carry","jump","stamp","calm"],"He is startled, stamps and calms down: %s" % [parts])
+    expect(him.act.box != null and him.act.frame == 0,"His box stays on the ground")
+    var rests: Vector2 = him.at
+    page.talk = "estagiario"
+    run.call(1.)
+    expect(lad.part == "calm" and him.act.frame < 8,"He talks like anybody")
+    page.guests.estagiario.asked = 1
+    page.rev += 1
+    run.call(.3)
+    expect(lad.part == "stamp" and him.act.frame >= 16,"A question makes him stamp")
+    run.call(1.5)
+    expect(lad.part == "calm" and him.at == rests,"And then he answers")
+    page.talk = ""
+    # O Notarial beside him: not a stamp.
+    page.guests.notarial = {"x":19,"y":13,"name":"O Notarial"}
+    page.rev += 1
+    run.call(.3)
+    page.talk = "estagiario"
+    page.guests.estagiario.asked = 2
+    page.rev += 1
+    run.call(.5)
+    expect(lad.part == "calm","He does not stamp before the boss")
+    page.talk = ""
+    # The henchman: the box is taken up at once.
+    page.guests.erase("notarial")
+    page.guests.capanga = {"x":19,"y":13,"name":"Henchman"}
+    page.rev += 1
+    run.call(1.5)
+    expect(lad.part == "carry" and not him.led,"He picks the box up beside the henchman")
+    # Left alone, he may be startled again.
+    page.guests.erase("capanga")
+    page.me = Vector2i(17,21)
+    page.rev += 1
+    run.call(5.)
+    expect(lad.part == "carry" and lad.wary,"Alone, he goes on with his box")
+    page.guests = {}
+    page.me = left_at
+    night.call(null)
+    expect(lad.part == "" and not him.led,"The next night is without him")
     # The datacenter: mushrooms on the lawns and on the trunks, then threads and machines on the island.
     var bank = scene.bank
     var bento: Vector2 = scene.people["Seu Bento"]

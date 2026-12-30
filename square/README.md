@@ -21,6 +21,7 @@ dialogue and the interface are in JavaScript, in `../src`; `link.gd` is the side
 | `guide.gd` | Antônio, who tells about the monuments on the walk |
 | `act.gd` | What the scenes of the walk share: stages, talk in balloons, calling the companion |
 | `miss.gd` | Orlanda in black, Miss Orlanda in blue, the hearts, and the lambe-lambe who takes her picture |
+| `intern.gd` | The intern of the notaries: his box, the jump, the stamping, and how he behaves beside his bosses |
 | `ze.gd` | Zé Pilintra, his dance and the petals |
 | `colonel.gd` | The ghost of the Coronel on the walk, and the Exu who comes for him |
 | `cast.gd`, `paintings/` | Cláudio, Lu, Christopher and the regulars |

@@ -35,6 +35,7 @@ var finale := preload("res://finale.gd").new()
 var colonel := preload("res://colonel.gd").new()
 var ze := preload("res://ze.gd").new()
 var miss := preload("res://miss.gd").new()
+var intern := preload("res://intern.gd").new()
 var bank_mat := ShaderMaterial.new()
 var ghost_mat := ShaderMaterial.new()
 var cast := preload("res://cast.gd").new()
@@ -147,6 +148,7 @@ func standing(at: Vector2) -> Vector2:
     return p
 
 func _ready():
+    intern.square = self
     link.connect_page()
     world = JSON.parse_string(FileAccess.get_file_as_string("res://world/world.json"))
     lines = JSON.parse_string(FileAccess.get_file_as_string("res://lines.json"))
@@ -591,6 +593,7 @@ func advance(delta: float):
     lean = lean.lerp(link.leaning(self),1.-exp(-delta*1.8))
     if lean.length() < .5: lean = Vector2.ZERO
     bank.advance(delta,hero,speaker if dialogue else "")
+    intern.advance(delta)
     if not link.on(): bank.stroll(delta,hero,speaker if dialogue else "",people)
     notice_time = maxf(0.,notice_time-delta)
     var gone := sectors.advance(delta)

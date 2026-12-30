@@ -443,6 +443,9 @@ func paint(body: Node2D, id: String, talking: bool, time: float, hero: Vector2):
     if id == "Perna de Pau" and not talking:
         Stilts.paint(body,w)
         return
+    if w.has("act"):
+        act(body,w,time)
+        return
     var row := 3
     var frame := 0
     var said := talking
@@ -488,6 +491,25 @@ func paint(body: Node2D, id: String, talking: bool, time: float, hero: Vector2):
     if not w.moving and not w.ghost: lift = .45*sin(time*2.8+float(id.hash()%7))
     body.draw_set_transform(Vector2(0,-lift),sway,Vector2(-1 if flip else 1,1.))
     stamp(body,w,frame,row)
+    body.draw_set_transform(Vector2.ZERO)
+
+# A pose decided elsewhere (intern.gd), with what he has let fall beside him.
+func act(body: Node2D, w: Dictionary, time: float):
+    body.draw_set_transform(Vector2.ZERO,0,Vector2(1,.24))
+    for r in [24.,19.,13.]: body.draw_circle(Vector2.ZERO,r,Color(0,0,0,.28))
+    var row: int = w.act.row
+    var frame: int = w.act.frame
+    var turned: float = w.act.side
+    # On his way he has it in his arms, whatever he is saying.
+    if w.moving:
+        row = 0 if w.heading == 0 else 1 if w.heading > 0 else 2
+        frame = int(w.phase*w.rows[w.names[row]])%int(w.rows[w.names[row]])
+        turned = -1. if row == 0 and w.left else 1.
+    body.draw_set_transform(Vector2(0,0. if w.moving else -.45*sin(time*2.8)),0,Vector2(turned,1.))
+    stamp(body,w,frame,row)
+    if w.act.box != null:
+        body.draw_set_transform(Vector2(w.act.box.x,w.act.box.y))
+        stamp(body,w,8,0)
     body.draw_set_transform(Vector2.ZERO)
 
 # A sheet is only read when its owner first comes: most never do in one sitting.

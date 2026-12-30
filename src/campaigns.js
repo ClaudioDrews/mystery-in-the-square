@@ -165,6 +165,10 @@
                     const [ask, answer] = this.asks(textKey) || ['', ''], label = fill(ask, this.names);
                     return [this.option(label, () => {
                         this.story.asked[storeKey] = true;
+                        if (this.guests[x]) {
+                            this.guests[x].asked = (this.guests[x].asked || 0) + 1; // the square shows how he takes it
+                            this.ui.update();
+                        }
                         const text = say ? say() : fill(answer, { ...this.names, clock: this.clock, ...values });
                         then?.();
                         if (!this.over)
