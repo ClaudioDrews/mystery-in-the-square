@@ -15,7 +15,7 @@
     const PAGES = 4;
 
     /** The class of this night. */
-    function dream(Night, { Localization, nm, fill, far, E, NPCS, NODES, NODE_IDS, S }) {
+    function dream(Night, { Localization, nm, fill, far, E, NPCS, NODES, NODE_IDS, GHOSTS, S }) {
         const PLACES = NODE_IDS.filter(n => n !== 'teatro');
         return class Dream extends Night {
             get X() { return this.c.texts; }
@@ -80,17 +80,28 @@
                 return true;
             }
             remark(key, values) { this.ui.log(`${nm('lu')}: ${this.W(key, values)}`, 'npc'); }
-            /** People cross the square all night, as on the walk; not only two at a time. */
+            /** More people pass by than on other nights, and all of them talk of the dream. */
             get crowd() { return true; }
+            /** What each of them says, by the name in the square: of the fire and of the dance too, once there are any. */
+            get words() {
+                const { lit } = this.story, dance = this.dancers > 0;
+                return Object.fromEntries(Object.entries(this.c.passers).map(([who, [dream, fire, dancing]]) => [who, [...dance ? [dancing] : [], ...lit ? [fire] : [], ...dream]]));
+            }
+            ghostLines(x) { return this.words[GHOSTS[x]]; }
+            visitorAsk(x) { return [this.W('ask'), this.c.visitors[x]]; }
+            /** The man on the bench has a mind of his own: the next step, in his manner. */
+            benchSays() {
+                const B = this.c.bench;
+                return [...this.dancers ? [B.dance] : [], ...this.story.lit ? [B.fire] : [], ...B[this.stage], B.always];
+            }
             // --- where the search stands
             get statue() { return !!this.items.find(i => i.id === 'statue')?.found; }
             get pages() { return this.items.filter(i => i.id !== 'statue' && i.clue != null && i.found); }
             /** Who slept without the dream, known only once somebody has told it. */
             get sleeper() { return this.story.first && this.story.awake.find(x => x !== this.story.first); }
             get complete() { return !!this.story.first && !this.silent.length && this.statue && this.pages.length === PAGES; }
-            get goal() {
-                return this.W(!this.story.first ? 'goal' : this.silent.length ? 'goal_others' : this.complete ? 'goal_tell' : 'goal_search');
-            }
+            get stage() { return !this.story.first ? 'talk' : this.silent.length ? 'others' : this.complete ? 'tell' : 'search'; }
+            get goal() { return this.W(this.stage === 'talk' ? 'goal' : 'goal_' + this.stage); }
             /** Only the way to the companion is ever pointed at: nobody says where anything lies. */
             nextLead() { return this.goal + (this.complete ? this.bearing(this.ent.lu) : ''); }
             get progress() {
@@ -282,7 +293,7 @@
                 this.story.step = 'done';
                 this.win('told');
             }
-            luNextText() { return this.W(!this.story.first ? 'lu_talk' : this.silent.length ? 'lu_others' : this.complete ? 'lu_tell' : 'lu_search'); }
+            luNextText() { return this.W('lu_' + this.stage); }
             // --- Dr. Emi, who has one just like it
             emiText(text) { return text; }
             emiExtras() { return this.statue ? [['statue', this.W('show'), () => this.c.emi.statue]] : []; }

@@ -5959,6 +5959,137 @@
               "For ten minutes now. I was hoping it was only me."
             ]
           ]
+        },
+        "passers": {
+          "Ramiro Milonga": [
+            [
+              "I dreamt of a city under the water. I woke with the milonga finished, and I’m afraid to play it.",
+              "Forty verses about the rain, and at night I get the whole sea. Nobody ordered it.",
+              "There was no music in the dream. None. That’s what woke me."
+            ],
+            "I walked past the green fire. It doesn’t even crackle. I don’t trust a silent fire.",
+            "They all dance to the same beat, and nobody is playing. I checked. It wasn’t me either."
+          ],
+          "Perna de Pau": [
+            [
+              "Everybody dreamt they were at the bottom of the sea. So did I, but with my head sticking out!",
+              "In the dream the fish men looked up as I went by. All together. Nobody had looked at me like that since the circus.",
+              "If the water really rises, I’ll let you know. I should be the last to get my knees wet."
+            ],
+            "From up here there’s a green glow on the lawn. It’s certainly not a traffic light!",
+            "I saw that hooded ring from above. It’s too round. Nobody makes a ring like that without rehearsing."
+          ],
+          "Gaudério": [
+            [
+              "I dreamt of the bottom of the sea. Me, who never went past Laranjal beach.",
+              "The city in the dream was all stone, without one post to tie a horse to. I knew at once it was no place for people.",
+              "The stars were in the wrong places. If you find your way by them, that’s no joke."
+            ],
+            "I’m not going near a green fire. A good fire is one that roasts something.",
+            "I’ve danced in many a barn. That over there isn’t dancing. It’s work."
+          ],
+          "Herdeiro": [
+            [
+              "I dreamt of an immense city, all of stone. I asked if it belonged to the family. They said the family belonged to it.",
+              "I had the same dream as my creditor. You see, sir, what we have come to.",
+              "The fellow with the octopus face didn’t rise when I came in. I knew the manner: a person of property."
+            ],
+            "A bonfire on the lawn, and no invitations. In my great-grandfather’s day, things were burnt with more ceremony.",
+            "That is good cloth in those robes. Somebody there paid the tailor, which rules out my family."
+          ],
+          "Doceira": [
+            [
+              "All they took from me today was my time. They came to tell me their dream, and it was the same one. By the fifth customer, I was telling the ending.",
+              "I dreamt of fish men in a queue. I offered them quindim, and not one of them blinked.",
+              "I woke with the taste of salt in my mouth. A whole life of sugar, and the taste of salt."
+            ],
+            "That green fire gives no heat. I held my tray near it, and the chocolate didn’t even sweat.",
+            "I offered sweets to the hooded people. Nobody wanted any. I never saw such a serious diet."
+          ],
+          "Vigia": [
+            [
+              "They say the whole city had the same dream. I couldn’t: I was on duty. I had it later, on my coffee break.",
+              "In the dream I was doing my rounds in a city under the sea. Everything was locked. From the inside.",
+              "If anybody asks, tonight was normal. I’ve already written the report."
+            ],
+            "A green bonfire on the lawn. The regulations only mention red ones. I have nothing to go by.",
+            "I counted the hooded ones. I counted again, to be sure, and one of them was counting me."
+          ],
+          "Seu Menéndez": [
+            [
+              "Twelve customers told me the same dream today, in the same order. They don’t even know the Brasil line-up that well.",
+              "Nobody ordered anything with fish today. I don’t even sell fish. But I noticed.",
+              "I had it too, and I opened at six all the same. Coffee doesn’t want to know."
+            ],
+            "There’s a green fire on the lawn. If it were my grill, the inspectors would be here by now.",
+            "Those hooded people dance and dance, and nobody has asked me for a glass of water. I know thirsty people. They aren’t."
+          ],
+          "Mãe Noemia": [
+            [
+              "The same dream for everybody is no message, my son. A message is addressed to someone.",
+              "I know the waters here, and they know me. The one in the dream went past me without a greeting.",
+              "They came to ask me if this is my doing. My son, what is mine has a name, a drum and food. This has nothing."
+            ],
+            "People light a fire to bring others round it. For that one, I walk around the block.",
+            "They dance without a drum, my son. Then who is giving orders to their feet?"
+          ],
+          "Dr. Flávio": [
+            [
+              "Four clients want to sue whoever is responsible for the dream. We lack the defendant’s address.",
+              "Did I dream it? I reserve the right to remain silent. And that is not a yes.",
+              "There is no case law on collective dreams. I searched all afternoon. Professionally, of course."
+            ],
+            "A bonfire in a listed square. There is no lack of laws. There is a lack of anyone to go and serve the notice.",
+            "Freedom of assembly: peaceful and unarmed. As for faceless, the law did not foresee it."
+          ],
+          "Atriz": [
+            [
+              "The whole city saw the same thing on the same night? In my day we called that a full house.",
+              "A city at the bottom of the sea! Such an expensive set. Who is paying for it?",
+              "I haven’t slept for a hundred and forty years, and last night I nearly dozed off. Someone was prompting me with a line that wasn’t mine."
+            ],
+            "Green light! At the Theatro we only used it for poison and for the Devil.",
+            "The dancers on the lawn never look at the audience. They are dancing for somebody else."
+          ],
+          "Dama da Vela": [
+            [
+              "Tonight the living look at me as if they had already seen worse. I was rather hurt.",
+              "I asked the other dead. We do not dream. But last night we all heard water.",
+              "Those who dreamt, are they sure they woke up? It took me a week to notice."
+            ],
+            "Near that fire my candle shrank. Since 1887, not even the wind had managed that.",
+            "Those hooded ones are not dead. I would know. That is what troubles me."
+          ]
+        },
+        "visitors": {
+          "menendez": "I did, but I won’t tell it, I’ve heard that dream twelve times today. I’ll tell you something else. People tell a dream laughing, with their mouths full. These told it in a low voice, watching the door. It was like people reporting a crime.",
+          "noemia": "I did, {son}. I got up, poured water into a glass and watched it until daylight. Water always tells me something. This one kept quiet. In sixty years, it was the first time I saw water afraid.",
+          "flavio": "A personal question. …I did. A whole city without a deed, and men with the faces of fish. I woke and went to see whether the door was locked. It was. It was the floor that was wet. You did not hear this from me."
+        },
+        "bench": {
+          "talk": [
+            "Five silent people on five benches. I never saw so many wanting to be asked.",
+            "Other people’s dreams are the dullest subject there is. Tonight is an exception. Make the most of it.",
+            "They say it was everybody. But nobody has counted that “everybody” one by one."
+          ],
+          "others": [
+            "You heard one and you’re satisfied already? People do the same with candidates.",
+            "When they all tell the same story, I sit and wait for the one who will tell another.",
+            "Somebody is still giving you sidelong looks. That means they’re in the queue."
+          ],
+          "search": [
+            "If you only look at people’s faces, you end up stepping on what matters.",
+            "Your dog has been trying to tell you something for half an hour. I understood, and he isn’t even mine.",
+            "You have gathered plenty of talk. Now try bending down."
+          ],
+          "tell": [
+            "You look like someone who knows and hasn’t told a soul. It goes sour.",
+            "You didn’t come here alone, and there you are, talking to a bench.",
+            "A thought kept to yourself always seems right. Say it out loud and see if it still stands."
+          ],
+          "always": "Did I dream it? I don’t sleep. I keep my eyes closed and check on things.",
+          "fire": "A green fire. In my day they were red, and that was trouble enough.",
+          "dance": "They’re dancing over there on the lawn, and not a note of music. I’ve seen weddings like that. They didn’t end well."
         }
       },
       "mare": {

@@ -601,6 +601,8 @@ func advance(delta: float):
     talk_side = move_toward(talk_side,link.side,delta*.9)
     lean = lean.lerp(link.leaning(self),1.-exp(-delta*1.8))
     if lean.length() < .5: lean = Vector2.ZERO
+    var said := link.remark(self) if link.on() else []
+    bank.voice = speaker if dialogue else said[0] if said else bank.near if not link.on() else ""
     bank.advance(delta,hero,speaker if dialogue else "")
     intern.advance(delta)
     cat.advance(delta)

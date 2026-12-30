@@ -211,6 +211,33 @@ for (const id of ['open', 'tell']) {
     choose(g, X.show);
     assert.ok(ui.open.text === c.emi.statue && g.guests.emi.here && !g.story.lit);
 }
+// Whoever passes by speaks of the dream, then of the fire and of the dance too. The man on the bench gives his own
+// opinion of the next step, which is never what the companion says, and tells nobody's name.
+{
+    const ui = page(), g = begin(10, ui), living = ['Ramiro Milonga', 'Perna de Pau', 'Gaudério', 'Herdeiro', 'Doceira', 'Vigia', 'Seu Menéndez', 'Mãe Noemia', 'Dr. Flávio'];
+    assert.ok(g.crowd && g.company.length === 9 && g.company.every(x => x === 'window' || g.words[x]) && [...living, 'Atriz', 'Dama da Vela'].every(x => c.passers[x].flat().length === 5));
+    const lines = Object.values(c.passers).flat(2);
+    lines.forEach(ok); assert.equal(new Set(lines).size, lines.length);
+    const all = [], bench = () => { g.p = { x: 14, y: 16 }; const h = g.hints; h.forEach(ok); assert.ok(h.length >= 4 && new Set(h).size === h.length && !h.some(t => g.luNextText().includes(t) || NPCS.some(x => t.includes(nm(x))))); all.push(h[0]); return h; };
+    bench();
+    g.story.first = 'bento'; g.story.answers.bento = ['dream']; bench();
+    for (const x of NPCS) g.story.answers[x] = ['dream', 0, 1, 2, 3];
+    bench();
+    g.items.forEach(i => { if (i.clue != null) i.found = true; }); bench();
+    assert.equal(new Set(all).size, 4, 'he has kept up with it');
+    const before = g.words.Doceira.length;
+    g.story.lit = true;
+    assert.ok(g.words.Doceira.length === before + 1 && bench().includes(c.bench.fire) && !g.hints.includes(c.bench.dance));
+    g.story.ran.bento = g.min - RETURN;
+    assert.ok(g.words.Doceira.length === before + 2 && bench().includes(c.bench.dance));
+    // The three who stop to talk are asked about it once, and the ghosts answer with it.
+    for (const [x, name] of [['menendez', 'Seu Menéndez'], ['noemia', 'Mãe Noemia'], ['flavio', 'Dr. Flávio']]) {
+        g.san = g.en = g.hp = 100; g.visitorNear(name); g.talkVisitor(); choose(g, X.ask); ok(ui.open.text);
+        assert.ok(ui.open.text.includes(c.visitors[x].split(/[,.]/)[0]) && !offers(g, X.ask));
+    }
+    g.san = g.en = 100; g.ghostNear('Dama da Vela'); g.talkGhost();
+    assert.ok(g.words['Dama da Vela'].includes(ui.open.text));
+}
 // The pages: a sign for each syllable, none of them a letter anybody reads, and what they say is told nowhere.
 assert.ok(Runes.PAGES.length === PAGES && c.pages.length === PAGES);
 const syllables = new Set(Runes.PAGES.flatMap(Runes.syllables));

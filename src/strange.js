@@ -1004,7 +1004,7 @@
                     text: win ? [typeof reveal === 'string' ? reveal : `${who}: ${reveal[culprit]}`, fill(end, names), fill(typeof coda === 'string' ? coda : coda[culprit], names)] : [this.own('lost_' + why, { who: last && this.the(last) })] };
             }
         }
-        const Dream = dream(Night, { Localization, nm, fill, far, E, NPCS, NODES, NODE_IDS, S });
+        const Dream = dream(Night, { Localization, nm, fill, far, E, NPCS, NODES, NODE_IDS, GHOSTS: (node ? require('./game.js') : root.GameAPI).GHOSTS, S });
         return Object.fromEntries(Object.entries(NIGHTS).map(([id, c]) => [id, c.play === 'dream' ? Dream : Night]));
     }
     const api = { load: () => load(root), NIGHTS, DISC, SPOTS, kinds, readings, MORE };

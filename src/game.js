@@ -1099,7 +1099,7 @@
          *  company: a few of them, rather not those of the last night, and at most one that haunts. */
         gather(last = [], dice = Math.random) {
             const order = WANDERERS.filter(x => !this.guests[ALSO[x]]).map(x => [last.includes(x) + dice(), x]).sort((a, b) => a[0] - b[0]).map(e => e[1]);
-            const many = [2, 3, 3, 4][Math.floor(dice() * 4)];
+            const many = this.crowd ? 9 : [2, 3, 3, 4][Math.floor(dice() * 4)];
             this.company = [];
             for (const x of order)
                 if (this.company.length < many && !(HAUNTS.includes(x) && this.company.some(y => HAUNTS.includes(y))))
@@ -2566,8 +2566,10 @@
                     this.talkVisitor(said, label);
                 }, ...extra });
             const turn = (key, lines) => lines[(mine[key] = (mine[key] ?? -1) + 1) % lines.length];
-            const o = [];
+            const o = [], tonight = !mine.night && this.visitorAsk(x);
             let last = false;
+            if (tonight)
+                o.push(option(tonight[0], () => { mine.night = true; return S(tonight[1]); }, { hot: true }));
             if (x === 'menendez') {
                 if (!mine.snack)
                     o.push(option(V.snack.ask, () => {
@@ -2626,6 +2628,8 @@
                 this.ui.log(L("game.window_near"), 'warn');
         }
         ghostLines(x) { return GHOST_SAYS[x]; }
+        /** What a night of its own lets one ask the three visitors, once each: the question and the answer. */
+        visitorAsk() { return null; }
         /** Speaking to one costs more, each time. */
         talkGhost() {
             const x = this.ghost;
