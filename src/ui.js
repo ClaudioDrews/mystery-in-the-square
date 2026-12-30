@@ -14,8 +14,9 @@
             return null;
         } }, set(k, v) { try {
             localStorage.setItem(k, v);
+            return true;
         }
-        catch (e) { } }, del(k) { try {
+        catch (e) { return false; } }, del(k) { try {
             localStorage.removeItem(k);
         }
         catch (e) { } } };
@@ -1544,6 +1545,7 @@
     $('bA').onclick = () => { $('bA').blur(); game.act(); };
     $('bDog').onclick = () => game.sniff();
     document.addEventListener('keydown', e => {
+        if (e.target === $('retrySave')) return;
         if (!game || (document.activeElement.tagName === 'INPUT' && e.key !== 'Escape'))
             return;
         if (e.key === 'Escape' && $('ovCredits').classList.contains('on')) {
@@ -1726,6 +1728,7 @@
             return;
         }
         if (m && selected && +m[4] <= 0xffffffff) {
+            if (!warning.hidden && !mayLeave()) return;
             mode = m[2].toUpperCase() === 'A' ? 'advanced' : 'mvp';
             chosenLead = m[3].toUpperCase() === 'L' ? 'lu' : 'claudio';
             markLead();
@@ -1837,17 +1840,34 @@
     // The game in progress is kept by itself, so closing the window loses nothing. One at a time.
     const saveKey = 'mp_save_' + language;
     let saveTimer = null;
+    const warning = $('saveWarning');
+    $('retrySave').onclick = saveNow;
+    window.addEventListener('beforeunload', e => {
+        if (!warning.hidden && !saveNow()) {
+            e.preventDefault();
+            e.returnValue = true;
+        }
+    });
     function saveNow() {
         clearTimeout(saveTimer);
         saveTimer = null;
         if (!game?.socialWorld || game.over || game.guided || $('ovIntro').classList.contains('on'))
-            return;
-        const text = game.save();
-        if (text)
-            store.set(saveKey, JSON.stringify({ text, mode, lead: window.Localization.lead, title: game.w.scenario.title, story: game.story?.id, crime: game.w.scenario.id, clock: game.clock, log: logLines.slice(-150), aiCalls }));
+            return true;
+        try {
+            const text = game.save();
+            if (!text) return warning.hidden; // An answer or a scene may still be pending.
+            // A single setItem is atomic. Never remove the last good save to make room.
+            warning.hidden = store.set(saveKey, JSON.stringify({ text, mode, lead: window.Localization.lead, title: game.w.scenario.title, story: game.story?.id, crime: game.w.scenario.id, clock: game.clock, log: logLines.slice(-150), aiCalls }));
+        } catch { warning.hidden = false; }
+        return warning.hidden;
+    }
+    function mayLeave() {
+        if (!saveNow() && !window.confirm(L('ui.save_leave'))) return false;
+        warning.hidden = true;
+        return true;
     }
     function saveSoon() { if (!saveTimer && game?.socialWorld && !game.over) saveTimer = setTimeout(saveNow, 0); }
-    function dropSave() { clearTimeout(saveTimer); saveTimer = null; store.del(saveKey); }
+    function dropSave() { warning.hidden = true; clearTimeout(saveTimer); saveTimer = null; store.del(saveKey); }
     window.addEventListener('pagehide', saveNow);
     document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });
     function offerSave() {
@@ -1916,6 +1936,7 @@
         store.set(lastCaseKey, recentCases.join());
     }
     function newGame(seed, chosen = null) {
+        if (!warning.hidden && !mayLeave()) return;
         stopMove();
         if (game) {
             game.dialogRevision++;
@@ -1930,6 +1951,7 @@
     }
     /** Starts a case that is not an accusation. */
     function playStory(id, seed = null, guided = false) {
+        if (!warning.hidden && !mayLeave()) return;
         stopMove();
         if (game) {
             game.dialogRevision++;
@@ -2129,14 +2151,22 @@
             $('coachText').textContent = full;
     }
     /** Leaves the game for the title screen. A case still open is saved first and can be continued from there. */
-    function toTitle() {
+    function toTitle(wiping = false) {
+        if (wiping !== true) {
+            // As on a normal exit, save even if a pending reply will be cancelled.
+            const busy = game.busy;
+            game.busy = false;
+            if (!mayLeave()) {
+                game.busy = busy;
+                return;
+            }
+        }
         stopMove();
         stopReplay();
         game.dialogRevision++;
         game.skipFree?.();
         game.skipFree = null;
         game.busy = false;
-        saveNow();
         ui.closeDialog();
         document.querySelectorAll('.ov.on').forEach(o => o.classList.remove('on'));
         $('ovIntro').classList.add('on');
@@ -2152,7 +2182,7 @@
     function wipe() {
         // A case still open is part of the progress: it ends here, or it would save itself again.
         if (!$('ovIntro').classList.contains('on')) {
-            toTitle();
+            toTitle(true);
             openCfg();
         }
         dropSave();

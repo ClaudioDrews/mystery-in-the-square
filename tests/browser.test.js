@@ -42,6 +42,40 @@ async function disk(browser) {
     console.log('PASS: opened from disk');
 }
 
+async function saveFailure(browser) {
+    const page = await browser.newPage();
+    await withoutGodot(page);
+    await page.goto(home + '#en');
+    await page.click('#bCfg1');
+    await page.fill('#cSeed', 'P1-sundial-N-C-53');
+    await page.click('#cNew');
+    await page.click('#bBriefOk');
+    const saved = () => page.evaluate(() => localStorage.getItem('mp_save_en'));
+    const good = await saved();
+    assert.ok(good);
+    await page.evaluate(() => {
+        const set = Storage.prototype.setItem;
+        Storage.prototype.setItem = function(key, value) {
+            if (key === 'mp_save_en' && !window.hasRoom) throw new DOMException('Full', 'QuotaExceededError');
+            set.call(this, key, value);
+        };
+        document.getElementById('bWait').click();
+    });
+    await page.waitForSelector('#retrySave');
+    assert.equal(await saved(), good);
+    await page.click('#menuBtn');
+    let prompted = false;
+    page.once('dialog', dialog => { prompted = true; return dialog.dismiss(); });
+    await page.click('#cTitle');
+    assert.ok(prompted && await page.locator('#ovCfg.on').isVisible());
+    await page.evaluate(() => { window.hasRoom = true; });
+    await page.click('#retrySave');
+    assert.ok(await page.locator('#saveWarning').isHidden());
+    assert.notEqual(JSON.parse(await saved()).clock, JSON.parse(good).clock);
+    await page.close();
+    console.log('PASS: saving after a quota failure');
+}
+
 async function audio(browser, fallback) {
     const page = await browser.newPage();
     await withoutGodot(page);
@@ -368,6 +402,7 @@ async function library(browser, language) {
     const browser = await chromium.launch({ executablePath: process.env.CHROMIUM, args: ['--enable-unsafe-swiftshader'] });
     try {
         await Promise.all([square(browser), disk(browser), touch(browser), ...['pt-BR', 'en'].flatMap(language => [check(browser, language), library(browser, language), wiping(browser, language), readings(browser, language), clearCrime(browser, language)])]);
+        await saveFailure(browser);
         await audio(browser, false);
         await audio(browser, true);
     } finally {
