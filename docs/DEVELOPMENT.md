@@ -91,7 +91,12 @@ instead of Playwright's bundled browser. The check of the square itself needs We
 
 The tests use fresh profiles and a local server. They check that Godot starts, the notice of a page
 opened from disk, the tutorial, saved games, a story ending, the library and touch controls.
+They also simulate a full save store, failed downloads, a lost WebGL context and blocked audio workers.
 Live model calls and performance on physical phones require separate testing.
+
+Use `CPU=4 node tests/performance.js` to measure the first and second visits locally. Add
+`PROFILE=mobile MBPS=10 RTT=80` for a slower connection. The walk measures Godot callbacks.
+See [the original comparison](DESEMPENHO.pt-BR.md) for the test conditions.
 
 ## Future development
 
@@ -108,12 +113,12 @@ Potential improvements to evaluate independently:
 
 ### The Godot square
 
-The square is the Godot project in `square/`. Building it needs Godot 4.7.2 and its web export templates (`web_nothreads_release.zip`) of the same version. Set `GODOT_SQUARE` to use another copy of the project. With an existing `godot/square/` export, `npm run build:godot -- --page` refreshes just the interface and music.
+The square is the Godot project in `square/`. Building it needs Godot 4.7.2 and its web export templates (`web_nothreads_release.zip`) of the same version. Set `GODOT_SQUARE` to use another copy of the project. With an existing `godot/square/` export, `npm run build:godot -- --page` refreshes just the interface, audio worker and music. Run a full build when switching from an older single-pack export.
 
-`.github/workflows/pages.yml` runs the same build and publishes `godot/` as the page of the game.
+`.github/workflows/pages.yml` runs `square/tools/check.sh` before the build, checks the engine log even if the process returns zero, and publishes `godot/` as the page of the game.
 
 ```sh
-npm run build:godot   # writes godot/ (about 113 MB, not kept in Git)
+npm run build:godot   # writes godot/ (about 120 MB, not kept in Git)
 npm run play:godot    # serves it on this computer and opens the browser
 npm run install:app   # puts the built game in the application menu (npm run remove:app takes it out)
 npm run build:linux   # packs godot/ with Electron into a .pkg.tar.zst and a .deb in ~/Downloads; it publishes nothing
@@ -139,7 +144,11 @@ npm run build:itch    # packs godot/ into a ZIP for itch.io in ~/Downloads; it p
 - `PracaHost.event('ghost:<name>')` tells which ghost the player is next to (empty when none), and `event('speak')` is a click on it. `Game.ghostNear()` and `talkGhost()` charge the sanity. `event('watch:1')` and `event('watch:0')` say whether the player stands under the haunted window; `Game.watch()` and `idle()` charge that.
 - `Game.pack()` trades Lu's cigarettes for cans in live games only, so the verified routes keep the same pockets.
 - The credits are data in `src/credits.js`, with their headings under `credits.` in the locales. Testers go in its empty `testers` section, which shows once it has a name. Keep the entries that a licence asks for.
-- `square/tools/cache.js` keeps `index.pck` and `index.wasm` in the browser's Cache Storage, so only the first visit downloads them. `web.sh` writes its keys, which change with the files. It is off on `localhost` and `127.0.0.1`; use a name such as `game.localhost` to try it.
+- `square/tools/web.sh` runs `bake.gd` on a disposable project. It compares decoded pixels, keeps the smaller lossless sprite sheets, crops the cast, and bakes the fog and sector weights. Keep the source images in Git.
+- Deploy the whole export together. The engine preloads `index.pck` and shared `art.pck`. The bridge requests one of `walk`, `cult`, `saucer`, `screening`, `cafe` or `finale` when a case needs it. Godot mounts the pack before reading that state. Keep all six in offline builds. Check the loader patch in `web.sh` when upgrading Godot.
+- `square/tools/cache.js` gives the engine and each pack independent keys. To try Cache Storage, use a host such as `game.localhost`. The local launchers at `localhost`, `127.0.0.1` and `app:` read from disk on each launch.
+- `sound-worker.js` comes from `src/sound.js`. The page plays the current weather and effects with Web Audio and can synthesize them locally if the worker fails.
+- The battery saver setting persists in `mp_eco`. It caps movement at 30 updates per second and limits the square to 1.5 device pixels per CSS pixel where supported.
 - Check the title screen also in a window that is wide but not tall (983x519): there the page is still the one for computers (`.desk`), and phone rules must say `:not(.desk)`.
 - `PracaHost.rate()` says how many frames per second are worth drawing.
 - `src/godot-square.js` offers `PracaWorld.mount`, and `src/ui.js` passes the state to its `sync()`. Godot runs in an iframe and asks `window.PracaHost` once per frame for the keys, the state and the clicks; `link.gd` is its side.
