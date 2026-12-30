@@ -1,0 +1,258 @@
+/* The first night of the cult: everybody is said to have had the same dream, and one of the five did not. Nobody is
+ * accused. The five are asked, a statuette and four pages are found, and whoever is shown the statuette runs off and
+ * comes back in a hood, to dance around a green fire. A class on top of the strange nights (strange.js); its texts
+ * are in "strange.nights.sonho" of the locales, and the square draws the fire (square/fire.gd). */
+(function(root) {
+    'use strict';
+    // The lawn beside the path, in the sector of the statue of Simões Lopes Neto, and that sector.
+    const FIRE = { x: 11, y: 19 }, GROVE = 'Q2';
+    // What it all costs, in sanity: finding the statuette, each one who runs, and the dance, for each dancer, by the
+    // second while he only looks and by the minute while he does something else.
+    const COST = { statue: 8, flight: 9, second: .3, minute: 1.2 };
+    const RETURN = 5; // minutes until whoever ran is back among the dancers
+    const TIRED = 12; // energy at which the page warns that the night ends with it
+    const CHORUS = 3; // how many dance in the last picture, at the least
+    const PAGES = 4;
+
+    /** The class of this night. */
+    function dream(Night, { Localization, nm, fill, far, E, NPCS, NODES, NODE_IDS, S }) {
+        const PLACES = NODE_IDS.filter(n => n !== 'teatro');
+        return class Dream extends Night {
+            get X() { return this.c.texts; }
+            W(key, values) { return fill(this.X[key], { me: nm('me'), lu: nm('lu'), ...values }); }
+            start(seed) {
+                const c = this.c, scenario = { id: this.tale, title: c.title, victim: '', context: c.blurb, sound: '', objects: [''], secrets: ['', '', '', '', ''], lu: [], motive: '' };
+                const w = Object.assign(E.generate(seed >>> 0, { scenario }), { mode: 'mvp', start: 1 });
+                // The lamps go out by the clock, but those of the grove are always the first, in time for the fire to be seen.
+                const first = Object.keys(w.blackout).sort((a, b) => w.blackout[a] - w.blackout[b])[0];
+                [w.blackout[first], w.blackout[GROVE]] = [w.blackout[GROVE], w.blackout[first]];
+                for (const q in w.blackout)
+                    w.blackout[q] = Math.round(w.blackout[q] * (q === GROVE ? .8 : 1.3));
+                this.initWorld(w, 'mvp');
+                this.found = { obj: true, peg: true, frg: true, odr: true };
+                const dice = this.dice = E.RNG((w.seed ^ 0x1947) >>> 0);
+                // Whoever is asked first has dreamt. The other is the first of this list who was not.
+                this.story = { id: this.tale, step: 'gather', notes: [], told: {}, tries: 0, answers: {}, cleared: [], awake: dice.shuffle(NPCS), first: null, ran: {}, lit: false, clock: 0 };
+                // Side by side on the path of the Theatro.
+                this.p = { x: 16, y: 4 };
+                this.dog = { x: 15, y: 4 };
+                const occ = this.occupied();
+                occ.add(this.k(this.p));
+                occ.delete(this.k(this.ent.lu));
+                this.ent.lu = this.beside(this.p, occ);
+                this.npcNode.lu = E.nodeAt(this.ent.lu.x, this.ent.lu.y) || this.npcNode.lu;
+                // Nothing lies under the dancers.
+                for (let y = FIRE.y - 1; y <= FIRE.y + 1; y++)
+                    for (let x = FIRE.x - 1; x <= FIRE.x + 1; x++)
+                        occ.add(x + ',' + y);
+                const path = dice.shuffle([6, 7, 8].flatMap(y => [16, 17].map(x => ({ x, y }))).filter(at => E.walkable(at.x, at.y) && !occ.has(this.k(at))))[0];
+                occ.add(this.k(path));
+                const places = dice.shuffle(PLACES);
+                this.items = [{ id: 'statue', clue: 0, quest: true, kind: 'quest', how: 'ground', found: false, node: 'teatro', ...path },
+                    ...Array.from({ length: PAGES }, (_, i) => ({ id: 'page' + i, clue: i + 1, quest: true, kind: 'quest', how: 'ground', found: false, node: places[i], ...this.cellIn(places[i], occ) }))];
+                // Dr. Emi comes a little later.
+                this.guests = { emi: { x: 0, y: 0, here: false } };
+                return w;
+            }
+            luArrive() { this.lu.rest = 2; }
+            // --- where the search stands
+            get statue() { return !!this.items.find(i => i.id === 'statue')?.found; }
+            get pages() { return this.items.filter(i => i.id !== 'statue' && i.clue != null && i.found); }
+            /** Who slept without the dream, known only once somebody has told it. */
+            get sleeper() { return this.story.first && this.story.awake.find(x => x !== this.story.first); }
+            get complete() { return !!this.story.first && !this.silent.length && this.statue && this.pages.length === PAGES; }
+            get goal() {
+                return this.W(!this.story.first ? 'goal' : this.silent.length ? 'goal_others' : this.complete ? 'goal_tell' : 'goal_search');
+            }
+            /** Only the way to the companion is ever pointed at: nobody says where anything lies. */
+            nextLead() { return this.goal + (this.complete ? this.bearing(this.ent.lu) : ''); }
+            get progress() {
+                const heard = NPCS.filter(x => this.story.answers[x] && !this.left(x).length).length, n = this.pages.length;
+                return { label: this.W('hud'), text: `${heard}/5` + (n ? ` · ${this.W('hud_pages', { n })}` : '') };
+            }
+            // --- the five
+            questions(x) {
+                const { first, answers } = this.story, all = [{ i: 'dream', ask: this.W('ask') }];
+                return answers[x]?.includes('dream') && x !== first && x !== this.sleeper ? [...all, ...this.c.asks.map((ask, i) => ({ i, ask }))] : all;
+            }
+            answer(x, i) { return i !== 'dream' ? this.c.a[x][i] : this.c[x === this.story.first ? 'whole' : x === this.sleeper ? 'other' : 'yes'][x]; }
+            menuNPC(x, text, q) {
+                if (this.over)
+                    return;
+                const st = this.story, o = this.left(x).map(({ i, ask }) => ({ label: ask, cost: i === 'dream' ? 'topic' : 'question', hot: true, fn: () => this.hear(x, i, ask) }));
+                if (st.answers[x] && !o.length && this.statue)
+                    o.push({ label: this.W('show'), cost: 'trade', hot: true, fn: () => this.show(x) });
+                o.push({ label: Localization.t('game.free_conversation_1377'), cost: 'free', fn: () => this.ui.freeAsk(x) }, this.leaving());
+                this.ui.dialog({ who: x, q, text: text || this.opening(x), options: o });
+            }
+            hear(x, i, ask) {
+                const st = this.story, said = st.answers[x] || [];
+                if (!said.includes(i)) {
+                    this.pay(i === 'dream' ? 'topic' : 'question');
+                    if (this.over)
+                        return;
+                    st.answers[x] = [...said, i];
+                    if (!st.first) {
+                        st.first = x;
+                        this.ui.log(`${nm('lu')}: ${this.W('lu_others')}`, 'npc');
+                    }
+                }
+                this.menuNPC(x, this.answer(x, i), ask);
+                this.ui.update();
+            }
+            /** Whoever sees the statuette runs. The first of them takes the lamps of the grove along. */
+            show(x) {
+                if (this.over || this.story.ran[x] != null)
+                    return this.ui.closeDialog();
+                this.pay('trade');
+                if (this.over)
+                    return;
+                const st = this.story, occ = this.occupied();
+                st.ran[x] = this.min;
+                this.fled[x] = true;
+                if (this.lu.with === x || this.lu.goal?.x === x)
+                    this.luLeave();
+                // As far from him as the square goes; the page shows the way there, and nobody at its end.
+                const to = NODE_IDS.map(n => NODES[n].c).map(([x, y]) => ({ x, y })).sort((a, b) => far(b, this.p) - far(a, this.p))[0];
+                Object.assign(this.ent[x], this.beside(to, occ), { here: false });
+                this.san -= COST.flight;
+                this.ui.log(this.W('ran', { who: this.the(x), n: COST.flight }).replace(/^./, l => l.toUpperCase()), 'warn');
+                this.ui.dialog({ who: x, q: this.W('show'), text: this.c.shown[x], options: [this.leaving()] });
+                if (!this.isDark(GROVE)) {
+                    this.w.blackout[GROVE] = this.min;
+                    this.blackout(GROVE);
+                }
+                this.checkDeath();
+                this.ui.update();
+            }
+            /** Whoever has run takes up no room. */
+            occupied(exceptDog) {
+                const all = this.ent, there = Object.fromEntries(Object.entries(all).filter(([, at]) => at.here !== false));
+                this.ent = there;
+                const taken = super.occupied(exceptDog);
+                this.ent = all;
+                return taken;
+            }
+            blackout(q) {
+                super.blackout(q);
+                if (q !== GROVE || this.story.lit)
+                    return;
+                this.story.lit = true;
+                if (!this.over)
+                    this.ui.log(this.W('fire'), 'warn');
+            }
+            // --- the dance
+            get dancers() { return Object.values(this.story.ran).filter(at => this.min - at >= RETURN).length; }
+            get omen() {
+                const { lit } = this.story, end = this.last === 'dance';
+                return { ...super.omen, fire: lit || end, dancers: end ? Math.max(CHORUS, Object.keys(this.story.ran).length) : this.dancers };
+            }
+            /** The square tells when the dancers come into the picture and when they leave it. */
+            behold(on) {
+                this.seeing = on && !this.over;
+                if (!this.seeing || this.story.seen || !this.dancers)
+                    return;
+                this.story.seen = true;
+                this.ui.log(this.W('dance'), 'warn');
+                this.ui.update();
+            }
+            drain(much) {
+                this.san -= much * this.dancers;
+                this.checkDeath();
+            }
+            idle() {
+                super.idle();
+                if (this.over || this.busy || !this.seeing || !this.dancers)
+                    return;
+                this.behold(true);
+                this.drain(COST.second * .7);
+                this.ui.update();
+            }
+            afterAdvance() {
+                super.afterAdvance();
+                const st = this.story, dt = this.min - st.clock;
+                st.clock = this.min;
+                const back = this.dancers;
+                if (back > (st.back || 0))
+                    this.ui.log(this.W(st.back ? 'back_more' : 'back'), 'warn');
+                st.back = back;
+                if (this.seeing) {
+                    this.behold(true);
+                    this.drain(COST.minute * dt);
+                }
+            }
+            checkDeath() {
+                super.checkDeath();
+                if (this.over || !this.story)
+                    return;
+                if (this.en <= 0)
+                    return this.lose('energy');
+                if (this.en <= TIRED && !this.story.tired)
+                    this.ui.log(this.W('tired'), 'warn');
+                this.story.tired = this.en <= TIRED;
+            }
+            // --- what lies about
+            clueText(item) { return this.W(item.id === 'statue' ? 'statue_got' : 'page_got', { n: this.pages.length }); }
+            take(item) {
+                if (item.clue == null)
+                    return super.take(item);
+                item.found = true;
+                this.ui.log(this.clueText(item), 'clue');
+                if (item.id === 'statue') {
+                    this.san -= COST.statue;
+                    this.ui.log(this.W('vision_log', { n: COST.statue }), 'warn');
+                    this.ui.paper({ title: this.W('statue'), text: `${this.W('statue_look')}\n\n${this.W('vision')}`, vision: true }, item);
+                    this.checkDeath();
+                }
+                else
+                    this.ui.paper(this.sheetOf(item));
+                this.ui.update();
+            }
+            /** A page: a drawing, and under it signs that nobody reads tonight. */
+            sheetOf({ clue }) { return { title: this.W('page'), text: this.c.pages[clue - 1], page: clue - 1 }; }
+            // --- the companion
+            luExtras() {
+                const o = [];
+                if (this.complete)
+                    o.push({ label: this.W('tell'), hot: true, fn: () => { this.story.step = 'done'; this.win('told'); } });
+                if (!this.story.told.lu)
+                    o.push({ label: this.W('ask'), cost: 'topic', hot: !this.complete, fn: () => {
+                            this.pay('topic');
+                            if (this.over)
+                                return;
+                            this.story.told.lu = true;
+                            this.luSay(this.W('ask'), this.W(Localization.lead === 'lu' ? 'dream_claudio' : 'dream_lu'));
+                        } });
+                return o;
+            }
+            luNextText() { return this.W(!this.story.first ? 'lu_talk' : this.silent.length ? 'lu_others' : this.complete ? 'lu_tell' : 'lu_search'); }
+            // --- Dr. Emi, who has one just like it
+            emiText(text) { return text; }
+            emiExtras() { return this.statue ? [['statue', this.W('show'), () => this.c.emi.statue]] : []; }
+            // --- what is written down
+            diary() {
+                const { answers } = this.story, list = [];
+                if (this.statue)
+                    list.push({ title: this.W('statue'), lines: [], note: this.W('statue_look'), thing: true });
+                list.push({ title: this.P('d_said'), lines: NPCS.filter(x => answers[x]).flatMap(x => answers[x].map(i => [nm(x), this.answer(x, i), this.questions(x).find(q => q.i === i).ask])) });
+                for (const item of this.pages)
+                    list.push({ title: `${this.W('page')} ${item.clue}`, lines: [], sheet: this.sheetOf(item) });
+                return list;
+            }
+            /** The fire goes on burning on the lawn, with the dance around it. */
+            lastPicture(win, why) { return win ? 'dance' : super.lastPicture(win, why); }
+            finish(win, why) {
+                this.seeing = false;
+                super.finish(win, why);
+            }
+            ending(win, why) {
+                return { face: win ? 'me' : 'lu', vision: this.last, title: win ? this.c.title : this.own('lost_title'), text: win ? this.c.end : [why === 'energy' ? this.W('lost_energy') : this.own('lost_' + why)] };
+            }
+        };
+    }
+    const api = { dream, FIRE, GROVE, COST, RETURN, PAGES };
+    if (typeof module !== 'undefined' && module.exports)
+        module.exports = api;
+    else
+        root.Dream = api;
+})(typeof window !== 'undefined' ? window : globalThis);

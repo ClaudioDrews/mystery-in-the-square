@@ -81,7 +81,7 @@
             if (item) return st.told[item.witness] ? this.itemLead(item) : this.leadTo(item.witness);
             if (this.unread?.length)
                 return Localization.t('field.show_statue') + this.bearing(this.landmark);
-            if (this.silent?.length && (this.have.length || ['sonho', 'balao'].includes(this.tale)))
+            if (this.silent?.length && (this.have.length || this.tale === 'balao'))
                 return this.leadTo(this.silent[0], 'hear');
             if (Array.isArray(this.left) && this.left.length && this.have.length)
                 return this.leadTo(this.left[0], 'hear');

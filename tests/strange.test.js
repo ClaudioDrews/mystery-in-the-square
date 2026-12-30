@@ -38,12 +38,6 @@ const closest = (g, all, at) => all.sort((a, b) => far(g.p, at(a)) - far(g.p, at
 /** Who it must be, from the answers alone. */
 function deduce(g) {
     const c = g.c, said = x => g.heard[x];
-    if (c.play === 'dream') {
-        // The same detail in the mouth of five people: whoever differs twice.
-        const odd = Object.fromEntries(NPCS.map(x => [x, 0]));
-        c.details.forEach((d, i) => { const other = NPCS.filter(x => said(x)[i].toLowerCase().includes(d.odd)), most = NPCS.filter(x => said(x)[i].toLowerCase().includes(d.common)); assert.deepEqual([other.length, most.length], [1, 4], d.ask); odd[other[0]]++; });
-        return NPCS.filter(x => odd[x] > 1);
-    }
     if (c.play === 'signs')
         return NPCS.filter(x => said(x).every((t, i) => t === c.a[x][i][0]));
     if (c.play === 'local') {
@@ -242,8 +236,9 @@ function lastNight(g, ui, { share, line, lost = [], again = x => x, lamps = fals
     return seen;
 }
 
-const ids = Object.keys(Strange.NIGHTS), tally = {};
-assert.equal(ids.length, 6);
+// The night of the shared dream accuses nobody: dream.test.js.
+const ids = Object.keys(Strange.NIGHTS).filter(id => id !== 'sonho'), tally = {};
+assert.equal(ids.length, 5);
 const chosen = ids.filter(id => !process.env.ONLY || id === process.env.ONLY);
 assert.ok(chosen.length);
 for (const [id, c] of Object.entries(Strange.NIGHTS).filter(([id]) => chosen.includes(id))) {

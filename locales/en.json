@@ -2946,7 +2946,6 @@
     "period.lu_ask": "\"We have the questions. {who} still has to answer them all.\"",
     "period.lu_say": "\"We have heard everyone. See in the diary who fits all three clues, and let us tell Simões.\"",
     "period.bench": "That bronze one sat down after me and has already heard more than I have.",
-    "strange.hud_dream": "Accounts",
     "strange.hud_signs": "Clues",
     "strange.hud_pieces": "Pieces",
     "strange.hud_rite": "Pages",
@@ -3015,7 +3014,6 @@
     "strange.men_can": "Trade it for a can of Monster",
     "strange.men_canned": "The two hold the green can up to the light. “Now this is not of this world.” They hand the piece over without a receipt.",
     "strange.goal_look": "Examine the saucer, on the lawn near the bust of Dr. Urbano.",
-    "strange.goal_dream": "Compare the five dreams. In each detail only one person differs. Whoever differs in two did not dream: say so face to face.",
     "strange.goal_signs": "Find the three things and ask all five about each. Only one person fits all three.",
     "strange.goal_pieces": "Find the pieces of the saucer before the men in black do. Ask people, or let Christopher sniff.",
     "strange.goal_rite": "Find the four pages, hear all five about the order and read them beside the fountain. One person is lying.",
@@ -3094,7 +3092,6 @@
     "strange.cat_book": "{me}: “Hmm... An alien booklet. Only a cat could translate this. I had better get hold of some Churu. I wonder if {lu} has any?”",
     "strange.goal_cat": "Talk to {lu} and ask for a Churu. Only a cat can translate the booklet from the saucer.",
     "strange.goal_churu": "Find the black cat and offer him the Churu. Somebody in the square may have seen where he is.",
-    "strange.done_dream": "You have heard all five. Open the diary and compare the dreams: whoever differs in two details did not dream. Say so face to face.",
     "strange.done_signs": "You have asked everything. Open the diary and compare: only one person fits all three things. Say so face to face.",
     "strange.done_pieces": "You have shown everything. Open the diary and compare: all three pieces came alive for one person only. Say so face to face.",
     "strange.done_local": "You have heard all five. Open the diary and compare the answers with the guide. Then tell whoever it is, face to face.",
@@ -5157,7 +5154,7 @@
     "cases": {
       "sonho": {
         "passage": "esperanca",
-        "says": "The lapwing spent the night calling, too. Only its song gave people hope."
+        "says": "His lapwing sang all night, too. At least nobody dreamt that one."
       },
       "balao": {
         "passage": "caras",
@@ -5667,116 +5664,139 @@
         "kind": "cult",
         "play": "dream",
         "title": "The Same Dream",
-        "blurb": "Last night the whole of Pelotas had the same dream: a green city under the water, and someone knocking from the inside. Those who dreamt it remember it alike. One person in this square dreamt nothing, having been up all night, calling.",
-        "lead": "{lu} arrives with rings under the eyes and a wet notebook. \"{me}, last night I dreamt of a crooked city at the bottom of the sea. So did the popcorn man. So did the bus driver. Everyone had the same dream, and everyone woke up homesick for the place. Somebody in this square is only pretending to have had it.\"",
-        "hint": "Ask each of them about the dream. Whoever is making it up gets two details wrong. Whoever dreamt it gets one wrong at most.",
-        "details": [
-          {
-            "ask": "What colour was the sky in the dream?",
-            "common": "green",
-            "odd": "red"
-          },
-          {
-            "ask": "What could you hear down there?",
-            "common": "a choir",
-            "odd": "a bell"
-          },
-          {
-            "ask": "How many steps did the stairway have?",
-            "common": "seven",
-            "odd": "nine"
-          },
-          {
-            "ask": "What was written on the door?",
-            "common": "not yet",
-            "odd": "now"
-          }
+        "blurb": "A rumour is going round the square: last night everybody had the same dream.",
+        "lead": "Nobody knows who told it first.",
+        "hint": "If your sanity or your energy reaches zero, the night is over.",
+        "asks": [
+          "Was it night?",
+          "Was there a city?",
+          "Did anybody live in the city?",
+          "Anything else?"
         ],
-        "clues": [
-          {
-            "kind": "odd",
-            "opens": 2,
-            "name": "Clay tablet",
-            "look": "A damp clay tablet the size of a hand. Stairs run down to the edge. On the last step a pair of bare feet point towards you. You turn it over. On the back is a small thumbprint, a child’s."
-          },
-          {
-            "kind": "paper",
-            "opens": 3,
-            "name": "Page from a ship’s log",
-            "look": "“March 23. Latitude 47° 9’ S, where the chart shows nothing. There was a door. Eight of us pushed it, and it alone knows which way it opened. I will not write down what I read on it. The cook still lays eight plates, and nobody has the heart to tell him.” The rest is salt."
-          }
-        ],
+        "whole": {
+          "bento": "I did. It was night, and the stars were out of place. Men with faces like fish were walking into a huge stone city, and not one of them said good evening. At the gate stood a fellow with the face of an octopus. Thirty years on the door, and I wanted to drop the key and run.",
+          "fiscal": "I did. Night, stars in irregular position. A stone city without a permit, impossible measurements. Inhabitants: fish men. Person in charge: a being with the head of an octopus. At that point I panicked. It is on record as panic.",
+          "tereza": "I did, my dear. The stars were different ones, and I know them all. The fish men took me by the hand to a city of stone. There was one there with the face of an octopus. He did nothing, and I have never been so frightened.",
+          "guri": "I did, boss. Night, some glitchy stars, a giant stone city, some half-fish guys. Then their boss turned up, with an octopus face. I panicked so hard I woke up with the thermos in my lap.",
+          "leitor": "I did. Stars that are on no chart. A city of stone, immense. Fish men in a queue, as at the bank. And at the end of the queue, someone with the face of an octopus. I can’t describe the dread, and I read a great deal."
+        },
+        "yes": {
+          "bento": "I did. I’d rather I hadn’t.",
+          "fiscal": "I did. You may ask. I shall answer what is on record.",
+          "tereza": "I did, my dear. Ask me slowly.",
+          "guri": "I did, boss. And it wasn’t cool.",
+          "leitor": "I did. Ask now, before I remember it better."
+        },
         "a": {
           "bento": [
-            "The sky was {v}. I had my school uniform on, ironed. I haven’t been able to find that shirt in years.",
-            "You could hear {v}. Far off, like playtime in a school that has closed. I was looking for the key to let them in. I wanted to let them in, and I didn’t expect that of myself.",
-            "I counted {v}. I may have skipped one, because halfway up I could hear my daughter. No. I counted right.",
-            "The door said “{v}”. I read it out loud. I shouldn’t have read it out loud."
+            "Dead of night. The stars had changed places.",
+            "Made of stone. The gate was too tall for people.",
+            "Some fish men. They walked in without giving their names.",
+            "One with an octopus face. I don’t want to talk about him."
           ],
           "fiscal": [
-            "Sky: {v}. I wrote it down on waking, with the time and a signature. The signature does not look like mine.",
-            "There was {v}. I did not measure the volume. It was my duty to measure it, and I stood there listening.",
-            "A plate named the person in charge of the works. It was my name. But the question was about the steps: {v}. No handrail. I ask that the plate be left out.",
-            "Inscription on the door: “{v}”. I looked for an expiry date. Then I put my ear to the wood, which is not procedure."
+            "Night. The stars did not check out.",
+            "There was. Not one right angle in the whole works.",
+            "Fish men. Number not established.",
+            "A being with the head of an octopus. I felt panic. I ask that it be recorded."
           ],
           "tereza": [
-            "The sky was {v}, my dear. I had a dress that colour once, and I drowned in that too.",
-            "I heard {v}. I thought it was lovely until they called me by my maiden name.",
-            "I counted the steps: {v}. In the dream my knee did not hurt. That was the nice part.",
-            "It said “{v}”. In my father’s handwriting, my dear. That part I did not tell the others."
+            "It was, with stars I had never seen.",
+            "An enormous city, my dear, all wet.",
+            "Fish men. Polite ones, even.",
+            "One with an octopus face. I prayed in my sleep."
           ],
           "guri": [
-            "{v} sky, boss. I watched it for ages. Me, and I never look at anything for more than fifteen seconds.",
-            "They were calling someone by name, fondly, and it wasn’t mine. I said “here” all the same. Oh, the sound? There was {v}.",
-            "I ran up, thinking somebody was waiting for me. I counted {v}. There was nobody at the top. Just as well. No, not just as well.",
-            "There was a sign on the door, boss: “{v}”. I tried to take a picture. In the dream my phone had nobody in the contacts."
+            "Night, boss. The sky was all wrong.",
+            "Giant. It didn’t fit on the screen.",
+            "Some fish guys. Nobody blinked.",
+            "The octopus-face guy. I froze."
           ],
           "leitor": [
-            "The sky was {v}. I’d rather not talk about that sky any more, if you don’t mind.",
-            "I heard {v}. Knew at once it was my lunch break. I haven’t had a lunch break in twelve years.",
-            "Steps, {v}. I remember because I went down each one saying it was the last. And I was in no hurry to wake up.",
-            "The door’s headline was “{v}”. Tight editing. The bank took two pages to tell me less."
+            "Night, with the stars of another sky.",
+            "Of stone, and older than any book.",
+            "Fish men. They seemed to be waiting.",
+            "Someone with the face of an octopus. I woke up screaming."
           ]
         },
-        "reveal": {
-          "bento": "I dreamt nothing. I was up all night beside the fountain, calling softly. Once, at the school, somebody knocked after hours and I didn’t open. It was a child’s hand. Last night I called until the knocking came again, and it was the same hand.",
-          "fiscal": "I copied my dream from the others, and copied it badly. I spent the night awake, reading a name aloud to the water. There was a very old creditor on file, with aeons of interest, and I only wished to settle the account. I read the box marked “collateral” last: it was the city.",
-          "tereza": "I didn’t sleep, my dear. I sat by the water and called, as I have for seventy years, to people who no longer answer. This time somebody did. I asked if it was my mother. There was a pause, as if they were checking with someone, and they said yes. The others had their dream, and I was jealous of it.",
-          "guri": "I didn’t sleep, boss. I kept calling all night, to see if anybody would join the chat. One did. It asked what I wanted, and I said: company. It asked how many. I said: everyone. Then the whole city fell asleep, except me.",
-          "leitor": "I made my dream up over breakfast. At night I was awake, reading to the water the crew list of a ship that never came back, seven names. From down below they told me the eighth. It was the story I had been waiting twenty-six years for, and my hand shook so much that I didn’t write it down."
+        "other": {
+          "bento": "No. I dreamt of break time at the school. The bell rang and nobody wanted to go in.",
+          "fiscal": "No. I dreamt of a queue in which everyone had the right document. I woke up moved.",
+          "tereza": "No, my dear. I dreamt of a ball at the Theatro, and my knee did not hurt.",
+          "guri": "No, boss. I dreamt my mate went viral and my mum told me to turn the volume down.",
+          "leitor": "No. I dreamt the bank rang me to apologise. It was a wrong number."
         },
-        "end": "The choir stops halfway through a note. In the pond a bubble rises, thinks better of it and sinks. Tonight Pelotas dreams of small things: bills, stairs, an ex, a mother calling everyone in to supper. {lu} falls asleep on the bench and laughs in the dream. In the morning, for no known reason, {lu} says hello to the fountain.",
-        "coda": "A child’s thumbprint turned up in the logbook at the square. It soaked through eight pages. The ninth has dried. A little salt remains.",
+        "shown": {
+          "bento": "That was at the gate. Close it! Close your hand!",
+          "fiscal": "That cannot be seized. That is what does the seizing!",
+          "tereza": "Oh, my dear, it’s looking at me. Take it away!",
+          "guri": "No, boss. No, no, no. It said my name.",
+          "leitor": "I have read about that. Whoever read to the end did not end well."
+        },
+        "pages": [
+          "A crouching being, with the body of a person and the head of an octopus.",
+          "Fish men coming out of the water.",
+          "Hooded men around a bonfire. Not one face can be seen.",
+          "A city of stone under the water, too large for people."
+        ],
+        "texts": {
+          "goal": "Talk to the regulars of the square.",
+          "goal_others": "Ask the other regulars whether they had the same dream.",
+          "goal_search": "You have heard everyone. There is still something to find on the ground of the square.",
+          "goal_tell": "Tell {lu} what you found out.",
+          "hud": "Heard",
+          "hud_pages": "pages {n}/4",
+          "ask": "Did you have a strange dream?",
+          "dream_lu": "The same one as always: a storm bringing my building down, and me running after the cats to save them.",
+          "dream_claudio": "No, I don’t even remember dreaming.",
+          "show": "Show the statuette",
+          "tell": "Tell what we found out",
+          "lu_talk": "Let’s talk to the regulars. Somebody must know where this rumour came from.",
+          "lu_others": "Let’s hear the others, to see whether they dreamt the same.",
+          "lu_search": "We have heard everybody. Christopher won’t stop sniffing the ground. Let him search.",
+          "lu_tell": "Well, {me}? Did everybody dream the same thing?",
+          "statue": "Bone statuette",
+          "statue_look": "A bone statuette, the size of a finger. The body of a person, the face of an octopus. It is warm.",
+          "statue_got": "You found a bone statuette.",
+          "vision": "The square is gone. There are green towers under the water, far too large, with angles that hurt to look at. A door the size of a city block. Something behind it notices that you are looking.",
+          "vision_log": "For a moment the square is gone. (−{n} sanity)",
+          "page": "Loose page",
+          "page_got": "You found a loose page, with a drawing and a writing you do not know. ({n} of 4)",
+          "ran": "{who} runs away and is gone from the square. (−{n} sanity)",
+          "fire": "On the lawn near Simões Lopes Neto a bonfire lights itself, with green flames.",
+          "back": "Somebody in a black robe and hood has come to the green fire and begun to dance.",
+          "back_more": "Somebody else in a black robe has joined the dance around the fire.",
+          "dance": "Hooded people are dancing around the green fire. The longer you look, the more sanity you lose.",
+          "tired": "You are almost out of strength. If your energy reaches zero, the night is over.",
+          "lost_energy": "Your legs give out before your questions do. You sit down on the ground of the square and fall asleep right there. This time you dream what the others dreamt."
+        },
+        "end": [
+          "Cláudio: “So it was just a rumour. They said everybody dreamt the same thing.”",
+          "Lu: “It wasn’t everybody, but this is strange, Cláudio.”"
+        ],
         "emi": {
-          "arrives": "By the edge of the fountain stands Dr. Emi, shirt creased, dust of the road on his shoes. He holds a closed notebook and looks at the water as if checking an address.",
-          "call": "I dreamt it in Porto Alegre: the green city, the water, the knocking. I woke up missing a place I have never been to, and that is why I came. Bah. Twenty years preparing adventures, and not one ever followed me to breakfast.",
-          "fact": 0,
+          "arrives": "By the edge of the fountain stands Dr. Emi, shirt creased, dust of the road on his shoes.",
+          "call": "Bah, good evening. I came from Porto Alegre because of a rumour. Now that I’m here, I don’t know what I came for.",
           "asks": [
             [
-              "What do you remember for certain?",
-              "The stairway. Seven steps, I counted twice. Whoever gives you another number may have lost count. Whoever gets one more thing wrong did not dream: they listened to the others telling it."
+              "Did you have the dream too?",
+              "I slept on the bus. I dreamt I missed my stop, and I did."
             ],
             [
-              "What did you do when you woke up?",
-              "I moved my first patient to another day. On the road I remembered the ones who told me things like this, and the explanations I gave. They were good explanations. That was the worst of them."
+              "What is going on?",
+              "Bah, I don’t know. Twenty years making up mysteries, and when one turns up all I can think of is dinner."
             ],
             [
               "Is this one of your myths?",
-              "I wish. Then I would have rules, odds and a footnote. But what knocked never consulted my books. The Buddha would tell me to let the explanation go. The game master is looking for one that lets us leave the table."
-            ],
-            [
-              "Are you afraid?",
-              "I am. My work is usually to hear somebody talk about a door. This time they knocked for me. Stay close, but don't let me go back to the water alone."
+              "It looks like it. But looking like it is my line of work."
             ]
           ],
+          "calms": 10,
           "calm": [
             "Stay with him for a while",
-            "He puts the notebook aside and sets both feet on the ground. “Just do this with me. Heels on the ground. Palm on the stone. Don't breathe in deep; slowly let go of the air already there. Cold? Rough? That's it. I'll wait.” Your hand stops gripping the edge of the fountain. He waits a little longer before picking up the notebook."
+            "He explains nothing. He sits with you on the edge of the fountain and talks about a bar that closed down. Before you know it, you are breathing slowly."
           ],
-          "dark": [
-            "What did you write in the notebook?",
-            "“Seven on the stairs, one in the chest.” He shuts the notebook. “Go one by one. Don't ask if they dreamt; ask what they saw. If something knocks here,” and he touches his own chest, “call me before you answer.”"
-          ]
+          "statue": "Bah, I have one just like it at home, in the cupboard with my RPG things. Mine is resin. This one is better made."
         }
       },
       "mare": {

@@ -1,12 +1,13 @@
 /* The strange nights: a cult that calls something up out of the water, and a saucer on the lawn. In all
  * but the last one of the five regulars is not what they seem. Every story is another puzzle with a single
- * answer: compare dreams, match three signs, put pages in order, spot who is not from here, and find
+ * answer: match three signs, put pages in order, spot who is not from here, and find
  * out by asking eight people that it is none of them. Texts are in the "strange" part of the locales. The page and Godot learn from "omen" how it looks. */
 (function(root) {
     'use strict';
     const node = typeof module !== 'undefined' && module.exports;
     const Localization = node ? require('./localization.js') : root.Localization;
     const E = node ? require('./engine.js') : root.Engine;
+    const { dream } = node ? require('./dream.js') : root.Dream;
     const { nights: NIGHTS, greet: GREET } = Localization.strange;
     // Where the saucer lies: the lawn by the bust of Dr. Urbano, seen from the path next to it.
     const DISC = { x: 23, y: 17 };
@@ -52,7 +53,7 @@
     function kinds(Tale, { nm, T, fill, far, topicOf, NPCS, NODES, NODE_IDS, S }) {
         const PLACES = NODE_IDS.filter(n => n !== 'teatro');
         // How much longer than usual the lamps last.
-        const LAMPS = { dream: 1.1, signs: 1.3, rite: 1, local: 1.3, missing: 1.3 };
+        const LAMPS = { signs: 1.3, rite: 1, local: 1.3, missing: 1.3 };
         const EMI_COMES = 3, EMI_CALMS = 12;
         const MEN = ['preto', 'preto2'], MEN_COME = [8, 15, 22], MEN_TAKE = 11, TIDE = 7;
 
@@ -78,7 +79,7 @@
                     return { label: this.P('hud_cat'), text: `${+!!this.story.churu}/2` };
                 if (this.story.step === 'look' && !this.questions(NPCS[0]).length)
                     return { label: this.P(this.c.men ? 'hud_pieces' : 'hud_' + play), text: `0/${all || 5}` };
-                const text = play === 'dream' || play === 'local' ? `${NPCS.filter(x => !this.left(x).length).length}/5` : `${this.have.length}/${all}`;
+                const text = play === 'local' ? `${NPCS.filter(x => !this.left(x).length).length}/5` : `${this.have.length}/${all}`;
                 return { label: this.P(this.c.men ? 'hud_pieces' : 'hud_' + play), text };
             }
             start(seed) {
@@ -157,11 +158,6 @@
             /** What this night decides by lot. */
             plot(dice, culprit, others) {
                 const { play } = this.c;
-                if (play === 'dream') {
-                    // In each detail one person differs: twice the one who did not dream, once two of the others.
-                    const d = dice.shuffle([0, 1, 2, 3]);
-                    return { odd: { [culprit]: [d[0], d[1]], [others[0]]: [d[2]], [others[1]]: [d[3]] } };
-                }
                 if (play === 'signs') {
                     // Whoever it is fits all three; each of the others fails exactly one.
                     if (!this.c.men) {
@@ -214,11 +210,9 @@
             the(x) { return NPCS.includes(x) ? Localization.t('game.the_' + x) : nm(x); }
             // --- what can be asked of each of them
             questions(x) {
-                const { play, details, topics, ask } = this.c, found = i => this.items.some(o => o.clue === i && o.found);
+                const { play, topics, ask } = this.c, found = i => this.items.some(o => o.clue === i && o.found);
                 if (this.story.step === 'look' || this.story.step === 'cat')
                     return [];
-                if (play === 'dream')
-                    return details.map((d, i) => ({ i, ask: d.ask })).filter(({ i }) => i < 2 || this.c.clues.some((clue, n) => clue.opens === i && found(n)));
                 if (play === 'missing')
                     return this.c.asks.map((ask, i) => ({ i, ask }));
                 if (play === 'signs')
@@ -230,9 +224,7 @@
                 return [{ i: 0, ask }];
             }
             answer(x, i) {
-                const { play, a, details, pages, say } = this.c, odd = !!this.story.odd?.[x]?.includes(i);
-                if (play === 'dream')
-                    return this.capital(fill(a[x][i], { v: details[i][odd ? 'odd' : 'common'] }));
+                const { play, a, pages, say } = this.c, odd = !!this.story.odd?.[x]?.includes(i);
                 if (play === 'rite') {
                     const { rule, a: p, b } = this.story.said[x];
                     return this.capital(fill(a[x], { s: fill(say[rule], { a: pages[p], b: pages[b] }) }));
@@ -680,6 +672,8 @@
                 const who = Localization.t('game.the_' + this.story.friend);
                 return text.replace(/(^|[.!?]\s|“)?\{who\}/g, (_, start) => start == null ? who : start + who[0].toUpperCase() + who.slice(1));
             }
+            /** What else there is to ask him on this night. */
+            emiExtras() { return []; }
             menuEmi(text, q) {
                 const { emi } = this.c, st = this.story, asked = st.emi = st.emi || [], o = [];
                 const say = (key, ask, answer, more) => asked.includes(key) || o.push({ label: ask, cost: 'topic', fn: () => {
@@ -689,6 +683,8 @@
                         asked.push(key);
                         this.menuEmi(answer(), ask);
                     }, ...more });
+                for (const [key, ask, answer] of this.emiExtras())
+                    say(key, ask, answer, { hot: true });
                 emi.asks.forEach(([ask, answer], i) => say(i, ask, () => {
                     const said = this.emiText(answer);
                     if (i === emi.fact)
@@ -696,11 +692,11 @@
                     return said;
                 }, { hot: i === emi.fact }));
                 say('calm', emi.calm[0], () => {
-                    const san = Math.min(EMI_CALMS, 100 - Math.ceil(this.san));
+                    const san = Math.min(emi.calms || EMI_CALMS, 100 - Math.ceil(this.san));
                     this.san += san;
                     return `${emi.calm[1]} (+${san} ${Localization.t('game.unit_sanity')})`;
                 }, { hot: this.san < 60 });
-                if (this.litCount() < 3)
+                if (emi.dark && this.litCount() < 3)
                     say('dark', emi.dark[0], () => this.emiText(emi.dark[1]));
                 o.push(this.leaving());
                 this.ui.dialog({ who: 'emi', q, text: text || this.emiText(this.c.emi.call), options: o });
@@ -981,10 +977,11 @@
                 list.push({ title: S('d_notes'), lines: this.story.notes.map(n => [nm(n.x), n.text]) });
                 return list;
             }
+            /** How the square looks behind the last page. */
+            lastPicture(win, why) { return ENDS[this.tale] ? ENDS[this.tale][+!win] : win ? 'calm' : why === 'blackout' || why === 'wrong' ? 'rise' : ''; }
             finish(win, why) {
-                // How the square looks behind the last page.
                 if (!this.over)
-                    this.last = ENDS[this.tale] ? ENDS[this.tale][+!win] : win ? 'calm' : why === 'blackout' || why === 'wrong' ? 'rise' : '';
+                    this.last = this.lastPicture(win, why);
                 if (ENDS[this.tale])
                     this.gatherRound(win);
                 super.finish(win, why);
@@ -1007,7 +1004,8 @@
                     text: win ? [typeof reveal === 'string' ? reveal : `${who}: ${reveal[culprit]}`, fill(end, names), fill(typeof coda === 'string' ? coda : coda[culprit], names)] : [this.own('lost_' + why, { who: last && this.the(last) })] };
             }
         }
-        return Object.fromEntries(Object.keys(NIGHTS).map(id => [id, Night]));
+        const Dream = dream(Night, { Localization, nm, fill, far, E, NPCS, NODES, NODE_IDS, S });
+        return Object.fromEntries(Object.entries(NIGHTS).map(([id, c]) => [id, c.play === 'dream' ? Dream : Night]));
     }
     const api = { load: () => load(root), NIGHTS, DISC, SPOTS, kinds, readings, MORE };
     if (node)

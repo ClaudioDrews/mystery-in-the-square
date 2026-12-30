@@ -11,7 +11,7 @@
         vestido: ['lemongrass', 'letterhead_half', 'handkerchief'],
         boitata: ['blue_glass', 'coat_rag', 'tin_mug'],
         onca: ['credit_page', 'folded_note', 'pierced_coin'],
-        sonho: ['clay_tablet', 'log_page'],
+        sonho: ['bone_statue', 'page_octopus', 'page_fish', 'page_hoods', 'page_city'],
         mare: ['tiara', 'wet_shoe', 'tide_table'],
         livro: ['old_page', 'page_key', 'page_guardian', 'page_blank'],
         homens: ['bright_metal', 'purple_beam', 'sphere'],

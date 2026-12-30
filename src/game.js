@@ -598,6 +598,8 @@
                 g.isle = false;
             if (g.watched)
                 g.watched = false;
+            if (g.seeing)
+                g.seeing = false;
             if (g.socialWorld)
                 g.pack();
             // Saved before the weather had its own draw.

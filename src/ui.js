@@ -439,6 +439,7 @@
         if (what.startsWith('miss:')) return game.missScene?.(what.slice(5));
         if (what.startsWith('guide:')) return game.guideCame?.(what.slice(6));
         if (what.startsWith('watch:')) return game.watch(what === 'watch:1');
+        if (what.startsWith('dance:')) return game.behold?.(what === 'dance:1');
         if (what.startsWith('near:')) return game.visitorNear(what.slice(5));
         if (what.startsWith('isle:')) {
             game.isle = what === 'isle:1';
@@ -588,7 +589,7 @@
         world3d.sync({
             game: gameCount, film: !!g.socialWorld && g.w.scenario.id === 'sessao', lead: window.Localization.lead,
             me: g.p, dog: g.dog, minutes: g.min, rain: g.rainOn, weather: g.weather || (g.rainOn ? 'drizzle' : 'clear'), ember: g.min < g.emberUntil,
-            ents: Object.fromEntries([...NPCS, 'lu'].map(x => [x, g.ent[x] && { x: g.ent[x].x, y: g.ent[x].y, vis: g.visible(x), name: nm(x), near: adjNow.includes(x), suspect: g.board.suspect === x }])),
+            ents: Object.fromEntries([...NPCS, 'lu'].map(x => [x, g.ent[x] && { x: g.ent[x].x, y: g.ent[x].y, vis: g.visible(x), name: nm(x), near: adjNow.includes(x), suspect: g.board.suspect === x, gone: g.ent[x].here === false && !!g.story?.ran }])),
             dark: Object.fromEntries(QUADS.map(q => [q, g.isDark(q)])), failing: g.failing,
             anyDark: g.isDark(g.quadAt(g.p)),
             chatter: g.chatter, hints: g.hints,
@@ -1354,8 +1355,8 @@
                 g.diaryRead();
                 saveSoon();
             }
-            body.innerHTML = goal + g.diary().map(({ title, note, lines, sheet }) => h(title) + (note ? `<p class="note">${esc(note)}</p>` : '') + (sheet ? sheetHtml(sheet) : '') +
-                (lines.map(([who, text, ask, marks]) => (ask ? `<p class="note">${esc(ask)}</p>` : '') + `<p><b>${esc(who)}${/[?!]$/.test(who) ? "" : ":"}</b> ${marked(text, marks)}</p>`).join('') || (sheet ? '' : '<p>—</p>'))).join('');
+            body.innerHTML = goal + g.diary().map(({ title, note, lines, sheet, thing }) => h(title) + (note ? `<p class="note">${esc(note)}</p>` : '') + (sheet ? sheetHtml(sheet) : '') +
+                (lines.map(([who, text, ask, marks]) => (ask ? `<p class="note">${esc(ask)}</p>` : '') + `<p><b>${esc(who)}${/[?!]$/.test(who) ? "" : ":"}</b> ${marked(text, marks)}</p>`).join('') || (sheet || thing ? '' : '<p>—</p>'))).join('');
             return;
         }
         body.innerHTML = goal +
@@ -1375,11 +1376,11 @@
         return `<i class="thing" style="background-size:${columns * 100}% auto;background-position:${i % columns / (columns - 1) * 100}% ${Math.floor(i / columns) / (rows - 1) * 100}%"></i>`;
     };
     /** A page as it lies in the hand. In runes nobody can read it. */
-    const sheetHtml = ({ text, runes, signs }, art) => `<div class="sheet${runes ? ' runes' : ''}"${runes ? ` role="img" aria-label="${esc(T('strange.runes_label'))}"` : ''}>${picture(art)}${runes ? signs ? window.Runes.order(signs) : window.Runes.html() : text.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
-    function openPaper({ title, text, runes }, art) {
+    const sheetHtml = ({ text, runes, signs, page }, art) => page != null ? `<div class="sheet drawn"><i class="drawing" role="img" aria-label="${esc(text)}" style="background-image:url(${window.DREAM.drawings});background-position:${page * 100 / 3}% 0"></i><div role="img" aria-label="${esc(T('strange.runes_label'))}">${window.Runes.page(page)}</div></div>` : `<div class="sheet${runes ? ' runes' : ''}"${runes ? ` role="img" aria-label="${esc(T('strange.runes_label'))}"` : ''}>${picture(art)}${runes ? signs ? window.Runes.order(signs) : window.Runes.html() : text.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
+    function openPaper({ title, text, runes, page, vision }, art) {
         stopMove();
         $('pTitle').textContent = title;
-        $('pBody').innerHTML = sheetHtml({ text, runes }, art);
+        $('pBody').innerHTML = (vision ? `<img class="vision" alt="" src="${window.DREAM.vision}">` : '') + sheetHtml({ text, runes, page }, art);
         $('pBody').scrollTop = 0;
         $('ovPaper').classList.add('on');
     }
@@ -2063,7 +2064,7 @@
     let beheld = null;
     function behold(r) {
         // Who rises and what flies away are seen to the end: no key or touch cuts them short, or reaches the end page by accident.
-        const from = Date.now(), g = game, free = { calm: 900, without: 9000, tarp: 5000, film: 2500, blank: 2500, cafe: 2500, jacket: 2500, grid: 9000 }[r.vision] ?? Infinity, types = ['pointerdown', 'click', 'keydown'];
+        const from = Date.now(), g = game, free = { calm: 900, without: 9000, tarp: 5000, film: 2500, blank: 2500, cafe: 2500, jacket: 2500, grid: 9000, dance: 6000 }[r.vision] ?? Infinity, types = ['pointerdown', 'click', 'keydown'];
         const go = () => {
             clearTimeout(timer);
             beheld = null;
@@ -2075,9 +2076,9 @@
         const skip = e => { if (squarePaused) return; e.preventDefault(); e.stopImmediatePropagation(); if (e.type !== 'click' && Date.now() - from >= free) go(); };
         // He needs 4.6 s to come up (strange.gd), and stays for a moment; the King first runs up (king.gd). The square says when the saucer is
         // out of sight ('away'), after some 6 to 8 s, and so with the boitatá (snake.gd) and the painted scenes (cafe.gd, finale.gd); the time here is only in case it never does.
-        const timer = setTimeout(go, { rise: 7000, king: 12800, grid: 36000, leave: 26000, hop: 28000, call: 30000, tarp: 26000, without: 26000, calm: 3500, film: 17800, blank: 9000, snake: 12000, cafe: 26000, jacket: 26000 }[r.vision]);
+        const timer = setTimeout(go, { rise: 7000, king: 12800, grid: 36000, leave: 26000, hop: 28000, call: 30000, tarp: 26000, without: 26000, calm: 3500, film: 17800, blank: 9000, snake: 12000, cafe: 26000, jacket: 26000, dance: 20000 }[r.vision]);
         types.forEach(type => document.addEventListener(type, skip, true));
-        beheld = ['leave', 'without', 'hop', 'call', 'tarp', 'snake', 'cafe', 'jacket', 'grid'].includes(r.vision) ? go : null;
+        beheld = ['leave', 'without', 'hop', 'call', 'tarp', 'snake', 'cafe', 'jacket', 'grid', 'dance'].includes(r.vision) ? go : null;
         stopMove();
         ui.closeDialog();
         world3d.map(false);

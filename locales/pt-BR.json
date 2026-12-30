@@ -2946,7 +2946,6 @@
     "period.lu_ask": "\"Temos as perguntas. Falta fazer todas para {who}.\"",
     "period.lu_say": "\"Já ouvimos todo mundo. Vê no diário quem combina com as três provas, e vamos dizer isso ao Simões.\"",
     "period.bench": "Aquele de bronze sentou depois de mim e já ouviu mais do que eu.",
-    "strange.hud_dream": "Relatos",
     "strange.hud_signs": "Provas",
     "strange.hud_pieces": "Peças",
     "strange.hud_rite": "Páginas",
@@ -3015,7 +3014,6 @@
     "strange.men_can": "Trocar por uma lata de Monster",
     "strange.men_canned": "Os dois examinam a lata verde contra a luz. “Isto, sim, não é deste mundo.” Entregam a peça sem recibo.",
     "strange.goal_look": "Examinar o disco, no gramado perto do busto do Dr. Urbano.",
-    "strange.goal_dream": "Comparar os sonhos dos cinco. Em cada detalhe só uma pessoa destoa. Quem destoa em dois não sonhou: diz isso cara a cara.",
     "strange.goal_signs": "Achar as três coisas e perguntar de cada uma aos cinco. Só uma pessoa combina com as três.",
     "strange.goal_pieces": "Achar as peças do disco antes dos homens de preto. Pergunta ao pessoal, ou deixa o Christopher farejar.",
     "strange.goal_rite": "Achar as quatro páginas, ouvir os cinco sobre a ordem e ler tudo na beira da fonte. Uma pessoa mente.",
@@ -3094,7 +3092,6 @@
     "strange.cat_book": "{me}: “Hum... Um livrinho alienígena. Só um gato será capaz de traduzir. Melhor eu conseguir um pouco de Churu. Será que {lu} tem?”",
     "strange.goal_cat": "Falar com {lu} e pedir um Churu. Só um gato consegue traduzir o livrinho da nave.",
     "strange.goal_churu": "Achar o gato preto e oferecer o Churu. Alguém da praça pode ter visto por onde ele anda.",
-    "strange.done_dream": "Já ouviste os cinco. Abre o diário e compara os sonhos: quem destoa em dois detalhes não sonhou. Diz isso cara a cara.",
     "strange.done_signs": "Já perguntaste tudo. Abre o diário e compara: só uma pessoa combina com as três coisas. Diz isso cara a cara.",
     "strange.done_pieces": "Já mostraste tudo. Abre o diário e compara: só com uma pessoa as três peças reagiram. Diz isso cara a cara.",
     "strange.done_local": "Já ouviste os cinco. Abre o diário e compara as respostas com o guia. Depois, diz a quem for, cara a cara.",
@@ -5109,7 +5106,7 @@
     "cases": {
       "sonho": {
         "passage": "esperanca",
-        "says": "O quero-quero também passava a noite chamando. Só que o canto dele dava esperança."
+        "says": "O quero-quero dele também passou a noite cantando. Pelo menos esse ninguém sonhou."
       },
       "balao": {
         "passage": "caras",
@@ -5619,116 +5616,139 @@
         "kind": "cult",
         "play": "dream",
         "title": "O mesmo sonho",
-        "blurb": "Ontem Pelotas inteira teve o mesmo sonho: uma cidade verde debaixo d’água, e alguém batendo do lado de dentro. Quem sonhou lembra tudo igual. Uma pessoa desta praça não sonhou nada, porque passou a noite acordada, chamando.",
-        "lead": "{lu} chega com olheiras e um caderno molhado. \"{me}, ontem eu sonhei com uma cidade torta no fundo do mar. O pipoqueiro também. O motorista do ônibus também. Todo mundo sonhou igual, e todo mundo acordou com saudade de lá. Alguém nesta praça só está fingindo que sonhou.\"",
-        "hint": "Pergunta a cada um como foi o sonho. Quem inventa erra dois detalhes. Quem sonhou erra um, no máximo.",
-        "details": [
-          {
-            "ask": "De que cor era o céu do sonho?",
-            "common": "verde",
-            "odd": "vermelho"
-          },
-          {
-            "ask": "O que se ouvia lá embaixo?",
-            "common": "um coral",
-            "odd": "um sino"
-          },
-          {
-            "ask": "Quantos degraus tinha a escadaria?",
-            "common": "sete",
-            "odd": "nove"
-          },
-          {
-            "ask": "O que estava escrito na porta?",
-            "common": "ainda não",
-            "odd": "agora"
-          }
+        "blurb": "Corre um rumor na praça: esta noite todo mundo teve o mesmo sonho.",
+        "lead": "Ninguém sabe quem contou primeiro.",
+        "hint": "Se a sanidade ou a energia chegar a zero, a noite acaba.",
+        "asks": [
+          "Era noite?",
+          "Havia uma cidade?",
+          "Alguém habitava a cidade?",
+          "Algo mais?"
         ],
-        "clues": [
-          {
-            "kind": "odd",
-            "opens": 2,
-            "name": "Placa de barro",
-            "look": "Uma placa de barro do tamanho da mão, ainda úmida. Uma escadaria desce até a borda. No último degrau, dois pés descalços apontam para ti. Viras a placa. Do outro lado, a marca de um polegar pequeno, de criança."
-          },
-          {
-            "kind": "paper",
-            "opens": 3,
-            "name": "Folha de diário de bordo",
-            "look": "“23 de março. Latitude 47° 9’ S, onde o mapa não tem nada. Havia uma porta. Oito de nós a empurramos, e só ela sabe para que lado abriu. Não escrevo o que li nela. O cozinheiro continua pondo oito pratos, e ninguém tem coragem de lhe dizer.” O resto é sal."
-          }
-        ],
+        "whole": {
+          "bento": "Tive. Era noite, e as estrelas estavam fora do lugar. Uns homens com cara de peixe entravam numa cidade de pedra, enorme, e nenhum me deu boa-noite. No portão tinha um sujeito com cara de polvo. Trinta anos de portaria e eu quis largar a chave e correr.",
+          "fiscal": "Tive. Noite, estrelas em posição irregular. Cidade de pedra sem alvará, medidas impossíveis. Habitantes: homens-peixe. Responsável: um ser com cabeça de polvo. Nesse ponto entrei em pânico. Consta como pânico.",
+          "tereza": "Tive, meu bem. As estrelas eram outras, e eu conheço todas. Os homens-peixe me levaram pela mão até uma cidade de pedra. Lá tinha um com cara de polvo. Ele não fez nada, e eu nunca tive tanto medo.",
+          "guri": "Tive, boss. Noite, umas estrelas bugadas, uma cidade gigante de pedra, uns caras meio peixe. Aí veio o chefe deles, com cara de polvo. Me deu um pânico que acordei com a térmica no colo.",
+          "leitor": "Tive. Estrelas que não estão em nenhum mapa. Uma cidade de pedra, imensa. Homens-peixe em fila, como no banco. E no fim da fila alguém com cara de polvo. O pavor eu não sei descrever, e olha que eu leio muito."
+        },
+        "yes": {
+          "bento": "Tive. Preferia não ter tido.",
+          "fiscal": "Tive. Pode perguntar. Responderei o que constar.",
+          "tereza": "Tive, meu bem. Pergunta devagar.",
+          "guri": "Tive, boss. E não foi legal.",
+          "leitor": "Tive. Pergunta logo, antes que eu lembre melhor."
+        },
         "a": {
           "bento": [
-            "O céu era {v}. Eu estava com o uniforme da escola, passado. Faz anos que não acho aquela camisa.",
-            "Ouvia-se {v}. Longe, como recreio de escola fechada. Eu procurava a chave para abrir. Eu queria abrir, e isso eu não esperava de mim.",
-            "Contei {v}. Posso ter pulado um, que no meio da escada ouvi a minha filha. Não. Contei certo.",
-            "Na porta dizia “{v}”. Li em voz alta. Não devia ter lido em voz alta."
+            "Noite fechada. As estrelas trocaram de lugar.",
+            "De pedra. Portão alto demais para gente.",
+            "Uns homens-peixe. Entravam sem se identificar.",
+            "Um com cara de polvo. Não quero falar dele."
           ],
           "fiscal": [
-            "Céu: {v}. Anotei ao acordar, com hora e assinatura. A assinatura não se parece com a minha.",
-            "Havia {v}. O volume eu não medi. Era minha obrigação medir, e eu fiquei ouvindo.",
-            "Uma placa indicava o responsável pela obra. Era o meu nome. Mas perguntou-se dos degraus: {v}. Sem corrimão. Peço que a placa não conste.",
-            "Inscrição na porta: “{v}”. Procurei a data de validade. Depois encostei a orelha na madeira, o que não é procedimento."
+            "Noite. As estrelas não conferiam.",
+            "Havia. Nenhum ângulo reto em toda a obra.",
+            "Homens-peixe. Número não apurado.",
+            "Um ser com cabeça de polvo. Senti pânico. Peço que conste."
           ],
           "tereza": [
-            "Era um céu {v}, meu bem. Eu tive um vestido daquela cor, e também me afogava.",
-            "Ouvi {v}. Achei bonito, até perceber que me chamavam pelo nome de solteira.",
-            "Contei os degraus: {v}. No sonho o meu joelho não doía. Foi a parte boa.",
-            "Estava escrito “{v}”. Com a letra do meu pai, meu bem. Isso eu não contei aos outros."
+            "Era, com umas estrelas que eu nunca vi.",
+            "Uma cidade enorme, meu bem, toda molhada.",
+            "Homens-peixe. Educados, até.",
+            "Um com cara de polvo. Rezei dormindo."
           ],
           "guri": [
-            "Céu {v}, boss. Fiquei olhando um tempão. Eu, que não olho para nada mais de quinze segundos.",
-            "Chamavam alguém pelo nome, com carinho, e não era o meu. Eu respondi igual. Ah, o som? Tinha {v}.",
-            "Subi correndo, achando que me esperavam. Contei {v}. Lá em cima não tinha ninguém. Melhor assim. Não, melhor nada.",
-            "Tinha um letreiro na porta, boss: “{v}”. Tentei tirar foto. No sonho o celular estava sem ninguém na agenda."
+            "Noite, boss. Céu todo errado.",
+            "Gigante. Não cabia na tela.",
+            "Uns caras-peixe. Ninguém piscava.",
+            "O cara de polvo. Travei de medo."
           ],
           "leitor": [
-            "Céu {v}. Desse céu eu não quero falar mais, se não te importas.",
-            "Ouvi {v}. Soube na hora que era o intervalo do almoço. Faz doze anos que não tenho intervalo do almoço.",
-            "Degraus, {v}. Lembro porque desci cada um dizendo que era o último. E eu não estava com pressa de acordar.",
-            "A manchete da porta era “{v}”. Redação enxuta. O banco gastou duas páginas para me dizer menos."
+            "Noite, com estrelas de outro céu.",
+            "De pedra, e mais velha que qualquer livro.",
+            "Homens-peixe. Pareciam estar esperando.",
+            "Alguém com cara de polvo. Acordei gritando."
           ]
         },
-        "reveal": {
-          "bento": "Não sonhei nada. Passei a noite acordado, na beira da fonte, chamando baixo. Uma vez, na escola, bateram depois da hora e eu não abri. Era mão de criança. Ontem chamei até baterem de novo, e era a mesma mão.",
-          "fiscal": "O sonho eu copiei dos outros, e copiei mal. Passei a noite em claro, lendo um nome em voz alta para a água. Constava um credor muito antigo, com juros de eras sem conta, e eu só quis regularizar a situação. O campo “garantia” li por último: era a cidade.",
-          "tereza": "Eu não dormi, meu bem. Sentei perto da água e chamei, como faço há setenta anos com quem já não responde. Desta vez responderam. Perguntei se era a minha mãe. Fizeram uma pausa, como quem consulta alguém, e disseram que sim. Do sonho dos outros eu fiquei com inveja.",
-          "guri": "Eu não dormi, boss. Fiquei chamando a noite inteira, para ver se alguém entrava na conversa. Entrou um. Perguntou o que eu queria, e eu disse: companhia. Perguntou quantos. Eu disse: todo mundo. Aí a cidade inteira dormiu, menos eu.",
-          "leitor": "O meu sonho eu inventei no café da manhã. De noite estive acordado, lendo para a água a lista de um navio que não voltou, sete nomes. Lá de baixo me disseram o oitavo. Era a notícia que eu esperava fazia vinte e seis anos, e a minha mão tremia tanto que não anotei."
+        "other": {
+          "bento": "Não. Sonhei com o recreio da escola. Tocava o sinal e ninguém queria entrar.",
+          "fiscal": "Não. Sonhei com uma fila em que todos tinham o documento certo. Acordei emocionado.",
+          "tereza": "Não, meu bem. Sonhei com um baile no Theatro, e o meu joelho não doía.",
+          "guri": "Não, boss. Sonhei que o mate viralizava e a minha mãe pedia para eu baixar o volume.",
+          "leitor": "Não. Sonhei que o banco me ligava para pedir desculpa. Era engano."
         },
-        "end": "O coral para no meio de uma nota. No laguinho, uma bolha sobe, pensa melhor e desce. Nesta noite Pelotas sonha com coisa pequena: boleto, escada, ex, a mãe chamando para a janta. {lu} dorme no banco e ri dormindo. De manhã, sem saber por quê, dá bom-dia à fonte.",
-        "coda": "No livro de ocorrências da praça apareceu a marca de um polegar de criança. A marca atravessou oito folhas. Na nona, o papel já secou. Ficou um pouco de sal.",
+        "shown": {
+          "bento": "Isso estava no portão. Fecha! Fecha a mão!",
+          "fiscal": "Isso não pode ser apreendido. Isso é que apreende!",
+          "tereza": "Ai, meu bem, ela está me olhando. Tira daqui!",
+          "guri": "Não, boss. Não, não, não. Ela falou o meu nome.",
+          "leitor": "Eu já li sobre isso. Quem leu até o fim não terminou bem."
+        },
+        "pages": [
+          "Um ser agachado, com corpo de gente e cabeça de polvo.",
+          "Homens-peixe saindo da água.",
+          "Homens de capuz em volta de uma fogueira. Não se vê o rosto de nenhum.",
+          "Uma cidade de pedra debaixo d’água, grande demais para gente."
+        ],
+        "texts": {
+          "goal": "Conversa com os frequentadores da praça.",
+          "goal_others": "Pergunta aos outros frequentadores se sonharam o mesmo.",
+          "goal_search": "Já ouviste todos. Ainda há o que achar no chão da praça.",
+          "goal_tell": "Conta a {lu} o que descobriste.",
+          "hud": "Ouvidos",
+          "hud_pages": "páginas {n}/4",
+          "ask": "Tiveste algum sonho estranho?",
+          "dream_lu": "Sonhei o mesmo de sempre, uma tempestade derrubando o meu prédio e eu correndo atrás dos gatos para salvá-los.",
+          "dream_claudio": "Não, nem lembro de ter sonhado.",
+          "show": "Mostrar a estatueta",
+          "tell": "Contar o que descobrimos",
+          "lu_talk": "Vamos falar com os frequentadores. Alguém deve saber de onde saiu esse rumor.",
+          "lu_others": "Vamos ouvir os outros, para ver se sonharam o mesmo.",
+          "lu_search": "Já ouvimos todo mundo. O Christopher não para de cheirar o chão. Deixa ele procurar.",
+          "lu_tell": "Então, {me}? Todo mundo sonhou a mesma coisa?",
+          "statue": "Estatueta de osso",
+          "statue_look": "Uma estatueta de osso, do tamanho de um dedo. Corpo de gente, cara de polvo. Está morna.",
+          "statue_got": "Achaste uma estatueta de osso.",
+          "vision": "A praça some. Há torres verdes debaixo d’água, grandes demais, com ângulos que doem de olhar. Uma porta do tamanho de um quarteirão. Alguma coisa, atrás dela, percebe que estás olhando.",
+          "vision_log": "Por um instante, a praça some. (−{n} sanidade)",
+          "page": "Página solta",
+          "page_got": "Achaste uma página solta, com um desenho e uma escrita que não conheces. ({n} de 4)",
+          "ran": "{who} sai correndo e some da praça. (−{n} sanidade)",
+          "fire": "No gramado perto do Simões Lopes Neto, uma fogueira se acende sozinha, com fogo verde.",
+          "back": "Alguém de manto preto e capuz chegou à fogueira verde e começou a dançar.",
+          "back_more": "Mais alguém de manto preto entrou na dança da fogueira.",
+          "dance": "Gente de capuz dança em volta do fogo verde. Quanto mais tempo olhas, mais sanidade perdes.",
+          "tired": "Estás no fim das forças. Se a energia chegar a zero, a noite acaba.",
+          "lost_energy": "As pernas param antes das perguntas. Sentas no chão da praça e dormes ali mesmo. Desta vez sonhas o mesmo que os outros."
+        },
+        "end": [
+          "Cláudio: “Então era boato. Diziam que todo mundo sonhou a mesma coisa.”",
+          "Lu: “Não foi todo mundo, mas isso está estranho, Cláudio.”"
+        ],
         "emi": {
-          "arrives": "Na beira da fonte está o Dr. Emi, de camisa amassada e poeira da estrada nos sapatos. Ele segura um caderno fechado e olha a água como quem confirma um endereço.",
-          "call": "Sonhei em Porto Alegre: a cidade verde, a água, as batidas. Acordei com saudade de um lugar onde nunca estive e vim por causa disso. Bah. Passei vinte anos preparando aventuras; nenhuma me seguiu até o café da manhã.",
-          "fact": 0,
+          "arrives": "Na beira da fonte está o Dr. Emi, de camisa amassada e poeira da estrada nos sapatos.",
+          "call": "Bah, boa noite. Vim de Porto Alegre por causa de um rumor. Agora que cheguei, não sei o que vim fazer.",
           "asks": [
             [
-              "O que tu lembras com certeza?",
-              "A escadaria. Sete degraus, contei duas vezes. Quem te disser outro número pode ter tropeçado na conta. Quem errar mais uma coisa não sonhou: escutou os outros contando."
+              "Também sonhaste?",
+              "Dormi no ônibus. Sonhei que perdia a parada, e perdi."
             ],
             [
-              "O que fizeste quando acordaste?",
-              "Remarquei minha primeira paciente. No caminho, lembrei dos que me contaram coisas assim e das explicações que eu dei. Eram boas explicações. Isso era o pior delas."
+              "O que está acontecendo?",
+              "Bah, não sei. Vinte anos inventando mistério, e quando aparece um eu só penso em jantar."
             ],
             [
-              "É dos teus mitos?",
-              "Queria. Aí eu teria regras, probabilidades e uma nota de rodapé. Mas o que bateu não consultou meus livros. O Buda mandaria largar a explicação. O mestre de jogo está procurando uma que deixe a gente sair da mesa."
-            ],
-            [
-              "Tu estás com medo?",
-              "Estou. Meu trabalho costuma ser ouvir alguém falar de uma porta. Desta vez bateram para mim. Fica perto, mas não me deixa voltar à água sozinho."
+              "Isso é dos teus mitos?",
+              "Parece. Mas parecer é o meu ramo."
             ]
           ],
+          "calms": 10,
           "calm": [
             "Ficar um pouco com ele",
-            "Ele afasta o caderno e apoia os dois pés no chão. “Faz só isto comigo. Calcanhar no chão. Palma na pedra. Não respira fundo; solta devagar o ar que já está aí. Fria? Áspera? Isso. Eu espero.” A tua mão para de apertar a borda da fonte. Ele espera mais um pouco antes de pegar o caderno."
+            "Ele não explica nada. Senta contigo na beira da fonte e fala de um boteco que fechou. Quando percebes, estás respirando devagar."
           ],
-          "dark": [
-            "O que tu escreveste no caderno?",
-            "“Sete na escada, uma no peito.” Ele fecha o caderno. “Vai de um em um. Não pergunta se sonharam; pergunta o que viram. Se baterem aqui”, e toca o próprio peito, “me chama antes de responder.”"
-          ]
+          "statue": "Bah, tenho uma igual em casa, no armário das coisas de RPG. A minha é de resina. Essa está melhor acabada."
         }
       },
       "mare": {
