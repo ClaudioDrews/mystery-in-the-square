@@ -111,6 +111,28 @@ function fetchCat(g, ui, seed) {
     assert.ok(!ui.sheet.runes);
 }
 
+/** The round piece of the second night: a Churu from the companion, and back to the cat. */
+function fetchBall(g, ui, seed) {
+    const P = (k, v) => g.P(k, v), { gato } = g.guests;
+    if (seed % 2) {
+        assert.equal(g.goal, P('goal_ball'));
+        to(g, () => gato); if (g.over) return;
+        g.talkGuest('gato');
+        assert.ok(!ui.open.options.some(o => o.label === P('ball_give')));
+        choose(g, P('ball_ask')); if (g.over) return;
+        ui.closeDialog();
+    }
+    to(g, () => g.ent.lu); if (g.over) return;
+    g.talkLu();
+    choose(g, P('churu_ask')); if (g.over) return;
+    assert.equal(g.goal, P('goal_ball_churu'));
+    to(g, () => gato); if (g.over) return;
+    g.talkGuest('gato');
+    choose(g, P('ball_give')); if (g.over) return;
+    assert.ok(g.hunted.every(i => i.how !== 'cat' || i.found) && gato.fed);
+    choose(g, P('pieces_show'));
+}
+
 const ids = Object.keys(Strange.NIGHTS), tally = {};
 assert.equal(ids.length, 6);
 const chosen = ids.filter(id => !process.env.ONLY || id === process.env.ONLY);
@@ -144,9 +166,9 @@ for (const [id, c] of Object.entries(Strange.NIGHTS).filter(([id]) => chosen.inc
         again();
         // Things first when they are close, people as they come.
         for (let guard = 0; guard < 60 && !g.over; guard++) {
-            ok(g.goal); ok(g.luNextText()); ok(g.progress.text);
-            const things = g.hunted.filter(i => !i.found && i.x != null), men = g.hunted.find(i => !i.found && i.how === 'men'), who = g.silent;
-            if (!things.length && !men && !who.length) {
+            ok(g.goal); ok(g.luNextText()); ok(g.nextLead()); ok(g.progress.text);
+            const things = g.hunted.filter(i => !i.found && i.x != null), men = g.hunted.find(i => !i.found && i.how === 'men'), ball = g.hunted.find(i => !i.found && i.how === 'cat'), who = g.silent;
+            if (!things.length && !men && !ball && !who.length) {
                 if (g.complete) break;
                 g.pay('wait');
                 continue;
@@ -165,6 +187,7 @@ for (const [id, c] of Object.entries(Strange.NIGHTS).filter(([id]) => chosen.inc
                 choose(g, P(seed % 2 && g.monster ? 'men_can' : 'men_sign'));
                 assert.ok(men.found || g.over);
             }
+            else if (ball) fetchBall(g, ui, seed);
             else {
                 const x = closest(g, who, x => g.ent[x]);
                 to(g, () => g.ent[x]);
@@ -198,7 +221,9 @@ for (const [id, c] of Object.entries(Strange.NIGHTS).filter(([id]) => chosen.inc
         }
         if (g.over) { t.dark++; ok(ui.result.title); ui.result.text.forEach(ok); continue; }
         const who = deduce(g);
-        if (c.play !== 'rite') assert.equal(g.goal, P('done_' + c.play));
+        if (c.men) assert.deepEqual(NPCS.map(x => g.heard[x].filter((t, i) => t === c.a[x][i][0]).length).sort(), [0, 0, 1, 1, 3]);
+        if (c.play === 'cipher') { to(g, () => g.guests.gato); if (!g.over) { g.talkGuest('gato'); choose(g, P('name_show')); ui.closeDialog?.(); } if (g.over) { t.dark++; continue; } }
+        if (c.play !== 'rite') assert.equal(g.goal, P(c.men ? 'done_pieces' : 'done_' + c.play));
         assert.deepEqual(who, [g.story.culprit]);
         g.diary().forEach(s => { ok(s.title); s.lines.forEach(l => ok(l[1])); });
         const say = x => {
@@ -224,12 +249,12 @@ for (const [id, c] of Object.entries(Strange.NIGHTS).filter(([id]) => chosen.inc
             say(wrong[0]);
             if (g.over) { t.dark++; continue; }
             assert.ok(g.san <= 65 && g.story.cleared.length === 1);
-            if (seed % 2) { if (c.play === 'rite') g.act(P('rite_name')); say(wrong[1]); assert.ok(g.over && !ui.result.win); ui.result.text.forEach(ok); t.lost = (t.lost || 0) + 1; continue; }
+            if (seed % 2) { if (c.play === 'rite') g.act(P('rite_name')); say(wrong[1]); assert.ok(g.over && !ui.result.win && ui.result.vision === (id === 'sinais' ? 'without' : c.kind === 'cult' ? 'rise' : 'tarp')); ui.result.text.forEach(ok); t.lost = (t.lost || 0) + 1; continue; }
             if (c.play === 'rite') g.act(P('rite_name'));
         }
         say(who[0]);
         if (g.over && !ui.result.win) { t.dark++; continue; }
-        assert.ok(g.over && ui.result.win && ui.result.vision && ui.result.face === who[0]);
+        assert.ok(g.over && ui.result.win && ui.result.vision && ui.result.face === (id === 'sinais' ? 'gato' : who[0]) && ui.result.vision === ({ balao: 'hop', homens: 'call', sinais: 'leave' }[id] || 'calm'));
         if (id === 'sinais') assert.equal(ui.result.text.at(-1), c.coda[who[0]]);
         ok(ui.result.title); ui.result.text.forEach(ok);
         t.won++; t.minutes.push(g.min); t.who.add(who[0]);
@@ -238,8 +263,10 @@ for (const [id, c] of Object.entries(Strange.NIGHTS).filter(([id]) => chosen.inc
     const ui = page(), g = Stories.create(id, ui);
     g.start(5); g.goLive();
     for (let i = 0; i < 300 && !g.over; i++) { g.san = g.hp = 100; g.pay('wait'); }
-    assert.ok(g.over && ui.result.why === 'blackout' && ui.result.text[0].length > 100 && g.omen.end === (c.kind === 'cult' ? 'rise' : 'without'));
+    assert.ok(g.over && ui.result.why === 'blackout' && ui.result.text[0].length > 100 && g.omen.end === (c.kind === 'cult' ? 'rise' : id === 'sinais' ? 'without' : 'tarp'));
     for (const why of ['wrong', 'sanity', 'health']) { g.story.last = 'bento'; ok(g.ending(false, why).text[0]); }
+    // The cat is there whatever happens, and the men come with the tarpaulin.
+    if (c.kind === 'saucer') assert.ok(g.guests.gato.here && !!g.guests.preto === (id !== 'sinais') && far(g.guests.gato, Strange.DISC) < 6);
 }
 if (process.env.WHY) console.log(tally);
 for (const [id, t] of Object.entries(tally)) assert.ok(t.who.size === 5 && t.won >= 22, `${id}: ${JSON.stringify({ ...t, who: [...t.who] })}`);

@@ -568,7 +568,7 @@
             anyDark: g.isDark(g.quadAt(g.p)),
             chatter: g.chatter, hints: g.hints,
             items: [...lying.map(i => ({ x: i.x, y: i.y, art: window.Things.of(g, i) })), ...proof(g), ...(g.dropped || [])],
-            guests: Object.fromEntries(Object.entries(g.guests || {}).filter(([, at]) => at.here).map(([x, at]) => [x, { x: at.x, y: at.y, name: nm(x), ghost: !!(at.ghost || at.shade), asked: at.asked || 0, fed: !!at.fed }])),
+            guests: Object.fromEntries(Object.entries(g.guests || {}).filter(([, at]) => at.here).map(([x, at]) => [x, { x: at.x, y: at.y, name: nm(x), ghost: !!(at.ghost || at.shade), asked: at.asked || 0, fed: !!at.fed, ball: x === 'gato' && !!g.hunted?.some(i => i.how === 'cat' && !i.found) }])),
             bait: g.lookout || null, screening: g.screening || null, omen: g.omen, company: g.quiet ? [] : g.company, stroll: !!g.stroll, escort: !!g.escort, guide: g.guide, coronel: g.coronel, ze: g.ze, miss: g.miss, names: g.names,
             fireflies: Stories.SECTIONS.period.includes(g.tale),
             scene: g.story ? g.landmark : { x: NODES[g.w.S].c[0], y: NODES[g.w.S].c[1], name: L("ui.map_scene") },
@@ -2013,7 +2013,7 @@
     let beheld = null;
     function behold(r) {
         // Who rises and what flies away are seen to the end: no key or touch cuts them short, or reaches the end page by accident.
-        const from = Date.now(), g = game, free = { calm: 900, without: 9000, film: 2500, blank: 2500, cafe: 2500, jacket: 2500, grid: 9000 }[r.vision] ?? Infinity, types = ['pointerdown', 'click', 'keydown'];
+        const from = Date.now(), g = game, free = { calm: 900, without: 9000, tarp: 5000, film: 2500, blank: 2500, cafe: 2500, jacket: 2500, grid: 9000 }[r.vision] ?? Infinity, types = ['pointerdown', 'click', 'keydown'];
         const go = () => {
             clearTimeout(timer);
             beheld = null;
@@ -2025,9 +2025,9 @@
         const skip = e => { e.preventDefault(); e.stopImmediatePropagation(); if (e.type !== 'click' && Date.now() - from >= free) go(); };
         // He needs 4.6 s to come up (strange.gd), and stays for a moment; the King first runs up (king.gd). The square says when the saucer is
         // out of sight ('away'), after some 6 to 8 s, and so with the boitatá (snake.gd) and the painted scenes (cafe.gd, finale.gd); the time here is only in case it never does.
-        const timer = setTimeout(go, { rise: 7000, king: 12800, grid: 36000, leave: 15000, without: 26000, calm: 3500, film: 17800, blank: 9000, snake: 12000, cafe: 26000, jacket: 26000 }[r.vision]);
+        const timer = setTimeout(go, { rise: 7000, king: 12800, grid: 36000, leave: 15000, hop: 28000, call: 30000, tarp: 26000, without: 26000, calm: 3500, film: 17800, blank: 9000, snake: 12000, cafe: 26000, jacket: 26000 }[r.vision]);
         types.forEach(type => document.addEventListener(type, skip, true));
-        beheld = ['leave', 'without', 'snake', 'cafe', 'jacket', 'grid'].includes(r.vision) ? go : null;
+        beheld = ['leave', 'without', 'hop', 'call', 'tarp', 'snake', 'cafe', 'jacket', 'grid'].includes(r.vision) ? go : null;
         stopMove();
         ui.closeDialog();
         world3d.map(false);

@@ -28,6 +28,7 @@
         if (!Object.hasOwn(catalog.tale, key)) throw new Error(`Missing tale: ${key}`);
         return catalog.tale[key];
     }
+    const told = key => Object.hasOwn(catalog.tale, key);
     /** What is written for one case: its texts, a paper, what the regulars and a guest say of it. */
     const story = id => catalog.cases?.[id] || null;
     /** Passages of João Simões Lopes Neto, word for word, and which one goes with each case. */
@@ -40,7 +41,7 @@
     const walk = catalog.walk;
     /** The campaigns, whole (src/campaigns.js). */
     const campaign = catalog.campaign;
-    const api = { interview: id => catalog.interviews?.[id], interrogation: catalog.interrogation, campaign, strange, walk, language, t, regex, talk, tale, story, simoes, period, get lead() { return lead; }, set lead(who) { lead = who === 'lu' ? 'lu' : 'claudio'; } };
+    const api = { interview: id => catalog.interviews?.[id], interrogation: catalog.interrogation, campaign, strange, walk, language, t, regex, talk, tale, told, story, simoes, period, get lead() { return lead; }, set lead(who) { lead = who === 'lu' ? 'lu' : 'claudio'; } };
     if (isNode) module.exports = api;
     else root.Localization = api;
 })(typeof window !== 'undefined' ? window : globalThis);

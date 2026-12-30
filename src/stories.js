@@ -94,7 +94,6 @@
             if (this.tale === 'livro' && this.complete)
                 return this.P(st.step === 'name' ? 'rite_name' : 'rite') + this.bearing(this.landmark);
             if (this.tale === 'mare' && !this.complete) return this.P('lu_tide');
-            if (this.tale === 'homens' && !this.complete) return this.P('lu_men') + this.bearing(this.at('preto'));
             return this.goal;
         }
         // A witness can help retrieve an accessible object. Buried, submerged and

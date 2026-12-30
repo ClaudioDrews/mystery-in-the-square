@@ -1423,6 +1423,32 @@ func check_strange(scene: Node, page: Page, run: Callable):
         expect(time > 4. and time < 10. and jerk < 6.,"The view does not glide to the saucer")
         run.call(1.)
         expect(page.events.count("away") == 1 and scene.camera.position == last,"The view rests on the furrow")
+    # The first two nights end with it still there: it falls back, it calls, or it is covered.
+    for end in strange.STAYS: for cell in [Vector2i(22,17),Vector2i(5,14)]:
+        page.me = cell
+        page.omen = {"kind":"saucer","deep":1,"end":""}
+        page.game += 1
+        page.rev += 1
+        run.call(.5)
+        page.events.clear()
+        page.omen = {"kind":"saucer","deep":1,"end":end}
+        page.guests = {"gato":{"x":22,"y":16,"name":"Cat"},"preto":{"x":24,"y":17,"name":"A"},"preto2":{"x":25,"y":17,"name":"B"}}
+        page.rev += 1
+        var time := 0.
+        var top := 0.
+        while not page.events.has("away") and time < 14.:
+            scene._process(1./60)
+            time += 1./60
+            top = maxf(top,strange.height())
+        expect(page.events.count("away") == 1 and time < 13.,"It never ends: %s" % end)
+        for id in strange.MARKS:
+            var mark: Vector2 = strange.DISC+strange.MARKS[id]
+            expect(scene.open_at(mark) and scene.bank.walkers[id].here and scene.bank.walkers[id].at.distance_to(mark) < 40.,"Not by the saucer: %s" % id)
+            expect(Rect2(scene.camera.position-scene.view*.5,scene.view).has_point(mark),"Out of the picture: %s" % id)
+        expect(strange.height() == 0. and strange.disc.visible and (top > 30. and top < 60. if end == "hop" else top == 0.),"It should stay on the lawn: %s" % end)
+        run.call(1.)
+        expect(page.events.count("away") == 1,"Told twice: %s" % end)
+        page.guests = {}
     # The night is lost: it leaves without its pilot, who runs up a free way, jumps, and stays behind.
     for cell in [Vector2i(22,17),Vector2i(5,14),Vector2i(16,22)]:
         page.me = cell

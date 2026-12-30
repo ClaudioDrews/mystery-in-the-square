@@ -18,6 +18,12 @@ const TOO_LATE = [ # seconds, row, column, how high he jumps
     [.16,1,1,0.],[.20,1,2,34.],[.22,1,3,46.],[.16,1,4,0.],[.14,1,1,0.],[.20,1,2,44.],[.24,1,3,60.],[.22,1,4,0.],
     [.28,1,5,0.],[.28,1,6,0.],[.28,1,5,0.],[.28,1,6,0.],[.34,1,5,0.],[.42,1,6,0.],[1.1,1,7,0.],
     [.7,2,0,0.],[.9,2,1,0.],[1.1,2,2,0.],[.9,2,3,0.],[.7,2,4,0.],[.4,2,5,0.],[1.,2,6,0.],[1.1,2,7,0.]]
+# On its first night it tries to leave and falls back, on the second it calls somebody with its five lights, and
+# when either is lost it ends under a tarpaulin. Seconds from the moment it stirs until the page is told.
+const STAYS = {"hop":5.6,"call":8.4,"tarp":4.2}
+# Where they stand when the view comes to the saucer at the end, from its middle.
+const MARKS = {"gato":Vector2(98,112), "preto":Vector2(-82,94), "preto2":Vector2(-142,98)}
+const PORTS = [Vector2(-160,-150),Vector2(-132,-135),Vector2(-72,-122),Vector2(24,-120),Vector2(12,-91)]
 const REACH = 150. # how close to one of the water before it runs
 const MOST = 3
 # Where an arm may come out of the water, how large, and how many sectors must be dark before it does.
@@ -58,7 +64,7 @@ func setup(where: Node):
     mat.shader = preload("res://figure.gdshader")
     mat.set_shader_parameter("keyed",0.)
     mat.set_shader_parameter("gleam",.62)
-    for id in ["arm","deep","disc","god","pilot"]:
+    for id in ["arm","deep","disc","god","pilot","tarp"]:
         var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DIR+id+".json"))
         var pixels := Image.load_from_file(DIR+id+".png")
         pixels.generate_mipmaps()
@@ -296,7 +302,7 @@ func paint_deep(d: Dictionary):
 # --- The saucer. It leaves when its story ends well: the view goes to it, it shakes itself loose and
 # rises out of the picture, and the page is told, which then shows the last page.
 func leaving() -> bool:
-    return saucer and over() in ["leave","without"] and gone < AFTER
+    return saucer and (over() in ["leave","without"] or STAYS.has(over())) and gone < AFTER
 
 func depart(delta: float):
     var way: float = square.hero.distance_to(DISC)
@@ -309,8 +315,12 @@ func depart(delta: float):
         pilot.position = lane.from.lerp(lane.to,clampf((lift-LATE)/lane.time,0.,1.)).round()
         pilot.queue_redraw()
         if lift < LATE+lane.time+TOO_LATE.reduce(func(sum,act): return sum+act[0],0.): return
+    if STAYS.has(over()):
+        disc.queue_redraw()
+        smoke.queue_redraw()
+        if lift < STAYS[over()]: return
     # Above the picture counts only once the view is there: from the south it starts out above it.
-    if turn < 1. or disc.position.y-height() > square.camera.position.y-square.view.y*.5-90.: return
+    elif turn < 1. or disc.position.y-height() > square.camera.position.y-square.view.y*.5-90.: return
     gone += delta
     if gone >= AFTER and square.link.on(): square.link.host.event("away")
 
@@ -325,9 +335,23 @@ func watch(from: Vector2) -> Vector2:
     return from.lerp(to,turn*turn*turn*(turn*(turn*6.-15.)+10.))
 
 func height() -> float:
+    if over() == "hop": return hop()
+    if STAYS.has(over()): return 0.
     # It hangs there for a moment, as if somebody aboard had asked to wait.
     if over() == "without": return 74.*smoothstep(.8,2.2,lift)+900.*pow(maxf(0.,lift-2.9)/3.2,2.2)
     return 900.*pow(maxf(0.,lift-.8)/3.6,2.2)
+
+# Up by a hand, a moment in the air, and down again, with one small bounce.
+func hop() -> float:
+    if lift < 3.: return 46.*smoothstep(1.1,2.3,lift)+3.*sin(lift*30.)*smoothstep(1.4,2.2,lift)
+    var fall := lift-3.
+    if fall < .22: return 46.*(1.-pow(fall/.22,2.))
+    return maxf(0.,10.*sin((fall-.22)/.26*PI)) if fall < .48 else 0.
+
+# How bright one of the five lights is while it calls: one after another, a pause, and again.
+func signal_of(port: int) -> float:
+    var beat := fmod(maxf(0.,lift-.6),3.6)-port*.42
+    return smoothstep(0.,.12,beat)*(1.-smoothstep(2.5,2.9,beat+port*.42)) if lift > .6 else 0.
 
 # The longest free way to the foot of the furrow, from either side, clear of whoever stands about.
 func find_lane() -> Dictionary:
@@ -363,6 +387,13 @@ func paint_pilot():
     pilot.draw_texture_rect_region(sheet.tex,Rect2(Vector2(-size.x*.5,-size.y+2.),size),Rect2(Vector2(act[2],act[1])*sheet.cell,sheet.cell))
 
 func paint_disc():
+    if over() == "tarp":
+        # Already there when the view arrives; from close by one sees it come over.
+        var cover: Vector2 = sheets.tarp.cell*DISC_SIZE
+        var on := smoothstep(.1,.9,turn)
+        if on < 1.: disc.draw_texture_rect_region(sheets.disc.tex,Rect2(Vector2(-cover.x*.5,-cover.y),cover),Rect2(Vector2.ZERO,sheets.disc.cell))
+        disc.draw_texture_rect(sheets.tarp.tex,Rect2(Vector2(-cover.x*.5,-cover.y),cover),false,Color(1,1,1,on))
+        return
     var sheet: Dictionary = sheets.disc
     var size: Vector2 = sheet.cell*DISC_SIZE
     var up := height()
@@ -372,13 +403,14 @@ func paint_disc():
     if up < 1.: disc.draw_texture_rect_region(sheet.tex,Rect2(at.position+Vector2(shake,0),size),Rect2(Vector2.ZERO,sheet.cell))
     else:
         disc.draw_texture_rect_region(sheet.tex,at,Rect2(Vector2(sheet.cell.x,0),sheet.cell))
-        # It rights itself as it rises.
+        # It rights itself as it rises. The first night it never gets that far.
         disc.draw_set_transform(Vector2(shake,-size.y*.55-up),-.30*smoothstep(0.,120.,up))
         disc.draw_texture_rect_region(sheet.tex,Rect2(-size*Vector2(.5,.45),size),Rect2(Vector2(sheet.cell.x*2.,0),sheet.cell),Color(2,1,1))
         disc.draw_set_transform(Vector2.ZERO)
 
 func paint_smoke():
-    var thin := 1.-smoothstep(.4,1.8,lift)
+    # Where it falls back the smoke comes out thicker.
+    var thin := 1.+1.6*smoothstep(3.1,3.5,lift) if over() == "hop" else 0. if over() == "tarp" else 1.-smoothstep(.4,1.8,lift)
     if thin <= 0.: return
     for i in 7:
         var t := fmod(clock*.16+i/7.,1.)
@@ -388,10 +420,18 @@ func paint_smoke():
 # Lights, added over everything.
 func _draw():
     var halo: Texture2D = square.halo
-    if saucer and gone == 0. and square.in_view(DISC-Vector2(0,height())):
+    if saucer and over() == "call":
+        for i in PORTS.size():
+            var at: Vector2 = disc.position+PORTS[i]
+            var much := signal_of(i)
+            draw_texture_rect(halo,Rect2(at-Vector2(40,40),Vector2(80,80)),false,Color(.45,1.,.9,much))
+            draw_texture_rect(halo,Rect2(at-Vector2(150,110),Vector2(300,220)),false,Color(.20,.85,.72,.16*much))
+    elif saucer and gone == 0. and over() != "tarp" and square.in_view(DISC-Vector2(0,height())):
         var beat := pow(.5+.5*sin(clock*2.1),2.)+.6*minf(1.,lift)
         var at: Vector2 = disc.position-Vector2(0,height())
-        for port in [Vector2(-132,-135),Vector2(-72,-122),Vector2(12,-91),Vector2(24,-120),Vector2(-160,-150)]:
+        # It loses heart as it falls.
+        if over() == "hop": beat *= 1.-.85*smoothstep(3.,3.3,lift)
+        for port in PORTS:
             draw_texture_rect(halo,Rect2(at+port-Vector2(22,22),Vector2(44,44)),false,Color(.35,1.,.86,.25+.55*beat))
         draw_texture_rect(halo,Rect2(at-Vector2(330,250),Vector2(660,340)),false,Color(.20,.85,.72,.10+.20*beat))
     # What light there is on the one left behind: the saucer's, and then a little of it that stays.

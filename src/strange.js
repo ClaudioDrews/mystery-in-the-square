@@ -12,8 +12,17 @@
     const DISC = { x: 23, y: 17 };
     // Where the black cat may be sitting: open ground, with nothing in front. Their names are in "cat_spots".
     const SPOTS = [{ x: 7, y: 4 }, { x: 31, y: 5 }, { x: 13, y: 15 }, { x: 28, y: 13 }, { x: 1, y: 21 }, { x: 16, y: 6 }];
+    // On the last night he sits by the saucer, with his back to it; and where the men in black stand when they cover it.
+    const HOME = [{ x: 21, y: 16 }, { x: 21, y: 15 }, { x: 20, y: 15 }, { x: 22, y: 16 }];
+    // When it is all over he comes closer, into the picture.
+    const FAREWELL = [{ x: 22, y: 16 }, { x: 23, y: 16 }, ...HOME];
+    const GUARD = [{ x: 24, y: 17 }, { x: 25, y: 17 }, { x: 25, y: 18 }, { x: 24, y: 18 }, { x: 23, y: 16 }];
+    // How the saucer looks when each of its nights is over: it leaves only on the third.
+    const ENDS = { balao: ['hop', 'tarp'], homens: ['call', 'tarp'], sinais: ['leave', 'without'] };
     // The basin of the Fountain of the Nereids.
     const BASIN = { x0: 15, y0: 12, x1: 18, y1: 14 };
+    // Which piece of the second night is round.
+    const BALL = 2;
     const SIGNS = [...'◇◆○●□■△▲▽▼◁◀▷▶☆★⊕⊗♠♣'];
 
     /** Every order of a list. */
@@ -67,16 +76,20 @@
             P(key, values) { return fill(T('strange.' + key), { me: nm('me'), lu: nm('lu'), title: this.c.title, ...values }); }
             /** A text that differs between the cult and the saucer. */
             K(key, values) { return this.P(`${key}_${this.c.kind}`, values); }
+            /** And one that belongs to this night alone, if it has one. */
+            own(key, values) { return Localization.told(`strange.${key}_${this.tale}`) ? this.P(`${key}_${this.tale}`, values) : this.K(key, values); }
             text(key) { return key === 'context' ? this.c.blurb : key === 'title' ? this.c.title : key === 'open' ? fill(this.c.lead, { me: nm('me'), lu: nm('lu') }) : key === 'open_hint' ? this.c.hint : this.P(key); }
             get landmark() { return this.cult ? { x: 17, y: 11, name: NODES.monu.name } : { ...DISC, name: this.P('disc_name') }; }
             get progress() {
                 const { play } = this.c, all = this.hunted.length;
+                if (this.c.men && this.complete)
+                    return { label: this.P('hud_local'), text: `${NPCS.filter(x => !this.left(x).length).length}/5` };
                 if (this.story.step === 'cat')
                     return { label: this.P('hud_cat'), text: `${+!!this.story.churu}/2` };
                 if (this.story.step === 'look' && !this.questions(NPCS[0]).length)
-                    return { label: this.P('hud_' + play), text: `0/${all || 5}` };
+                    return { label: this.P(this.c.men ? 'hud_pieces' : 'hud_' + play), text: `0/${all || 5}` };
                 const text = play === 'dream' || play === 'local' ? `${NPCS.filter(x => !this.left(x).length).length}/5` : play === 'cipher' ? `${this.known.length}/5` : `${this.have.length}/${all}`;
-                return { label: this.P('hud_' + play), text };
+                return { label: this.P(this.c.men ? 'hud_pieces' : 'hud_' + play), text };
             }
             start(seed) {
                 const c = this.c, scenario = { id: this.tale, title: c.title, victim: '', context: c.blurb, sound: '', objects: [''], secrets: ['', '', '', '', ''], lu: [], motive: '' };
@@ -94,10 +107,16 @@
                 this.items = clues.map((clue, i) => ({ id: 'clue' + i, clue: i, quest: true, kind: clue.kind === 'odd' ? 'quest' : clue.kind, how: i === dig && !clue.tide ? 'dig' : 'ground', found: false, node: places[i], witness: witness[i], ...this.cellIn(places[i], occ) }));
                 // What the water brings is not there yet.
                 clues.forEach((clue, i) => { if (clue.tide) { const { x, y } = this.items[i]; Object.assign(this.items[i], { x: null, y: null, lands: { x, y } }); } });
-                if (c.sheet) {
+                if (c.men)
+                    // The round one is with the cat, and nobody but he gives it back.
+                    Object.assign(this.items[BALL], { x: null, y: null, how: 'cat' });
+                if (c.play === 'cipher')
+                    this.guests = { gato: { ...this.freeOf(HOME, occ), here: true, fed: true } };
+                if (c.sheet || c.men) {
                     // Far enough from where he starts not to be the first thing he sees; two of the five have seen him.
                     const spot = dice.pick(SPOTS.map((at, i) => i).filter(i => !occ.has(this.k(SPOTS[i])) && far(SPOTS[i], this.p) > 5));
                     this.guests = { gato: { ...SPOTS[spot], here: true } };
+                    occ.add(this.k(SPOTS[spot]));
                     Object.assign(this.story, { spot, sighted: dice.shuffle(NPCS).slice(0, 2), catAsked: [] });
                 }
                 if (c.emi) {
@@ -107,7 +126,7 @@
                 }
                 if (c.men) {
                     this.items.push({ id: 'news', kind: 'paper', quest: true, how: 'ground', found: false, node: places.at(-1), ...this.cellIn(places.at(-1), occ) });
-                    this.guests = Object.fromEntries(MEN.map((x, i) => [x, { ...this.placeIn(i ? 'farm' : 'monu', occ), here: true }]));
+                    MEN.forEach((x, i) => { this.guests[x] = { ...this.placeIn(i ? 'farm' : 'monu', occ), here: true }; });
                 }
                 return w;
             }
@@ -121,8 +140,13 @@
                 }
                 if (play === 'signs') {
                     // Whoever it is fits all three; each of the others fails exactly one.
-                    const fails = dice.shuffle([0, 1, 2]);
-                    return { odd: Object.fromEntries(others.map((x, i) => [x, [fails[i] ?? dice.int(0, 2)]])), forgot: {}, visits: 0, visited: dice.shuffle(NPCS) };
+                    if (!this.c.men) {
+                        const fails = dice.shuffle([0, 1, 2]);
+                        return { odd: Object.fromEntries(others.map((x, i) => [x, [fails[i] ?? dice.int(0, 2)]])), forgot: {}, visits: 0, visited: dice.shuffle(NPCS) };
+                    }
+                    // All three know the pilot. One of them stirs for each of two others, by chance, and none for the rest.
+                    const chance = dice.shuffle([0, 1, 2]);
+                    return { odd: Object.fromEntries(others.map((x, i) => [x, [0, 1, 2].filter(n => i > 1 || n !== chance[i])])), forgot: {}, visits: 0, visited: dice.shuffle(NPCS) };
                 }
                 if (play === 'local') {
                     // Whoever learnt it all from the guide gives themselves away in two of the four things, and nobody else in any.
@@ -201,18 +225,48 @@
                 const { step, churu } = this.story;
                 if (step === 'cat')
                     return this.P(churu ? 'goal_churu' : 'goal_cat');
+                if (step === 'gather' && this.c.men && (!this.complete || this.silent.length))
+                    return this.nextPiece();
                 // Everything has been found and asked: what is left is to compare.
                 if (step === 'gather' && this.c.play !== 'rite' && this.complete && !this.silent.length)
-                    return this.P('done_' + this.c.play);
+                    return this.P(this.c.men ? 'done_pieces' : 'done_' + this.c.play);
                 return this.P('goal_' + (step === 'look' ? 'look' : step === 'name' ? 'name' : this.c.play));
             }
+            /** The second night, one thing after another: the pieces, wherever they are, and then the five. */
+            nextPiece() {
+                const missing = this.hunted.filter(i => !i.found), who = this.silent.find(x => this.story.forgot[x]);
+                if (missing.some(i => i.how === 'men'))
+                    return this.P('goal_men');
+                if (missing.some(i => i.x != null))
+                    return this.P('goal_pieces');
+                if (missing.length)
+                    return this.P(this.story.churu ? 'goal_ball_churu' : 'goal_ball');
+                return who ? this.P('goal_forgot', { who: nm(who) }) : this.P('goal_ask');
+            }
+            /** At the top: what to do, and with whom. */
+            nextLead() {
+                const { step, told, forgot } = this.story, item = this.witnessItem, { men, play } = this.c;
+                if (step !== 'gather' || !men && play !== 'cipher')
+                    return super.nextLead();
+                const at = x => this.bearing(this.at(x)), the = x => Localization.t('game.the_' + x);
+                if (this.hunted.some(i => i.how === 'men' && !i.found))
+                    return this.goal + at('preto');
+                if (item)
+                    return told[item.witness] ? this.itemLead(item) : this.P(men ? 'lead_piece' : 'lead_scrap', { who: the(item.witness) }) + at(item.witness);
+                if (!this.complete)
+                    return this.goal;
+                const who = men && this.silent.find(x => forgot[x]) || this.silent[0];
+                return !who ? this.goal : (men ? this.goal : this.P('lead_name', { who: the(who) })) + at(who);
+            }
+            /** Whether there is still something to be had from the cat, for a Churu. */
+            get courting() { return this.story.step === 'cat' || this.story.step === 'gather' && this.hunted.some(i => i.how === 'cat' && !i.found); }
             // --- things to do here
             get atDisc() { return !this.cult && far(this.p, DISC) <= 1; }
             get atBasin() { const { x, y } = this.p; return this.cult && x >= BASIN.x0 - 1 && x <= BASIN.x1 + 1 && y >= BASIN.y0 - 1 && y <= BASIN.y1 + 1; }
             things() {
                 const list = super.things();
                 if (this.atDisc)
-                    list.push({ label: this.P('disc'), cost: this.story.step === 'look' ? 'examine' : undefined, fn: () => this.lookAtDisc() });
+                    list[this.story.step === 'look' ? 'unshift' : 'push']({ main: this.story.step === 'look', label: this.P('disc'), cost: this.story.step === 'look' ? 'examine' : undefined, fn: () => this.lookAtDisc() });
                 if (this.atBasin && this.c.play === 'rite' && this.complete)
                     list.unshift({ main: true, label: this.P(this.story.step === 'name' ? 'rite_name' : 'rite'), fn: () => this.story.step === 'name' ? this.askLiar() : this.recite([]) });
                 else if (this.atBasin)
@@ -230,6 +284,8 @@
                 this.ui.log(text, first ? 'clue' : 'dim');
                 if (first && play === 'cipher')
                     this.ui.log(this.P('code_got'), 'hint');
+                if (first && !sheet)
+                    this.ui.log(this.P('thought_' + play), 'hint');
                 if (sheet) {
                     if (first)
                         this.ui.log(this.P('cat_book'), 'hint');
@@ -241,7 +297,7 @@
             /** In the writing of the saucer until the cat has been over it. */
             get booklet() { const { title, text } = this.c.sheet, runes = this.story.step === 'cat'; return { title: runes ? this.P('booklet') : title, text, runes }; }
             luExtras() {
-                if (this.story.step !== 'cat' || this.story.churu)
+                if (!this.courting || this.story.churu)
                     return [];
                 return [{ label: this.P('churu_ask'), cost: 'topic', hot: true, fn: () => {
                             this.pay('topic');
@@ -263,6 +319,8 @@
                 return text;
             }
             menuCat(text, q) {
+                if (!this.c.sheet)
+                    return this.menuBall(text, q);
                 const st = this.story, o = [], say = (key, answer, cost, then) => o.push({ label: this.P(key), cost, hot: key === 'cat_give', fn: () => {
                         this.pay(cost);
                         if (this.over)
@@ -283,6 +341,31 @@
                 say('cat_pet', () => this.next('gato', T('chat.gato')), 'topic');
                 o.push(this.leaving());
                 this.ui.dialog({ who: 'gato', q, text: text || this.P(st.step === 'look' ? 'cat_before' : st.step === 'cat' ? st.churu ? 'cat_smells' : 'cat_waits' : 'cat_after'), options: o });
+                this.ui.update();
+            }
+            /** On the other two nights: he keeps the round piece, and then he does not hear what the saucer says. */
+            menuBall(text, q) {
+                const st = this.story, home = this.c.play === 'cipher', ball = this.hunted.find(i => i.how === 'cat'), o = [];
+                const say = (key, answer, cost, then) => o.push({ label: this.P(key), cost, hot: key === 'ball_give', fn: () => {
+                        this.pay(cost);
+                        if (this.over)
+                            return;
+                        then?.();
+                        this.menuBall(answer(), this.P(key));
+                    } });
+                if (st.step === 'gather' && home)
+                    say('name_show', () => this.P('name_shown'), 'topic');
+                if (ball && !ball.found && st.step === 'gather') {
+                    if (st.churu)
+                        say('ball_give', () => this.P('ball_given'), 'trade', () => { this.guests.gato.fed = true; this.take(ball); });
+                    else
+                        say('ball_ask', () => this.P('ball_asked'), 'topic');
+                }
+                if (ball?.found)
+                    say('pieces_show', () => this.P('pieces_shown'), 'topic');
+                say('cat_pet', () => this.next('gato', T('chat.gato')), 'topic');
+                o.push(this.leaving());
+                this.ui.dialog({ who: 'gato', q, text: text || this.P(home ? 'cat_home' : ball.found ? 'cat_after' : 'cat_ball'), options: o });
                 this.ui.update();
             }
             lookAtWater() {
@@ -307,6 +390,8 @@
                     return this.ui.update();
                 }
                 this.ui.log(this.clueText(item), 'clue');
+                if (this.c.men && this.have.length === 1)
+                    this.ui.log(this.P('piece_rule'), 'hint');
                 if (this.c.play === 'cipher')
                     this.ui.log(this.P('code_is', { code: this.reading }), 'hint');
                 this.ui.update();
@@ -391,13 +476,21 @@
                     this.ui.log(this.P('men_in', { who: nm(x) }), 'warn');
                 }
                 if (!st.took && this.min >= MEN_TAKE) {
-                    const item = this.hunted.find(i => !i.found);
+                    const item = this.hunted.find(i => !i.found && i.x != null);
                     st.took = true;
                     if (item) {
                         Object.assign(item, { x: null, y: null, how: 'men' });
                         this.ui.log(this.P('men_took', { name: this.clues[item.clue].name }), 'warn');
                     }
                 }
+            }
+            /** The first of these cells where nobody stands. */
+            freeOf(cells, occ) {
+                const at = cells.find(c => E.walkable(c.x, c.y) && !occ.has(this.k(c)));
+                if (!at)
+                    return this.beside(cells[0], occ);
+                occ.add(this.k(at));
+                return { ...at };
             }
             /** The closest free cell to somebody. */
             beside(at, occ) {
@@ -489,7 +582,7 @@
                                 this.menuNPC(x, this.answer(x, i), ask);
                             } });
                     }
-                if (st.step === 'cat' && !st.catAsked.includes(x))
+                if (this.courting && !st.catAsked.includes(x))
                     o.push({ label: this.P('cat_ask'), cost: 'topic', hot: true, fn: () => {
                             this.pay('topic');
                             if (!this.over)
@@ -547,7 +640,7 @@
                 if (st.tries > 1)
                     return this.lose('wrong');
                 this.san = Math.max(1, this.san - 25);
-                const text = this.K('wrong', { who: nm(x) }), lit = E.QUADS.filter(q => !this.isDark(q)), q = lit.find(q => q !== this.quadAt(this.p));
+                const text = this.own('wrong', { who: nm(x) }), lit = E.QUADS.filter(q => !this.isDark(q)), q = lit.find(q => q !== this.quadAt(this.p));
                 this.ui.log(text, 'warn');
                 this.ui.dialog({ who: x, text, options: [this.leaving()] });
                 if (q && lit.length > 1)
@@ -588,7 +681,7 @@
             luGreeting() { return this.lu.trust < 45 ? super.luGreeting() : this.luNextText(); }
             luNextText() {
                 const { step } = this.story, [who] = this.silent, missing = this.hunted.filter(i => !i.found);
-                const key = step === 'look' ? 'lu_look' : step === 'cat' ? this.story.churu ? 'lu_churu' : 'lu_cat' : step === 'name' ? 'lu_name' : missing.some(i => i.how === 'men') ? 'lu_men' : missing.some(i => i.x != null) ? 'lu_find' : who ? 'lu_ask' : missing.length ? 'lu_tide' : this.c.play === 'rite' ? 'lu_rite' : 'lu_say';
+                const key = step === 'look' ? 'lu_look' : step === 'cat' ? this.story.churu ? 'lu_churu' : 'lu_cat' : step === 'name' ? 'lu_name' : missing.some(i => i.how === 'men') ? 'lu_men' : missing.some(i => i.x != null) ? 'lu_find' : missing.some(i => i.how === 'cat') ? this.story.churu ? 'lu_churu' : 'lu_ball' : who ? 'lu_ask' : missing.length ? 'lu_tide' : this.c.play === 'rite' ? 'lu_rite' : 'lu_say';
                 return (key === 'lu_find' && this.witnessHint()) || this.P(key, { who: who && nm(who) });
             }
             benchSays() { return [this.luNextText().replace(/^"|"$/g, '')]; }
@@ -609,13 +702,23 @@
             finish(win, why) {
                 // How the square looks behind the last page.
                 if (!this.over)
-                    this.last = win ? this.cult ? 'calm' : 'leave' : !this.cult ? 'without' : why === 'blackout' || why === 'wrong' ? 'rise' : '';
+                    this.last = ENDS[this.tale] ? ENDS[this.tale][+!win] : win ? 'calm' : why === 'blackout' || why === 'wrong' ? 'rise' : '';
+                if (ENDS[this.tale])
+                    this.gatherRound(win);
                 super.finish(win, why);
+            }
+            /** Who stands by the saucer when the view goes there: the cat on every night, and the men with their tarpaulin. */
+            gatherRound(win) {
+                const occ = this.occupied(), come = (x, at) => { this.guests[x] = { ...this.guests[x], ...this.freeOf(at, occ), here: true }; };
+                occ.add(this.k(this.p));
+                come('gato', FAREWELL);
+                if (!win && this.last === 'tarp')
+                    MEN.forEach(x => come(x, GUARD));
             }
             ending(win, why) {
                 const { culprit, last } = this.story, { reveal, end, coda } = this.c, who = nm(culprit), names = { who, lu: nm('lu'), me: nm('me') };
-                return { face: win ? culprit : 'lu', vision: this.last, title: win ? this.P('end_title', { who }) : this.K('lost_title'),
-                    text: win ? [`${who}: ${reveal[culprit]}`, fill(end, names), fill(typeof coda === 'string' ? coda : coda[culprit], names)] : [this.K('lost_' + why, { who: last && nm(last) })] };
+                return { face: !win ? 'lu' : this.c.play === 'cipher' ? 'gato' : culprit, vision: this.last, title: win ? this.P('end_title', { who }) : this.own('lost_title'),
+                    text: win ? [`${who}: ${reveal[culprit]}`, fill(end, names), fill(typeof coda === 'string' ? coda : coda[culprit], names)] : [this.own('lost_' + why, { who: last && Localization.t('game.the_' + last) })] };
             }
         }
         return Object.fromEntries(Object.keys(NIGHTS).map(id => [id, Night]));

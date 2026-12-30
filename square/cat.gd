@@ -1,5 +1,6 @@
 extends RefCounted
-# The black cat of the saucer's first night. He sits somewhere and waits to be found; in a dark sector only his
+# The black cat of the saucer's nights. He sits somewhere and waits to be found, on the second with a ball
+# that is a piece of it, on the third with his back to it; in a dark sector only his
 # eyes are seen from afar. He holds out a paw to whoever comes with nothing, and closes his eyes over a Churu.
 
 const WHO = "gato"
@@ -21,6 +22,7 @@ var clock := 0.
 var fed := false
 var meal := 0.
 var night = null
+var ball := Node2D.new()
 
 func setup(where: Node):
     square = where
@@ -29,11 +31,18 @@ func setup(where: Node):
     light.material = square.halos.material
     light.draw.connect(paint_eyes)
     square.actors[WHO].add_child(light)
+    ball.material = square.bank_mat
+    ball.visible = false
+    ball.set_meta("lift",0.)
+    ball.draw.connect(square.paint_thing.bind(ball,"sphere"))
+    square.actors[WHO].add_child(ball)
+    ball.position = Vector2(-17,3)
 
 func advance(delta: float):
     var w: Dictionary = square.bank.walkers[WHO]
     if not w.here: return
     var told: Dictionary = square.link.state.get("guests",{}).get(WHO,{})
+    ball.visible = told.get("ball",false)
     var full: bool = told.get("fed",false)
     if square.link.state.get("game") != night:
         night = square.link.state.get("game")

@@ -345,11 +345,13 @@ func attend(square: Node, fresh: bool):
         var home := place_of(square,id,cell)
         # A ghost called from afar does not cross the square: out of sight, she is gone, and there she is,
         # even when it is to be alive again.
-        var appears: bool = (ghost or was) and w.here and w.at.distance_to(home) > FAR and not seen(square,w.at)
+        # At the end they wait by the saucer: the view gets there before anybody could walk.
+        var finale: bool = square.strange.leaving() and square.strange.MARKS.has(id)
+        var appears: bool = finale or (ghost or was) and w.here and w.at.distance_to(home) > FAR and not seen(square,w.at)
         if fresh or not w.here or appears:
             attending[id] = cell
             w.merge({"here":true,"stay":1e9,"at":home,"errand":false},true)
-            if fresh or appears: w.shown = float(fresh)
+            if fresh or appears: w.shown = float(fresh or finale)
             settle(square,id)
         elif id != partner:
             attending[id] = cell
@@ -358,6 +360,7 @@ func attend(square: Node, fresh: bool):
 # Carmen's table or tent stands on the lawn beside her cell: she waits next to it, not a whole cell away.
 func place_of(square: Node, id: String, cell: Vector2i) -> Vector2:
     var home := spot(square,cell)
+    if square.strange.leaving() and square.strange.MARKS.has(id): return square.strange.DISC+square.strange.MARKS[id]
     var omen = state.get("omen")
     var thing = (omen.get("tent") if omen.get("tent") else omen.get("table")) if id == "carmen" and omen else null
     if not thing: return home
@@ -373,7 +376,9 @@ func place_of(square: Node, id: String, cell: Vector2i) -> Vector2:
 func settle(square: Node, id: String):
     var w: Dictionary = square.bank.walkers[id]
     var to: Vector2 = w.at
-    for step in [Vector2(64,0),Vector2(-64,0),Vector2(0,44),Vector2(0,-44)]:
+    # Nobody strolls while the saucer is being watched.
+    var steps := [] if square.strange.leaving() and square.strange.MARKS.has(id) else [Vector2(64,0),Vector2(-64,0),Vector2(0,44),Vector2(0,-44)]
+    for step in steps:
         var clear := true
         for i in range(1,9): clear = clear and square.open_at(w.at+step*i/8.)
         if clear:
