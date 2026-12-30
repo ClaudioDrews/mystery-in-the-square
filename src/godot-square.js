@@ -189,10 +189,12 @@
                     const canvas = current.contentDocument?.querySelector('canvas');
                     if (canvas && !listened) {
                         listened = true;
-                        canvas.addEventListener('webglcontextlost', e => {
+                        // Heard on the way to the canvas: Godot's own answer there is an alert that stops the page.
+                        current.contentWindow.addEventListener('webglcontextlost', e => {
                             e.preventDefault();
+                            e.stopImmediatePropagation();
                             if (current === frame) { retryAsset = false; fail('lost'); }
-                        }, { once: true });
+                        }, { once: true, capture: true });
                         canvas.addEventListener('webglcontextrestored', () => {
                             if (!destroyed && current === frame && stopped) api.retry();
                         }, { once: true });

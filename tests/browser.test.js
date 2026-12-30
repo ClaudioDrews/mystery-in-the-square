@@ -117,6 +117,7 @@ async function recovery(browser) {
     page.setDefaultTimeout(90000);
     const errors = [], packs = [];
     page.on('pageerror', error => errors.push(error.message));
+    page.on('dialog', dialog => { errors.push(dialog.message()); return dialog.dismiss(); });
     page.on('request', r => {
         const file = new URL(r.url()).pathname.split('/').pop();
         if (file.endsWith('.pck')) packs.push(file);
