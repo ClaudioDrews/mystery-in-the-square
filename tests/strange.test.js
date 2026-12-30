@@ -48,9 +48,9 @@ function deduce(g) {
         return NPCS.filter(x => said(x).every((t, i) => t === c.a[x][i][0]));
     if (c.play === 'local') {
         const slips = x => said(x).filter((t, i) => t === c.a[x][i][1]).length;
-        // Everything wrong, or nothing at all.
-        assert.deepEqual(NPCS.map(slips).sort(), [0, 0, 0, 0, 4]);
-        return NPCS.filter(x => slips(x) === 4);
+        // Two things wrong, or nothing at all.
+        assert.deepEqual(NPCS.map(slips).sort(), [0, 0, 0, 0, 2]);
+        return NPCS.filter(x => slips(x) === 2);
     }
     if (c.play === 'rite') {
         const all = Strange.readings(g.story.said);
@@ -64,7 +64,14 @@ function deduce(g) {
 }
 
 /** The booklet of the saucer: nobody reads it until the cat has had his Churu. */
+// The booklet: every character has a sign of its own, and none of them is a letter anybody knows.
+const { TEXT, SIGNS, html } = require('../src/runes.js'), written = new Set(TEXT.match(/[\u4e00-\u9fff]/g));
+assert.deepEqual([...written].sort(), Object.keys(SIGNS).sort());
+assert.equal(new Set(Object.values(SIGNS)).size, written.size);
+assert.ok(!/undefined|[\u4e00-\u9fff]/.test(html()));
+const pairs = new Set();
 function fetchCat(g, ui, seed) {
+    pairs.add([...g.story.odd[g.story.culprit]].sort().join());
     const P = (k, v) => g.P(k, v), { gato } = g.guests;
     assert.ok(g.story.step === 'cat' && ui.sheet.runes && ui.sheet.title === P('booklet') && g.diary()[0].sheet.runes);
     assert.ok(E.walkable(gato.x, gato.y) && far(gato, Strange.DISC) > 1);
@@ -236,4 +243,5 @@ for (const [id, c] of Object.entries(Strange.NIGHTS).filter(([id]) => chosen.inc
 }
 if (process.env.WHY) console.log(tally);
 for (const [id, t] of Object.entries(tally)) assert.ok(t.who.size === 5 && t.won >= 22, `${id}: ${JSON.stringify({ ...t, who: [...t.who] })}`);
+if (chosen.includes('balao')) assert.ok(pairs.size >= 5, 'always the same two mistakes: ' + [...pairs]);
 console.log(`PASS: strange nights (${language}): ${chosen.length} of ${ids.length} stories, one answer each; ` + Object.entries(tally).map(([id, t]) => `${id} ${t.won}/${t.played - (t.lost || 0)} in ${Math.round(Math.min(...t.minutes))}-${Math.round(Math.max(...t.minutes))} min`).join(', ') + '.');

@@ -125,8 +125,8 @@
                     return { odd: Object.fromEntries(others.map((x, i) => [x, [fails[i] ?? dice.int(0, 2)]])), forgot: {}, visits: 0, visited: dice.shuffle(NPCS) };
                 }
                 if (play === 'local') {
-                    // Whoever learnt it all from the guide gets everything wrong, and nobody else anything.
-                    return { odd: { [culprit]: [0, 1, 2, 3] } };
+                    // Whoever learnt it all from the guide gives themselves away in two of the four things, and nobody else in any.
+                    return { odd: { [culprit]: dice.shuffle([0, 1, 2, 3]).slice(0, 2) } };
                 }
                 if (play === 'rite')
                     return riddle(dice, NPCS, culprit);
@@ -232,7 +232,7 @@
                     this.ui.log(this.P('code_got'), 'hint');
                 if (sheet) {
                     if (first)
-                        this.ui.log(this.P('cat_book'), 'npc');
+                        this.ui.log(this.P('cat_book'), 'hint');
                     this.ui.paper(this.booklet);
                 }
                 this.ui.update();

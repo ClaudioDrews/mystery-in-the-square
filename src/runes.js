@@ -1,28 +1,56 @@
-/* The writing of whoever came in the saucer: an invented alphabet, drawn with strokes, one sign for each
- * letter. What it hides is the real text, so that the same word always looks the same. */
+/* The writing of whoever came in the saucer. The guide was put into Chinese and each character cut down to a few
+ * straight strokes, so that it has the rhythm of a real text and nobody reads it, whatever language they speak.
+ * The table of signs is made by scripts/runes.py: run it again after changing the text. */
 (function(root) {
     'use strict';
-    // On a grid of 8 by 14, from a to z.
-    const STROKES = ['M1 13V1L7 5M1 7L7 11', 'M4 13V1M1 4L4 1L7 4M1 10H7', 'M7 1L1 7L7 13M4 7H7', 'M1 13V1L7 7L1 13', 'M4 13V1M4 4L7 1M4 8L1 5M4 12L7 9',
-        'M1 1V9L7 13M7 1V5', 'M1 1L7 13M7 1L1 13M4 1V4', 'M2 13V1M2 4H7V9', 'M4 1V13M2 7H6', 'M6 1V10L2 13M2 4H6', 'M1 13V1M7 1L1 7L7 13', 'M2 1V13L6 9',
-        'M1 13V3L4 7L7 3V13', 'M4 1V13M1 5L7 9', 'M4 1L7 5L4 9L1 5ZM4 9V13', 'M2 13V1L6 4L2 7', 'M4 1L7 5L4 9L1 5ZM1 13H7', 'M2 13V1L6 4L2 7L7 13',
-        'M6 1L2 5L6 9L2 13', 'M4 13V1M1 5L4 1L7 5', 'M1 1V13M1 4L7 8V13', 'M1 1L4 13L7 1M4 1V5', 'M1 1V13M7 1V13M1 1L7 7M7 1L1 7', 'M4 1V13M1 3L7 11M7 3L1 11',
-        'M4 13V6M1 1L4 6L7 1M1 10H7', 'M1 1H7L1 13H7M2 7H6'];
-    const DOT = 'M4 11L5 12L4 13L3 12Z', WIDTH = 9;
-    /** A number is so many bars, one over the other. */
-    const bars = n => Array.from({ length: n || 10 }, (_, i) => `M1 ${13 - i * 1.3}H7`).join('');
-    const sign = c => /[a-z]/.test(c) ? STROKES[c.charCodeAt(0) - 97] : /\d/.test(c) ? bars(+c) : /[.?!]/.test(c) ? DOT : '';
-    /** One drawing for each word, so that lines still break between words. */
-    function html(text) {
-        const plain = text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-        return plain.split(/\s+/).map(word => {
-            const signs = [...word].map(sign).filter(Boolean);
-            return signs.length ? `<svg class="rune" viewBox="0 0 ${signs.length * WIDTH} 14" style="width:${(signs.length * WIDTH / 14).toFixed(2)}em">${signs.map((d, i) => `<path d="${d}" transform="translate(${i * WIDTH})"/>`).join('')}</svg>` : '';
-        }).join(' ');
-    }
-    /** The last page of the booklet, which needs no words: a black cat, an arrow, a sachet. */
-    const DRAWING = '<svg class="doodle" viewBox="0 0 190 80"><path class="fur" d="M16 74V44L12 12L26 24H42L56 12L52 44V74Z"/><path d="M52 70C68 74 72 60 64 52"/><path class="eye" d="M20 38L26 33L32 38L26 42ZM36 38L42 33L48 38L42 42Z"/><path d="M84 42H122M112 33L122 42L112 51M94 33L84 42L94 51"/><path d="M140 66L158 12L172 17L154 71ZM156 18L170 23M142 60L156 65M154 34L163 37M151 42L160 45"/></svg>';
-    const api = { html, DRAWING, STROKES };
+    const TEXT = `如何冒充本地居民
+
+甲、居民从植物里吸热水。用吸管好好搅一搅。
+
+乙、他们崇拜一只狼和一名战士，日子不同。就说两个都支持。
+
+丙、若有人道谢，你会听到值得一词。含义不明。随机应变。
+
+丁、他们以糖和蛋黄为食。请问咸馅是什么。
+
+如有疑问，就谈潮湿。总是有效。
+
+若有人问你是哪家的，请离开。没有简短的回答。
+
+背面手写：他们坐在一起不说话。查明有何用处。`;
+    const SIGNS = {
+        如: 'M1 4L9 7M1 13L5 7M5 4L9 1', 何: 'M1 4L5 10M1 4L9 7M5 7L9 10', 冒: 'M1 1L9 4M1 4L9 13M1 13L9 1', 充: 'M1 4L9 7M1 13L5 7M5 1L5 7',
+        本: 'M1 10L5 4M5 1L5 13M5 4L9 10', 地: 'M1 4L9 7M1 10L5 7M5 7L5 13', 居: 'M1 4L9 10M1 10L9 13M1 13L9 1', 民: 'M1 4L9 13M1 13L5 10M5 1L5 7',
+        甲: 'M1 1L1 7M1 4L9 7M5 1L5 13', 从: 'M1 4L9 13M5 7L5 13M5 7L9 10', 植: 'M1 4L9 13M1 10L9 1M5 10L9 4', 物: 'M1 1L9 4M1 4L9 7M1 10L5 4',
+        里: 'M1 4L9 13M1 13L9 4M5 1L5 13', 吸: 'M1 1L9 13M1 4L5 1M1 10L5 4', 热: 'M1 1L9 10M1 7L5 4M1 13L5 7', 水: 'M1 4L9 10M5 1L5 13M5 7L9 4',
+        用: 'M1 7L9 4M1 10L9 7M5 1L5 13', 管: 'M1 1L9 7M1 4L9 13M5 7L9 1', 好: 'M1 4L9 7M1 7L5 13M1 13L9 1', 搅: 'M1 4L9 7M5 4L9 1M5 10L9 7',
+        一: 'M1 4L5 7', 乙: 'M1 1L9 4M1 10L5 4M1 10L5 13', 他: 'M1 7L9 4M5 7L5 13M5 10L9 7', 们: 'M1 4L9 1M1 7L5 4M9 1L9 10',
+        崇: 'M1 1L9 13M1 13L9 1M5 1L5 13', 拜: 'M1 7L9 1M1 7L9 10M5 7L9 4', 只: 'M1 13L5 7M5 7L9 4M5 7L9 13', 狼: 'M1 1L9 13M1 10L5 4M1 13L9 4',
+        和: 'M1 4L5 1M1 4L9 13M1 10L9 1', 名: 'M1 10L9 4M1 10L9 13M5 1L9 4', 战: 'M1 7L9 4M1 10L9 13M5 7L9 13', 士: 'M1 7L5 4M5 1L5 13M5 4L9 7',
+        日: 'M1 1L1 13M1 7L9 4M1 13L9 10', 子: 'M1 7L5 4M5 1L5 13M5 4L9 1', 不: 'M1 1L5 4M1 10L5 4M5 1L5 13M5 4L9 10', 同: 'M1 1L1 13M1 1L9 10M5 10L9 7',
+        就: 'M1 7L9 13M1 10L9 1M5 10L9 4', 说: 'M1 10L9 13M5 1L5 10M5 10L9 4', 两: 'M1 1L9 10M1 10L9 1M5 1L9 7', 个: 'M1 1L5 4M1 7L5 4M5 1L5 13M5 4L9 7',
+        都: 'M1 4L9 1M1 10L5 4M1 10L9 7', 支: 'M1 13L5 10M5 1L5 10M5 10L9 13', 持: 'M1 4L9 7M1 7L9 10M5 4L9 1M5 10L9 7', 丙: 'M1 7L5 1M1 10L9 7M5 1L5 7',
+        若: 'M1 1L5 4M1 10L9 1M1 10L9 13', 有: 'M1 7L5 10M1 7L9 4M5 7L9 10', 人: 'M1 13L5 7M5 1L5 7M5 7L9 13', 道: 'M1 13L9 4M5 1L5 13M5 4L9 1',
+        谢: 'M1 1L9 10M1 7L9 4M5 1L5 13', 你: 'M1 7L5 4M1 13L9 4M5 4L9 10', 会: 'M1 7L5 1M1 7L9 13M1 13L9 4', 听: 'M1 4L1 10M1 10L9 4M5 1L5 10',
+        到: 'M1 1L9 10M1 7L5 1M1 13L5 7', 值: 'M1 4L9 13M1 13L5 10M5 7L9 4', 得: 'M1 7L9 10M5 1L5 10M5 7L9 4', 词: 'M5 1L5 10M5 4L9 10M5 10L9 7',
+        含: 'M1 7L5 1M1 13L9 4M5 1L5 7', 义: 'M1 13L9 4M5 1L5 7M5 10L9 13', 明: 'M1 4L9 10M1 10L9 4M5 1L5 10', 随: 'M1 1L9 10M1 4L9 13M1 10L9 1',
+        机: 'M1 4L9 13M1 7L5 10M5 1L5 7', 应: 'M1 4L9 13M1 10L9 13M5 1L5 7', 变: 'M1 7L5 1M1 7L9 13M1 13L5 10', 丁: 'M1 1L5 4M5 1L5 13M5 4L9 1',
+        以: 'M1 10L9 7M5 4L9 7M5 7L9 13', 糖: 'M1 1L9 7M1 4L9 10M1 10L9 4', 蛋: 'M1 1L9 13M5 1L5 13M5 4L9 1', 黄: 'M1 4L9 1M1 13L9 4M5 4L5 10',
+        为: 'M1 1L5 4M1 4L9 7M1 13L5 7', 食: 'M1 4L9 13M5 1L5 10M5 7L9 4', 请: 'M1 1L9 4M5 4L5 10M5 4L9 10', 问: 'M1 4L1 13M1 10L9 7M5 4L9 10',
+        咸: 'M1 4L9 1M1 4L9 13M1 10L9 1M5 10L9 4', 馅: 'M1 1L9 10M1 10L9 13M5 4L5 13', 是: 'M1 4L9 7M1 10L9 13M5 1L5 13', 什: 'M1 4L9 7M1 7L5 4M5 1L9 7',
+        么: 'M1 7L5 1M1 13L5 7M1 13L9 10', 疑: 'M1 4L9 7M1 7L9 13M1 13L9 1', 谈: 'M1 4L9 13M1 10L5 13M1 10L9 1', 潮: 'M1 10L9 4M5 1L5 13M5 10L9 7',
+        湿: 'M1 1L9 4M5 4L5 13M5 10L9 13', 总: 'M1 10L5 7M1 10L5 13M5 13L9 10', 效: 'M1 1L9 13M1 7L5 1M1 13L9 1', 哪: 'M1 1L9 10M1 7L5 1M1 10L9 1',
+        家: 'M1 1L9 13M5 1L5 13M5 1L9 4', 的: 'M1 1L9 10M1 4L1 13M1 10L5 4', 离: 'M1 1L9 10M1 4L9 13M1 10L9 4', 开: 'M1 7L5 1M1 13L9 1M5 1L9 4',
+        没: 'M1 4L9 13M5 1L5 7M5 1L9 7', 简: 'M1 1L9 7M1 4L5 7M1 10L9 7', 短: 'M1 4L9 1M1 7L9 4M5 4L5 13', 回: 'M1 1L1 13M1 13L9 10M5 10L9 4',
+        答: 'M1 1L9 10M1 7L9 10M5 4L9 1', 背: 'M1 1L9 13M1 4L5 10M1 10L9 4', 面: 'M1 4L9 13M1 7L5 4M1 13L9 1', 手: 'M1 7L5 10M5 1L5 13M5 10L9 7',
+        写: 'M1 1L9 10M1 10L9 1M5 13L9 10', 坐: 'M1 7L5 1M5 1L5 13M5 4L9 7', 在: 'M1 1L9 4M1 7L5 4M1 7L5 13', 起: 'M1 1L5 7M1 10L9 4M1 10L9 13',
+        话: 'M1 1L9 10M1 13L9 4M5 13L9 10', 查: 'M1 7L5 4M1 13L5 10M5 1L5 13M5 4L9 7', 处: 'M1 1L5 4M1 7L9 4M1 13L5 7'
+    };
+    const DOT = 'M3 12L5 14M5 12L3 14';
+    const draw = d => `<svg class="rune" viewBox="0 0 10 15"><path d="${d}"/></svg>`;
+    /** The whole page, one paragraph for each of the guide. */
+    const html = () => TEXT.split('\n\n').map(p => `<p>${p.match(/[\u4e00-\u9fff][^\u4e00-\u9fff]?/g).map(([c, end]) => `<span>${draw(SIGNS[c])}${end ? draw(DOT) : ''}</span>`).join('<wbr>')}</p>`).join('');
+    const api = { html, TEXT, SIGNS };
     if (typeof module !== 'undefined' && module.exports)
         module.exports = api;
     else

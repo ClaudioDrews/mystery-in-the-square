@@ -1349,8 +1349,8 @@
         const rows = Math.ceil(names.length / columns);
         return `<i class="thing" style="background-size:${columns * 100}% auto;background-position:${i % columns / (columns - 1) * 100}% ${Math.floor(i / columns) / (rows - 1) * 100}%"></i>`;
     };
-    /** A page as it lies in the hand. In runes nobody can read it, but the drawing at the end needs no words. */
-    const sheetHtml = ({ text, runes }, art) => `<div class="sheet${runes ? ' runes' : ''}"${runes ? ` role="img" aria-label="${esc(T('strange.runes_label'))}"` : ''}>${picture(art)}${text.split('\n\n').map(p => `<p>${runes ? window.Runes.html(p) : esc(p)}</p>`).join('')}${runes ? window.Runes.DRAWING : ''}</div>`;
+    /** A page as it lies in the hand. In runes nobody can read it. */
+    const sheetHtml = ({ text, runes }, art) => `<div class="sheet${runes ? ' runes' : ''}"${runes ? ` role="img" aria-label="${esc(T('strange.runes_label'))}"` : ''}>${picture(art)}${runes ? window.Runes.html() : text.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
     function openPaper({ title, text, runes }, art) {
         stopMove();
         $('pTitle').textContent = title;
