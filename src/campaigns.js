@@ -14,8 +14,8 @@
         table: [[14, 4], [22, 4], [4, 5], [24, 5], [27, 5], [7, 6], [13, 6], [15, 6], [18, 6], [19, 6], [7, 7], [8, 7], [9, 8], [23, 8], [21, 9], [27, 12], [28, 12], [4, 14], [28, 14], [1, 15], [3, 15], [25, 16], [15, 17], [11, 18], [15, 18], [25, 19], [7, 20], [12, 21], [22, 21], [25, 21]],
         tent: [[19, 6], [8, 7], [9, 7], [11, 7], [23, 7], [20, 8], [6, 14], [25, 14], [2, 15], [3, 15], [12, 17], [11, 18], [10, 19], [11, 19], [23, 19], [24, 19], [10, 20], [22, 20]],
     };
-    /** The hatches of the tunnels, always locked for whoever plays. */
-    const HATCHES = [{ x: 8, y: 9 }, { x: 28, y: 6 }, { x: 24, y: 17 }, { x: 8, y: 17 }];
+    /** The hatches of the tunnels: on paved ground, with no tree, lamp or bench over them (square/check.gd looks). */
+    const HATCHES = [{ x: 7, y: 4 }, { x: 31, y: 5 }, { x: 20, y: 13 }, { x: 2, y: 21 }];
     /** The island in the middle of the pond, where the datacenter grows. */
     const RACKS = { x: 30, y: 10 };
     const POSTER = { x: 9, y: 4 };

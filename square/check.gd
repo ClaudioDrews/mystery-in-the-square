@@ -1118,9 +1118,20 @@ func check_scenes(scene: Node, page: Page, run: Callable):
     expect(scenes.props.filter(func(p): return p.show > 0.).size() == 1,"One tent at a time")
     page.guests = {}
     # Four hatches, on ground where somebody can come out.
-    night.call({"kind":"mafia","deep":1,"end":"","hatches":[{"x":8,"y":9,"open":true},{"x":28,"y":6,"open":false},{"x":24,"y":17,"open":false},{"x":8,"y":17,"open":false}]})
+    night.call({"kind":"mafia","deep":1,"end":"","hatches":[{"x":7,"y":4,"open":true},{"x":31,"y":5,"open":false},{"x":20,"y":13,"open":false},{"x":2,"y":21,"open":false}]})
     for p in scenes.props: expect(scene.open_at(link.spot(scene,link.cell_at(scene,p.at))) and p.at.distance_to(link.spot(scene,link.cell_at(scene,p.at))) < 90.,"A hatch under something: %s" % link.cell_at(scene,p.at))
     expect(scenes.props.size() == 4,"Four hatches")
+    # In plain sight, with room for the lid: no lamp over them, no crown or bush in front, no bench or lawn under them.
+    var rows := Image.load_from_file("res://world/dusk-depth.png")
+    for p in scenes.props:
+        for dx in [-60,-30,0,30,60]:
+            for dy in [-30,0,30]: expect(scene.kind_at(p.at+Vector2(dx,dy)).g > .5,"A hatch off the pavement: %s" % p.at)
+            for dy in [-80,-40,0,30]:
+                var spot: Vector2 = p.at+Vector2(dx,dy)
+                var row := rows.get_pixelv(Vector2i(spot*.5))
+                expect(row.r8 == 0 and row.g8 == 0,"A hatch behind a bush: %s" % p.at)
+                for t in scene.trees: expect(((spot-t.center)/t.half).length() > 1.,"A hatch behind a tree: %s" % p.at)
+        for l in scene.lamps: expect(absf(l.position.x-p.at.x) > 70. or p.at.y+30. < l.position.y-l.height or p.at.y-80. > l.position.y,"A hatch under a lamp: %s" % p.at)
     # The datacenter: mushrooms on the lawns and on the trunks, then threads and machines on the island.
     var bank = scene.bank
     var bento: Vector2 = scene.people["Seu Bento"]
