@@ -5696,7 +5696,7 @@
           "goal": "Conversa com os frequentadores da praça.",
           "goal_others": "Pergunta aos outros frequentadores se também sonharam.",
           "goal_search": "Já ouviste todos. Ainda há o que achar no chão da praça.",
-          "goal_tell": "Conta a {lu} o que descobriste.",
+          "goal_tell": "Conta para {lu} o que descobriste.",
           "hud": "Ouvidos",
           "hud_pages": "páginas {n}/4",
           "ask": "Tiveste algum sonho estranho?",

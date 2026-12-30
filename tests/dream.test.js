@@ -1,6 +1,8 @@
 /* The night of the shared dream, in this language: played to the end by somebody who asks everybody, lets the dog
  * search and shows the statuette to nobody, to some or to all. Run by tests/run.js; WHY=1 prints how the nights went. */
 const assert = require('node:assert/strict');
+// Who is played is known before the rest is loaded, as in the page. LEAD=lu plays the night as Lu.
+const lead = require('../src/localization.js').lead = process.env.LEAD === 'lu' ? 'lu' : 'claudio';
 const E = require('../src/engine.js');
 const { nm } = require('../src/game.js');
 const Stories = require('../src/stories.js');
@@ -166,7 +168,7 @@ assert.equal(sleepers.size, 5);
 {
     const g = begin(8);
     g.talkLu(); choose(g, X.ask);
-    assert.ok(g.ui.open.text.includes(X.dream_lu) && !offers(g, X.ask) && !offers(g, X.tell));
+    assert.ok(g.ui.open.text.includes(X[lead === 'lu' ? 'dream_claudio' : 'dream_lu']) && !offers(g, X.ask) && !offers(g, X.tell));
 }
 // The last conversation is read line by line, survives a saved game, and the night ends after its last line.
 {
@@ -186,6 +188,12 @@ assert.equal(sleepers.size, 5);
     g.pagesToRead = [];
     g.sceneOver();
     assert.ok(g.over && ui.result.win && ui.result.vision === 'dance');
+}
+// Whoever is played, each of the two says their own lines at the beginning and at the end.
+for (const id of ['open', 'tell']) {
+    const g = begin(8); let lines; g.sceneLines = all => { lines = all; };
+    g.story.first = NPCS.find(x => x !== g.story.awake[0]); g.scene(id, g.asleep);
+    c.scenes[id].forEach(([token], i) => { ok(lines[i]); assert.ok(!token || lines[i].startsWith(token === 'C' ? 'Cláudio: ' : 'Lu: '), lines[i]); });
 }
 // Dr. Emi says nothing of use, calms a little, and does not run from the statuette.
 {
@@ -221,4 +229,4 @@ for (const [name, show, gaze] of [['nobody', 0, 0], ['two', 2, 15], ['all', 5, 0
 }
 const won = Object.values(tally).map(all => all.filter(r => r.win).length);
 assert.ok(won[0] >= 38 && won[1] >= 34 && won[2] >= 28 && won[3] >= 2 && won[3] <= 24, JSON.stringify(won));
-console.log(`PASS: the shared dream (${language}): of 40 nights won ${won.join(', ')}, with the statuette shown to ${Object.keys(tally).join('; ')}`);
+console.log(`PASS: the shared dream (${language}, as ${nm('me')}): of 40 nights won ${won.join(', ')}, with the statuette shown to ${Object.keys(tally).join('; ')}`);
