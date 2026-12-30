@@ -1355,6 +1355,8 @@
     "ui.square_retrying": "Reopening the square…",
     "ui.square_pack": "Preparing this night…",
     "ui.square_pack_failed": "Could not load this night. Check your connection and try again.",
+    "ui.eco": "Save battery",
+    "ui.eco_note": "Limits the square to 30 frames per second and reduces resolution on high-density screens.",
     "ui.square_loading": "Loading the square… {n}%",
     "ui.square_building": "Putting the square together…",
     "ui.square_slow": "The square is taking a while. You can wait or try again.",

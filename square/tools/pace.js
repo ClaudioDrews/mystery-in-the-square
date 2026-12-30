@@ -1,3 +1,12 @@
+// Only the square sees the smaller backing buffer. Keep the page and touch coordinates in CSS pixels.
+(function() {
+    const density = Object.getOwnPropertyDescriptor(window, 'devicePixelRatio');
+    if (!density?.get || !density.configurable) return;
+    Object.defineProperty(window, 'devicePixelRatio', { ...density, get() {
+        const ratio = density.get.call(window);
+        return window.parent.PracaHost?.eco?.() ? Math.min(1.5, ratio) : ratio;
+    } });
+})();
 // Frames per second of the square, set by the game's page through PracaHost.rate(). Godot's own
 // limit (max_fps) spins the processor until the next frame is due; here the page sleeps instead.
 (function() {

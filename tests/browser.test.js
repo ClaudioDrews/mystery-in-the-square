@@ -132,6 +132,8 @@ async function recovery(browser) {
     await retry();
     assert.deepEqual(packs.slice().sort(), ['art.pck', 'index.pck']);
     await page.click('#bCfg1');
+    await page.check('#eco');
+    await page.waitForFunction(() => document.querySelector('.world3d iframe').contentDocument.querySelector('canvas').width === 585);
     await page.fill('#cSeed', 'P1-balao-N-C-53');
     await page.click('#cNew');
     await retry();
@@ -150,7 +152,7 @@ async function recovery(browser) {
     assert.deepEqual(after.me, before.me);
     assert.deepEqual(errors, []);
     await page.close();
-    console.log('PASS: retry after missing page, missing case art and WebGL loss');
+    console.log('PASS: retry after missing page, missing case art and WebGL loss, mobile eco mode');
 }
 
 async function touch(browser) {

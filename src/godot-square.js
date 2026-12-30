@@ -205,6 +205,7 @@
                 return [lead ? lead.x : on('right') - on('left'), lead ? lead.y : on('down') - on('up'), lead ? +lead.run : on('run'), talking() || '', revision, at[0], at[1], +zoom.toFixed(2), map ? 1 : 0, covered() ? 1 : 0, side().toFixed(3)].join() + (required ? ',' + required : '');
             },
             packError() { fail('pack_failed'); },
+            eco: () => !!opts.eco?.(),
             state: () => JSON.stringify({ ...state, lang: language }),
             step(gx, gy) {
                 let at = { x: state.me.x, y: state.me.y };
@@ -221,7 +222,7 @@
             /** Godot tells when the view starts or stops moving. */
             moving(on) { moving = !!on; },
             /** Frames per second worth drawing (the square's tools/pace.js asks before each one). */
-            rate: () => !state ? 60 : covered() || pending || stopped ? 15 : moving || held.size || lead ? 60 : 30,
+            rate: () => !state ? 60 : covered() || pending || stopped ? 15 : !opts.eco?.() && (moving || held.size || lead) ? 60 : 30,
             /** What has just been seen there: birds that cross, stir or burst out, the window of the hotel. */
             event(what) { defer(onEvent, what); },
             /** Where the song of Zé Pilintra is, in seconds, or -1 (square/ze.gd dances to it). */
@@ -238,6 +239,9 @@
         };
         load();
         const api = {
+            resize() {
+                if (alive) frame.contentWindow.dispatchEvent(new frame.contentWindow.Event('resize'));
+            },
             retry() {
                 if (destroyed || !served) return;
                 if (retryAsset) {

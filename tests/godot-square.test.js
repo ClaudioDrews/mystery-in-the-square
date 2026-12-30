@@ -34,9 +34,10 @@ let probes = 0;
 const next = route({ x: 3, y: 3 }, 4, 3, { ...grid, canEnter() { probes++; return true; } });
 assert.equal(next.length, 1);
 assert.equal(probes, 4, 'stop at the requested cell');
+let eco = false;
 let me = { ...E.START }, free = true, paid = 0;
 const events = [], cells = [];
-const api = mount({ append() {} }, { ...grid,
+const api = mount({ append() {} }, { ...grid, eco: () => eco,
     onEvent: e => events.push(e), onCell: c => cells.push([c.x, c.y, c.item]),
     canMove: () => free, talking: () => 'lu', onStep(dx, dy) { paid++; me = { x: me.x + dx, y: me.y + dy }; api.sync({ me }); return me; } });
 const host = window.PracaHost;
@@ -57,6 +58,9 @@ assert.equal(paid, 1, 'no step while he may not walk');
 free = true;
 api.release();
 assert.equal(host.rate(), 60);
+eco = true;
+assert.equal(host.rate(), 30);
+eco = false;
 host.moving(false);
 assert.equal(host.rate(), 30, 'fewer frames while the view stands still');
 api.hold('up', true);

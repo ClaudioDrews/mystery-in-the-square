@@ -392,10 +392,16 @@
     // The square is drawn by Godot (src/godot-square.js). The game keeps its grid and rules; the square
     // only draws the state it is given.
     let world3d = null, squarePaused = false;
+    const eco = $('eco');
+    eco.checked = store.get('mp_eco') === '1';
+    eco.onchange = () => {
+        store.set('mp_eco', eco.checked ? '1' : '0');
+        world3d?.resize();
+    };
     $('retrySquare').onclick = () => world3d.retry();
     function setupWorld() {
         world3d = window.PracaWorld.mount($('mapwrap'), {
-            language,
+            language, eco: () => eco.checked,
             canMove: () => canWalk(),
             grid: () => ({ W, H, canEnter: canWalkThrough(true) }),
             onStep(dx, dy) {
