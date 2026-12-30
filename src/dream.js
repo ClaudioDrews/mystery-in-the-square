@@ -287,8 +287,10 @@
                 if (item.id === 'statue') {
                     this.san -= COST.statue;
                     this.ui.log(this.W('vision_log', { n: COST.statue }), 'warn');
-                    this.ui.paper({ title: this.W('statue'), text: `${this.W('statue_look')}\n\n${this.W('vision')}\n\n${this.W('vision_back')}`, vision: 'vision' }, item);
                     this.checkDeath();
+                    if (this.over)
+                        return;
+                    this.ui.paper({ title: this.W('statue'), text: `${this.W('statue_look')}\n\n${this.W('vision')}\n\n${this.W('vision_back')}`, vision: 'vision' }, item);
                 }
                 else if (item.id === 'ankh')
                     this.ui.paper({ title: this.W('ankh'), text: this.W('ankh_look') }, item);
@@ -384,8 +386,9 @@
                     list.push({ title: `${this.W('page')} ${item.clue}`, lines: [], note: this.sheetOf(item).text, sheet: this.sheetOf(item) });
                 return list;
             }
-            /** The fire goes on burning on the lawn, with the dance around it. */
-            lastPicture(win, why) { return win ? 'dance' : super.lastPicture(win, why); }
+            /** The fire goes on burning on the lawn, with the dance around it. Whoever loses, in whatever way, sees what they
+             *  were calling: nobody is accused tonight, so the wrong name that brings it up on other nights is never said. */
+            lastPicture(win) { return win ? 'dance' : 'rise'; }
             finish(win, why) {
                 this.seeing = false;
                 super.finish(win, why);

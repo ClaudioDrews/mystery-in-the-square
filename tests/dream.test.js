@@ -126,7 +126,7 @@ function play(seed, show, gaze = 0, check = false, careful = false) {
         const said = ui.logs.slice(-c.scenes.tell.length - 3).join('\n');
         assert.ok(said.includes('Cláudio: ') && said.includes('Lu: ') && said.includes(g.asleep.who) && !ui.result.text.some(t => said.includes(t)) && ui.result.text.length === 2);
     }
-    else assert.ok(!ui.result.win);
+    else assert.ok(!ui.result.win && ui.result.vision === 'rise' && g.omen.end === 'rise', 'whoever loses sees it rise: ' + ui.result.why);
     ok(ui.result.title); ui.result.text.forEach(ok);
     return { ...seen, win: ui.result.win, why: ui.result.why };
 }
@@ -178,7 +178,7 @@ assert.equal(sleepers.size, 5);
     g.en = 5; g.pay('sniff');
     assert.ok(!g.over && ui.logs.includes(X.tired));
     g.pay('question');
-    assert.ok(g.over && ui.result.why === 'energy' && ui.result.text[0] === X.lost_energy);
+    assert.ok(g.over && ui.result.why === 'energy' && ui.result.vision === 'rise' && ui.result.text[0] === X.lost_energy);
 }
 // The companion is asked once; whoever it is answers for themselves.
 {
