@@ -54,6 +54,7 @@
             this.ui.log(nm('lu') + ': ' + T('told', { where: NODES[place].locationPhrase }), 'npc');
         }
         get bait() { return this.items.find(i => i.id === 'reel'); }
+        laid(item) { return item === this.bait && this.reel.step === 'out'; }
         // --- where one can watch from
         sees(at, from = this.p) {
             const near = this.isDark(this.quadAt(at)) ? far(from, at) <= NIGHT_SIGHT : Math.abs(from.x - at.x) <= SIGHT[0] && Math.abs(from.y - at.y) <= SIGHT[1];

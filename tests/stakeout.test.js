@@ -57,7 +57,8 @@ for (let seed = 0; seed < 60; seed++) {
     let { ui, g, w, spot } = watching(seed);
     // In the middle of the wait the game can be closed and opened again.
     to(g, spot);
-    assert.equal(g.nearby()[0].id, T('stake'), 'the wait is the first thing at hand');
+    const [now, next] = g.nearby().map(o => o.id);
+    assert.ok(now === T('stake') || now === 'pick' && next === T('stake') && g.itemNear !== g.bait, 'the wait is the first thing at hand, and the reel is not taken back by mistake');
     g.act(T('stake'));
     assert.ok(g.staking);
     for (let i = 0; i < 4; i++) g.idle();
@@ -74,7 +75,7 @@ for (let seed = 0; seed < 60; seed++) {
     assert.ok(g.traces().length > 3 && !ui.over); g.traces().forEach(good);
     // Why, who told them, whether that is so, and back.
     to(g, [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => ({ x: g.ent[x].x + a, y: g.ent[x].y + b })).find(c => E.walkable(c.x, c.y)));
-    assert.equal(g.nearby()[0].id, x, 'whoever has the reel comes first');
+    assert.equal(g.nearby().find(o => o.id !== 'pick').id, x, 'whoever has the reel comes first, after what lies there');
     const say = (who, label) => { g.san = g.hp = g.en = 100; g.menuNPC(who); const o = ui.last.options.find(o => o.label === label); assert.ok(o, label); o.fn(); return ui.last.text; };
     const the = n => require('../src/localization.js').t('game.the_' + n);
     say(x, T('ask'));

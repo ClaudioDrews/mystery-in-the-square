@@ -52,22 +52,22 @@ const follow = g => {
         const { known, truth } = g; ok(g.goal); ok(g.luNextText()); ok(g.question); g.faces().forEach(f => { ok(f.says); ok(f.state); if (f.out) ok(f.why); });
         g.en = g.san = g.hp = 100;
         if (!g.story.lesson) { if (known.with.length === 5) reason(g); else assert.equal(g.possible.length, 5, 'nobody is ruled out by the game'); }
-        // The button for the goal is the first one, wherever it can be done.
-        const first = () => g.nearby()[0]?.id;
+        // The button for the goal is the first one, wherever it can be done; only what lies there to be picked up goes before it.
+        const all = () => { const ids = g.nearby().map(o => o.id); assert.ok(ids.indexOf('pick') <= 0); return ids; }, first = () => all().find(id => id !== 'pick');
         if (g.searching) {
             // Nothing says where it lies until somebody who has seen it is asked; then the goal passes it on.
             const place = E.NODES[truth.scene].locationPhrase, x = NPCS.find(x => !known.saw.includes(x)), item = g.items.find(i => i.id === 'evidence');
             assert.ok(g.goal.includes(place) === g.told.length > 0 && !g.landmark && !g.question.includes(place) && !g.text('open').includes(place));
             assert.ok(g.inSight(item) && E.nodeAt(item.x, item.y) === truth.scene && E.walkable(item.x, item.y));
             if (g.w.seed % 3 && !g.told.length) {
-                beside(g, g.ent[x]); assert.ok(!known.saw.includes(first())); assert.ok(NPCS.includes(first()) || first() === 'pick'); g.talk(x); assert.ok(!g.ui.open.options.some(o => o.label === g.X('accuse', { who: 'x' }))); g.ui.open.options[0].fn();
+                beside(g, g.ent[x]); assert.ok(!known.saw.includes(first())); assert.ok(NPCS.includes(first()) || all()[0] === 'pick'); g.talk(x); assert.ok(!g.ui.open.options.some(o => o.label === g.X('accuse', { who: 'x' }))); g.ui.open.options[0].fn();
                 assert.equal(g.ui.open.text.includes(place), truth.saw.includes(x)); ok(g.goal);
             }
-            else if (g.w.seed % 2) { g.p = { x: item.x, y: item.y }; assert.equal(first(), 'pick'); g.take(item); }
+            else if (g.w.seed % 2) { g.p = { x: item.x, y: item.y }; assert.equal(all()[0], 'pick'); g.take(item); }
             else { const [x, y] = E.NODES[truth.scene].c; g.p = { x, y }; if (g.told.length && !g.itemNear) assert.equal(first(), 'examine'); g.examine(truth.scene); }
         }
         else if (!known.shoe) { const [x, y] = E.NODES[truth.scene].c; g.p = { x, y }; assert.equal(first(), 'examine'); assert.equal(g.nearby().filter(o => o.id === 'examine').length, 1); g.examine(truth.scene); }
-        else if (!known.smell) { assert.equal(first(), 'sniff:ground'); ok(g.nearby()[0].label); g.act(); assert.ok(known.smell); }
+        else if (!known.smell) { assert.equal(first(), 'sniff:ground'); ok(g.nearby()[0].label); g.act(first()); assert.ok(known.smell); }
         else {
             const x = NPCS.find(x => !known.with.includes(x)), y = g.possible.find(x => !known.smelt.includes(x));
             if (!x && !(g.possible.length > 1 && y)) return;

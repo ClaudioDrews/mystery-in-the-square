@@ -1706,11 +1706,12 @@
             const t = this.w.testimony[x];
             return { claims: [...t.self, ...t.saw, ...(this.keyGot[x] && t.key ? [t.key] : [])], gap: t.gap };
         }
-        /** E takes the first action. What the goal at the top asks for comes first when it can be done here. */
+        /** E takes the first action: to pick up what lies here, then what the goal at the top asks for when it can be done
+         *  here, then to talk, then the rest. */
         nearby() {
             const all = this.atHand();
             if (!this.story || this.stroll) return all;
-            const first = [...new Set(this.aims(all))].map(a => all.find(o => o.id === a) || this.sniffing(a)).filter(Boolean);
+            const first = [...new Set([...all[0]?.id === 'pick' ? ['pick'] : [], ...this.aims(all)])].map(a => all.find(o => o.id === a) || this.sniffing(a)).filter(Boolean);
             return [...first, ...all.filter(o => !first.includes(o))];
         }
         /** The ids that answer the goal: whoever or whatever its arrow points to, then what a place is there for. */
@@ -1733,7 +1734,9 @@
             return id !== 'sniff' ? null : { id: aim, cost: 'sniff', fn: () => this.sniff(who),
                 label: who ? fill(L('field.sniff_what'), { what: who === 'ground' ? L('field.footprint') : nm(who) }) : L('field.sniff') };
         }
-        /** Everything that can be done from this cell. Nearby people come before items on the ground. */
+        /** Something the player has put there on purpose: to take it back is not the first thing on offer. */
+        laid(item) { return false; }
+        /** Everything that can be done from this cell. What lies on the ground comes before the people nearby. */
         atHand() {
             const found = this.itemNear, heard = this.socialWorld && this.nearbyPair(), things = this.things(), talk = L("ui.talk_2239");
             const gap = x => { const p = this.at(x); return Math.hypot(p.x - this.p.x, p.y - this.p.y); };
@@ -1741,9 +1744,11 @@
                 ...this.adjacentAll().map(x => ({ id: x, label: talk + nm(x), far: gap(x) + (x === 'lu' ? 9 : 0), fn: () => x === 'lu' ? this.talkLu() : this.talk(x) })),
                 ...guests.filter(t => !t.cost).map(t => ({ ...t, id: t.who, label: talk + t.label, far: gap(t.who) }))
             ].sort((a, b) => a.far - b.far);
+            const pick = found ? [{ id: 'pick', label: Localization.tale('spy.pick'), fn: () => this.take(found) }] : [], last = found && this.laid(found);
             return [
+                ...(last ? [] : pick),
                 ...people,
-                ...(found ? [{ id: 'pick', label: Localization.tale('spy.pick'), fn: () => this.take(found) }] : []),
+                ...(last ? pick : []),
                 ...things.filter(t => !t.talk).map(t => ({ ...t, id: t.label, thing: true })),
                 ...(heard ? [{ id: 'listen', label: L("game.listen_to_1260") + heard.pair.map(nm).join(L("game.and_1261")), cost: 'listen', fn: () => this.listenAmbient() }] : []),
                 ...(this.node ? [{ id: 'examine', label: L("ui.examine_2241") + NODES[this.node].shortName, cost: this.examineKind, fn: () => this.examine(this.node) }] : []),

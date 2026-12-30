@@ -18,6 +18,7 @@ for (const { id } of Stories.STORIES) for (let seed = 1; seed <= 6; seed++) {
         assert.ok(first.label && !/undefined|\{/.test(first.label), first.label);
         const item = g.items.find(i => !i.found && i.x === to.x && i.y === to.y);
         if (item) assert.equal(first.id, item.how === 'dig' ? 'sniff' : 'pick', id);
+        else if (all.some(o => o.id === 'pick')) { assert.equal(first.id, 'pick', id); if (who) assert.equal(all[1].id, who, id); }
         else if (who) assert.equal(first.id, who, id);
         else if (all.some(o => o.thing)) assert.ok(first.thing, `${id}: ${first.id} at ${to.name}`);
         arrived++;

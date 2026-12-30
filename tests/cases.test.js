@@ -32,16 +32,15 @@ for (const c of E.CASES) {
     Object.assign(g.ent, { leitor: { x: 15, y: 15 }, bento: { x: 17, y: 14 }, lu: { x: 16, y: 13 }, fiscal: { x: 33, y: 3 }, tereza: { x: 33, y: 13 }, guri: { x: 0, y: 22 } });
     Object.assign(g.guests[guest], { x: 15, y: 13, here: true });
     const ids = g.nearby().map(o => o.id);
-    assert.deepEqual(ids.slice(0, 5), ['bento', ...[guest, 'leitor'].sort((a, b) => ids.indexOf(a) - ids.indexOf(b)), 'lu', 'pick'], ids.join());
+    assert.deepEqual(ids.slice(0, 5), ['pick', 'bento', ...[guest, 'leitor'].sort((a, b) => ids.indexOf(a) - ids.indexOf(b)), 'lu'], ids.join());
     assert.equal(new Set(ids).size, ids.length);
     assert.ok(g.nearby().every(o => o.label && !/undefined/.test(o.label)));
     for (const who of ['leitor', 'bento', guest]) { ui.last = null; g.act(who); assert.equal(ui.last?.who, who); }
     ui.last = null;
     g.act();
-    assert.equal(ui.last.who, 'bento', 'E prioritizes a person over a paper');
-    ui.last = null;
-    g.act('pick');
-    assert.ok(paper.found && !ui.last);
+    assert.ok(paper.found && !ui.last, 'E picks up the paper first');
+    g.act();
+    assert.equal(ui.last.who, 'bento', 'and then talks to whoever is nearest');
     ui.last = null;
     g.act('nobody');
     assert.equal(ui.last, null);
