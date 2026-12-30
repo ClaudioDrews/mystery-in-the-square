@@ -104,7 +104,7 @@ function play(seed, show, gaze = 0, check = false) {
         g.diary().forEach(d => { ok(d.title); d.lines.forEach(l => l.forEach(ok)); });
         assert.equal(g.diary().filter(d => d.sheet).length, PAGES);
         g.talkLu();
-        choose(g, X.tell);
+        choose(g, g.W('tell'));
         assert.ok(ui.result.win && g.omen.fire && g.omen.dancers >= 3 && ui.result.vision === 'dance' && ui.result.face === 'me');
         // They talk it over first, and only then comes the last page, with something else on it.
         const said = ui.logs.slice(-c.scenes.tell.length - 3).join('\n');
@@ -168,7 +168,7 @@ assert.equal(sleepers.size, 5);
 {
     const g = begin(8);
     g.talkLu(); choose(g, X.ask);
-    assert.ok(g.ui.open.text.includes(X[lead === 'lu' ? 'dream_claudio' : 'dream_lu']) && !offers(g, X.ask) && !offers(g, X.tell));
+    assert.ok(g.ui.open.text.includes(X[lead === 'lu' ? 'dream_claudio' : 'dream_lu']) && !offers(g, X.ask) && !offers(g, g.W('tell')));
 }
 // The last conversation is read line by line, survives a saved game, and the night ends after its last line.
 {
@@ -194,6 +194,22 @@ for (const id of ['open', 'tell']) {
     const g = begin(8); let lines; g.sceneLines = all => { lines = all; };
     g.story.first = NPCS.find(x => x !== g.story.awake[0]); g.scene(id, g.asleep);
     c.scenes[id].forEach(([token], i) => { ok(lines[i]); assert.ok(!token || lines[i].startsWith(token === 'C' ? 'Cláudio: ' : 'Lu: '), lines[i]); });
+}
+// The companion keeps up with what has been heard, in their own voice, and does not say the same thing twice in a row.
+{
+    const g = begin(11), said = [], now = state => { assert.equal(g.standing, state); for (const t of [g.luGreeting(), g.luNextText()]) { ok(t); said.push(t); } };
+    const all = x => { g.story.answers[x] = ['dream', ...x === g.story.first || x === g.sleeper ? [] : [0, 1, 2, 3]]; };
+    now('talk');
+    g.story.first = g.story.awake[1]; all(g.story.first); now('others_one');
+    const others = NPCS.filter(x => x !== g.story.first && x !== g.sleeper);
+    all(g.sleeper); now('others_sleeper'); delete g.story.answers[g.sleeper];
+    g.story.answers[others[0]] = ['dream']; now('others_half');
+    all(others[0]); now('others_more');
+    others.forEach(all); all(g.sleeper); now('search');
+    g.items.find(i => i.id === 'page0').found = true; now('search_more');
+    g.items.forEach(i => { if (i.clue != null) i.found = true; }); now('tell');
+    assert.equal(new Set(said).size, said.length);
+    for (const key of Object.keys(X).filter(k => /^(lu|think)_/.test(k) && !k.endsWith('_claudio'))) assert.ok(X[key + '_claudio'] && X[key + '_claudio'] !== X[key], key);
 }
 // Dr. Emi says nothing of use, calms a little, and does not run from the statuette.
 {

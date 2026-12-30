@@ -5618,7 +5618,7 @@
         "play": "dream",
         "title": "O mesmo sonho",
         "blurb": "Começou na fila da padaria, às sete da manhã. Uma senhora contou o sonho que tivera, o homem de trás disse que tinha sonhado igual, e o de trás dele largou o pão. Ao meio-dia já era a cidade inteira. Agora é noite, e corre pela praça que todo mundo teve o mesmo sonho. O que ninguém diz é qual.",
-        "lead": "{lu} para no caminho do Theatro, olha para os bancos lá adiante e baixa a voz. \"Repara, {me}. Todos os de sempre estão aí, e ninguém está reclamando da umidade. Alguma coisa aconteceu com essa gente.\"",
+        "lead": "{lu} para no caminho do Theatro, olha para os bancos lá adiante e baixa a voz. \"Olha ali, {me}. Tão todos aí, e ninguém tá reclamando da umidade. Isso não é normal, né?\"",
         "hint": "Se a sanidade ou a energia chegar a zero, a noite acaba.",
         "asks": [
           "Era noite?",
@@ -5700,14 +5700,13 @@
           "hud": "Ouvidos",
           "hud_pages": "páginas {n}/4",
           "ask": "Tiveste algum sonho estranho?",
-          "dream_lu": "O de sempre. Vem uma tempestade, o prédio balança como dente mole, e eu subo a escada em vez de descer, porque os gatos ficaram lá em cima. Nunca chego ao último andar. Acordei com eles dormindo em cima de mim, muito tranquilos. Nem para agradecer.",
-          "dream_claudio": "Não, nem lembro de ter sonhado. Eu deito, apago, e o Christopher me acorda com o focinho gelado na orelha. Se alguém passou pela minha cabeça esta noite, não deixou recado.",
+          "dream_lu": "O de sempre. Vem um temporal, o prédio balança, e eu subo a escada em vez de descer, porque o Alecrim e a Kali ficaram lá em cima. Acordei com os dois dormindo em cima de mim. Nem pra dizer obrigado.",
+          "dream_claudio": "Eu, não. Deito, apago, e o Christopher me acorda com o focinho gelado na orelha. Se passou algum sonho por aqui, não deixou recado.",
           "show": "Mostrar a estatueta",
-          "tell": "Contar o que descobrimos",
-          "lu_talk": "Um rumor desses tem de ter um dono. Vamos falar com os frequentadores, um por um. De longe todo mundo sonhou igual. Eu quero ver de perto.",
-          "lu_others": "Um só não prova nada: qualquer um pode comer pesado e sonhar com peixe. Vamos ouvir os que faltam e ver se contam o mesmo sem combinar.",
-          "lu_search": "Já ouvimos todo mundo, e eu continuo com a sensação de que falta uma parte da conversa. O Christopher não para de cheirar o chão. Quando ele fica assim, a gente obedece.",
-          "lu_tell": "Já ouvimos os cinco, temos quatro páginas que ninguém lê e uma estatueta que eu prefiro no teu bolso do que no meu. Chega mais, {me}. O que é que a gente sabe, afinal?",
+          "tell": "Contar para {lu} o que encontraste",
+          "lu_talk": "Vamos perguntar pra eles, um de cada vez. Eu começaria por quem tá com a pior cara. O problema é escolher.",
+          "lu_search": "Já ouvimos todo mundo, e ainda tá faltando alguma coisa. Olha o Christopher: não tira o focinho do chão. Eu ia atrás dele.",
+          "lu_tell": "Tá, {me}, para um pouco. Cinco pessoas, quatro páginas que ninguém lê e essa coisa no teu bolso. Me conta do começo, que eu não tô conseguindo juntar.",
           "statue": "Estatueta de osso",
           "statue_look": "Cabe na palma da mão. É de osso, amarelada, polida por muitos dedos. Tem corpo de gente, encolhido, e um polvo onde devia haver um rosto. A noite está fria, e ela está morna, como se alguém acabasse de largar.",
           "statue_got": "No caminho do Theatro, achaste uma estatueta de osso.",
@@ -5722,11 +5721,44 @@
           "dance": "Gente de capuz dança em volta do fogo verde, e os teus pés começam a acertar o passo. Quanto mais tempo olhas, mais sanidade perdes.",
           "tired": "Estás no fim das forças. Se a energia chegar a zero, a noite acaba.",
           "lost_energy": "As pernas param antes das perguntas. Sentas no chão da praça, só um minuto, e dormes ali mesmo. As estrelas estão fora do lugar. Uns homens com cara de peixe te cumprimentam, e um deles, muito educado, te oferece o braço.",
-          "lu_first": "Estrelas trocadas, homens-peixe, cidade de pedra e um sujeito com cara de polvo. Guarda isso contigo e não conta para os outros. Quero ver se eles chegam lá sozinhos.",
-          "lu_sleeper": "Então não foi todo mundo. {Who} dormiu como gente. Eu devia achar isso um alívio, e estou achando pior: por que os outros, e não {who}?",
-          "lu_ran": "Ninguém corre desse jeito por causa de um bibelô. Aquilo não foi susto, {me}. Foi reconhecimento.",
-          "lu_dance": "Não fica olhando, {me}. Eu conheço o jeito de andar de um deles, e não quero lembrar de quem é.",
-          "page_same": "É o mesmo rosto da estatueta. Até a posição das mãos."
+          "lu_first": "Homem-peixe! Igualzinho ao que andam falando na Z3. Não conta pros outros, tá? Quero ver se eles falam a mesma coisa sozinhos.",
+          "lu_sleeper": "Viu? Não foi todo mundo! {Who} sonhou outra coisa. Era pra eu ficar tranquila, né? Então por que eu não tô?",
+          "lu_ran": "Tu viu a cara? Ninguém corre assim de um bibelô, {me}. Guarda isso. Não, não me mostra!",
+          "lu_dance": "Para de olhar, {me}! Eu conheço o jeito de andar de um deles. Não quero nem saber de quem é.",
+          "page_same": "É o mesmo rosto da estatueta. Até a posição das mãos.",
+          "lu_talk_claudio": "A gente pergunta pra um de cada vez e vai embora cedo. Esse é o plano. Não deve ser nada demais.",
+          "lu_others_one": "Um só ainda não prova nada, {me}. Vai que comeu pesado. Se o próximo falar em peixe, aí tu pode te preocupar comigo.",
+          "lu_others_one_claudio": "Um só não prova nada. Eu também sonho bobagem quando janto tarde. Vamos ouvir os outros.",
+          "lu_others_more": "Já tem mais de um com o mesmo sonho, e eles nem se falam direito! Tu ainda acha que tão aumentando? Vamos ouvir quem falta, antes que eu perca a coragem.",
+          "lu_others_more_claudio": "Mais de um com o mesmo sonho. Deve ter explicação. Só queria que ela aparecesse logo. Vamos ouvir quem falta.",
+          "lu_others_sleeper": "{Who} sonhou outra coisa. Então não foi todo mundo. Era pra eu ficar aliviada, né? Vamos ouvir quem falta.",
+          "lu_others_sleeper_claudio": "{Who} dormiu bem. Viu? Não foi todo mundo. Vamos ouvir quem falta, que eu quero muito ter razão.",
+          "lu_others_half": "Tem gente que disse que sonhou, e tu não perguntou o resto. Volta lá, {me}. Agora eu quero saber.",
+          "lu_others_half_claudio": "Ficou pergunta sem fazer. Vamos lá, a gente termina e vai embora.",
+          "lu_search_claudio": "Já falamos com todo mundo. É mais gente do que eu falo num mês. Agora é a vez do Christopher: ele não tira o focinho do chão.",
+          "lu_search_more": "Se tem uma página solta, tem outra. Ninguém rasga um caderno pra jogar fora uma folha só. Vamos olhar direito, antes que escureça mais.",
+          "lu_search_more_claudio": "Quem perdeu uma página perdeu mais. Vamos olhar com calma. O Christopher já começou.",
+          "lu_tell_claudio": "Acho que a gente já tem tudo. Não gostei de nada, mas tem. Para um pouco e me conta do começo.",
+          "think_talk": "Se todo mundo sonhou igual, todo mundo conta igual. É só perguntar. Repara em quem demorar pra responder.",
+          "think_talk_claudio": "Começa por quem tá mais perto. Quanto antes a gente ouvir, antes a gente descobre que não era nada.",
+          "think_others_one": "Esse contou tudo de uma vez. Com os próximos, vai aos poucos e não dá ideia. Quero ver se eles chegam no polvo sozinhos.",
+          "think_others_one_claudio": "Só não conta pros outros o que tu já ouviu. Se tu falar em polvo, todo mundo vai jurar que viu um.",
+          "think_others_more": "Estrela trocada, cidade de pedra, homem-peixe e o sujeito com cara de polvo. Sempre igual! Nem receita de bolo as pessoas contam tão igual.",
+          "think_others_more_claudio": "Se fosse invenção, cada um melhorava um pouco. Ninguém melhorou nada. É isso que me incomoda.",
+          "think_others_sleeper": "E por que {who} não sonhou? Dormiu tarde? Comeu outra coisa? Tu pode rir, mas eu ia querer saber.",
+          "think_others_sleeper_claudio": "{Who} só dormiu bem. Isso é o normal. Hoje é que ficou parecendo suspeito.",
+          "think_others_half": "A gente só ouviu metade. Termina de perguntar, nem que seja pra eu não ficar imaginando o resto.",
+          "think_others_half_claudio": "Pergunta o que faltou. Meia história é pior: a outra metade a gente inventa.",
+          "think_search": "Se isso passou por aqui, deixou alguma coisa. Pede pro Christopher cheirar por aí. Bicho sente antes da gente.",
+          "think_search_claudio": "Pede pro Christopher farejar. Ele trabalha melhor do que nós dois e não puxa conversa.",
+          "think_search_more": "Eu já vi muita letra feia, e essa não é de ninguém que eu conheça. Vamos achar o resto. Pede ajuda pro Christopher.",
+          "think_search_more_claudio": "Deixa o Christopher farejar. Ele acha o resto, e a gente vai pra casa.",
+          "think_tell": "Eu tô com medo de juntar tudo e fazer sentido. Mas conta.",
+          "think_tell_claudio": "Conta em voz alta. Capaz que fique parecendo bobagem. Eu tô contando com isso.",
+          "lu_first_claudio": "Peixe, estrela, polvo. Eu culpo a janta. Só não conta pros outros. Se eles falarem igual, aí é outra conversa.",
+          "lu_sleeper_claudio": "Eu disse que era boato. {Who} sonhou outra coisa, como gente normal. Só falta explicar o resto.",
+          "lu_ran_claudio": "Eu nunca vi ninguém desta praça correr. Nem pra pegar ônibus. Guarda isso, {me}.",
+          "lu_dance_claudio": "Não olha muito, {me}. Eu já tava batendo o pé no ritmo, e nem música tem."
         },
         "end": [
           "A fogueira continua acesa no gramado. Ninguém põe lenha, e ela não baixa. Em volta, os de capuz completam mais uma volta e começam outra, descalços na grama molhada, sem cantar e sem cansar. Nenhum pé faz barulho.",
@@ -5770,45 +5802,75 @@
             ],
             [
               "L",
-              "A moça da farmácia sonhou. O marido dela sonhou. O rapaz do gás sonhou e entregou o botijão na casa errada. É todo mundo, Cláudio."
+              "Cláudio, a moça da farmácia sonhou. O marido dela sonhou. O rapaz do gás sonhou e entregou o botijão na casa errada. Foi todo mundo! O mesmo sonho!"
             ],
             [
               "C",
-              "Todo mundo é muita gente, Lu. Boato começa assim: um sonha, dois concordam, e o terceiro fica com vergonha de ter dormido bem."
+              "Devem estar aumentando. Boato é assim: um sonha, dois concordam, e o terceiro fica com vergonha de dizer que dormiu bem."
             ],
             [
               "L",
-              "E se não for boato?"
+              "E se não for boato? Eu ouvi um podcast sobre isso. Começava igualzinho."
             ],
             [
               "C",
-              "Aí essa gente vai me contar a mesma história sem combinar. Isso eu nunca vi, nem em família."
+              "E como terminava?"
             ],
             [
               "L",
-              "Então pergunta. Mas pergunta com jeito. Ninguém gosta de contar sonho para quem está tomando nota."
+              "Não sei. Eu escuto pra dormir."
+            ],
+            [
+              "C",
+              "Tá. A gente pergunta pra um de cada vez. Se eles contarem a mesma coisa sem combinar, aí eu me preocupo."
+            ],
+            [
+              "L",
+              "Mas pergunta com jeito, tá? Ninguém gosta de contar sonho pra quem tá anotando."
             ]
           ],
           "statue": [
             [
-              "O",
-              "{me}. {me}! Faz um minuto inteiro que eu te chamo."
+              "L",
+              "Cláudio. Cláudio! Faz um minuto que eu tô te chamando."
             ],
             [
-              "M",
-              "Eu estava debaixo d’água. Havia uma cidade."
+              "C",
+              "Eu tava debaixo d’água. Tinha uma cidade."
             ],
             [
-              "O",
-              "Tu estavas aqui, de pé, com essa coisa na mão. Eu olhei os teus sapatos. Estão secos."
+              "L",
+              "Tu tava aqui, parado, com essa coisa na mão. Eu olhei até os teus sapatos. Tão secos."
             ],
             [
-              "M",
-              "Alguém nesta praça há de saber o que é isto."
+              "C",
+              "Alguém nesta praça deve saber o que é isso."
             ],
             [
-              "O",
-              "Deve haver. O jeito de descobrir é mostrar. Só não sei se eu quero estar perto quando reconhecerem."
+              "L",
+              "Então deixa eles contarem o sonho primeiro, e depois tu mostra. Eu fico um pouco mais pra trás, tá? Só por precaução."
+            ]
+          ],
+          "statue_lu": [
+            [
+              "C",
+              "Lu. Tu tá me ouvindo?"
+            ],
+            [
+              "L",
+              "Eu tava debaixo d’água. Tinha uma cidade, Cláudio. Tinha uma porta!"
+            ],
+            [
+              "C",
+              "Tu tava aqui, parada, com isso na mão. Não deve ser nada demais."
+            ],
+            [
+              "L",
+              "Tu tá pálido."
+            ],
+            [
+              "C",
+              "É a luz. Alguém nesta praça deve saber o que é isso. Deixa eles contarem o sonho primeiro, e depois tu mostra."
             ]
           ],
           "statue_alone": [
@@ -5818,59 +5880,135 @@
             ],
             [
               "M",
-              "Uma cidade. Havia uma cidade, e uma porta."
+              "Uma cidade. Tinha uma cidade, e uma porta."
             ],
             [
               "",
-              "Ele não discute. Alguém nesta praça há de saber o que é isto. O jeito de descobrir é mostrar."
+              "Ele não discute. Alguém nesta praça deve saber o que é isto. O jeito de descobrir é mostrar."
             ]
           ],
           "page1": [
             [
-              "M",
-              "Tu consegues ler isto?"
+              "C",
+              "Tu consegue ler isso?"
             ],
             [
-              "O",
-              "Eu leio bula, contrato e letra de médico. Isto, não. Isto parece que foi escrito por quem nunca teve pressa."
+              "L",
+              "Eu leio letra de médico, Cláudio. Isso aí nem letra é."
+            ],
+            [
+              "C",
+              "Vai ver é médico de outro lugar."
+            ]
+          ],
+          "page1_lu": [
+            [
+              "L",
+              "Tu consegue ler isso?"
+            ],
+            [
+              "C",
+              "Não. Mas eu também não leio manual, e nunca aconteceu nada."
+            ],
+            [
+              "L",
+              "Tu ficou três dias sem chuveiro."
             ]
           ],
           "page2": [
             [
-              "O",
-              "Quem rasga assim ou está com raiva, ou está com pressa."
+              "L",
+              "Olha como rasgaram. Ou tava com raiva, ou tava com pressa."
             ],
             [
-              "M",
-              "Ou com medo de que alguém leia tudo junto."
+              "C",
+              "Ou não queria que lessem tudo junto."
             ],
             [
-              "O",
-              "Que bom que tu disseste. Eu ia dormir hoje."
+              "L",
+              "Obrigada, Cláudio. Eu ia dormir hoje."
+            ]
+          ],
+          "page2_lu": [
+            [
+              "L",
+              "E se rasgaram pra ninguém ler tudo junto?"
+            ],
+            [
+              "C",
+              "Deve ter sido o vento."
+            ],
+            [
+              "L",
+              "Vento não rasga em linha reta."
+            ],
+            [
+              "C",
+              "Tá. Dessa eu não gostei."
             ]
           ],
           "page3": [
             [
-              "O",
-              "Reparaste que ninguém pergunta o que a gente tanto junta do chão?"
+              "L",
+              "Reparou que ninguém pergunta o que a gente tanto junta do chão?"
             ],
             [
-              "M",
-              "Reparei. Estão todos olhando para o outro lado. Com muito capricho."
+              "C",
+              "Reparei. E nesta praça perguntam até quanto custou o meu sapato."
+            ],
+            [
+              "L",
+              "Pois é. Hoje tá todo mundo olhando pro outro lado."
+            ]
+          ],
+          "page3_lu": [
+            [
+              "L",
+              "Reparou que ninguém pergunta o que a gente tanto junta do chão?"
+            ],
+            [
+              "C",
+              "Reparei. Eu tava gostando."
+            ],
+            [
+              "L",
+              "Cláudio, nesta praça perguntam até quanto custou o meu casaco!"
+            ],
+            [
+              "C",
+              "É. Agora tu estragou."
             ]
           ],
           "page4": [
             [
-              "O",
-              "Quatro páginas, e eu não entendi uma palavra."
+              "L",
+              "Quatro páginas, e eu não entendi nada."
             ],
             [
-              "M",
-              "Alguém escreveu isto para ser lido."
+              "C",
+              "Alguém escreveu isso pra ser lido."
             ],
             [
-              "O",
-              "É justamente o que me preocupa."
+              "L",
+              "É isso que me preocupa. Lido por quem?"
+            ]
+          ],
+          "page4_lu": [
+            [
+              "L",
+              "Quatro páginas, e eu não entendi nada."
+            ],
+            [
+              "C",
+              "Melhor assim. A última carta que eu entendi era uma multa."
+            ],
+            [
+              "L",
+              "Mas alguém escreveu isso pra ser lido."
+            ],
+            [
+              "C",
+              "Então que leiam. Não precisa ser a gente."
             ]
           ],
           "tell": [
@@ -5880,35 +6018,47 @@
             ],
             [
               "C",
-              "Vim desmentir um boato, Lu. Diziam que todo mundo sonhou a mesma coisa. Pois {who} sonhou outra. Então era boato."
+              "Eu disse que era boato, Lu. Falaram que todo mundo sonhou a mesma coisa, e {who} sonhou outra. Pronto."
             ],
             [
               "L",
-              "Não foi todo mundo, mas isso está estranho, Cláudio. Quatro pessoas que mal se cumprimentam viram a mesma cidade, os mesmos homens-peixe e o mesmo sujeito com cara de polvo."
+              "Tá, não foi todo mundo. Mas isso tá estranho, Cláudio. A mesma cidade, os mesmos homens-peixe, o mesmo sujeito com cara de polvo. Quatro pessoas!"
             ],
             [
               "C",
-              "E eu não contei nada a ninguém. Só perguntei se era noite. As estrelas foram eles que puseram."
+              "Devem ter combinado."
             ],
             [
               "L",
-              "E a estatueta tem a cara dele."
+              "Essa gente não combina nem um café. E a gente só perguntou se era noite. As estrelas foram eles que botaram."
             ],
             [
               "C",
-              "E as páginas também."
+              "É."
             ],
             [
               "L",
-              "As páginas a gente leva para alguém que saiba ler. Amanhã. De dia. Com café."
+              "E a estatueta tem a cara dele. A página também."
             ],
             [
               "C",
-              "Lu. Tu estás sentindo cheiro de lenha queimada?"
+              "Tá. Agora eu fiquei preocupado. Amanhã a gente procura alguém que saiba ler isso."
             ],
             [
               "L",
-              "Faz dez minutos. Eu estava torcendo para ser só eu."
+              "De dia, né?"
+            ],
+            [
+              "C",
+              "De dia. Com café."
+            ],
+            [
+              "L",
+              "Cláudio. Tu tá sentindo cheiro de lenha queimada?"
+            ],
+            [
+              "C",
+              "Faz uns dez minutos. Achei que, se eu não falasse, passava."
             ]
           ]
         },

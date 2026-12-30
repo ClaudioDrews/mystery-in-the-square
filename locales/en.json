@@ -5666,7 +5666,7 @@
         "play": "dream",
         "title": "The Same Dream",
         "blurb": "It began in the queue at the bakery, at seven in the morning. A lady told the dream she had had, the man behind her said he had dreamt the same, and the man behind him put down his bread. By noon it was the whole town. Now it is night, and word in the square is that everybody had the same dream. What nobody says is which.",
-        "lead": "{lu} stops on the path of the Theatro, looks at the benches up ahead and lowers their voice. \"Look at that, {me}. All the usual people are here, and nobody is complaining about the damp. Something has happened to them.\"",
+        "lead": "{lu} stops on the path of the Theatro, looks at the benches up ahead and speaks low. \"Look over there, {me}. They're all here, and nobody's complaining about the damp. That's not normal, is it?\"",
         "hint": "If your sanity or your energy reaches zero, the night is over.",
         "asks": [
           "Was it night?",
@@ -5748,14 +5748,13 @@
           "hud": "Heard",
           "hud_pages": "pages {n}/4",
           "ask": "Did you have a strange dream?",
-          "dream_lu": "The usual one. A storm comes, the building sways like a loose tooth, and I run up the stairs instead of down, because the cats are still up there. I never reach the top floor. I woke up with them asleep on top of me, perfectly calm. Not so much as a thank you.",
-          "dream_claudio": "No, I don’t even remember dreaming. I lie down, I’m gone, and Christopher wakes me with a cold nose in my ear. If anybody passed through my head last night, they left no message.",
+          "dream_lu": "The usual one. A storm comes, the building sways, and I run up the stairs instead of down, because Alecrim and Kali are still up there. I woke up with both of them asleep on top of me. Not even a thank you.",
+          "dream_claudio": "Not me. I lie down, I'm gone, and Christopher wakes me with a cold nose in my ear. If a dream came by, it didn't leave a message.",
           "show": "Show the statuette",
-          "tell": "Tell what we found out",
-          "lu_talk": "A rumour like that must belong to someone. Let’s talk to the regulars, one by one. From a distance everybody dreamt the same. I want to see it up close.",
-          "lu_others": "One of them proves nothing: anyone can eat a heavy dinner and dream of fish. Let’s hear the rest, and see whether they tell the same without having agreed on it.",
-          "lu_search": "We have heard everybody, and I still feel there’s a part of the conversation missing. Christopher won’t stop sniffing the ground. When he gets like that, we do as we’re told.",
-          "lu_tell": "We have heard all five, we have four pages nobody can read, and a statuette I’d rather have in your pocket than in mine. Come closer, {me}. What do we actually know?",
+          "tell": "Tell {lu} what you found",
+          "lu_talk": "Let's ask them, one at a time. I'd start with whoever looks worst. The hard part is choosing.",
+          "lu_search": "We've heard everybody, and something's still missing. Look at Christopher: he won't lift his nose off the ground. I'd follow him.",
+          "lu_tell": "Okay, {me}, stop for a minute. Five people, four pages nobody can read, and that thing in your pocket. Tell me from the beginning, because I can't put it together.",
           "statue": "Bone statuette",
           "statue_look": "It fits in the palm of a hand. It is bone, yellowed, polished by many fingers. It has the body of a person, huddled up, and an octopus where there should be a face. The night is cold, and it is warm, as if somebody had just let go of it.",
           "statue_got": "On the path of the Theatro you found a bone statuette.",
@@ -5770,11 +5769,44 @@
           "dance": "Hooded people are dancing around the green fire, and your feet begin to find the step. The longer you look, the more sanity you lose.",
           "tired": "You are almost out of strength. If your energy reaches zero, the night is over.",
           "lost_energy": "Your legs give out before your questions do. You sit down on the ground of the square, just for a minute, and fall asleep right there. The stars are out of place. Some men with faces like fish greet you, and one of them, very polite, offers you his arm.",
-          "lu_first": "Stars out of place, fish men, a city of stone and a fellow with an octopus face. Keep that to yourself and don’t tell the others. I want to see whether they get there on their own.",
-          "lu_sleeper": "So it wasn’t everybody. {Who} slept like a normal person. I should find that a relief, and it’s worse: why the others, and not {who}?",
-          "lu_ran": "Nobody runs like that from a trinket. That wasn’t fright, {me}. They recognised it.",
-          "lu_dance": "Don’t keep looking, {me}. I know the way one of them walks, and I don’t want to remember whose it is.",
-          "page_same": "It is the same face as the statuette. Even the position of the hands."
+          "lu_first": "Fish men! Just like what they've been saying down in Z3. Don't tell the others, okay? I want to see if they say the same thing on their own.",
+          "lu_sleeper": "See? It wasn't everybody! {Who} dreamt something else. That should calm me down, right? So why doesn't it?",
+          "lu_ran": "Did you see that face? Nobody runs like that from a knick-knack, {me}. Put it away. No, don't show me!",
+          "lu_dance": "Stop looking, {me}! I know the way one of them walks. I don't even want to know whose it is.",
+          "page_same": "It is the same face as the statuette. Even the position of the hands.",
+          "lu_talk_claudio": "We ask them one at a time and we go home early. That's the plan. It's probably nothing.",
+          "lu_others_one": "One person doesn't prove anything, {me}. Maybe it was a heavy dinner. If the next one says fish, then you can start worrying about me.",
+          "lu_others_one_claudio": "One person proves nothing. I dream nonsense too when I eat late. Let's hear the others.",
+          "lu_others_more": "That's more than one with the same dream, and they barely talk to each other! Do you still think they're exaggerating? Let's hear the rest before I lose my nerve.",
+          "lu_others_more_claudio": "More than one with the same dream. There must be an explanation. I just wish it would hurry up. Let's hear the rest.",
+          "lu_others_sleeper": "{Who} dreamt something else. So it wasn't everybody. I should be relieved, right? Let's hear the rest.",
+          "lu_others_sleeper_claudio": "{Who} slept fine. See? It wasn't everybody. Let's hear the rest, because I'd really like to be right.",
+          "lu_others_half": "Somebody told you they had the dream, and you didn't ask the rest. Go back, {me}. Now I want to know.",
+          "lu_others_half_claudio": "We left some questions unasked. Come on, we finish that and we go home.",
+          "lu_search_claudio": "We've talked to everybody. That's more people than I talk to in a month. Now it's Christopher's turn: he won't lift his nose off the ground.",
+          "lu_search_more": "If there's one loose page, there's another. Nobody tears up a notebook to throw away a single sheet. Let's look properly, before it gets any darker.",
+          "lu_search_more_claudio": "Whoever lost one page lost more. Let's take our time and look. Christopher's already started.",
+          "lu_tell_claudio": "I think we've got everything. I didn't like any of it, but we've got it. Stop for a minute and tell me from the beginning.",
+          "think_talk": "If they all had the same dream, they'll all tell it the same way. We just have to ask. Watch who takes too long to answer.",
+          "think_talk_claudio": "Start with whoever's closest. The sooner we hear them, the sooner we find out it was nothing.",
+          "think_others_one": "That one told us everything at once. With the next ones, go slowly and don't give them ideas. I want to see if they get to the octopus on their own.",
+          "think_others_one_claudio": "Just don't tell the others what you've heard. Say octopus, and they'll all swear they saw one.",
+          "think_others_more": "Stars in the wrong place, a stone city, fish men, and the guy with the octopus face. Always the same! People can't even tell you a cake recipe that consistently.",
+          "think_others_more_claudio": "If they were making it up, each one would improve it a little. Nobody improved anything. That's what bothers me.",
+          "think_others_sleeper": "So why didn't {who} have it? Late night? Different dinner? You can laugh, but I'd want to know.",
+          "think_others_sleeper_claudio": "{Who} just slept well. That's what's normal. It only looks suspicious tonight.",
+          "think_others_half": "We've only heard half of it. Finish asking, if only so I stop imagining the rest.",
+          "think_others_half_claudio": "Ask what's missing. Half a story is worse: we make up the other half.",
+          "think_search": "If this thing came through here, it left something behind. Get Christopher to sniff around. Animals know before we do.",
+          "think_search_claudio": "Get Christopher to sniff around. He works better than either of us, and he doesn't make small talk.",
+          "think_search_more": "I've seen a lot of bad handwriting, and this isn't anybody's I know. Let's find the rest. Ask Christopher for help.",
+          "think_search_more_claudio": "Let Christopher sniff around. He finds the rest, and we go home.",
+          "think_tell": "I'm scared we'll put it all together and it'll make sense. But go on.",
+          "think_tell_claudio": "Say it out loud. Maybe it'll sound like nonsense. I'm counting on it.",
+          "lu_first_claudio": "Fish, stars, an octopus. I blame dinner. Just don't tell the others. If they say the same thing, that's another matter.",
+          "lu_sleeper_claudio": "I said it was a rumour. {Who} dreamt something else, like a normal person. Now we just have to explain the rest.",
+          "lu_ran_claudio": "I've never seen anybody in this square run. Not even for a bus. Put that away, {me}.",
+          "lu_dance_claudio": "Don't look too long, {me}. I was already tapping my foot, and there isn't even any music."
         },
         "end": [
           "The bonfire is still burning on the lawn. Nobody adds wood, and it does not die down. Around it the hooded ones finish one more turn and begin another, barefoot on the wet grass, without singing and without tiring. Not one foot makes a sound.",
@@ -5818,45 +5850,75 @@
             ],
             [
               "L",
-              "The girl at the chemist’s dreamt it. Her husband dreamt it. The gas delivery boy dreamt it and left the bottle at the wrong house. It’s everybody, Cláudio."
+              "Cláudio, the girl at the chemist's had it. Her husband had it. The gas delivery boy had it and left the bottle at the wrong house. It was everybody! The same dream!"
             ],
             [
               "C",
-              "Everybody is a lot of people, Lu. That’s how a rumour starts: one dreams, two agree, and the third is ashamed of having slept well."
+              "They must be exaggerating. That's how a rumour works: one has a dream, two agree, and the third is embarrassed to say he slept well."
             ],
             [
               "L",
-              "And what if it isn’t a rumour?"
+              "And if it isn't a rumour? I heard a podcast about this. It started exactly like this."
             ],
             [
               "C",
-              "Then these people will tell me the same story without having agreed on it. I’ve never seen that, not even in a family."
+              "And how did it end?"
             ],
             [
               "L",
-              "So ask them. But ask nicely. Nobody likes telling a dream to someone who is taking notes."
+              "I don't know. I listen to them to fall asleep."
+            ],
+            [
+              "C",
+              "Okay. We ask them one at a time. If they all tell the same story without agreeing on it first, then I'll worry."
+            ],
+            [
+              "L",
+              "But ask nicely, okay? Nobody likes telling a dream to someone who's taking notes."
             ]
           ],
           "statue": [
             [
-              "O",
-              "{me}. {me}! I’ve been calling you for a whole minute."
+              "L",
+              "Cláudio. Cláudio! I've been calling you for a whole minute."
             ],
             [
-              "M",
-              "I was under the water. There was a city."
+              "C",
+              "I was underwater. There was a city."
             ],
             [
-              "O",
-              "You were here, on your feet, with that thing in your hand. I looked at your shoes. They’re dry."
+              "L",
+              "You were right here, standing still, with that thing in your hand. I even checked your shoes. They're dry."
             ],
             [
-              "M",
+              "C",
               "Somebody in this square must know what this is."
             ],
             [
-              "O",
-              "Somebody must. The way to find out is to show it. I’m just not sure I want to be near when they recognise it."
+              "L",
+              "Then let them tell you their dream first, and show it to them after. I'll stay a little further back, okay? Just in case."
+            ]
+          ],
+          "statue_lu": [
+            [
+              "C",
+              "Lu. Can you hear me?"
+            ],
+            [
+              "L",
+              "I was underwater. There was a city, Cláudio. There was a door!"
+            ],
+            [
+              "C",
+              "You were right here, standing still, with that in your hand. It's probably nothing."
+            ],
+            [
+              "L",
+              "You've gone pale."
+            ],
+            [
+              "C",
+              "It's the light. Somebody in this square must know what this is. Let them tell you their dream first, and show it to them after."
             ]
           ],
           "statue_alone": [
@@ -5875,50 +5937,126 @@
           ],
           "page1": [
             [
-              "M",
+              "C",
               "Can you read this?"
             ],
             [
-              "O",
-              "I can read leaflets, contracts and doctors’ handwriting. Not this. This looks like it was written by someone who was never in a hurry."
+              "L",
+              "I can read doctors' handwriting, Cláudio. This isn't even writing."
+            ],
+            [
+              "C",
+              "Maybe it's a doctor from somewhere else."
+            ]
+          ],
+          "page1_lu": [
+            [
+              "L",
+              "Can you read this?"
+            ],
+            [
+              "C",
+              "No. But I don't read manuals either, and nothing's ever happened."
+            ],
+            [
+              "L",
+              "You had no hot water for three days."
             ]
           ],
           "page2": [
             [
-              "O",
-              "Whoever tears like that is either angry or in a hurry."
+              "L",
+              "Look how it was torn. Somebody was angry, or in a hurry."
             ],
             [
-              "M",
-              "Or afraid that somebody will read it all together."
+              "C",
+              "Or didn't want it read all together."
             ],
             [
-              "O",
-              "Thank you for that. I was going to sleep tonight."
+              "L",
+              "Thanks, Cláudio. I was planning to sleep tonight."
+            ]
+          ],
+          "page2_lu": [
+            [
+              "L",
+              "What if it was torn so nobody could read it all together?"
+            ],
+            [
+              "C",
+              "It was probably the wind."
+            ],
+            [
+              "L",
+              "Wind doesn't tear in a straight line."
+            ],
+            [
+              "C",
+              "Okay. I didn't like that one."
             ]
           ],
           "page3": [
             [
-              "O",
-              "Have you noticed nobody asks what we keep picking up off the ground?"
+              "L",
+              "Have you noticed nobody's asking what we keep picking up off the ground?"
             ],
             [
-              "M",
-              "I have. They’re all looking the other way. Very carefully."
+              "C",
+              "I have. And in this square they ask how much my shoes cost."
+            ],
+            [
+              "L",
+              "Exactly. Tonight they're all looking the other way."
+            ]
+          ],
+          "page3_lu": [
+            [
+              "L",
+              "Have you noticed nobody's asking what we keep picking up off the ground?"
+            ],
+            [
+              "C",
+              "I have. I was enjoying it."
+            ],
+            [
+              "L",
+              "Cláudio, in this square they ask how much my coat cost!"
+            ],
+            [
+              "C",
+              "Right. Now you've ruined it."
             ]
           ],
           "page4": [
             [
-              "O",
-              "Four pages, and I didn’t understand a word."
+              "L",
+              "Four pages, and I didn't understand any of it."
             ],
             [
-              "M",
-              "Somebody wrote this to be read."
+              "C",
+              "Somebody wrote it to be read."
             ],
             [
-              "O",
-              "That’s exactly what worries me."
+              "L",
+              "That's what worries me. Read by whom?"
+            ]
+          ],
+          "page4_lu": [
+            [
+              "L",
+              "Four pages, and I didn't understand any of it."
+            ],
+            [
+              "C",
+              "Better that way. The last letter I understood was a fine."
+            ],
+            [
+              "L",
+              "But somebody wrote this to be read."
+            ],
+            [
+              "C",
+              "Then let them read it. It doesn't have to be us."
             ]
           ],
           "tell": [
@@ -5928,35 +6066,47 @@
             ],
             [
               "C",
-              "I came to put an end to a rumour, Lu. They said everybody dreamt the same thing. Well, {who} dreamt something else. So it was just a rumour."
+              "I said it was a rumour, Lu. They said everybody had the same dream, and {who} had a different one. There you go."
             ],
             [
               "L",
-              "It wasn’t everybody, but this is strange, Cláudio. Four people who barely greet each other saw the same city, the same fish men and the same fellow with an octopus face."
+              "Okay, it wasn't everybody. But this is strange, Cláudio. The same city, the same fish men, the same guy with the octopus face. Four people!"
             ],
             [
               "C",
-              "And I told nobody anything. I only asked whether it was night. They were the ones who put in the stars."
+              "They must have agreed on it."
             ],
             [
               "L",
-              "And the statuette has his face."
+              "These people can't even agree on a coffee. And we only asked if it was night. They're the ones who put in the stars."
             ],
             [
               "C",
-              "So do the pages."
+              "Right."
             ],
             [
               "L",
-              "The pages we take to somebody who can read them. Tomorrow. In daylight. With coffee."
+              "And the statuette has his face. So does the page."
             ],
             [
               "C",
-              "Lu. Can you smell wood burning?"
+              "Okay. Now I'm worried. Tomorrow we find somebody who can read this."
             ],
             [
               "L",
-              "For ten minutes now. I was hoping it was only me."
+              "In daylight, right?"
+            ],
+            [
+              "C",
+              "In daylight. With coffee."
+            ],
+            [
+              "L",
+              "Cláudio. Do you smell wood burning?"
+            ],
+            [
+              "C",
+              "For about ten minutes. I thought if I didn't mention it, it would go away."
             ]
           ]
         },

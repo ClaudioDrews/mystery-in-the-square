@@ -19,7 +19,8 @@
         const PLACES = NODE_IDS.filter(n => n !== 'teatro');
         return class Dream extends Night {
             get X() { return this.c.texts; }
-            W(key, values) { return fill(this.X[key], { me: nm('me'), lu: nm('lu'), ...values }); }
+            /** A text of the night. What the companion says has a second version ("_claudio") for when that is Cláudio. */
+            W(key, values) { return fill(Localization.lead === 'lu' && this.X[key + '_claudio'] || this.X[key], { me: nm('me'), lu: nm('lu'), ...values }); }
             start(seed) {
                 const c = this.c, scenario = { id: this.tale, title: c.title, victim: '', context: c.blurb, sound: '', objects: [''], secrets: ['', '', '', '', ''], lu: [], motive: '' };
                 const w = Object.assign(E.generate(seed >>> 0, { scenario }), { mode: 'mvp', start: 1 });
@@ -62,7 +63,7 @@
             /** A conversation of the two, line by line: "C" and "L" are Cláudio and Lu, "M" whoever is played and "O" the other. */
             scene(id, values) {
                 const swapped = Localization.lead === 'lu', names = { C: nm(swapped ? 'lu' : 'me'), L: nm(swapped ? 'me' : 'lu'), M: nm('me'), O: nm('lu') };
-                this.sceneLines(this.c.scenes[id].map(([token, line]) => (token ? names[token] + ': ' : '') + fill(line, { me: nm('me'), lu: nm('lu'), ...values })));
+                this.sceneLines((swapped && this.c.scenes[id + '_lu'] || this.c.scenes[id]).map(([token, line]) => (token ? names[token] + ': ' : '') + fill(line, { me: nm('me'), lu: nm('lu'), ...values })));
             }
             /** Close enough to have seen what he has just picked up. */
             get together() { return far(this.p, this.ent.lu) <= 6; }
@@ -293,7 +294,15 @@
                 this.story.step = 'done';
                 this.win('told');
             }
-            luNextText() { return this.W('lu_' + this.stage); }
+            /** Where the search stands for the two of them: what is said has to fit what has been heard so far. */
+            get standing() {
+                const { answers, first } = this.story, heard = NPCS.filter(x => answers[x]);
+                if (this.stage === 'others')
+                    return 'others_' + (heard.some(x => this.left(x).length) ? 'half' : heard.length === 1 ? 'one' : heard.some(x => x !== first && x !== this.sleeper) ? 'more' : 'sleeper');
+                return this.stage === 'search' && this.pages.length && this.pages.length < PAGES ? 'search_more' : this.stage;
+            }
+            luGreeting() { return this.lu.trust < 45 ? super.luGreeting() : this.W('lu_' + this.standing, this.sleeper && this.asleep); }
+            luNextText() { return this.W('think_' + this.standing, this.sleeper && this.asleep); }
             // --- Dr. Emi, who has one just like it
             emiText(text) { return text; }
             emiExtras() { return this.statue ? [['statue', this.W('show'), () => this.c.emi.statue]] : []; }
