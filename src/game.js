@@ -935,9 +935,9 @@
         }
         adjacent() { return this.adjacentAll()[0] || null; }
         get node() { return E.nodeAt(this.p.x, this.p.y); }
-        /** Whether somebody at this cell leaves no way around: then they change places with him. */
-        shutsTheWay(x, y) {
-            const blocked = this.occupied(true), touched = new Set([this.k(this.p)]), queue = [this.p], sides = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+        /** Free cells connected to the player and the occupied cells along their edges. */
+        reachableEdges(blocked) {
+            const touched = new Set([this.k(this.p)]), queue = [this.p], sides = [[1, 0], [-1, 0], [0, 1], [0, -1]];
             for (const c of queue)
                 for (const [dx, dy] of sides) {
                     const n = { x: c.x + dx, y: c.y + dy }, k = this.k(n);
@@ -947,6 +947,11 @@
                     if (!blocked.has(k))
                         queue.push(n);
                 }
+            return touched;
+        }
+        /** Whether somebody at this cell leaves no way around: then they change places with him. */
+        shutsTheWay(x, y, touched = this.reachableEdges(this.occupied(true))) {
+            const sides = [[1, 0], [-1, 0], [0, 1], [0, -1]];
             return sides.some(([dx, dy]) => E.walkable(x + dx, y + dy) && !touched.has((x + dx) + ',' + (y + dy)));
         }
         move(dx, dy) {

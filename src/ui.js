@@ -395,7 +395,7 @@
         world3d = window.PracaWorld.mount($('mapwrap'), {
             W, H, language,
             canMove: () => canWalk(),
-            canEnter: (x, y) => canWalkThrough(x, y, game.occupied(true), true),
+            grid: () => ({ W, H, canEnter: canWalkThrough(true) }),
             onStep(dx, dy) {
                 if (!canWalk()) return null;
                 game.move(dx, dy);
@@ -1460,19 +1460,23 @@
     function stopWalk() { if (walkTimer)
         clearInterval(walkTimer); walkTimer = null; }
     const canWalk = () => game && game.w && !game.over && !game.busy && !game.sceneBusy && !document.querySelector('.ov.on') && !$('dlg').classList.contains('on');
-    function canWalkThrough(x, y, blocked, through) {
-        return E.walkable(x, y) && (!blocked.has(x + ',' + y) || (through && game.shutsTheWay(x, y)));
+    // A search is synchronous. Rebuild occupancy on the next step, after people have moved.
+    function canWalkThrough(through) {
+        const blocked = game.occupied(true);
+        let touched;
+        return (x, y) => E.walkable(x, y) && (!blocked.has(x + ',' + y) ||
+            (through && game.shutsTheWay(x, y, touched ??= game.reachableEdges(blocked))));
     }
     /** The first step of the way there; `through` goes past people who shut the only way. */
     function nextStep(tx, ty, reach, through) {
-        const blocked = game.occupied(true), start = [game.p.x, game.p.y, null], q = [start], seen = new Set([game.p.x + ',' + game.p.y]);
+        const canEnter = canWalkThrough(through), start = [game.p.x, game.p.y, null], q = [start], seen = new Set([game.p.x + ',' + game.p.y]);
         for (let i = 0; i < q.length; i++) {
             const [x, y, first] = q[i];
             if (Math.max(Math.abs(x - tx), Math.abs(y - ty)) <= reach && (first || reach))
                 return first;
             for (const d of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
                 const a = x + d[0], b = y + d[1], k = a + ',' + b;
-                if (seen.has(k) || !canWalkThrough(a, b, blocked, through))
+                if (seen.has(k) || !canEnter(a, b))
                     continue;
                 seen.add(k);
                 q.push([a, b, first || d]);

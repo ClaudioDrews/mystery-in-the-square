@@ -15,6 +15,11 @@
         const gap = (x, y) => Math.hypot((x - gx) * CELL[0], (y - gy) * CELL[1]);
         let best = [from.x, from.y], least = gap(from.x, from.y);
         for (const [x, y] of queue) {
+            // Only an unreachable destination needs the closest-cell fallback.
+            if (x === gx && y === gy) {
+                best = [x, y];
+                break;
+            }
             if (gap(x, y) < least - .01) {
                 least = gap(x, y);
                 best = [x, y];
@@ -128,7 +133,7 @@
             state: () => JSON.stringify({ ...state, lang: language }),
             step(gx, gy) {
                 let at = { x: state.me.x, y: state.me.y };
-                for (const [dx, dy] of route(at, gx, gy, opts)) {
+                for (const [dx, dy] of route(at, gx, gy, opts.grid ? opts.grid() : opts)) {
                     if (!canMove())
                         break;
                     const next = onStep(dx, dy);

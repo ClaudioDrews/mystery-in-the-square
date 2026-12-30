@@ -30,6 +30,10 @@ for (let gy = 3; gy <= 23; gy++)
         if (E.walkable(gx, gy))
             assert.deepEqual(at, { x: gx, y: gy }, 'every walkable cell is reached');
     }
+let probes = 0;
+const next = route({ x: 3, y: 3 }, 4, 3, { ...grid, canEnter() { probes++; return true; } });
+assert.equal(next.length, 1);
+assert.equal(probes, 4, 'stop at the requested cell');
 let me = { ...E.START }, free = true, paid = 0;
 const events = [], cells = [];
 const api = mount({ append() {} }, { ...grid,
