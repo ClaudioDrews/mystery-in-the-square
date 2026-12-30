@@ -42,6 +42,35 @@ async function disk(browser) {
     console.log('PASS: opened from disk');
 }
 
+async function audio(browser, fallback) {
+    const page = await browser.newPage();
+    await withoutGodot(page);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto(home + '#en');
+    await page.click('#bCfg1');
+    await page.evaluate(fallback => {
+        const worker = window.Worker;
+        window.Worker = class extends worker {
+            constructor(url) {
+                if (fallback) throw new DOMException('Blocked', 'SecurityError');
+                super(url);
+                this.addEventListener('message', () => { window.received = true; });
+            }
+        };
+        const player = window.probe = Sound.player();
+        for (const sky of ['fog', 'rain', 'hum'])
+            player.set({ sky, roost: { far: 80, side: 0, dark: false } });
+    }, fallback);
+    await page.waitForFunction(() => probe.state.ready && probe.state.sky === 'hum');
+    assert.equal(await page.evaluate(() => !!window.received), !fallback);
+    await page.evaluate(() => { probe.volume(0); probe.volume(1); });
+    await page.waitForFunction(() => probe.state.on);
+    assert.deepEqual(errors, []);
+    await page.close();
+    console.log('PASS: rapid changes of weather and volume ' + (fallback ? 'with workers blocked' : 'in the audio worker'));
+}
+
 async function touch(browser) {
     const page = await browser.newPage({ isMobile: true, hasTouch: true, viewport: { width: 360, height: 675 } });
     await withoutGodot(page);
@@ -340,6 +369,8 @@ async function library(browser, language) {
     const browser = await chromium.launch({ executablePath: process.env.CHROMIUM, args: ['--enable-unsafe-swiftshader'] });
     try {
         await Promise.all([square(browser), disk(browser), touch(browser), ...['pt-BR', 'en'].flatMap(language => [check(browser, language), library(browser, language), wiping(browser, language), readings(browser, language), clearCrime(browser, language)])]);
+        await audio(browser, false);
+        await audio(browser, true);
     } finally {
         await browser.close();
         server.close();

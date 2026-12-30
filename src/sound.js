@@ -1,5 +1,5 @@
 /* The sounds of the square: each weather, distant thunder and the birds that sleep by the playground.
- * The weather and the wings are computed here, once; the calls and the thunder are the recordings of
+ * Weather and wings are rendered on demand; the calls and the thunder are the recordings of
  * src/sounds/, which the build puts in window.SOUND_FILES. While playing it costs one loop and a few
  * short clips. render() is pure, so Node can write the computed sounds to a file. */
 (function(root) {
@@ -169,15 +169,59 @@
             sides.forEach((a, k) => b.copyToChannel(a, k));
             return b;
         }
-        /** Prepared one at a time, so that no frame of the square waits for all of them. */
+        // Only one weather loop is needed at a time. Prefer a newly requested sky to
+        // effects still in the queue. Web Audio and autoplay stay on the page.
+        let worker = null, rendering = null, local = !root.Worker;
+        const effects = [['wings', 0], ['wings', 1], ['blast', 0]];
+        function accept(sides) {
+            const [kind, index] = rendering;
+            rendering = null;
+            if (SKIES.includes(kind)) {
+                if (scene?.sky === kind) {
+                    made[kind] = buffer(sides);
+                    if (timer && !document.hidden && volume) change(kind);
+                }
+            } else clips[kind][index] = buffer(sides);
+            pump();
+        }
+        function fallback() {
+            worker?.terminate();
+            worker = null;
+            local = true;
+            // Some embedded browsers disallow workers. Yield between individual clips.
+            setTimeout(() => accept(render(...rendering)), 50);
+        }
+        function pump() {
+            if (rendering) return;
+            if (!ctx || !scene || !volume || document.hidden) {
+                worker?.terminate();
+                worker = null;
+                return;
+            }
+            const sky = scene.sky;
+            rendering = bed?.sky !== sky && !made[sky] ? [sky, 0] : effects.shift();
+            if (!rendering) {
+                worker?.terminate();
+                worker = null;
+                return;
+            }
+            if (local) return fallback();
+            try {
+                if (!worker) {
+                    const thread = worker = new root.Worker('sound-worker.js');
+                    thread.onmessage = e => { if (thread === worker) accept(e.data); };
+                    thread.onerror = thread.onmessageerror = e => {
+                        e.preventDefault();
+                        if (thread === worker) fallback();
+                    };
+                }
+                worker.postMessage(rendering);
+            } catch { fallback(); }
+        }
         async function prepare() {
             for (const kind of ['roost', 'thunder'])
                 for (const url of root.SOUND_FILES?.[kind] || [])
                     clips[kind].push(await ctx.decodeAudioData(Uint8Array.from(atob(url.split(',')[1]), c => c.charCodeAt(0)).buffer));
-            for (const make of [() => clips.wings.push(buffer(wings(0))), () => clips.wings.push(buffer(wings(1))), () => clips.blast.push(buffer(blast())), ...SKIES.map(sky => () => made[sky] ||= buffer(weather(sky)))]) {
-                await new Promise(next => setTimeout(next, 250));
-                make();
-            }
         }
         const loud = () => scene && !document.hidden ? volume * (scene.quiet ? 0.3 : 1) : 0;
         /** close, from 0 to 1, also takes the edge off what is far away. */
@@ -198,8 +242,10 @@
         function change(sky) {
             if (bed?.sky === sky)
                 return;
+            if (!made[sky]) return pump();
             const now = ctx.currentTime, old = bed, source = ctx.createBufferSource(), g = ctx.createGain();
-            source.buffer = made[sky] ||= buffer(weather(sky));
+            source.buffer = made[sky];
+            delete made[sky];
             source.loop = true;
             g.gain.setValueAtTime(0, now);
             g.gain.linearRampToValueAtTime(1, now + 5);
@@ -246,6 +292,7 @@
                 ctx.resume().catch(() => {});
                 timer ||= setInterval(tick, 500);
                 change(scene.sky);
+                pump();
                 out.gain.setTargetAtTime(loud(), ctx.currentTime, 0.4);
             }
             catch {
@@ -313,7 +360,7 @@
                     setTimeout(() => this.sample(tries - 1), 150);
             },
             /** For tests: what is going on. */
-            get state() { return { on: !!timer && ctx?.state === 'running', sky: bed?.sky, volume, failed, out, heard, ready: clips.wings.length > 1 && SKIES.every(sky => made[sky]) }; },
+            get state() { return { on: !!timer && ctx?.state === 'running', sky: bed?.sky, volume, failed, out, heard, ready: !!bed && clips.wings.length > 1 && !!clips.blast.length }; },
         };
     }
     const api = { RATE, SKIES, render, near, player };

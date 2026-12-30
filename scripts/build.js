@@ -30,6 +30,13 @@ const html = shell + '<body>\n' + script('window.GameLocales='+json(catalogs)+';
 const out = 'godot/index.html';
 fs.mkdirSync(path.dirname(path.join(root,out)),{recursive:true});
 fs.writeFileSync(path.join(root,out),html);
+// Use the same synthesizer as the offline tests and transfer ownership of its samples.
+fs.writeFileSync(path.join(root,'godot/sound-worker.js'), read('src/sound.js') + `
+self.onmessage = ({data}) => {
+    const sides = self.Sound.render(...data);
+    self.postMessage(sides, sides.map(channel => channel.buffer));
+};
+`);
 fs.rmSync(path.join(root, 'godot/music'), { recursive: true, force: true });
 fs.mkdirSync(path.join(root, 'godot/music'));
 for (const f of tracks)
