@@ -1519,16 +1519,39 @@ func check_strange(scene: Node, page: Page, run: Callable):
         scene._process(1./30)
         going = going or flier.moving
     expect(going and flier.at.distance_to(link.middle(scene,Vector2i(19,16))) < 130.,"He walks to where he is wanted")
+    # The cat walks there himself, tail in the air, with the pilot behind.
     page.guests.gato = {"x":22,"y":16,"name":"Cat","fed":true}
     page.guests.piloto = {"x":25,"y":17,"name":"Pilot"}
     page.rev += 1
-    run.call(6.)
-    expect(cat.at.distance_to(link.middle(scene,Vector2i(22,16))) < 130. and cat.shown > .9,"The cat is by the hatch")
-    page.guests = {}
+    var steps := {}
+    var jump := 0.
+    var ahead := 0
+    for i in 1260: # the pilot waits for the cat first
+        var was: Vector2 = cat.at
+        scene._process(1./60)
+        jump = maxf(jump,cat.at.distance_to(was))
+        if cat.moving: steps[cat.act.frame] = cat.act.row
+        if cat.moving and flier.moving and flier.at.distance_to(strange.DISC) < cat.at.distance_to(strange.DISC)+100.: ahead += 1
+    expect(steps.size() == 8 and steps.values().all(func(row): return row == 1) and jump < 5.,"The cat does not walk: %s, %.1f px" % [steps,jump])
+    expect(ahead == 0 and flier.at.distance_to(link.middle(scene,Vector2i(25,17))) < 130.,"The pilot goes before the cat: %d" % ahead)
+    expect(cat.at.distance_to(link.middle(scene,Vector2i(22,16))) < 130. and cat.shown > .9 and not cat.moving and cat.act.row == 0,"The cat is not by the hatch")
     page.omen = {"kind":"saucer","deep":0,"end":"leave"}
+    page.events.clear()
+    page.rev += 1
+    var leapt := {}
+    var took := 0.
+    while not page.events.has("away") and took < 25.:
+        scene._process(1./60)
+        took += 1./60
+        for id in ["gato","piloto"]: if scene.bank.walkers[id].act.get("up",0.) > 60.: leapt[id] = true
+        if strange.height() > 0.: expect(cat.veil == 0. and flier.veil == 0.,"It leaves without them")
+    print("All aboard and away in %.1f s" % took)
+    expect(leapt.size() == 2 and took > 7. and took < 22.,"They do not go aboard: %s" % leapt)
+    page.omen = {"kind":"saucer","deep":0,"end":""}
+    page.game += 1
     page.rev += 1
     run.call(1.)
-    expect(flier.shown == 0. and cat.shown == 0.,"They are aboard")
+    expect(cat.veil == 1. and flier.veil == 1. and not cat.led and cat.shown > .9,"Nobody comes back for the next night")
     page.guests = {}
     # The cult: green lamps, people of the water only in the dark, and never close to him for long.
     page.omen = {"kind":"cult","deep":0,"end":""}

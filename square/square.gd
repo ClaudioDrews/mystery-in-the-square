@@ -951,6 +951,7 @@ func draw_hud():
     for id in people.keys() + bank.present() + [HERO]:
         var p: Vector2 = actors[id].position-corner
         if id == colonel.EXU and not colonel.known() or id == ze.WHO and not ze.known(): continue
+        if strange.boarding.has(id): continue # a name would stay on the ground without him
         if not actors[id].visible or not Rect2(-40,-20,view.x+80,view.y+160).has_point(p): continue
         # In a dark sector nobody can tell who stands beyond the reach of the eyes.
         if sectors.darkness(actors[id].position) > .5 and ((actors[id].position-hero)*Vector2(1,1.5)).length() > SIGHT: continue

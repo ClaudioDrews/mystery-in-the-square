@@ -3051,9 +3051,9 @@
     "strange.all_right": "Entrevista com {who}: quatro respostas, nenhuma errada.",
     "strange.nobody": "{me}: “Oito entrevistas, e nenhuma resposta em amarelo. Ninguém errou nada. Então não é nenhum deles.”",
     "strange.pilot_back": "O piloto atravessa a praça correndo, com um papel na mão e o mate na outra.",
-    "strange.pilot_sixth": "“Achei o último pedaço! Estava debaixo do meu assento.” Ele junta os seis, e as runas se encaixam. Depois fica olhando para a página, sem piscar. “Não sei ler. Eu só piloto. Quem lia para nós dois era quem eu vim buscar.”",
+    "strange.pilot_sixth": "“Achei o último pedaço! Estava debaixo do meu assento.” Ele junta os seis, e as runas se encaixam. Aproxima a página do rosto. Afasta. Aproxima de novo. “Não consigo ler. Os homens de preto levaram os meus óculos ontem à noite, para análise. Não devolveram. Assinei até recibo.”",
     "strange.pilot_read": "Dizer: “Conheço um tradutor.”",
-    "strange.pilot_go": "“Um tradutor? Aqui?” Ele olha para as runas, olha para ti e guarda a esperança no poncho. “Eu vou junto.”",
+    "strange.pilot_go": "“Um tradutor? Aqui?” Ele olha para as runas, espreme os olhos e guarda a esperança no poncho. “Eu vou junto. Só me avisem dos degraus.”",
     "strange.churu_lost": "{lu}: “O tradutor cobra em Churu, e o meu caiu do bolso {place}. Vamos buscar.”",
     "strange.page_give": "Dar o Churu em troca da tradução",
     "strange.page_hungry": "O gato preto olha para a página. Depois, para o Churu. Começa pelo Churu.",
@@ -3061,7 +3061,9 @@
     "strange.page_you": "Dizer: “É você.”",
     "strange.page_late": "O gato preto te encara. E então, pela primeira vez em quarenta anos, abre a boca para falar. “Demoraram para vir me buscar.” O piloto deixa cair o mate.",
     "strange.page_home": "Levar os dois ao disco",
-    "strange.home_log": "O gato some no escuro, como sabe fazer. O piloto corre atrás. {lu} já vai a caminho do disco.",
+    "strange.home_log": "O gato atravessa o calçamento com a cauda erguida, sem olhar para trás. O piloto vai atrás dele, e {lu} também.",
+    "strange.home_cat": "“Não corre. Fica feio.”",
+    "strange.home_pilot": "“Sim, senhor.”",
     "strange.bye": "Despedir-se",
     "strange.pilot_home": "“Quarenta anos”, diz o piloto. “E eu perguntando a um poste.”",
     "strange.cat_home2": "O gato preto está sentado diante da escotilha, com cara de quem espera que alguém abra a porta.",
@@ -3168,6 +3170,7 @@
       "Ele fecha os olhos. Christopher fecha os dele também, por não saber o que fazer."
     ],
     "chat.piloto": [
+      "“Ontem os homens de preto levaram os meus óculos. Disseram que voltavam em cinco dias úteis.”",
       "“Este mate eu já aprendi. Não mexo mais no canudo.”",
       "“Ontem um senhor me perguntou de que família eu era. Fui embora, como manda o guia.”",
       "“O mais difícil daqui não é a gravidade. É recusar o segundo prato.”"

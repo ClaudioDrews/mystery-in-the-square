@@ -139,6 +139,8 @@ function lastNight(g, ui, { share, line, lost = [], again = x => x, lamps = fals
     const meet = x => { to(g, () => g.at(x)); if (!g.over) NPCS.includes(x) ? g.talk(x) : g.talkGuest(x); return !g.over; };
     const aim = why => { g.aimed = null; ok(g.nextLead()); assert.ok(g.aimed, why + ': ' + g.nextLead()); return { x: g.aimed.x, y: g.aimed.y }; };
     const strong = () => { if (!lamps) g.san = g.hp = g.en = 100; else if (g.en < 14 && g.monster) g.useItem('monster'); };
+    // It all begins side by side: the player, the companion and the pilot.
+    assert.ok(far(g.p, g.guests.piloto) === 1 && far(g.ent.lu, g.guests.piloto) <= 2 && far(g.ent.lu, g.p) <= 3);
     // Before the pilot has been met nobody has anything to say, and the line at the top leads to the pilot.
     assert.equal(g.goal, P('goal_meet'));
     assert.ok(g.cast.length === 8 && g.cast.every(x => !g.questions(x).length) && g.omen.kind === 'saucer');
@@ -205,7 +207,16 @@ function lastNight(g, ui, { share, line, lost = [], again = x => x, lamps = fals
     assert.ok(g.story.step === 'churu' && g.inSight(churu));
     assert.equal(far(aim('churu'), churu), 0);
     g = again(g); strong();
-    to(g, () => churu); if (g.over) return seen;
+    // The pilot walks behind and takes up no room: the player gets to every free cell he turns to, back over his own steps too.
+    if (!lamps) for (let i = 0, d = [1, 0]; i < 60; i++) {
+        strong();
+        const n = { x: g.p.x + d[0], y: g.p.y + d[1] }, others = [...Object.values(g.ent), ...Object.entries(g.guests).filter(([x]) => x !== 'piloto').map(([, o]) => o)];
+        if (!E.walkable(n.x, n.y) || others.some(o => far(o, n) === 0) || i % 7 === 6) { d = [[0, 1], [-1, 0], [0, -1], [1, 0]][i % 4]; continue; }
+        g.move(...d);
+        assert.equal(far(g.p, n), 0, 'the pilot is in the way');
+        assert.notEqual(g.atHand().length > 1 && g.atHand()[0].id, 'piloto');
+    }
+    to(g, () => g.items.find(i => i.id === 'churu')); if (g.over) return seen;
     g.take(g.items.find(i => i.id === 'churu'));
     assert.ok(g.story.step === 'page' && g.diary()[0].sheet.runes && !g.guests.gato.fed);
     assert.equal(far(aim('cat'), g.guests.gato), 0);
@@ -224,7 +235,7 @@ function lastNight(g, ui, { share, line, lost = [], again = x => x, lamps = fals
     to(g, () => Strange.DISC);
     g.act(P('bye'));
     assert.ok(g.over && ui.result.win && ui.result.face === 'gato' && ui.result.vision === 'leave');
-    assert.ok(!g.guests.gato.here && !g.guests.piloto.here, 'they are aboard');
+    assert.ok(g.guests.gato.here && g.guests.piloto.here, 'they are there to go aboard');
     assert.equal(ui.result.text.length, 3);
     ok(ui.result.title); ui.result.text.forEach(ok);
     seen.won = g.min;
@@ -261,6 +272,7 @@ assert.ok(c.asks.length === 4 && cast.every(x => c.a[x].length === 4 && new Set(
             t[share ? 'shared' : 'alone'] = (t[share ? 'shared' : 'alone'] || 0) + !!seen.won;
             if (seen.won) { t.won++; t.minutes.push(seen.won); t.who.add('gato'); (t[share ? 'with' : 'without'] ||= []).push(Math.round(seen.won)); } else { t.dark++; assert.ok(ui.result && !ui.result.win); t[ui.result.why] = (t[ui.result.why] || 0) + 1; ui.result.text.forEach(ok); }
             if (seed > 8) continue;
+            assert.ok(lastNight(start(), ui, { share }).won);
             // Two wrong names lose the night, and the pilot is left behind.
             const lost = lastNight(start(), ui, { share, lamps: false, lost: ['bento', 'ramiro'] });
             assert.ok(!lost.won && ui.result.why === 'wrong' && ui.result.vision === 'without' && ui.result.text[0].includes('Ramiro'), JSON.stringify(ui.result));

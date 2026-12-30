@@ -348,8 +348,8 @@ func attend(square: Node, fresh: bool):
         # A ghost called from afar does not cross the square: out of sight, she is gone, and there she is,
         # even when it is to be alive again.
         # At the end they wait by the saucer: the view gets there before anybody could walk.
-        var finale: bool = square.strange.leaving() and square.strange.MARKS.has(id)
-        var appears: bool = finale or (ghost or was) and w.here and w.at.distance_to(home) > FAR and not seen(square,w.at) or id == square.cat.WHO and w.here and attending.get(id) != cell
+        var finale: bool = square.strange.marked(id)
+        var appears: bool = finale or (ghost or was) and w.here and w.at.distance_to(home) > FAR and not seen(square,w.at)
         if fresh or not w.here or appears:
             attending[id] = cell
             w.merge({"here":true,"stay":1e9,"at":home,"errand":false},true)
@@ -357,12 +357,17 @@ func attend(square: Node, fresh: bool):
             settle(square,id)
         elif id != partner:
             attending[id] = cell
-            errand(square,id,home,3. if SLIPS.has(id) else 1.)
+            # The pilot keeps up with whoever he follows.
+            var haste := 3. if SLIPS.has(id) else 1.
+            if id == square.strange.WHO:
+                var ahead: Dictionary = square.bank.walkers[square.cat.WHO]
+                haste = 1.1 if ahead.here and ahead.errand else clampf(w.at.distance_to(home)/110.,1.1,3.)
+            errand(square,id,home,haste)
 
 # Carmen's table or tent stands on the lawn beside her cell: she waits next to it, not a whole cell away.
 func place_of(square: Node, id: String, cell: Vector2i) -> Vector2:
     var home := spot(square,cell)
-    if square.strange.leaving() and square.strange.MARKS.has(id): return square.strange.DISC+square.strange.MARKS[id]
+    if square.strange.marked(id): return square.strange.DISC+square.strange.MARKS[id]
     var omen = state.get("omen")
     var thing = (omen.get("tent") if omen.get("tent") else omen.get("table")) if id == "carmen" and omen else null
     if not thing: return home
@@ -379,7 +384,7 @@ func settle(square: Node, id: String):
     var w: Dictionary = square.bank.walkers[id]
     var to: Vector2 = w.at
     # Nobody strolls while the saucer is being watched.
-    var steps := [] if square.strange.leaving() and square.strange.MARKS.has(id) else [Vector2(64,0),Vector2(-64,0),Vector2(0,44),Vector2(0,-44)]
+    var steps := [] if square.strange.marked(id) else [Vector2(64,0),Vector2(-64,0),Vector2(0,44),Vector2(0,-44)]
     for step in steps:
         var clear := true
         for i in range(1,9): clear = clear and square.open_at(w.at+step*i/8.)
@@ -391,7 +396,7 @@ func settle(square: Node, id: String):
 
 func errand(square: Node, id: String, goal: Vector2, haste: float):
     var w: Dictionary = square.bank.walkers[id]
-    if w.get("led",false) or w.still or w.at.distance_to(goal) < 6.: return
+    if w.get("led",false) or w.still and id != square.cat.WHO or w.at.distance_to(goal) < 6.: return
     w.merge({"route":way(w.at,goal),"next":1,"way":1,"rest":0.,"speed":0.,"loop":false,"errand":true,
         "pace":square.bank.TALE[id].pace*haste},true)
 
@@ -413,6 +418,9 @@ func errands(square: Node, delta: float, who: String):
             w.at = place_of(square,id,attending[id])
             w.shown = 0.
             settle(square,id)
+        elif w.errand and id == square.strange.WHO and overtakes(square,w):
+            w.moving = false
+            w.speed = 0.
         elif w.errand:
             square.bank.move(w,delta,Vector2.INF,false)
             if w.way < 0:
@@ -424,6 +432,11 @@ func errands(square: Node, delta: float, who: String):
             var home := place_of(square,id,attending[id])
             if w.at.distance_to(home) < 40.: settle(square,id)
             else: errand(square,id,home,1.)
+
+# On the way to the saucer the cat goes first: the pilot waits until he is well behind, so as not to hide him.
+func overtakes(square: Node, w: Dictionary) -> bool:
+    var cat: Dictionary = square.bank.walkers[square.cat.WHO]
+    return cat.here and cat.errand and w.at.distance_to(square.strange.DISC) < cat.at.distance_to(square.strange.DISC)+150.
 
 func entry(id: String) -> Dictionary:
     var key = IDS.find_key(id)

@@ -87,10 +87,12 @@
                 w.blackout = Object.fromEntries(Object.entries(w.blackout).map(([q, at]) => [q, Math.round(at * LAMPS[c.play])]));
                 this.initWorld(w, 'mvp');
                 this.found = { obj: true, peg: true, frg: true, odr: true };
-                const dice = this.dice = E.RNG((w.seed ^ 0x1947) >>> 0), [drawn, ...others] = dice.shuffle(NPCS), culprit = c.play === 'missing' ? 'gato' : drawn;
+                const dice = this.dice = E.RNG((w.seed ^ 0x1947) >>> 0), pilot = c.play === 'missing' && this.besidePilot(), [drawn, ...others] = dice.shuffle(NPCS), culprit = c.play === 'missing' ? 'gato' : drawn;
                 this.story = { id: this.tale, step: this.cult ? 'gather' : 'look', notes: [], told: {}, witnessAware: {}, tries: 0, culprit, answers: {}, cleared: [], ...this.plot(dice, culprit, others) };
                 const occ = this.occupied(), places = dice.shuffle(PLACES), witness = dice.shuffle(NPCS), clues = this.clues, dig = dice.int(0, clues.length - 1);
                 occ.add(this.k(this.p));
+                if (pilot)
+                    occ.add(this.k(pilot));
                 for (let y = DISC.y - 1; y <= DISC.y + 1; y++)
                     for (let x = DISC.x - 1; x <= DISC.x + 1; x++)
                         occ.add(x + ',' + y);
@@ -101,7 +103,7 @@
                     // The round one is with the cat, and nobody but he gives it back.
                     Object.assign(this.items[BALL], { x: null, y: null, how: 'cat' });
                 if (c.play === 'missing') {
-                    this.guests = { gato: { ...this.freeOf(HOME, occ), here: true, fed: true }, piloto: { ...this.freeOf(GUARD, occ), here: true } };
+                    this.guests = { gato: { ...this.freeOf(HOME, occ), here: true, fed: true }, piloto: { ...pilot, here: true } };
                     MORE.forEach((x, i) => { this.guests[x] = { ...this.placeIn(places[(clues.length + i) % places.length], occ), here: true }; });
                 }
                 if (c.sheet || c.men) {
@@ -121,6 +123,36 @@
                     MEN.forEach((x, i) => { this.guests[x] = { ...this.placeIn(i ? 'farm' : 'monu', occ), here: true }; });
                 }
                 return w;
+            }
+            /** The last night begins beside the pilot, with the companion close by. Returns where the pilot stands. */
+            besidePilot() {
+                const occ = this.occupied(true);
+                occ.delete(this.k(this.ent.lu));
+                for (let y = DISC.y - 1; y <= DISC.y + 1; y++)
+                    for (let x = DISC.x - 1; x <= DISC.x + 1; x++)
+                        occ.add(x + ',' + y);
+                const at = this.freeOf(GUARD, occ);
+                this.p = this.beside(at, occ);
+                this.ent.lu = this.beside(at, occ);
+                this.npcNode.lu = E.nodeAt(this.ent.lu.x, this.ent.lu.y) || this.npcNode.lu;
+                this.dog = this.beside(this.p, occ);
+                return at;
+            }
+            luArrive() {
+                if (this.c.play !== 'missing')
+                    return super.luArrive();
+                this.lu.rest = 2;
+            }
+            /** Whoever walks behind the player takes up no room, or would shut the way at every turn. */
+            get trailing() { return this.c.play === 'missing' && ['churu', 'page'].includes(this.story?.step); }
+            occupied(exceptDog) {
+                if (!this.trailing)
+                    return super.occupied(exceptDog);
+                const { piloto } = this.guests;
+                piloto.here = false;
+                const all = super.occupied(exceptDog);
+                piloto.here = true;
+                return all;
             }
             /** What this night decides by lot. */
             plot(dice, culprit, others) {
@@ -426,9 +458,11 @@
                 const x = this.story.team?.who;
                 if (this.c.play !== 'missing' || !x && this.story.step !== 'home')
                     return super.luStroll();
-                if (!x || ++this.lu.beat % 2)
+                // At the saucer they say goodbye side by side.
+                const to = x ? this.at(x) : this.atDisc && this.p, at = this.ent.lu;
+                if (!to || ++this.lu.beat % 2)
                     return;
-                const to = this.at(x), at = this.ent.lu, way = this.luRoute((a, b) => far({ x: a, y: b }, to) <= 1);
+                const way = this.luRoute((a, b) => far({ x: a, y: b }, to) <= 1);
                 if (!way?.first)
                     return;
                 this.ent.lu = { x: at.x + way.first[0], y: at.y + way.first[1] };
@@ -456,8 +490,10 @@
             /** The pilot comes along to the one who can read the order: where the player was three steps ago, never in the way. */
             followed() {
                 const trail = this.story.trail = [...this.story.trail || [], { ...this.p }].filter((at, i, all) => !i || this.k(at) !== this.k(all[i - 1])).slice(-4);
-                if (trail.length > 3 && !this.occupied().has(this.k(trail[0])) && this.k(trail[0]) !== this.k(this.p))
+                if (trail.length > 3 && !this.occupied().has(this.k(trail[0])) && this.k(trail[0]) !== this.k(this.p)) {
                     Object.assign(this.guests.piloto, trail[0]);
+                    this.ui.update();
+                }
             }
             menuPilot(text, q) {
                 const st = this.story, o = [], say = (key, then) => o.push({ label: this.P(key), hot: true, fn: () => then(this.P(key)) });
@@ -492,6 +528,11 @@
                 o.push(this.leaving());
                 this.ui.dialog({ who: 'piloto', q, text: text || (st.step === 'look' ? this.P(st.met ? 'pilot_rule' : 'pilot_who') : st.step === 'gather' ? this.P('pilot_again') : st.step === 'sixth' ? this.P('pilot_sixth') : st.step === 'home' ? this.P('pilot_home') : T('call.piloto')), options: o });
                 this.ui.update();
+            }
+            /** Behind the player the pilot is always close, and never comes first among the things to do. */
+            atHand() {
+                const all = super.atHand(), i = this.trailing ? all.findIndex(o => o.id === 'piloto') : -1;
+                return i < 0 ? all : [...all.slice(0, i), ...all.slice(i + 1), all[i]];
             }
             /** The order as far as it has been put together: in runes until the cat has been over it. */
             get order() {
@@ -537,6 +578,11 @@
                 this.bring('piloto', { x: DISC.x + 2, y: DISC.y });
                 this.ent.lu = this.beside(FAREWELL[0], this.occupied().add(this.k(this.p)));
                 this.ui.log(this.P('home_log'), 'npc');
+                if (this.overhead) {
+                    this.lines = [];
+                    this.say('gato', this.P('home_cat'));
+                    this.say('piloto', this.P('home_pilot'));
+                }
                 this.ui.update();
             }
             lose(why) {
@@ -714,7 +760,7 @@
             }
             move(dx, dy) {
                 super.move(dx, dy);
-                if (this.c.play === 'missing' && ['churu', 'page'].includes(this.story.step))
+                if (this.trailing)
                     this.followed();
                 const q = this.quadAt(this.p), been = this.story.been = this.story.been || {};
                 if (this.cult && !this.over && this.isDark(q) && !been[q]) {
@@ -947,11 +993,11 @@
             gatherRound(win) {
                 const occ = this.occupied(), come = (x, at) => { this.guests[x] = { ...this.guests[x], ...this.freeOf(at, occ), here: true }; };
                 occ.add(this.k(this.p));
-                // On the last night they are aboard, and whoever loses it is not told who it was: the pilot is late (strange.gd).
+                // On the last night they go aboard (strange.gd), and whoever loses it is not told who it was: the pilot is late.
                 if (this.c.play !== 'missing')
                     come('gato', FAREWELL);
-                else
-                    Object.assign(this.guests.piloto, { here: false }), win && Object.assign(this.guests.gato, { here: false });
+                else if (!win)
+                    this.guests.piloto.here = false;
                 if (!win && this.last === 'tarp')
                     MEN.forEach(x => come(x, GUARD));
             }

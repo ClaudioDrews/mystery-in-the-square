@@ -87,8 +87,8 @@ const TALE = {
     "estagiario": {"sheet":"estagiario", "pace":70., "stride":66., "size":.8}, # a small lad with a big head
     "menendez": {"sheet":"menendez", "pace":58., "stride":88.},
     "flavio": {"sheet":"flavio", "pace":74., "stride":92.},
+    "gato": {"sheet":"gato", "pace":84., "stride":30., "still":true}, # cat.gd decides his poses; he only walks where he is sent
     "piloto": {"sheet":"piloto", "pace":70., "stride":88.}, # strange.gd decides his poses
-    "gato": {"sheet":"gato", "pace":0., "stride":60., "still":true}, # cat.gd decides his poses
     "jarra": {"sheet":"jarra", "pace":0., "stride":60.}, # drawn by scenes.gd in the place of the regulars
 }
 # Those of the walk with scenes of their own: they neither stroll nor take turns with the others (guide.gd, colonel.gd, ze.gd, miss.gd).
@@ -438,7 +438,8 @@ func line(id: String, lines: Dictionary, dark: bool, sky := "") -> String:
     return all[n%all.size()] if all is Array else all
 
 func height(id: String) -> float:
-    return walkers[id].cell.y/walkers[id].scale-(6. if walkers[id].scale == 1. else 8.)
+    # The cat's cells have room for his tail.
+    return walkers[id].cell.y/walkers[id].scale-(17. if id == "gato" else 6. if walkers[id].scale == 1. else 8.)
 
 func paint(body: Node2D, id: String, talking: bool, time: float, hero: Vector2):
     var w = walkers[id]
@@ -504,11 +505,11 @@ func act(body: Node2D, w: Dictionary, time: float):
     var frame: int = w.act.frame
     var turned: float = w.act.side
     # On his way he has it in his arms, whatever he is saying.
-    if w.moving:
+    if w.moving and not w.act.get("own",false):
         row = 0 if w.heading == 0 else 1 if w.heading > 0 else 2
         frame = int(w.phase*w.rows[w.names[row]])%int(w.rows[w.names[row]])
         turned = -1. if w.left and (row == 0 or w.act.get("profile",false)) else 1.
-    body.draw_set_transform(Vector2(0,0. if w.moving else -.45*sin(time*2.8)),0,Vector2(turned,1.))
+    body.draw_set_transform(Vector2(0,(0. if w.moving else -.45*sin(time*2.8))-w.act.get("up",0.)),0,Vector2(turned,1.))
     stamp(body,w,frame,row)
     if w.act.box != null:
         body.draw_set_transform(Vector2(w.act.box.x,w.act.box.y))

@@ -41,6 +41,7 @@ func setup(where: Node):
 func advance(delta: float):
     var w: Dictionary = square.bank.walkers[WHO]
     if not w.here: return
+    if w.get("led",false): return # strange.gd takes him aboard
     var told: Dictionary = square.link.state.get("guests",{}).get(WHO,{})
     ball.visible = told.get("ball",false)
     var full: bool = told.get("fed",false)
@@ -60,7 +61,13 @@ func advance(delta: float):
     elif fmod(clock,4.6) < .16: frame = SHUT
     else: frame = TAIL if fmod(clock,3.2) > 2. else SIT
     w.act = {"row":0, "frame":frame, "side":1., "box":null, "shade":.6}
+    if w.moving: w.act = walks(w)
     light.queue_redraw()
+
+# Tail in the air, a paw at a time.
+func walks(w: Dictionary) -> Dictionary:
+    frame = SHUT # his eyes are drawn with him
+    return {"row":1, "frame":int(w.phase*8.)%8, "side":-1. if w.left else 1., "box":null, "shade":.8, "own":true}
 
 func dark() -> float:
     return square.sectors.darkness(square.bank.walkers[WHO].at)

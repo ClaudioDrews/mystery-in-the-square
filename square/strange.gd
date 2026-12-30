@@ -26,6 +26,11 @@ const MARKS = {"gato":Vector2(98,112), "preto":Vector2(-82,94), "preto2":Vector2
 # The pilot among the people of the square, on the last night: row and frame, and for how long. A sip now and then.
 const WHO = "piloto"
 const SIPS = [[3.2,4],[.35,5],[1.7,6],[.35,5],[2.6,4],[1.8,0],[1.2,1],[1.6,0]]
+# They go aboard before it leaves: to the foot of the furrow, and up onto the hull with a leap. Where each stands
+# before it, from the middle of the furrow, how fast he gets there, how long he waits there, and how long he is in the air.
+const ABOARD = {"gato":[Vector2(66,70),120.,.5,.75], "piloto":[Vector2(-58,74),120.,1.2,.85]}
+const HULL = Vector2(0,-98) # where they disappear
+const PATIENCE = 6. # seconds: whoever is still on his way by then is there
 const SAYS = [[.9,0],[1.1,3],[1.3,0],[.9,1]]
 const PORTS = [Vector2(-160,-150),Vector2(-132,-135),Vector2(-72,-122),Vector2(24,-120),Vector2(12,-91)]
 const REACH = 150. # how close to one of the water before it runs
@@ -61,6 +66,8 @@ var god := Node2D.new()
 var pilot := Node2D.new() # without his disguise, so that nobody learns who it was
 var lane := {} # the way he comes: from, to, seconds
 var clock := 0.
+var boarding := {} # who is going aboard: the way there, and how long since he got there
+var aboard := 0. # seconds
 var bare := false # nothing left to show
 
 func setup(where: Node):
@@ -121,6 +128,9 @@ func read(told, fresh: bool):
     risen = 0.
     lane = {}
     pilot.visible = false
+    aboard = 0.
+    boarding = {}
+    for id in ABOARD: square.bank.walkers[id].merge({"led":false,"veil":1.},true)
     eerie = green()
     pause = randf_range(1.,4.)
     for d in deep: d.node.queue_free()
@@ -170,11 +180,63 @@ func advance(delta: float):
     if god.visible:
         god.position = square.camera.position
         god.queue_redraw()
-    if square.bank.walkers[WHO].here: stands(square.bank.walkers[WHO])
+    if square.bank.walkers[WHO].here and not boarding.has(WHO): stands(square.bank.walkers[WHO])
     if saucer and square.in_view(DISC):
         disc.queue_redraw()
         smoke.queue_redraw()
     queue_redraw()
+
+# Where the end puts somebody beside the saucer (MARKS). When it leaves they go aboard instead.
+func marked(id: String) -> bool:
+    return leaving() and over() != "leave" and MARKS.has(id)
+
+func all_aboard(delta: float) -> bool:
+    if turn < .45: return false
+    aboard += delta
+    var done := true
+    for id in ABOARD:
+        var w: Dictionary = square.bank.walkers[id]
+        if not boarding.has(id):
+            if not w.here: continue
+            w.merge({"led":true,"errand":false,"moving":false},true)
+            boarding[id] = {"way":square.link.way(w.at,DISC+ABOARD[id][0]).slice(1), "since":0.}
+        var b: Dictionary = boarding[id]
+        if not b.way.is_empty() and aboard > PATIENCE:
+            w.at = DISC+ABOARD[id][0]
+            b.way = []
+        if not b.way.is_empty():
+            done = false
+            goes(w,b.way,ABOARD[id][1]*delta)
+            if id == square.cat.WHO: w.act = square.cat.walks(w)
+            else: w.act = {"row":0,"frame":int(w.phase*8.)%8,"side":-1. if w.left else 1.,"box":null,"own":true}
+            continue
+        w.moving = false
+        b.since += delta
+        var air: float = clampf((b.since-ABOARD[id][2])/ABOARD[id][3],0.,1.)
+        if air < 1.: done = false
+        leaps(w,id,air)
+    return done
+
+func goes(w: Dictionary, way: Array, far: float):
+    var gap: Vector2 = (way[0]-w.at)*square.bank.GROUND
+    w.moving = true
+    if absf(gap.x) > 2.: w.left = gap.x < 0.
+    w.phase = fmod(w.phase+minf(far,gap.length())/w.stride,1.)
+    if gap.length() <= far:
+        w.at = way[0]
+        way.pop_front()
+    else: w.at += gap.normalized()*far/square.bank.GROUND
+
+func leaps(w: Dictionary, id: String, air: float):
+    var foot: Vector2 = DISC+ABOARD[id][0]
+    # The feet stay on the ground for the picture: what rises is only how he is drawn.
+    w.at = Vector2(lerpf(foot.x,DISC.x+HULL.x,air*.8),foot.y)
+    var up: float = (foot.y-DISC.y-HULL.y)*sin(air*PI*.5)+22.*sin(air*PI)
+    w.veil = 1.-smoothstep(.72,1.,air)
+    if id == square.cat.WHO:
+        w.left = foot.x > DISC.x
+        w.act = {"row":2,"frame":0 if air == 0. else 1 if air < .4 else 2 if air < .8 else 3,"side":-1. if w.left else 1.,"box":null,"shade":.8*(1.-air),"up":up,"own":true}
+    else: w.act = {"row":2,"frame":0 if air == 0. and boarding[id].since < .8 else 1 if air == 0. else 2 if air < .5 else 3,"side":1.,"box":null,"shade":1.-air,"up":up,"own":true}
 
 func stands(w: Dictionary):
     var poses: Array = SAYS if square.dialogue and square.speaker == WHO else SIPS
@@ -324,6 +386,7 @@ func depart(delta: float):
     var way: float = square.hero.distance_to(DISC)
     turn = minf(1.,turn+delta/clampf(way/1000.,1.,3.4))
     # It stirs while the view is still coming to rest, so that nothing ever stands still.
+    if over() == "leave" and not all_aboard(delta): return
     if turn > .85: lift += delta
     if over() == "without":
         if lane.is_empty(): lane = find_lane()

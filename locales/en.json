@@ -3051,9 +3051,9 @@
     "strange.all_right": "Interview with {who}: four answers, none of them wrong.",
     "strange.nobody": "{me}: “Eight interviews, and not one answer in yellow. Nobody got anything wrong. Then it’s none of them.”",
     "strange.pilot_back": "The pilot comes running across the square, a paper in one hand and the mate in the other.",
-    "strange.pilot_sixth": "“I found the last piece! It was under my seat.” The pilot puts the six together, and the runes fit. Then stares at the page, without blinking. “I can’t read. I only fly. The one who read for the two of us is the one I came to fetch.”",
+    "strange.pilot_sixth": "“I found the last piece! It was under my seat.” The pilot puts the six together, and the runes fit. Holds the page up close. Then far away. Then close again. “I can’t read it. The men in black took my glasses last night, for analysis. They never gave them back. I even signed a receipt.”",
     "strange.pilot_read": "Say: “I know a translator.”",
-    "strange.pilot_go": "“A translator? Here?” The pilot looks at the runes, looks at you, and tucks the hope away under the poncho. “I’m coming too.”",
+    "strange.pilot_go": "“A translator? Here?” The pilot squints at the runes and tucks the hope away under the poncho. “I’m coming too. Just warn me about the steps.”",
     "strange.churu_lost": "{lu}: “The translator charges in Churu, and mine fell out of my pocket {place}. Let’s go and get it.”",
     "strange.page_give": "Give him the Churu for a translation",
     "strange.page_hungry": "The black cat looks at the page. Then at the Churu. He starts with the Churu.",
@@ -3061,7 +3061,9 @@
     "strange.page_you": "Say: “It’s you.”",
     "strange.page_late": "The black cat stares at you. And then, for the first time in forty years, he opens his mouth to speak. “You took your time coming for me.” The pilot drops the mate.",
     "strange.page_home": "Take them both to the saucer",
-    "strange.home_log": "The cat vanishes into the dark, as he knows how to. The pilot runs after him. {lu} is already on the way to the saucer.",
+    "strange.home_log": "The cat crosses the paving with his tail in the air, without looking back. The pilot goes after him, and so does {lu}.",
+    "strange.home_cat": "“Don’t run. It looks bad.”",
+    "strange.home_pilot": "“Yes, sir.”",
     "strange.bye": "Say goodbye",
     "strange.pilot_home": "“Forty years,” says the pilot. “And there I was, asking a lamp post.”",
     "strange.cat_home2": "The black cat is sitting in front of the hatch, looking like somebody waiting for the door to be opened.",
@@ -3168,6 +3170,7 @@
       "He closes his eyes. Christopher closes his too, not knowing what else to do."
     ],
     "chat.piloto": [
+      "“Last night the men in black took my glasses. They said five working days.”",
       "“I have got the hang of this mate. I no longer stir the straw.”",
       "“Yesterday a gentleman asked me what family I was from. I left, as the guide says.”",
       "“The hardest thing here is not the gravity. It is turning down a second helping.”"
