@@ -1099,7 +1099,7 @@
          *  company: a few of them, rather not those of the last night, and at most one that haunts. */
         gather(last = [], dice = Math.random) {
             const order = WANDERERS.filter(x => !this.guests[ALSO[x]]).map(x => [last.includes(x) + dice(), x]).sort((a, b) => a[0] - b[0]).map(e => e[1]);
-            const many = this.crowd ? 9 : [2, 3, 3, 4][Math.floor(dice() * 4)];
+            const many = [2, 3, 3, 4][Math.floor(dice() * 4)];
             this.company = [];
             for (const x of order)
                 if (this.company.length < many && !(HAUNTS.includes(x) && this.company.some(y => HAUNTS.includes(y))))

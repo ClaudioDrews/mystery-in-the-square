@@ -78,8 +78,6 @@
                 }
                 super.talkLu();
             }
-            /** More people pass by than on other nights, and all of them talk of the dream. */
-            get crowd() { return true; }
             /** What each of them says, by the name in the square: of the fire and of the dance too, once there are any. */
             get words() {
                 const { lit } = this.story, dance = this.dancers > 0;

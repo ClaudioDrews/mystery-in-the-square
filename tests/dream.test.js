@@ -299,7 +299,7 @@ for (let seed = 1; seed <= 30; seed++) {
 // opinion of the next step, which is never what the companion says, and tells nobody's name.
 {
     const ui = page(), g = begin(10, ui), living = ['Ramiro Milonga', 'Perna de Pau', 'Gaudério', 'Herdeiro', 'Doceira', 'Vigia', 'Seu Menéndez', 'Mãe Noemia', 'Dr. Flávio'];
-    assert.ok(g.crowd && g.company.length === 9 && g.company.every(x => x === 'window' || g.words[x]) && [...living, 'Atriz', 'Dama da Vela'].every(x => c.passers[x].flat().length === 5));
+    assert.ok(g.company.length >= 2 && g.company.length <= 4 && g.company.every(x => x === 'window' || g.words[x]) && [...living, 'Atriz', 'Dama da Vela'].every(x => c.passers[x].flat().length === 5));
     const lines = Object.values(c.passers).flat(2);
     lines.forEach(ok); assert.equal(new Set(lines).size, lines.length);
     const all = [], bench = () => { g.p = { x: 14, y: 16 }; const h = g.hints; h.forEach(ok); assert.ok(h.length >= 4 && new Set(h).size === h.length && !h.some(t => g.luNextText().includes(t) || NPCS.some(x => t.includes(nm(x))))); all.push(h[0]); return h; };

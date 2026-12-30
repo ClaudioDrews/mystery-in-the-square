@@ -333,7 +333,6 @@ func read(square: Node):
     square.bank.hints = state.get("hints",[])
     # Not everybody is about every night.
     square.bank.company = state.get("company")
-    square.bank.crowd = state.get("crowd",false)
     square.bank.free = state.get("stroll",false)
     var words = state.get("words")
     square.bank.words = words if words else {}
@@ -511,8 +510,7 @@ func frame(square: Node, delta: float):
         revision = int(f[4])
         read(square)
     if state.is_empty(): return
-    # Whoever waits for others to finish does not go on to his next line meanwhile.
-    square.bank.listen(company(square),delta if square.bank.voice in ["",square.bank.near] else 0.)
+    square.bank.listen(company(square),delta)
     var who: String = IDS.get(f[3],"")
     if who != "" and not square.dialogue: square.speech_time = 0.
     square.dialogue = who != ""
@@ -665,6 +663,7 @@ const STATUES = {"simoes":["simoes-7",77.], "brusque":["brusque-5",186.]}
 func remark(square: Node) -> Array:
     if square.strange.turn > 0.: return [] # the view is elsewhere
     var said = state.get("chatter")
+    square.bank.saying = ""
     if square.colonel.words and not square.dialogue:
         # Nobody hears him across the square.
         if square.actors[square.colonel.words[0]].visible and seen(square,square.bank.walkers[square.colonel.words[0]].at): return square.colonel.words
@@ -676,8 +675,8 @@ func remark(square: Node) -> Array:
     if said and STATUES.has(said.who): return [] if square.dialogue or not seen(square,square.statue(said.who)) else [said.who,said.text]
     if said:
         var talker: String = HERO if said.who == "me" else IDS.get(said.who,said.who)
-        # Nor does anybody out of the picture take the word from those who are in it.
-        if not square.dialogue and square.actors[talker].modulate.a > .5 and shown(square,square.actors[talker].position): return [talker,said.text]
+        square.bank.saying = talker
+        if not square.dialogue and square.actors[talker].modulate.a > .5: return [talker,said.text]
     var id: String = square.bank.near
     if square.dialogue: return []
     if haunted == guide.WHO: return [haunted,guide.line]
@@ -686,10 +685,6 @@ func remark(square: Node) -> Array:
     var text: String = square.bank.line(id,lines,square.sectors.darkness(square.hero) > .5,square.weather)
     if lead == "lu": for pair in TO_HER: text = text.replace(pair[0],pair[1])
     return [id,text]
-
-# Whether at least half of a figure with these feet is in the picture.
-func shown(square: Node, feet: Vector2) -> bool:
-    return Rect2(square.view_corner(),square.view).grow_individual(0,0,0,50).has_point(feet)
 
 # On the map: where the crime happened and whoever stands under a light. Name, place and colour.
 func pins(square: Node) -> Array:

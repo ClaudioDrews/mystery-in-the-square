@@ -121,7 +121,7 @@ var heard := {} # performer -> how many lines so far
 var since := 0.
 var residents := {}
 var moods := {} # which set of gestures somebody is held to, and shows even in silence: 0 or 1
-var voice := "" # whose words are being shown: nobody else gestures, and nobody stops to wait for his turn
+var saying := "" # who is saying something out loud
 var words := {} # what the passers-by say on a night of its own, from the game
 # Visits: a few guests at a time, each for a while. The living come and go out of sight; ghosts
 # simply appear. Nobody comes twice before all the others have come.
@@ -150,7 +150,6 @@ const HALT = Vector2(6,22) # seconds
 const PATIENCE = 12. # seconds beside Cláudio, on top of LINGER, before they go on
 const HAUNT = Vector2(50,140) # seconds between two ghosts
 var free := false # whether tonight is the walk
-var crowd := false # a night with more passers-by than the others
 var coming: Array = [] # [who, gate, seconds left] of the group on its way
 var spirits: Array = [] # which ghosts are still to come
 var chill := 60.
@@ -209,8 +208,7 @@ func dusk():
     coming = []
     spirits = []
     chill = randf_range(HAUNT.x,HAUNT.y)
-    if free or crowd: pause = 2.
-    if crowd: most = 5
+    if free: pause = 2.
 
 # Whether the same person is already here for the case: nobody is in two places.
 func called(w: Dictionary) -> bool:
@@ -230,14 +228,6 @@ func visits(delta: float, hero: Vector2, seen: Callable):
             continue
         if w.here:
             guests += 1
-            if crosses(w):
-                patience(w,delta,hero)
-                # From one side to the other, and gone there if nobody looks, else on to another corner.
-                if w.way < 0:
-                    if seen.call(w.at): cross(w,w.gate,onward(w.gate),false)
-                    else: w.here = false
-                w.shown = move_toward(w.shown,float(w.here),delta*4.)
-                continue
             w.stay -= delta
             if w.exit and w.stay > 0. and not w.loop and w.at == w.exit[0]:
                 w.merge({"route":w["round"], "loop":true, "next":(w["round"].find(w.at)+1)%w["round"].size(), "way":1, "rest":0.},true)
@@ -249,41 +239,15 @@ func visits(delta: float, hero: Vector2, seen: Callable):
         w.shown = move_toward(w.shown,float(w.here),delta*(.7 if w.ghost else 4.))
     pause -= delta
     if pause > 0. or guests >= most: return
-    pause = randf_range(AWAY.x,AWAY.y)*(.25 if crowd else 1.)
+    pause = randf_range(AWAY.x,AWAY.y)
     if turns.is_empty():
         turns = walkers.keys().filter(func(id): return not walkers[id].seat and not walkers[id].tale and not walkers[id].walk and not walkers[id].guide and (company == null or company.has(id)))
         turns.shuffle()
     for id in turns:
         if walkers[id].here or walkers[id].shown > 0. or called(walkers[id]): continue
-        if come_in(walkers[id],hero,seen) if crosses(walkers[id]) else arrive(walkers[id],hero,seen):
+        if arrive(walkers[id],hero,seen):
             turns.erase(id)
             return
-
-# How long somebody who crosses the square stays beside Cláudio.
-func patience(w: Dictionary, delta: float, hero: Vector2):
-    if w.at.distance_to(hero) > NEAR*2.: w.stay = PATIENCE
-    elif w.at.distance_to(hero) < NEAR: w.stay -= delta
-
-# With many about they cross the whole square instead of going up and down their own stretch. The ghosts and
-# the man on stilts keep to their places.
-func crosses(w: Dictionary) -> bool: return crowd and not w.ghost and w.exit.is_empty()
-
-# Of a few ways across, the one that passes closest to Cláudio, from the last spot of it out of the picture.
-func come_in(w: Dictionary, hero: Vector2, seen: Callable) -> bool:
-    var best := {}
-    for i in 5:
-        var from: int = gates().pick_random()
-        cross(w,from,onward(from),false)
-        var spots := []
-        for leg in w.route.size()-1: for k in 8: spots.append([w.route[leg].lerp(w.route[leg+1],k/8.),leg+1])
-        var gaps := spots.map(func(one): return one[0].distance_to(hero))
-        var least: float = gaps.min()
-        var ahead := gaps.find(least)
-        while ahead >= 0 and (gaps[ahead] < NEAR*2. or seen.call(spots[ahead][0])): ahead -= 1
-        if ahead >= 0 and (not best or least < best.least): best = {"least":least,"route":w.route,"gate":w.gate,"at":spots[ahead][0],"next":spots[ahead][1]}
-    if not best: return false
-    w.merge({"here":true, "stay":PATIENCE, "route":best.route, "gate":best.gate, "at":best.at, "next":best.next},true)
-    return true
 
 # Who may cross the square on the walk.
 func strollers() -> Array:
@@ -298,7 +262,8 @@ func parade(delta: float, hero: Vector2, seen: Callable):
             if w.stay < 0. and (not seen.call(w.at) or w.at.distance_to(hero) > NEAR*1.5): w.here = false
         elif w.here and not w.tale and not w.guide:
             about += 1
-            patience(w,delta,hero)
+            if w.at.distance_to(hero) > NEAR*2.: w.stay = PATIENCE
+            elif w.at.distance_to(hero) < NEAR: w.stay -= delta
             if w.way < 0:
                 # At the other side: gone if nobody looks, else on to another corner.
                 if not seen.call(w.at):
@@ -358,7 +323,7 @@ func onward(gate: int) -> int:
     return gates().filter(func(g): return absi(posmod(g-gate+4,8)-4) >= 2).pick_random()
 
 # From one corner to another by the paths and around the fountain, with a stop or two on the way.
-func cross(w: Dictionary, from: int, to: int, stops := true):
+func cross(w: Dictionary, from: int, to: int):
     var lane := RING*randf_range(1.,1.18) # not all on the same line
     var points: Array = GATES[from].duplicate()
     var turn := posmod(to-from,8)
@@ -372,7 +337,7 @@ func cross(w: Dictionary, from: int, to: int, stops := true):
     out.reverse()
     points.append_array(out)
     var halts := {}
-    for i in randi_range(1,2) if stops else 0:
+    for i in randi_range(1,2):
         var leg := randi_range(1,points.size()-3)
         points.insert(leg+1,points[leg].lerp(points[leg+1],randf_range(.25,.75)))
         # What was after the new point has moved on by one.
@@ -424,7 +389,7 @@ func stroll(delta: float, hero: Vector2, talking: String, people: Dictionary):
 
 func move(w: Dictionary, delta: float, hero: Vector2, talking: bool):
     w.moving = false
-    if talking or w.at.distance_to(hero) < NEAR and (voice == "" or walkers.get(voice) == w):
+    if talking or w.at.distance_to(hero) < NEAR:
         w.speed = 0.
         return
     if w.rest > 0.:
@@ -496,7 +461,8 @@ func paint(body: Node2D, id: String, talking: bool, time: float, hero: Vector2):
         return
     var row := 3
     var frame := 0
-    talking = talking or id == voice
+    var said := talking
+    talking = talking or id == saying
     if w.guide and id != "Antônio":
         # Row, frame and whether turned round.
         if w.pose.is_empty(): return
@@ -515,11 +481,11 @@ func paint(body: Node2D, id: String, talking: bool, time: float, hero: Vector2):
         body.draw_set_transform(Vector2.ZERO)
         return
     if w.seat:
-        sit(body,w,time,talking,hero)
+        sit(body,w,time,said or near == id,hero)
         return
     var flip: bool = w.scale == 1. and hero.x < w.at.x and not w.ghost and id != "Ramiro Milonga"
     var lift := 0.
-    if talking and w.scale > 1.: frame = [0,2,2,3,3,1,4,4,5,5,0,6,6,7,7,1][int(time*2.6)%16]
+    if (talking or id == near) and w.scale > 1.: frame = [0,2,2,3,3,1,4,4,5,5,0,6,6,7,7,1][int(time*2.6)%16]
     elif talking: frame = [0,1,2,2,3,0,4,4,5,5,0][int(time*3.2)%11]
     elif w.moving:
         row = 0 if w.heading == 0 else 1 if w.heading > 0 else 2
@@ -528,7 +494,7 @@ func paint(body: Node2D, id: String, talking: bool, time: float, hero: Vector2):
     elif moods.get(id,0) == 1 or id == "rosa": frame = int(time*5.)%8
     # Some have more than one set of gestures, and go from one to the other.
     if row == 3 and moods.has(id): frame = frame%8+8*int(moods[id])
-    elif row == 3 and talking and w.rows.talk > 8: frame += 8*(int(time*2.6/16.)%int(w.rows.talk/8))
+    elif row == 3 and (talking or id == near) and w.rows.talk > 8: frame += 8*(int(time*2.6/16.)%int(w.rows.talk/8))
     if w.ghost:
         lift = 6.+2.4*sin(time*1.6)+.6*sin(time*3.2)
     else:

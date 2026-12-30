@@ -491,7 +491,6 @@ class Page:
     var omen = null
     var screening = null
     var stroll := false
-    var crowd := false
     var words := {}
     var escort := false
     var guide = null
@@ -506,7 +505,7 @@ class Page:
     func state() -> String:
         var people := {}
         for id in ents: people[id] = {"x":ents[id].x,"y":ents[id].y,"vis":not id in unseen and not id in gone,"gone":id in gone,"name":id,"near":false,"suspect":false}
-        return JSON.stringify({"me":{"x":me.x,"y":me.y},"ents":people,"dark":dark,"rain":true,"weather":weather,"lang":"en","lead":lead,"game":game,"chatter":chatter,"guests":guests,"items":items,"omen":omen,"screening":screening,"stroll":stroll,"crowd":crowd,"words":words,"escort":escort,"guide":guide,"coronel":coronel,"ze":ze,"miss":miss,"fireflies":fireflies,"scene":{"x":17,"y":15,"name":"Scene"}})
+        return JSON.stringify({"me":{"x":me.x,"y":me.y},"ents":people,"dark":dark,"rain":true,"weather":weather,"lang":"en","lead":lead,"game":game,"chatter":chatter,"guests":guests,"items":items,"omen":omen,"screening":screening,"stroll":stroll,"words":words,"escort":escort,"guide":guide,"coronel":coronel,"ze":ze,"miss":miss,"fireflies":fireflies,"scene":{"x":17,"y":15,"name":"Scene"}})
     func step(x: int, y: int) -> String:
         steps.append(Vector2i(x,y))
         me = Vector2i(x,y)
@@ -1650,27 +1649,14 @@ func check_dream(scene: Node, page: Page, run: Callable):
     tell.call({"kind":"cult","deep":1,"end":"","fire":true,"dancers":1},true)
     run.call(.2)
     expect(scene.people["Seu Bento"] == link.NOWHERE and fire.dancers.size() == 1 and fire.dancers[0].come == 1.,"As it was left")
-    # People pass by on their usual walks, a few more than on other nights, with words of this one.
+    # People pass by just as on any other night, with words of this one.
     var bank = scene.bank
     var passers: Array = bank.CAST.keys().filter(func(id): return id != bank.SITTER and not bank.walkers[id].walk)
-    page.crowd = true
     page.words = {}
     for id in passers: page.words[id] = ["Of the dream."]
     tell.call(page.omen,true)
-    var passed := {}
-    var stood := {}
-    var longest := 0.
-    for i in 900:
-        run.call(.1)
-        for id in passers:
-            var w: Dictionary = bank.walkers[id]
-            if w.here and link.seen(scene,w.at): passed[id] = true
-            var waits: bool = w.here and not w.moving and bank.voice != id
-            stood[id] = stood.get(id,0.)+.1 if waits else 0.
-            longest = maxf(longest,stood[id])
-    expect(passed.size() >= 2,"Passers-by: %s" % [passed.keys()])
-    expect(longest < 4.,"Somebody stood still for %.1f s" % longest)
-    # Beside the player he speaks of tonight and gestures; while somebody else is being heard he does neither, and walks on.
+    run.call(.2)
+    # Beside the player he stops and speaks of tonight.
     var one: Dictionary = bank.walkers["Gaudério"]
     var beside := func():
         for id in passers: bank.walkers[id].here = false
@@ -1678,25 +1664,24 @@ func check_dream(scene: Node, page: Page, run: Callable):
         one.merge({"here":true,"stay":99.,"at":scene.hero+Vector2(60,0),"rest":0.},true)
     beside.call()
     run.call(.2)
-    expect(link.remark(scene) == ["Gaudério","Of the dream."] and bank.voice == "Gaudério" and not one.moving,"He stops and speaks: %s" % [link.remark(scene)])
+    expect(link.remark(scene) == ["Gaudério","Of the dream."] and not one.moving,"He stops and speaks: %s" % [link.remark(scene)])
     scene.actors["Lu"].modulate.a = 1.
     page.chatter = {"who":"me","text":"Listen."}
-    page.crowd = true
     tell.call(page.omen,false)
     beside.call()
     run.call(.2)
-    expect(bank.voice == scene.HERO and one.moving,"He does not wait for his turn: %s" % bank.voice)
-    # Two who talk out of the picture do not keep him quiet.
-    page.chatter = {"who":"guri","text":"Far away."}
-    page.ents.guri = link.cell_at(scene,scene.hero)+Vector2i(0,14)
-    tell.call(page.omen,false)
-    link.put(scene,"Guri",link.spot(scene,page.ents.guri,"Guri"))
-    scene.actors["Guri"].modulate.a = 1.
-    beside.call()
+    expect(bank.saying == scene.HERO and not one.moving,"He stops for him all the same: %s" % bank.saying)
+    # Whoever may be talked to is so while the others are heard.
+    var she: Dictionary = bank.walkers["Mãe Noemia"]
+    one.here = false
+    page.events.clear()
+    she.merge({"here":true,"stay":99.,"at":scene.hero+Vector2(130,0),"route":[scene.hero+Vector2(130,0),scene.hero+Vector2(-300,0)],"next":1,"way":1,"rest":0.},true)
     run.call(.1)
-    expect(link.remark(scene) == ["Gaudério","Of the dream."],"Heard above those who are far: %s" % [link.remark(scene)])
+    expect(page.events.has("near:Mãe Noemia") and she.moving,"She can be talked to while she walks up: %s" % [page.events])
+    run.call(3.)
+    expect(not she.moving and she.at.distance_to(scene.hero) <= bank.NEAR and link.visitor == "Mãe Noemia","And stops beside him")
+    she.here = false
     page.chatter = null
-    page.crowd = false
     page.words = {}
     page.gone = []
     page.dark.Q2 = false
