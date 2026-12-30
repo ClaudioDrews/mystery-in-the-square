@@ -1,4 +1,4 @@
-/* The nights of the cult and of the saucer, in this language: played to the end by somebody who only knows
+/* The nights of the saucer, in this language: played to the end by somebody who only knows
  * what the texts say, and checked for a single answer. Run by tests/run.js. */
 const assert = require('node:assert/strict');
 const E = require('../src/engine.js');
@@ -47,12 +47,6 @@ function deduce(g) {
         return NPCS.filter(x => slips(x) === 2);
     }
     if (c.play === 'missing') return [];
-    if (c.play === 'rite') {
-        const all = Strange.readings(g.story.said);
-        assert.equal(all.length, 1);
-        assert.deepEqual(all[0].order, g.story.order);
-        return [all[0].liar];
-    }
     assert.fail(c.play);
 }
 
@@ -238,7 +232,7 @@ function lastNight(g, ui, { share, line, lost = [], again = x => x, lamps = fals
 
 // The night of the shared dream accuses nobody: dream.test.js.
 const ids = Object.keys(Strange.NIGHTS).filter(id => id !== 'sonho'), tally = {};
-assert.equal(ids.length, 5);
+assert.equal(ids.length, 3);
 const chosen = ids.filter(id => !process.env.ONLY || id === process.env.ONLY);
 assert.ok(chosen.length);
 for (const [id, c] of Object.entries(Strange.NIGHTS).filter(([id]) => chosen.includes(id))) {
@@ -282,9 +276,9 @@ assert.ok(c.asks.length === 4 && cast.every(x => c.a[x].length === 4 && new Set(
         g.goLive(null, [0, 1, 2]);
         const again = () => { g.ui.closeDialog(); const s = g.save(); assert.ok(s); g = Stories.restore(id, ui, s); }, P = (k, v) => g.P(k, v);
         for (const k of ['context', 'open', 'open_hint', 'title']) ok(g.text(k));
-        assert.equal(g.weather, c.kind === 'cult' ? 'fog' : 'clear');
+        assert.equal(g.weather, 'clear');
         assert.ok(g.omen.kind === c.kind && g.omen.deep === 0);
-        const cells = [...g.items.map(i => i.lands || i), ...NPCS.map(x => g.ent[x]), ...Object.values(g.guests).filter(o => o.here)];
+        const cells = [...g.items, ...NPCS.map(x => g.ent[x]), ...Object.values(g.guests).filter(o => o.here)];
         assert.equal(new Set(cells.map(o => g.k(o))).size, cells.length, 'two things on one cell');
         t.played++;
         if (c.kind === 'saucer') {
@@ -330,62 +324,33 @@ assert.ok(c.asks.length === 4 && cast.every(x => c.a[x].length === 4 && new Set(
                 for (const { i, ask } of g.left(x)) if (!g.over) { choose(g, ask); g.heard[x][i] = ui.open?.text; }
                 if (!g.over && seed % 4 === 0 && ui.open.options.some(o => o.label === g.witnessAsk(x))) choose(g, g.witnessAsk(x));
             }
-            if (c.emi && seed % 3 === 0 && !g.over && g.guests.emi.here && !g.story.emi) {
-                // Dr. Emi: what he vouches for is true, he is asked each thing once, and he does some good.
-                assert.ok(g.story.friend !== g.story.culprit && !/\{/.test(g.callOf('emi')) && g.callOf('emi').length < 120);
-                to(g, () => g.guests.emi);
-                if (g.over) break;
-                g.talkGuest('emi');
-                for (const [ask] of c.emi.asks) if (!g.over) { choose(g, ask); assert.ok(!ui.open.options.some(o => o.label === ask)); }
-                if (g.over) break;
-                g.san = 40;
-                choose(g, c.emi.calm[0]);
-                assert.ok(g.over || g.san > 45, 'he calms nobody: ' + g.san);
-                if (g.over) break;
-                assert.equal(ui.open.options.some(o => o.label === c.emi.dark[0]), g.litCount() < 3);
-                assert.ok(g.diary().some(d => d.lines.some(l => l[0] === nm('emi'))));
-                t.emi = (t.emi || 0) + 1;
-                again();
-                assert.ok(g.guests.emi.here && g.story.emi.length === 5);
-            }
             if (!g.over && guard % 5 === 0) again(), g.heard = g.heard || {};
             if (!g.over && g.en < 14 && g.monster) g.useItem('monster');
         }
         if (g.over) { t.dark++; ok(ui.result.title); ui.result.text.forEach(ok); continue; }
         const who = deduce(g);
         if (c.men) assert.deepEqual(NPCS.map(x => g.heard[x].filter((t, i) => t === c.a[x][i][0]).length).sort(), [0, 0, 1, 1, 3]);
-        if (c.play !== 'rite') assert.equal(g.goal, P(c.men ? 'done_pieces' : 'done_' + c.play));
+        assert.equal(g.goal, P(c.men ? 'done_pieces' : 'done_' + c.play));
         assert.deepEqual(who, [g.story.culprit]);
         g.diary().forEach(s => { ok(s.title); s.lines.forEach(l => ok(l[1])); });
         const say = x => {
-            if (c.play === 'rite') return choose(g, nm(x)), choose(g, P('sure_yes'));
             to(g, () => g.ent[x]);
             if (g.over) return;
             g.talk(x);
             if (g.story.forgot?.[x]) choose(g, P('insist'));
             if (!g.over) choose(g, P('accuse')), choose(g, P('sure_yes'));
         };
-        if (c.play === 'rite') {
-            walk(g, p => p.x >= 14 && p.x <= 19 && p.y >= 11 && p.y <= 15);
-            if (g.over) { t.dark++; continue; }
-            const read = order => { g.act(P('rite')); const names = c.pages; for (const i of order) choose(g, g.capital(names[i])); };
-            if (!sure) { const san = g.san = 90; read([...g.story.order].reverse()); if (g.over) { t.dark++; continue; } assert.ok(g.san <= san - 15 && g.story.step === 'gather'); ui.closeDialog(); }
-            read(g.story.order);
-            if (g.over) { t.dark++; continue; }
-            assert.equal(g.story.step, 'name');
-        }
         if (!sure) {
             const wrong = NPCS.filter(x => x !== who[0]);
             g.san = 90;
             say(wrong[0]);
             if (g.over) { t.dark++; continue; }
             assert.ok(g.san <= 65 && g.story.cleared.length === 1);
-            if (seed % 2) { if (c.play === 'rite') g.act(P('rite_name')); say(wrong[1]); assert.ok(g.over && !ui.result.win && ui.result.vision === (c.kind === 'cult' ? 'rise' : 'tarp')); ui.result.text.forEach(ok); t.lost = (t.lost || 0) + 1; continue; }
-            if (c.play === 'rite') g.act(P('rite_name'));
+            if (seed % 2) { say(wrong[1]); assert.ok(g.over && !ui.result.win && ui.result.vision === 'tarp'); ui.result.text.forEach(ok); t.lost = (t.lost || 0) + 1; continue; }
         }
         say(who[0]);
         if (g.over && !ui.result.win) { t.dark++; continue; }
-        assert.ok(g.over && ui.result.win && ui.result.vision && ui.result.face === who[0] && ui.result.vision === ({ balao: 'hop', homens: 'call' }[id] || 'calm'));
+        assert.ok(g.over && ui.result.win && ui.result.vision && ui.result.face === who[0] && ui.result.vision === { balao: 'hop', homens: 'call' }[id]);
         ok(ui.result.title); ui.result.text.forEach(ok);
         t.won++; t.minutes.push(g.min); t.who.add(who[0]);
     }
@@ -393,7 +358,7 @@ assert.ok(c.asks.length === 4 && cast.every(x => c.a[x].length === 4 && new Set(
     const ui = page(), g = Stories.create(id, ui);
     g.start(5); g.goLive();
     for (let i = 0; i < 300 && !g.over; i++) { g.san = g.hp = 100; g.pay('wait'); }
-    assert.ok(g.over && ui.result.why === 'blackout' && ui.result.text[0].length > 100 && g.omen.end === (c.kind === 'cult' ? 'rise' : id === 'sinais' ? 'without' : 'tarp'));
+    assert.ok(g.over && ui.result.why === 'blackout' && ui.result.text[0].length > 100 && g.omen.end === (id === 'sinais' ? 'without' : 'tarp'));
     for (const why of ['wrong', 'sanity', 'health']) { g.story.last = 'bento'; ok(g.ending(false, why).text[0]); }
     // The cat is there whatever happens, and the men come with the tarpaulin.
     if (c.kind === 'saucer') assert.ok(g.guests.gato.here && !!g.guests.preto === (id !== 'sinais') && far(g.guests.gato, Strange.DISC) < 6);

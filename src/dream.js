@@ -1,4 +1,4 @@
-/* The first night of the cult: everybody is said to have had the same dream, and one of the five did not. Nobody is
+/* The night of the shared dream: everybody is said to have had the same dream, and one of the five did not. Nobody is
  * accused. The five are asked, a statuette and four pages are found, the last page tells of an Ankh buried by the fire, and whoever is shown the statuette runs off and
  * comes back in a hood, to dance around a green fire. A class on top of the strange nights (strange.js); its texts
  * are in "strange.nights.sonho" of the locales, and the square draws the fire (square/fire.gd). */
@@ -370,7 +370,6 @@
             luGreeting() { return this.lu.trust < 45 ? super.luGreeting() : this.W('lu_' + this.standing, this.sleeper && this.asleep); }
             luNextText() { return this.seeking ? this.W('hint_ankh') : this.W('think_' + this.standing, this.sleeper && this.asleep); }
             // --- Dr. Emi, who has one just like it
-            emiText(text) { return text; }
             emiExtras() {
                 return [...this.seeking ? [['ankh', this.W('ask_ankh'), () => this.c.emi.ankh]] : [], ...this.statue ? [['statue', this.W('show'), () => this.c.emi.statue]] : []];
             }

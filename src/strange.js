@@ -1,7 +1,7 @@
-/* The strange nights: a cult that calls something up out of the water, and a saucer on the lawn. In all
- * but the last one of the five regulars is not what they seem. Every story is another puzzle with a single
- * answer: match three signs, put pages in order, spot who is not from here, and find
- * out by asking eight people that it is none of them. Texts are in the "strange" part of the locales. The page and Godot learn from "omen" how it looks. */
+/* The strange nights: the shared dream (dream.js), with what it calls up out of the water, and the three nights of the
+ * saucer on the lawn. In the first two of those one of the five regulars is not what they seem. Each of the three is
+ * another puzzle with a single answer: spot who is not from here, match three pieces, and find out
+ * by asking eight people that it is none of them. Texts are in the "strange" part of the locales. The page and Godot learn from "omen" how it looks. */
 (function(root) {
     'use strict';
     const node = typeof module !== 'undefined' && module.exports;
@@ -27,35 +27,13 @@
     // The last night: who comes besides the five to be asked, and how many of the eight the companion takes on, at how many minutes each.
     const MORE = ['rimadora', 'flavio', 'ramiro'], SHARE = 4, INTERVIEW = 8;
 
-    /** Every order of a list. */
-    const orders = list => list.length < 2 ? [list] : list.flatMap((x, i) => orders([...list.slice(0, i), ...list.slice(i + 1)]).map(rest => [x, ...rest]));
-    const RULES = {
-        before: (at, a, b) => at(a) < at(b), next: (at, a, b) => at(b) === at(a) + 1,
-        first: (at, a) => at(a) === 0, last: (at, a) => at(a) === 3, notfirst: (at, a) => at(a) !== 0, notlast: (at, a) => at(a) !== 3
-    };
-    const holds = (order, { rule, a, b }) => RULES[rule](x => order.indexOf(x), a, b);
-    /** The orders in which exactly one of these statements is false, each with who made it. */
-    function readings(said) {
-        return orders([0, 1, 2, 3]).map(order => ({ order, liars: Object.keys(said).filter(x => !holds(order, said[x])) })).filter(r => r.liars.length === 1).map(r => ({ order: r.order, liar: r.liars[0] }));
-    }
-    /** Five statements about the order of four pages, one of them false, that leave one order and one liar. */
-    function riddle(dice, cast, liar) {
-        const all = Object.keys(RULES).flatMap(rule => [0, 1, 2, 3].flatMap(a => rule === 'before' || rule === 'next' ? [0, 1, 2, 3].filter(b => b !== a).map(b => ({ rule, a, b })) : [{ rule, a }]));
-        for (;;) {
-            const order = dice.shuffle([0, 1, 2, 3]), yes = dice.shuffle(all.filter(s => holds(order, s))), no = dice.shuffle(all.filter(s => !holds(order, s)));
-            const said = Object.fromEntries(cast.map(x => [x, x === liar ? no.pop() : yes.pop()])), found = readings(said);
-            // Nobody gives the whole answer away: the ends of the order are named at most twice.
-            if (found.length === 1 && Object.values(said).filter(s => s.rule === 'first' || s.rule === 'last').length < 3)
-                return { order, said };
-        }
-    }
     /** The classes, one for each story, on top of what all tales share. */
     function kinds(Tale, { nm, T, fill, far, topicOf, NPCS, NODES, NODE_IDS, S }) {
         const PLACES = NODE_IDS.filter(n => n !== 'teatro');
         // How much longer than usual the lamps last.
-        const LAMPS = { signs: 1.3, rite: 1, local: 1.3, missing: 1.3 };
-        const EMI_COMES = 3, EMI_CALMS = 12;
-        const MEN = ['preto', 'preto2'], MEN_COME = [8, 15, 22], MEN_TAKE = 11, TIDE = 7;
+        const LAMPS = { signs: 1.3, local: 1.3, missing: 1.3 };
+        const EMI_COMES = 3;
+        const MEN = ['preto', 'preto2'], MEN_COME = [8, 15, 22], MEN_TAKE = 11;
 
         class Night extends Tale {
             constructor(ui, id) { super(ui); if (id) this.tale = id; }
@@ -89,7 +67,7 @@
                 this.initWorld(w, 'mvp');
                 this.found = { obj: true, peg: true, frg: true, odr: true };
                 const dice = this.dice = E.RNG((w.seed ^ 0x1947) >>> 0), pilot = c.play === 'missing' && this.besidePilot(), [drawn, ...others] = dice.shuffle(NPCS), culprit = c.play === 'missing' ? 'gato' : drawn;
-                this.story = { id: this.tale, step: this.cult ? 'gather' : 'look', notes: [], told: {}, witnessAware: {}, tries: 0, culprit, answers: {}, cleared: [], ...this.plot(dice, culprit, others) };
+                this.story = { id: this.tale, step: 'look', notes: [], told: {}, witnessAware: {}, tries: 0, culprit, answers: {}, cleared: [], ...this.plot(dice, culprit, others) };
                 const occ = this.occupied(), places = dice.shuffle(PLACES), witness = dice.shuffle(NPCS), clues = this.clues, dig = dice.int(0, clues.length - 1);
                 occ.add(this.k(this.p));
                 if (pilot)
@@ -97,9 +75,7 @@
                 for (let y = DISC.y - 1; y <= DISC.y + 1; y++)
                     for (let x = DISC.x - 1; x <= DISC.x + 1; x++)
                         occ.add(x + ',' + y);
-                this.items = clues.map((clue, i) => ({ id: 'clue' + i, clue: i, quest: true, kind: clue.kind === 'odd' ? 'quest' : clue.kind, how: i === dig && !clue.tide ? 'dig' : 'ground', found: false, node: places[i], witness: witness[i], ...this.cellIn(places[i], occ) }));
-                // What the water brings is not there yet.
-                clues.forEach((clue, i) => { if (clue.tide) { const { x, y } = this.items[i]; Object.assign(this.items[i], { x: null, y: null, lands: { x, y } }); } });
+                this.items = clues.map((clue, i) => ({ id: 'clue' + i, clue: i, quest: true, kind: clue.kind === 'odd' ? 'quest' : clue.kind, how: i === dig ? 'dig' : 'ground', found: false, node: places[i], witness: witness[i], ...this.cellIn(places[i], occ) }));
                 if (c.men)
                     // The round one is with the cat, and nobody but he gives it back.
                     Object.assign(this.items[BALL], { x: null, y: null, how: 'cat' });
@@ -113,11 +89,6 @@
                     this.guests = { gato: { ...SPOTS[spot], here: true } };
                     occ.add(this.k(SPOTS[spot]));
                     Object.assign(this.story, { spot, sighted: dice.shuffle(NPCS).slice(0, 2), catAsked: [] });
-                }
-                if (c.emi) {
-                    // He comes a little later; what he knows is true: one who has nothing to do with it.
-                    this.guests = { emi: { x: 0, y: 0, here: false } };
-                    this.story.friend = others[0];
                 }
                 if (c.men) {
                     this.items.push({ id: 'news', kind: 'paper', quest: true, how: 'ground', found: false, node: places.at(-1), ...this.cellIn(places.at(-1), occ) });
@@ -159,11 +130,6 @@
             plot(dice, culprit, others) {
                 const { play } = this.c;
                 if (play === 'signs') {
-                    // Whoever it is fits all three; each of the others fails exactly one.
-                    if (!this.c.men) {
-                        const fails = dice.shuffle([0, 1, 2]);
-                        return { odd: Object.fromEntries(others.map((x, i) => [x, [fails[i] ?? dice.int(0, 2)]])), forgot: {}, visits: 0, visited: dice.shuffle(NPCS) };
-                    }
                     // All three know the pilot. One of them stirs for each of two others, by chance, and none for the rest.
                     const chance = dice.shuffle([0, 1, 2]);
                     return { odd: Object.fromEntries(others.map((x, i) => [x, [0, 1, 2].filter(n => i > 1 || n !== chance[i])])), forgot: {}, visits: 0, visited: dice.shuffle(NPCS) };
@@ -172,8 +138,6 @@
                     // Whoever learnt it all from the guide gives themselves away in two of the four things, and nobody else in any.
                     return { odd: { [culprit]: dice.shuffle([0, 1, 2, 3]).slice(0, 2) } };
                 }
-                if (play === 'rite')
-                    return riddle(dice, NPCS, culprit);
                 // Which sign of the order is on which scrap, and whom the companion is asking.
                 return { signs: dice.shuffle([0, 1, 2, 3, 4, 5]), team: { queue: [], who: null, since: 0, n: 0 } };
             }
@@ -181,7 +145,7 @@
                 const { play, clues } = this.c;
                 if (play === 'missing')
                     return Array.from({ length: 5 }, () => ({ kind: 'quest', name: this.P('scrap_name'), look: this.P('scrap_look') }));
-                return (clues || []).map((clue, i) => ({ ...clue, tide: this.tale === 'mare' && i > 0 }));
+                return clues || [];
             }
             get hunted() { return this.items.filter(i => i.clue != null); }
             get have() { return this.hunted.filter(i => i.found); }
@@ -191,13 +155,6 @@
                 this.soaked = false;
                 this.setSky(this.cult ? 'fog' : 'clear');
                 this.forecast = [];
-            }
-            /** Nothing else is dropped where the water will leave something. */
-            scatter(...args) {
-                const wet = this.items.filter(i => i.lands);
-                wet.forEach(i => Object.assign(i, i.lands));
-                super.scatter(...args);
-                wet.forEach(i => Object.assign(i, { x: null, y: null }));
             }
             /** What the page and the square show of it. */
             get omen() {
@@ -210,25 +167,17 @@
             the(x) { return NPCS.includes(x) ? Localization.t('game.the_' + x) : nm(x); }
             // --- what can be asked of each of them
             questions(x) {
-                const { play, topics, ask } = this.c, found = i => this.items.some(o => o.clue === i && o.found);
+                const { play, topics } = this.c, found = i => this.items.some(o => o.clue === i && o.found);
                 if (this.story.step === 'look' || this.story.step === 'cat')
                     return [];
                 if (play === 'missing')
                     return this.c.asks.map((ask, i) => ({ i, ask }));
                 if (play === 'signs')
                     return this.clues.map((clue, i) => ({ i, ask: clue.ask })).filter(({ i }) => found(i));
-                if (play === 'local')
-                    return topics.map((t, i) => ({ i, ask: t.ask }));
-                if (play === 'rite')
-                    return this.have.length ? [{ i: 0, ask }] : [];
-                return [{ i: 0, ask }];
+                return topics.map((t, i) => ({ i, ask: t.ask }));
             }
             answer(x, i) {
-                const { play, a, pages, say } = this.c, odd = !!this.story.odd?.[x]?.includes(i);
-                if (play === 'rite') {
-                    const { rule, a: p, b } = this.story.said[x];
-                    return this.capital(fill(a[x], { s: fill(say[rule], { a: pages[p], b: pages[b] }) }));
-                }
+                const { play, a } = this.c, odd = !!this.story.odd?.[x]?.includes(i);
                 return play === 'missing' ? a[x][i] : a[x][i][+odd];
             }
             /** A word put into a sentence may come to stand at the start of one. */
@@ -246,9 +195,9 @@
                 if (step === 'gather' && this.c.men && (!this.complete || this.silent.length))
                     return this.nextPiece();
                 // Everything has been found and asked: what is left is to compare.
-                if (step === 'gather' && this.c.play !== 'rite' && this.complete && !this.silent.length)
+                if (step === 'gather' && this.complete && !this.silent.length)
                     return this.P(this.c.men ? 'done_pieces' : 'done_' + this.c.play);
-                return this.P('goal_' + (step === 'look' ? 'look' : step === 'name' ? 'name' : this.c.play));
+                return this.P('goal_' + (step === 'look' ? 'look' : this.c.play));
             }
             get lastGoal() {
                 const { step, read } = this.story, item = this.items.find(i => i.id === 'churu');
@@ -322,9 +271,7 @@
                     list.push({ label: this.P('disc'), fn: () => { this.ui.log(this.c.disc, 'dim'); this.ui.update(); } });
                 else if (this.atDisc)
                     list[this.story.step === 'look' ? 'unshift' : 'push']({ main: this.story.step === 'look', label: this.P('disc'), cost: this.story.step === 'look' ? 'examine' : undefined, fn: () => this.lookAtDisc() });
-                if (this.atBasin && this.c.play === 'rite' && this.complete)
-                    list.unshift({ main: true, label: this.P(this.story.step === 'name' ? 'rite_name' : 'rite'), fn: () => this.story.step === 'name' ? this.askLiar() : this.recite([]) });
-                else if (this.atBasin)
+                if (this.atBasin)
                     list.push({ label: this.P('water'), cost: 'topic', fn: () => this.lookAtWater() });
                 return list;
             }
@@ -640,23 +587,12 @@
             look(i) { return this.clues[i].look; }
             // --- the night goes on
             afterAdvance() {
-                if (this.tale === 'mare')
-                    this.rise();
                 if (this.c.men)
                     this.menAtWork();
                 if (this.c.emi)
                     this.emiComes();
                 if (this.c.play === 'missing')
                     this.interviewing();
-            }
-            /** The water leaves the second thing after a while and the third with the first lamps that go out. */
-            rise() {
-                const due = 1 + (this.min >= TIDE) + (this.litCount() < 4);
-                for (const item of this.hunted.slice(1, due))
-                    if (item.x == null && !item.found) {
-                        Object.assign(item, item.lands);
-                        this.ui.log(this.capital(this.P('tide', { place: NODES[item.node].locationPhrase })), 'warn');
-                    }
             }
             /** Dr. Emi, who has loved these myths for twenty years, on the nights they are true. */
             emiComes() {
@@ -667,10 +603,6 @@
                 occ.add(this.k(this.p));
                 Object.assign(emi, this.beside({ x: BASIN.x0, y: BASIN.y1 + 1 }, occ), { here: true });
                 this.ui.log(this.c.emi.arrives, 'npc');
-            }
-            emiText(text) {
-                const who = Localization.t('game.the_' + this.story.friend);
-                return text.replace(/(^|[.!?]\s|“)?\{who\}/g, (_, start) => start == null ? who : start + who[0].toUpperCase() + who.slice(1));
             }
             /** What else there is to ask him on this night. */
             emiExtras() { return []; }
@@ -685,25 +617,18 @@
                     }, ...more });
                 for (const [key, ask, answer] of this.emiExtras())
                     say(key, ask, answer, { hot: true });
-                emi.asks.forEach(([ask, answer], i) => say(i, ask, () => {
-                    const said = this.emiText(answer);
-                    if (i === emi.fact)
-                        this.note('emi', said);
-                    return said;
-                }, { hot: i === emi.fact }));
+                emi.asks.forEach(([ask, answer], i) => say(i, ask, () => answer));
                 say('calm', emi.calm[0], () => {
-                    const san = Math.min(emi.calms || EMI_CALMS, 100 - Math.ceil(this.san));
+                    const san = Math.min(emi.calms, 100 - Math.ceil(this.san));
                     this.san += san;
                     return `${emi.calm[1]} (+${san} ${Localization.t('game.unit_sanity')})`;
                 }, { hot: this.san < 60 });
-                if (emi.dark && this.litCount() < 3)
-                    say('dark', emi.dark[0], () => this.emiText(emi.dark[1]));
                 o.push(this.leaving());
-                this.ui.dialog({ who: 'emi', q, text: text || this.emiText(this.c.emi.call), options: o });
+                this.ui.dialog({ who: 'emi', q, text: text || emi.call, options: o });
                 this.ui.update();
             }
             /** Over his head only the beginning of it. */
-            callOf(x) { return x === 'emi' ? this.emiText(this.c.emi.call).match(/^.*?[.!?](?=\s|$)/)[0] : super.callOf(x); }
+            callOf(x) { return x === 'emi' ? this.c.emi.call.match(/^.*?[.!?](?=\s|$)/)[0] : super.callOf(x); }
             roleOf(x) { return x === 'emi' ? Localization.campaign.common.role.emi : super.roleOf(x); }
             /** The men in black make one regular after another forget, and take what is left lying about. */
             menAtWork() {
@@ -861,7 +786,7 @@
                     o.push(askCat);
                 if (NPCS.includes(x))
                     o.push({ label: Localization.t('game.free_conversation_1377'), cost: 'free', fn: () => this.ui.freeAsk(x) });
-                if (this.c.play !== 'rite' && st.step === 'gather' && asked.length && !blank && !st.cleared.includes(x))
+                if (st.step === 'gather' && asked.length && !blank && !st.cleared.includes(x))
                     o.push({ label: this.P('accuse'), fn: () => this.confirm(x) });
                 o.push(this.leaving());
                 this.ui.dialog({ who: x, q, text: text || (blank ? this.P('forgot') : this.opening(x)), options: o });
@@ -888,7 +813,7 @@
             confirm(x) {
                 this.ui.dialog({ who: x, text: this.P('sure', { who: nm(x) }), options: [
                         { label: this.P('sure_yes'), hot: true, fn: () => this.nameOne(x) },
-                        { label: this.P('sure_no'), fn: () => this.c.play === 'rite' ? this.askLiar() : this.menuNPC(x, null) }
+                        { label: this.P('sure_no'), fn: () => this.menuNPC(x, null) }
                     ] });
             }
             nameOne(x) {
@@ -915,43 +840,13 @@
                     this.blackout(q);
                 this.ui.update();
             }
-            // --- the rite: four pages, one after another
-            recite(done) {
-                if (this.over || !this.atBasin)
-                    return this.ui.closeDialog();
-                const { pages } = this.c, left = [0, 1, 2, 3].filter(i => !done.includes(i));
-                if (!left.length)
-                    return this.recited(done);
-                this.ui.dialog({ who: 'me', text: this.P('rite_pick', { done: done.length ? this.capital(done.map(i => pages[i]).join(', ')) + '.' : this.P('rite_start'), n: done.length + 1 }), options: [
-                        ...left.map(i => ({ label: this.capital(pages[i]), fn: () => this.recite([...done, i]) })), this.leaving()
-                    ] });
-            }
-            recited(done) {
-                this.pay('examine');
-                if (this.over)
-                    return;
-                if (done.some((p, i) => p !== this.story.order[i])) {
-                    const text = this.P('rite_wrong');
-                    this.san = Math.max(1, this.san - 15);
-                    this.ui.log(text, 'warn');
-                    this.ui.dialog({ who: 'me', text, options: [this.leaving()] });
-                    return this.ui.update();
-                }
-                this.story.step = 'name';
-                this.ui.log(this.P('rite_right'), 'clue');
-                this.askLiar();
-                this.ui.update();
-            }
-            askLiar() {
-                this.ui.dialog({ who: 'me', text: this.P('rite_right'), options: [...NPCS.filter(x => !this.story.cleared.includes(x)).map(x => ({ label: nm(x), fn: () => this.confirm(x) })), this.leaving()] });
-            }
             // --- the companion, who knows where the search stands
             luGreeting() { return this.lu.trust < 45 ? super.luGreeting() : this.luNextText(); }
             luNextText() {
                 if (this.c.play === 'missing')
                     return this.luLast();
                 const { step } = this.story, [who] = this.silent, missing = this.hunted.filter(i => !i.found);
-                const key = step === 'look' ? 'lu_look' : step === 'cat' ? this.story.churu ? 'lu_churu' : 'lu_cat' : step === 'name' ? 'lu_name' : missing.some(i => i.how === 'men') ? 'lu_men' : missing.some(i => i.x != null) ? 'lu_find' : missing.some(i => i.how === 'cat') ? this.story.churu ? 'lu_churu' : 'lu_ball' : who ? 'lu_ask' : missing.length ? 'lu_tide' : this.c.play === 'rite' ? 'lu_rite' : 'lu_say';
+                const key = step === 'look' ? 'lu_look' : step === 'cat' ? this.story.churu ? 'lu_churu' : 'lu_cat' : missing.some(i => i.how === 'men') ? 'lu_men' : missing.some(i => i.x != null) ? 'lu_find' : missing.some(i => i.how === 'cat') ? this.story.churu ? 'lu_churu' : 'lu_ball' : who ? 'lu_ask' : 'lu_say';
                 return (key === 'lu_find' && this.witnessHint()) || this.P(key, { who: who && nm(who) });
             }
             luLast() {
@@ -978,10 +873,10 @@
                 return list;
             }
             /** How the square looks behind the last page. */
-            lastPicture(win, why) { return ENDS[this.tale] ? ENDS[this.tale][+!win] : win ? 'calm' : why === 'blackout' || why === 'wrong' ? 'rise' : ''; }
+            lastPicture(win) { return ENDS[this.tale][+!win]; }
             finish(win, why) {
                 if (!this.over)
-                    this.last = this.lastPicture(win, why);
+                    this.last = this.lastPicture(win);
                 if (ENDS[this.tale])
                     this.gatherRound(win);
                 super.finish(win, why);
@@ -1007,7 +902,7 @@
         const Dream = dream(Night, { Localization, nm, fill, far, E, NPCS, NODES, NODE_IDS, GHOSTS: (node ? require('./game.js') : root.GameAPI).GHOSTS, S });
         return Object.fromEntries(Object.entries(NIGHTS).map(([id, c]) => [id, c.play === 'dream' ? Dream : Night]));
     }
-    const api = { load: () => load(root), NIGHTS, DISC, SPOTS, kinds, readings, MORE };
+    const api = { load: () => load(root), NIGHTS, DISC, SPOTS, kinds, MORE };
     if (node)
         module.exports = api;
     else

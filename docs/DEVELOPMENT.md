@@ -21,7 +21,8 @@ src/
   engine.js          Procedural world, evidence and solvers
   game.js            Gameplay, social and strategic systems
   stories.js         Sundial, period cases and shared story rules
-  strange.js         Cult and saucer stories
+  strange.js         Saucer stories, and what the shared dream takes from them
+  dream.js           The night of the shared dream
   campaigns.js       Carmen, the notaries and the four special nights
   clear.js           Every crime of the library: one question, one rule, five faces ruled out with a reason, and an accusation that must be explained. The case itself (HERE says whose victim died in the square) decides whether it begins at a known place or with a thing to be found
   stroll.js          Mystery 0, the walk: no crime, real clock, only talk; what Antônio says of each monument, the Coronel to everybody, Zé Pilintra to Lu, and Miss Orlanda to Cláudio. Everybody else talks from the trees in `walk` of the locales (docs/walk-dialogues/README.md)
@@ -52,7 +53,7 @@ CI runs the tests and builds the page; `.github/workflows/pages.yml` builds and 
 - `L(key)` resolves player-facing messages. `R(key)` resolves language-specific regular expressions. See `src/localization.js` for the exact API.
 - Update both catalogs together, preserving matching keys, interpolation variables and rule identifiers.
 - Keep canonical facts independent of display text. Model response fields and enumerated values use English in both locales.
-- Preserve proper names and stable legacy IDs. All 42 cases are bilingual. A challenge code selects the case, lead, mode and seed.
+- Preserve proper names and stable legacy IDs. All 40 cases are bilingual. A challenge code selects the case, lead, mode and seed.
 
 ## AI integration
 

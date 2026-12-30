@@ -2490,8 +2490,6 @@
     "library.campaign_notary_about": "Men in suits go up and down through hatches that open for nobody else. Under the square, everything is settled in three copies.",
     "library.campaign_saucer": "The flying saucer",
     "library.campaign_saucer_about": "Something has fallen on the grass. The official note says it is a balloon, and people are on their way to make sure nobody says otherwise.",
-    "library.campaign_cult": "The cult of the pond",
-    "library.campaign_cult_about": "They say the whole town had the same dream. In the square there are sheets nobody can read, a green fire on the lawn, and somebody knocking from inside the water.",
     "spy.album": "Finds",
     "spy.album_empty": "Nothing yet. The square hides things in every case.",
     "spy.album_note": "Each thing you find keeps a story of Pelotas. They are facts with a source; what is only told around here is said to be so. Once found, it is yours and never lies on the ground again.",
@@ -2946,9 +2944,7 @@
     "period.lu_ask": "\"We have the questions. {who} still has to answer them all.\"",
     "period.lu_say": "\"We have heard everyone. See in the diary who fits all three clues, and let us tell Simões.\"",
     "period.bench": "That bronze one sat down after me and has already heard more than I have.",
-    "strange.hud_signs": "Clues",
     "strange.hud_pieces": "Pieces",
-    "strange.hud_rite": "Pages",
     "strange.hud_local": "Talks",
     "strange.ask": "Seen anything strange around here?",
     "strange.saw.bento": "There is something lying {place}. It isn’t from here. I know what’s from here.",
@@ -2962,7 +2958,6 @@
     "strange.sure": "{who}? Once said, it can’t be unsaid.",
     "strange.sure_yes": "Be sure",
     "strange.sure_no": "Think a little longer",
-    "strange.wrong_cult": "{who} laughs, then sees you mean it, and stops. Wrong. Down below something claps slowly, and a whole sector goes dark. (−25 sanity) There is one more chance.",
     "strange.wrong_saucer": "{who} looks down, counts five fingers on each hand and feels sorry for you. Wrong. The saucer lets out an electric sigh, and a whole sector goes dark. (−25 sanity) There is one more chance.",
     "strange.cleared": "You’ve already asked me that. I’m still from here.",
     "strange.disc": "Examine the saucer",
@@ -2977,13 +2972,6 @@
     "strange.omen_2": "From the fountain too. The Nereids pretend not to see. In the dark there are people standing who are not people.",
     "strange.omen_3": "One sector left. From very far and very deep, somebody says the name of the square with an accent of water.",
     "strange.dark_step": "In the dark, wet footsteps draw away. They stop when you stop.",
-    "strange.tide": "The water in the fountain rises, spills over and goes back. Something that wasn’t there before was left {place}.",
-    "strange.rite": "Read the pages aloud",
-    "strange.rite_pick": "{done}\nWhich is page number {n}?",
-    "strange.rite_start": "The water of the fountain stops falling, in mid-air, to listen.",
-    "strange.rite_wrong": "The last word comes out wrong, and down below something repeats it, in your voice. (−15 sanity) That is not the order.",
-    "strange.rite_right": "All four pages fall silent at once. One thing is missing: the book only closes on the name of whoever opened it. Who lied about the order?",
-    "strange.rite_name": "Say who opened the book",
     "strange.men_in": "Two men in black are talking to {who}. Not a sound. One of them flicks a lighter with no cigarette, and {who} smiles at the flame.",
     "strange.men_took": "The men in black pick something up, wipe it with a handkerchief and put it in the briefcase: {name}.",
     "strange.forgot": "Balloon. It was a balloon. What balloon? Lovely, that balloon.",
@@ -3014,10 +3002,7 @@
     "strange.men_can": "Trade it for a can of Monster",
     "strange.men_canned": "The two hold the green can up to the light. “Now this is not of this world.” They hand the piece over without a receipt.",
     "strange.goal_look": "Examine the saucer, on the lawn near the bust of Dr. Urbano.",
-    "strange.goal_signs": "Find the three things and ask all five about each. Only one person fits all three.",
     "strange.goal_pieces": "Find the pieces of the saucer before the men in black do. Ask people, or let Christopher sniff.",
-    "strange.goal_rite": "Find the four pages, hear all five about the order and read them beside the fountain. One person is lying.",
-    "strange.goal_name": "Beside the fountain, say who lied about the order of the pages.",
     "strange.goal_local": "Talk to the five about the four things in the guide. Whoever is from here answers like it. Whoever came in the saucer puts on a good act, but not in everything.",
     "strange.hud_missing": "Interviews",
     "strange.hud_count": "{n}/{all} · scraps {k}/5",
@@ -3092,7 +3077,6 @@
     "strange.cat_book": "{me}: “Hmm... An alien booklet. Only a cat could translate this. I had better get hold of some Churu. I wonder if {lu} has any?”",
     "strange.goal_cat": "Talk to {lu} and ask for a Churu. Only a cat can translate the booklet from the saucer.",
     "strange.goal_churu": "Find the black cat and offer him the Churu. Somebody in the square may have seen where he is.",
-    "strange.done_signs": "You have asked everything. Open the diary and compare: only one person fits all three things. Say so face to face.",
     "strange.done_pieces": "You have shown everything. Open the diary and compare: all three pieces came alive for one person only. Say so face to face.",
     "strange.done_local": "You have heard all five. Open the diary and compare the answers with the guide. Then tell whoever it is, face to face.",
     "strange.lu_cat": "\"A booklet from a flying saucer, written in who knows what. That is a job for a cat, {me}. And cats do not work for free.\"",
@@ -3184,20 +3168,15 @@
     ],
     "strange.lu_look": "\"The saucer, {me}! First the saucer! Sorry. The saucer, please.\"",
     "strange.lu_find": "\"There are still things lying about. Ask people, or let Christopher sniff. His hair is standing on end, but he’s working.\"",
-    "strange.lu_tide": "\"The water has yet to rise. Meanwhile, ask people about what we already have.\"",
     "strange.lu_men": "\"The men in black have a piece in their briefcase. You can sign their paper, or offer a Monster. Everybody has a price, even people who don’t exist.\"",
     "strange.lu_ask": "\"We still haven’t heard all that {who} has to say.\"",
     "strange.lu_say": "\"We’ve heard everyone. Take a good look at the diary: only one person is left. Then we take a deep breath and say it.\"",
-    "strange.lu_rite": "\"We have the pages and the theories. Try each order against all five: in the right one, only one person is lying. Then, the fountain.\"",
-    "strange.lu_name": "\"The book is waiting for a name, {me}. Don’t keep the book waiting.\"",
     "strange.d_clues": "What turned up",
     "strange.d_said": "What each of them said",
     "strange.end_title": "{title}: {who}",
     "strange.lost_title_cult": "He is awake",
     "strange.lost_title_saucer": "It was a balloon",
     "strange.lost_blackout_cult": "The last lamp goes out, and the sky grows shoulders. Over the roofs of the Grande Hotel something green and immense straightens up, like someone who slept badly for many aeons. From the fountain, the drains and the windows comes one voice, in the tone of a clerk reading the minutes: “What lies, let it rise. What guards, let it open. So ordered.” {lu} squeezes your hand. The hand is wet.",
-    "strange.lost_wrong_cult": "It wasn’t {who} either. After a second wrong accusation, whoever was calling no longer needs to hide. In the middle of the square somebody folds a coat with care, like a person who has come home, and the lights go out one by one, in no hurry.",
-    "strange.lost_sanity_cult": "You begin to understand the words of the choir. {lu} takes you away from the water by the arm, loudly singing something else. Behind you, the choir picks up the new song.",
     "strange.lost_sanity_sonho": "You only wanted to see the face of one of them. Before you know it your shoes are at the edge of the lawn, neatly side by side, and the grass is cold. There was a gap in the ring, the size of a person. {lu} shouts your name from the path. It is a nice name. It must be somebody’s.",
     "strange.lost_health_cult": "The body gives up before the mind does. {lu} drags you to the Grande Hotel, and the window shows you the rest.",
     "name.samman": "Dr. Samantha Samman",
@@ -6272,207 +6251,6 @@
           "dance": "They’re dancing over there on the lawn, and not a note of music. I’ve seen weddings like that. They didn’t end well.",
           "ankh": "The chanting of that ring around the bonfire is driving me mad."
         }
-      },
-      "mare": {
-        "kind": "cult",
-        "play": "signs",
-        "title": "High Tide in the Square",
-        "blurb": "Pelotas has no tide. Even so, for three nights the water in the fountain has been rising and falling on schedule, and someone leaves the door open for what comes in with it.",
-        "lead": "{lu} dips two fingers in the fountain and tastes. \"Salty, {me}. The lagoon is a long way off, and the fountain is salty. Somebody has made a deal with the people down below. They pay in gold. I would like to know what they get. The church choir is three names short, and nobody has asked.\"",
-        "hint": "One thing already lies in the square. The others come with the water: when it rises, somebody with gills leaves something behind.",
-        "clues": [
-          {
-            "kind": "odd",
-            "name": "Tiara of pale gold",
-            "look": "A tiara of whitish gold, worked with waves and with fish that look back at you. It fits no head. It almost does. One feels like trying it on again tomorrow.",
-            "ask": "Ever had a present from someone you don’t know?"
-          },
-          {
-            "kind": "odd",
-            "name": "Sodden shoe",
-            "look": "One shoe, full of salt water. Next to it, broad footprints with skin between the toes. The two trails leave the fountain side by side, like people chatting. On the way back, the shoe has a broader tread.",
-            "ask": "May I see your shoes?"
-          },
-          {
-            "kind": "paper",
-            "name": "Tide table",
-            "look": "A tide table for a town with no sea. Tonight’s hour is circled, and beside it, in pencil: “bring a towel”. Below, fainter: “tell nobody at home. Who, at home?”",
-            "ask": "What time is the tide tonight?"
-          }
-        ],
-        "a": {
-          "bento": [
-            [
-              "Someone left a bracelet in my booth. Heavy, yellow, with a note: “For the gentleman who says good evening.” Nobody had left me anything in a long while.",
-              "A box came to the gatehouse for the day guard. I took it round to his house unopened."
-            ],
-            [
-              "They’re wet. I stepped in a puddle. A puddle with stairs in it.",
-              "Go ahead. Dry and polished. A gatekeeper’s shoes don’t know the street."
-            ],
-            [
-              "Seven past eleven. That is, so I heard. Gates keep hours too.",
-              "Tide? What we get here is floods. Those don’t make appointments."
-            ]
-          ],
-          "fiscal": [
-            [
-              "There is a gold coin on record, in an envelope with no sender. It is in the process of being declared. A slow process.",
-              "A civil servant accepts no gifts. I once returned a calendar."
-            ],
-            [
-              "Wet, yes. I hung the socks on the fountain railings. The red one’s my daughter’s. Picked one of each pair in the dark.",
-              "Shoes compliant. Dry soles, double knots."
-            ],
-            [
-              "Twenty-three hours and seven minutes. Public information, I believe.",
-              "The municipality has no tide. One was applied for, and denied."
-            ]
-          ],
-          "tereza": [
-            [
-              "A brooch wrapped in seaweed. No signature. I pinned it here inside my coat. The point hurts less that way.",
-              "The last was a bouquet, in 1961. And I did know him: it was for the woman next door."
-            ],
-            [
-              "Oh, never mind those. I went to dip my feet. The water was so talkative.",
-              "My best ones, dry and too tight. I suffer elegantly."
-            ],
-            [
-              "Seven past eleven, don’t be late. Oh dear. Forget I said that.",
-              "The tide is out at Cassino beach, my dear. Here we only quarrel with the rain."
-            ]
-          ],
-          "guri": [
-            [
-              "A ring, boss. Angel investor. Well, not exactly an angel. But the only one who ever read my pitch to the end.",
-              "A present? All I ever get is bills. Those have a sender."
-            ],
-            [
-              "Wet sneakers are a trend. They even come with a hint of harbour.",
-              "Look: spotless. Bought on credit, I can’t even step hard."
-            ],
-            [
-              "Seven past eleven. It’s in my calendar as “board meeting”.",
-              "I don’t know. Never seen the water rise here. Now you’ve got me worried. My thermos is on the ground."
-            ]
-          ],
-          "leitor": [
-            [
-              "A golden paperweight, shaped like a fish. Holds the paper down well. Stares too much.",
-              "The bank gave me a pen with no ink. I have accepted nothing since."
-            ],
-            [
-              "They got wet. I was reading at the edge of the fountain, and the fountain was reading along.",
-              "Dry. I’ve been on this bench an hour waiting for the rain to ease so I can cross."
-            ],
-            [
-              "Seven past eleven. It was in the paper. Tomorrow’s.",
-              "The paper gives the tide for Rio Grande. For us it only gives the humidity."
-            ]
-          ]
-        },
-        "reveal": {
-          "bento": "They knock politely and ask to come in. Nobody had asked in years. I opened. Then I began counting the ones who left, and the sum would not come out.",
-          "fiscal": "I signed the first receipt with the pen at the counter. Want to see the carbon copy? Under my name is my daughter’s. I covered it with my hand and signed the second one.",
-          "tereza": "They promised that down there nobody grows old, my dear, and that my dead were all there, nicely kept. I went to look. They were. Not one of them was dancing.",
-          "guri": "It was exports, boss. I sent night, they sent gold. Then they started asking for neighbours. With names and addresses. I was going to stop. I swear I was going to stop after the next one.",
-          "leitor": "I was laid off up here. Down there they were hiring. They wanted experience as a teller. They asked if I would be leaving anyone behind, and my hesitation was taken down as a yes."
-        },
-        "end": "At seven past eleven the water in the fountain rises by an inch, waits and goes down. Fresh again. From the lawns comes a patter of broad feet leaving. One of them turns and waves, not quite sure how waving is done. It wears a church choir gown, and nobody in the square can recall the name.",
-        "coda": "The tiara was left in a jar at the lost property office, with a label: “Return to owner only. Check the hands.” In the mornings the glass is fogged from the inside.",
-        "emi": {
-          "arrives": "On the step of the fountain sits Dr. Emi, sleeves rolled up, a folded towel on his lap. There is dry salt on his wrist, and he has no patience for the way the water shines.",
-          "call": "Bah, before anybody adds one more name to this story: I have been with {who} for the last hour. No deal was made there. You have my word. Now sit down, because you are looking at the water as if it had already said something.",
-          "fact": 0,
-          "asks": [
-            [
-              "How can you be sure?",
-              "Because I listened to {who} without taking notes and without correcting anything. It was an hour of refusing: no name handed over, no gold accepted, no promise. Only the fear of having listened to the end. That is not a contract."
-            ],
-            [
-              "What happened to you?",
-              "The water used the voice of a teacher of mine, long dead. It said I had finally found a serious campaign. Bah. I almost said thank you. {who} called me by my name twice, and I came back."
-            ],
-            [
-              "What do they want?",
-              "I don't know. But the three names from the choir matter more to me than the gold. Show each of them what the water left. Whoever made the deal will know all three things. I'll stay here and watch the tide."
-            ],
-            [
-              "Do you still love your myths?",
-              "I do. That is not the same as wanting to live in them. Tonight I would tear up the whole adventure, if there weren't people caught in the pages. First we get those three from the choir out. Then I decide what to do about the author."
-            ]
-          ],
-          "calm": [
-            "Sit down beside him",
-            "He takes a bottle of fresh water from his backpack, wets a corner of the towel and presses it to your wrist. A drop runs down your hand. “Follow just this one. The cold, the weight, where it changes direction. No need to talk until it reaches the stone.” Your hand opens. He wets the towel again and waits for the next drop with you."
-          ],
-          "dark": [
-            "And if the water rises?",
-            "He gets up and holds out one end of the towel to you. “{who} stays off your list. If the water rises, hold on to this end. I have the other. I won't let go.” He waits until you take it."
-          ]
-        }
-      },
-      "livro": {
-        "kind": "cult",
-        "play": "rite",
-        "title": "The Borrowed Book",
-        "blurb": "The library is missing a book that was never in the catalogue. Four of its pages are loose in the square. Read in the right order, they close what somebody opened. In the wrong one, it says thank you.",
-        "lead": "{lu} holds out a library card: “Register of the Waters Below, copied out by Friar Anselmo, signature duly notarised. Due back 1912.” \"The borrower’s handwriting grows older from line to line, {me}, and in the last one it is young again. Somebody here took it and tore out the ending. Everyone has a theory about the order of the pages. Four are right. Whoever took the book is lying.\"",
-        "hint": "Gather the four pages, hear all five and read the ending beside the Fountain of the Nereids. Only one order leaves a single person lying.",
-        "pages": [
-          "the Gate",
-          "the Key",
-          "the Guardian",
-          "the Silence"
-        ],
-        "clues": [
-          {
-            "kind": "paper",
-            "name": "Page of the Gate",
-            "look": "“The Gate is not in any place. It is the place that is in the Gate.” The paper is as warm as a hand."
-          },
-          {
-            "kind": "paper",
-            "name": "Page of the Key",
-            "look": "“The Key knows who lost it.” In the margin, somebody practised a signature and gave up halfway, like a person who hears their name called."
-          },
-          {
-            "kind": "paper",
-            "name": "Page of the Guardian",
-            "look": "“The Guardian does not sleep. He pretends to, out of kindness.” Christopher refuses to sniff this one."
-          },
-          {
-            "kind": "paper",
-            "name": "Page of the Silence",
-            "look": "It is blank. Look at it for too long and you remember having read it, and the voice of whoever was reading."
-          }
-        ],
-        "say": {
-          "before": "{a} comes before {b}",
-          "next": "right after {a} one reads {b}",
-          "first": "{a} is the first page",
-          "last": "{a} is the last page",
-          "notfirst": "{a} is not the first page",
-          "notlast": "{a} is not the last page"
-        },
-        "ask": "In what order are the pages read?",
-        "a": {
-          "bento": "Books I don’t understand. Order of entry I do: {s}. That’s how I saw them go by.",
-          "fiscal": "I checked the numbering. I checked again this morning, and the numbers were different. I stand by the first check: {s}.",
-          "tereza": "My grandmother used to pray something like it, backwards, when somebody was late coming home. I remember it well, my dear: {s}.",
-          "guri": "I saw a fifteen-second summary, boss. The guy said: {s}. Then the guy vanished.",
-          "leitor": "I read it in the library, standing up, before they asked me to leave: {s}. That much I vouch for. The rest I still hear."
-        },
-        "reveal": {
-          "bento": "I got the book from the lost and found. Nobody was coming for it, and I felt sorry. On the second night it asked who else lived there, and I said only me. I tore out the ending because the ending was it saying goodbye. And I gave you the wrong order: in the right one it closes, and then my house goes quiet again.",
-          "fiscal": "I only meant to write the book up. It corrected the date on my form to the end of time, and the correction was accurate: the last page gave the day and the hour. I tore it out. I stated the wrong order, falsely, for the first time in my career. Once the book is closed, the date takes effect.",
-          "tereza": "It had my mother’s name in the dedication, my dear. The one who never came back. I never knew what she was called. The ending said where she went, and I tore it out unread. I lied about the order because when the book closes it takes the names with it. I am still learning hers by heart.",
-          "guri": "I was only going to scan it, boss. On page twelve the scanner started praying. On thirteen, I knew the words. I tore out the ending so nobody could post it before me. Then I didn’t post it. And I told you the wrong order because if someone closes the book, the voice stops. Nothing else wakes me up in the morning.",
-          "leitor": "This book offered to tell me how I end, and I tore out the last pages so as not to look. But anyone can gather up loose pages. So I switched the order on you. Whoever read it right would know about me before I did, and would look at me with pity."
-        },
-        "end": "With the last page read, all four fold themselves up, like hands closing. The water in the fountain goes smooth. For one second there is a face down there, the size of the square, and sleepy. It looks at you the way a child looks at whoever is turning off the bedroom light.",
-        "coda": "The book went back. The fine, for a hundred-odd years overdue, came in the name of {lu}: “Payable in silence.” It lasted until Thursday, and was very beautiful."
       },
       "balao": {
         "kind": "saucer",

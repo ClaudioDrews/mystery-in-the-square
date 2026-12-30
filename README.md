@@ -21,12 +21,12 @@ Some nights it is a murder. Some nights it is the town's gossip getting out of h
 - **Real history, local myths and Pelotas gossip.** The square, its fountain and the buildings around it exist. The objects you find tell true stories and local legends, [with their sources](docs/FINDS.md).
 - **Rain, fog, pixel art and jazz.** The weather changes from game to game, wet stone and the pond mirror the lamps, the lamps fail one sector at a time, and a [noir jazz soundtrack](docs/SOUNDTRACK.md) keeps you company.
 - **Mystery, comedy and cosmic horror.** Serious detective work, the humor of Pelotas and things that should have stayed under the fountain all share the same benches.
-- **42 cases.** There are 22 crimes to solve by accusing the culprit, and 20 stranger nights with puzzles of their own. In the crimes, the culprit, the clues and the testimony change from game to game.
+- **40 cases.** There are 22 crimes to solve by accusing the culprit, and 18 stranger nights with puzzles of their own. In the crimes, the culprit, the clues and the testimony change from game to game.
 - **A walk with no crime.** Mystery 0, in the Mystery Library, is only the square at night: people crossing it, ghosts now and then, perhaps a drizzle, and nothing to solve until midnight. Stand still before a monument and Antônio, the ghost of a sculptor, comes to tell whose work it is and what is behind it. Near his own monument the ghost of the Coronel judges whoever passes by, until somebody comes up from the ground for him. At the corner towards the market Zé Pilintra dances, and falls for Lu. And a young woman in black crosses to the Grande Hotel, on her way to conquer the Universe.
 - **Conversations worth sitting down for.** On the walk, the regulars, a few passers-by and some of the ghosts have talks of their own, with choices: mate, football, old surnames, a spaceship somebody may have seen. Cláudio and Lu do not answer alike, so it is another walk with the other one.
 - **Suspects who remember.** What they tell you depends on what they saw, whom they trust and what they are hiding.
-- **Four campaigns.** Carmen the fortune-teller, the notaries' mafia under the square, the flying saucer and the cult of the pond, in two to four episodes each. Solving one leads to the next; if you fail, you can try it again.
-- **Special nights.** Dr. Samantha Samman and her toads, the King in Yellow, Dr. Emi's game table and a datacenter that keeps the neighbors in jars.
+- **Three campaigns.** Carmen the fortune-teller, the notaries' mafia under the square and the flying saucer, in two to four episodes each. Solving one leads to the next; if you fail, you can try it again.
+- **Special nights.** Dr. Samantha Samman and her toads, the King in Yellow, Dr. Emi's game table, a datacenter that keeps the neighbors in jars and a dream that the whole town is said to have had on the same night.
 
 <p align="center"><img src="docs/screenshots/cult-night.jpg" alt="A night of the cult: tentacles rise from the pond, creatures of the water stand on the island and the lamps burn green" width="820"></p>
 

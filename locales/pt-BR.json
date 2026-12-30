@@ -2490,8 +2490,6 @@
     "library.campaign_notary_about": "Homens de terno sobem e descem por alçapões que não abrem para mais ninguém. Debaixo da praça, tudo se resolve em três vias.",
     "library.campaign_saucer": "O disco voador",
     "library.campaign_saucer_about": "Alguma coisa caiu na grama. A nota oficial diz que é um balão, e já tem gente vindo garantir que ninguém diga outra coisa.",
-    "library.campaign_cult": "O culto do lago",
-    "library.campaign_cult_about": "Dizem que a cidade inteira teve o mesmo sonho. Na praça há folhas que ninguém sabe ler, uma fogueira verde no gramado e alguém batendo do lado de dentro da água.",
     "spy.album": "Achados",
     "spy.album_empty": "Nada ainda. A praça esconde coisas em todos os casos.",
     "spy.album_note": "Cada coisa achada guarda uma história de Pelotas. São fatos com fonte; o que só se conta por aí vem dito como tal. Achada uma vez, ela é tua e não volta para o chão.",
@@ -2946,9 +2944,7 @@
     "period.lu_ask": "\"Temos as perguntas. Falta fazer todas para {who}.\"",
     "period.lu_say": "\"Já ouvimos todo mundo. Vê no diário quem combina com as três provas, e vamos dizer isso ao Simões.\"",
     "period.bench": "Aquele de bronze sentou depois de mim e já ouviu mais do que eu.",
-    "strange.hud_signs": "Provas",
     "strange.hud_pieces": "Peças",
-    "strange.hud_rite": "Páginas",
     "strange.hud_local": "Conversas",
     "strange.ask": "Viu alguma coisa estranha por aí?",
     "strange.saw.bento": "Tem uma coisa caída {place}. Não é daqui. Eu sei o que é daqui.",
@@ -2962,7 +2958,6 @@
     "strange.sure": "{who}? Depois de dito, não dá para desdizer.",
     "strange.sure_yes": "Ter certeza",
     "strange.sure_no": "Pensar mais um pouco",
-    "strange.wrong_cult": "{who} ri, depois vê que é sério, e para de rir. Não é. Lá embaixo alguma coisa aplaude devagar, e um setor inteiro se apaga. (−25 sanidade) Há mais uma chance.",
     "strange.wrong_saucer": "{who} olha para as próprias mãos, conta cinco dedos em cada uma e fica com pena. Não é. O disco solta um suspiro elétrico, e um setor inteiro se apaga. (−25 sanidade) Há mais uma chance.",
     "strange.cleared": "Já me perguntaste isso. Continuo sendo daqui.",
     "strange.disc": "Examinar o disco",
@@ -2977,13 +2972,6 @@
     "strange.omen_2": "Da fonte também. As Nereidas fingem que não veem. No escuro, há gente parada que não é gente.",
     "strange.omen_3": "Um setor só. Alguém, de muito longe e de muito baixo, diz o nome da praça com sotaque de água.",
     "strange.dark_step": "No escuro, passos molhados se afastam. Param quando paras.",
-    "strange.tide": "A água da fonte sobe, passa da borda e volta. {place}, ficou alguma coisa que não estava ali.",
-    "strange.rite": "Ler as páginas em voz alta",
-    "strange.rite_pick": "{done}\nQual é a página número {n}?",
-    "strange.rite_start": "A água da fonte para de cair, no ar, para escutar.",
-    "strange.rite_wrong": "A última palavra sai errada, e lá embaixo alguma coisa a repete, com a tua voz. (−15 sanidade) Não é essa a ordem.",
-    "strange.rite_right": "As quatro páginas ficam mudas ao mesmo tempo. Falta uma coisa: o livro só fecha com o nome de quem o abriu. Quem mentiu sobre a ordem?",
-    "strange.rite_name": "Dizer quem abriu o livro",
     "strange.men_in": "Dois homens de preto conversam com {who}. Não se ouve nada. Um deles acende um isqueiro sem cigarro, e {who} sorri para a chama.",
     "strange.men_took": "Os homens de preto apanham alguma coisa do chão, limpam com um lenço e guardam na pasta: {name}.",
     "strange.forgot": "Balão. Era um balão. Que balão? Bonito, o balão.",
@@ -3014,10 +3002,7 @@
     "strange.men_can": "Trocar por uma lata de Monster",
     "strange.men_canned": "Os dois examinam a lata verde contra a luz. “Isto, sim, não é deste mundo.” Entregam a peça sem recibo.",
     "strange.goal_look": "Examinar o disco, no gramado perto do busto do Dr. Urbano.",
-    "strange.goal_signs": "Achar as três coisas e perguntar de cada uma aos cinco. Só uma pessoa combina com as três.",
     "strange.goal_pieces": "Achar as peças do disco antes dos homens de preto. Pergunta ao pessoal, ou deixa o Christopher farejar.",
-    "strange.goal_rite": "Achar as quatro páginas, ouvir os cinco sobre a ordem e ler tudo na beira da fonte. Uma pessoa mente.",
-    "strange.goal_name": "Dizer, na beira da fonte, quem mentiu sobre a ordem das páginas.",
     "strange.goal_local": "Puxar conversa com os cinco sobre as quatro coisas do guia. Quem é daqui responde como gente daqui. Quem veio no disco até disfarça, mas não em tudo.",
     "strange.hud_missing": "Entrevistas",
     "strange.hud_count": "{n}/{all} · pedaços {k}/5",
@@ -3092,7 +3077,6 @@
     "strange.cat_book": "{me}: “Hum... Um livrinho alienígena. Só um gato será capaz de traduzir. Melhor eu conseguir um pouco de Churu. Será que {lu} tem?”",
     "strange.goal_cat": "Falar com {lu} e pedir um Churu. Só um gato consegue traduzir o livrinho da nave.",
     "strange.goal_churu": "Achar o gato preto e oferecer o Churu. Alguém da praça pode ter visto por onde ele anda.",
-    "strange.done_signs": "Já perguntaste tudo. Abre o diário e compara: só uma pessoa combina com as três coisas. Diz isso cara a cara.",
     "strange.done_pieces": "Já mostraste tudo. Abre o diário e compara: só com uma pessoa as três peças reagiram. Diz isso cara a cara.",
     "strange.done_local": "Já ouviste os cinco. Abre o diário e compara as respostas com o guia. Depois, diz a quem for, cara a cara.",
     "strange.lu_cat": "\"Livrinho de disco voador, escrito sei lá em quê. Isso é serviço para gato, {me}. E gato não trabalha de graça.\"",
@@ -3184,20 +3168,15 @@
     ],
     "strange.lu_look": "\"O disco, {me}! Primeiro o disco! Desculpa. O disco, por favor.\"",
     "strange.lu_find": "\"Ainda tem coisa caída por aí. Pergunta ao pessoal, ou deixa o Christopher farejar. Ele está com o pelo em pé, mas trabalha.\"",
-    "strange.lu_tide": "\"A água ainda vai subir. Enquanto isso, pergunta ao pessoal do que a gente já tem.\"",
     "strange.lu_men": "\"Os de preto estão com uma peça na pasta. Dá para assinar o papel deles, ou oferecer um Monster. Todo mundo tem um preço, até quem não existe.\"",
     "strange.lu_ask": "\"Falta ouvir {who} até o fim.\"",
     "strange.lu_say": "\"Já ouvimos todo mundo. Olha o diário com calma: só uma pessoa sobra. Aí a gente respira fundo e fala.\"",
-    "strange.lu_rite": "\"Temos as páginas e os palpites. Testa cada ordem contra os cinco: na certa, uma pessoa só fica mentindo. Depois, a fonte.\"",
-    "strange.lu_name": "\"O livro está esperando um nome, {me}. Não deixa o livro esperar.\"",
     "strange.d_clues": "O que apareceu",
     "strange.d_said": "O que cada um disse",
     "strange.end_title": "{title}: {who}",
     "strange.lost_title_cult": "Ele acordou",
     "strange.lost_title_saucer": "Era um balão",
     "strange.lost_blackout_cult": "O último poste se apaga, e o céu ganha ombros. Sobre os telhados do Grande Hotel uma coisa verde, imensa, se endireita como quem dormiu de mau jeito por muitas eras. Da fonte, dos bueiros e das janelas sai a mesma voz, no tom de quem lê uma ata: “O que jaz, levante. O que guarda, abra. Cumpra-se.” {lu} aperta a tua mão. A mão está molhada.",
-    "strange.lost_wrong_cult": "Também não era {who}. Na segunda acusação errada, quem chamava já não precisa se esconder. No meio da praça alguém dobra o casaco com cuidado, como quem chegou em casa, e as luzes se apagam uma a uma, sem pressa.",
-    "strange.lost_sanity_cult": "Começas a entender a letra do coral. {lu} te leva para longe da água, pelo braço, cantando alto outra coisa. Atrás de vocês, o coral aprende a outra.",
     "strange.lost_sanity_sonho": "Só querias ver o rosto de um deles. Quando percebes, os sapatos ficaram na beira do gramado, bem alinhados, e a grama está fria. Havia um espaço na roda, do tamanho de uma pessoa. {lu} grita o teu nome lá do caminho. É um nome bonito. Deve ser de alguém.",
     "strange.lost_health_cult": "O corpo desiste antes da cabeça. {lu} te arrasta até o Grande Hotel, e da janela dá para ver o resto.",
     "name.samman": "Dra. Samantha Samman",
@@ -6224,207 +6203,6 @@
           "dance": "Estão dançando ali no gramado, e música, nada. Já vi casamento assim. Não acabou bem.",
           "ankh": "Os cânticos dessa ciranda em volta da fogueira estão me enlouquecendo."
         }
-      },
-      "mare": {
-        "kind": "cult",
-        "play": "signs",
-        "title": "Maré alta na praça",
-        "blurb": "Pelotas não tem maré. Mesmo assim, há três noites a água da fonte sobe e desce com hora marcada, e alguém deixa a porta aberta para o que vem com ela.",
-        "lead": "{lu} mergulha dois dedos na fonte e prova. \"Salgada, {me}. A lagoa fica longe, e a fonte está salgada. Alguém fez um trato com o pessoal lá de baixo. Eles pagam em ouro. Eu queria saber o que recebem. Já faltam três nomes na lista de presença do coral da igreja, e ninguém perguntou.\"",
-        "hint": "Uma coisa já está caída na praça. As outras vêm com a água: quando ela subir, alguém de guelras deixa algo para trás.",
-        "clues": [
-          {
-            "kind": "odd",
-            "name": "Tiara de ouro claro",
-            "look": "Uma tiara de um ouro esbranquiçado, com ondas e peixes que olham de volta. Não serve em cabeça nenhuma. Serve quase. Dá vontade de experimentar de novo amanhã.",
-            "ask": "Já ganhou presente de quem não conhece?"
-          },
-          {
-            "kind": "odd",
-            "name": "Sapato encharcado",
-            "look": "Um pé de sapato cheio de água salgada. Ao lado, pegadas largas, com os dedos ligados por uma pele. As duas trilhas saem da fonte juntas, conversando. Na volta, o passo de sapato já é mais largo.",
-            "ask": "Posso ver os seus sapatos?"
-          },
-          {
-            "kind": "paper",
-            "name": "Tábua de marés",
-            "look": "Uma tábua de marés de uma cidade que não tem mar. A hora desta noite está circulada, e ao lado, a lápis: “trazer toalha”. Embaixo, mais fraco: “não contar em casa. Em casa quem?”",
-            "ask": "A que horas é a maré hoje?"
-          }
-        ],
-        "a": {
-          "bento": [
-            [
-              "Deixaram uma pulseira na minha guarita. Pesada, amarela, com um bilhete: “Para o senhor que cumprimenta.” Fazia tempo que não me deixavam nada.",
-              "Deixaram uma caixa na guarita. Estava endereçada ao guarda da manhã. Levei até a casa dele, fechada."
-            ],
-            [
-              "Estão molhados. Pisei numa poça. Uma poça com degrau.",
-              "Pode ver. Secos e engraxados. Sapato de portaria não conhece rua."
-            ],
-            [
-              "Onze e sete. Digo, ouvi dizer. Portão também tem hora.",
-              "Maré? Aqui tem é enchente. Essa não marca hora."
-            ]
-          ],
-          "fiscal": [
-            [
-              "Consta uma moeda de ouro em envelope sem remetente. Está em processo de declaração. Um processo lento.",
-              "Servidor público não aceita brinde. Devolvi até um calendário."
-            ],
-            [
-              "Molhados, sim. Pendurei as meias na grade da fonte. A vermelha é da minha filha. No escuro peguei um pé de cada par.",
-              "Sapatos em conformidade. Sola seca, cadarço duplo."
-            ],
-            [
-              "Vinte e três horas e sete minutos. É informação pública, creio.",
-              "O município não possui maré. Já houve requerimento, indeferido."
-            ]
-          ],
-          "tereza": [
-            [
-              "Um broche embrulhado em alga. Ninguém assinou. Prendi aqui, por dentro do casaco, que a ponta machuca menos assim.",
-              "O último foi um buquê, em 1961. E eu conhecia, sim: era para a vizinha."
-            ],
-            [
-              "Ah, não repara. Fui molhar os pés. A água estava tão conversadeira.",
-              "São os de sair, secos e apertados. Sofro com elegância."
-            ],
-            [
-              "Às onze e sete, não te atrasa. Ai. Esquece que eu falei.",
-              "Maré é no Cassino, meu bem. Aqui a gente só fica de mal com a chuva."
-            ]
-          ],
-          "guri": [
-            [
-              "Um anel, boss. Investidor-anjo. Bem, não era bem anjo. Mas foi o único que leu a minha apresentação até o fim.",
-              "Presente? Eu só ganho boleto. Esse tem remetente."
-            ],
-            [
-              "Tênis molhado é tendência. Tem até cheirinho de porto.",
-              "Olha aí: limpinho. Comprei fiado, não posso nem pisar forte."
-            ],
-            [
-              "Onze e sete. Está na minha agenda como “reunião com o conselho”.",
-              "Não sei. Nunca vi a água subir aqui. Agora tu me deixou nervoso. A térmica tá no chão."
-            ]
-          ],
-          "leitor": [
-            [
-              "Um peso de papel dourado, em forma de peixe. Segura bem o jornal. Olha demais.",
-              "O banco me deu uma caneta sem tinta. Desde então não aceito nada."
-            ],
-            [
-              "Molharam. Eu estava lendo na beira da fonte, e a fonte lia junto.",
-              "Secos. Faz uma hora que estou neste banco esperando a chuva passar pra atravessar."
-            ],
-            [
-              "Onze e sete. Saiu no jornal. No de amanhã.",
-              "O jornal dá a maré de Rio Grande. Aqui, só dá umidade."
-            ]
-          ]
-        },
-        "reveal": {
-          "bento": "Eles batem com educação e pedem licença. Fazia anos que ninguém pedia licença. Eu abri. Depois comecei a contar quem saía, e a conta não fechava.",
-          "fiscal": "Assinei o primeiro recibo com a caneta do balcão. Quer ver a segunda via? Debaixo do meu nome tem o da minha filha. Eu cobri com a mão e assinei o segundo.",
-          "tereza": "Prometeram que lá embaixo ninguém envelhece, meu bem, e que os meus mortos estão todos lá, bem conservados. Fui ver. Estavam. Nenhum dançava.",
-          "guri": "Era exportação, boss. Eu mandava noite, eles mandavam ouro. Aí começaram a pedir vizinho. Com nome e endereço. Eu ia parar. Eu juro que ia parar na próxima.",
-          "leitor": "Fui dispensado aqui em cima. Lá embaixo estavam contratando. Pediam experiência em caixa. Perguntaram se eu deixava alguém, e a demora na resposta contou como sim."
-        },
-        "end": "Às onze e sete a água da fonte sobe um dedo, espera e desce. Doce outra vez. Dos canteiros vem um rumor de pés largos indo embora. Um deles se vira e acena, sem saber direito como se acena. Usa um casaco de coral de igreja, e ninguém na praça consegue lembrar o nome.",
-        "coda": "A tiara ficou num vidro no achados e perdidos, com a etiqueta: “Entregar só ao dono. Conferir as mãos.” O vidro amanhece embaçado por dentro.",
-        "emi": {
-          "arrives": "No degrau da fonte está o Dr. Emi, de mangas arregaçadas e uma toalha dobrada no colo. Tem sal seco no punho e nenhuma paciência para o brilho da água.",
-          "call": "Bah, antes que alguém ponha mais um nome nessa história: estive com {who} durante a última hora. Não fez trato nenhum. Eu garanto. Agora senta, porque tu estás olhando para a água como se ela já tivesse dito alguma coisa.",
-          "fact": 0,
-          "asks": [
-            [
-              "Como podes garantir?",
-              "Porque ouvi {who} sem tomar nota e sem corrigir nada. Foi uma hora de recusa: nenhum nome entregue, nenhum ouro aceito, nenhuma promessa. Só medo de ter escutado até o fim. Isso não é contrato."
-            ],
-            [
-              "O que aconteceu contigo?",
-              "A água usou a voz de um professor meu, morto faz tempo. Disse que eu finalmente tinha encontrado uma campanha séria. Bah. Quase agradeci. {who} me chamou pelo nome duas vezes, e eu voltei."
-            ],
-            [
-              "O que eles querem?",
-              "Não sei. Mas os três nomes do coral me importam mais do que o ouro. Mostra a cada um o que a água deixou. Quem fez o trato se reconhece nas três coisas. Eu fico aqui, de olho na maré."
-            ],
-            [
-              "Tu ainda gostas dos teus mitos?",
-              "Gosto. É diferente de querer morar neles. Esta noite eu rasgaria a aventura inteira, se não houvesse gente presa nas páginas. Primeiro tiramos os três do coral. Depois eu decido o que faço com o autor."
-            ]
-          ],
-          "calm": [
-            "Sentar ao lado dele",
-            "Ele tira uma garrafa de água doce da mochila, molha uma ponta da toalha e a pressiona contra o teu pulso. Uma gota escorre pela tua mão. “Acompanha só esta. O frio, o peso, onde ela muda de direção. Não precisa falar até chegar na pedra.” A tua mão se abre. Ele molha a toalha outra vez e espera a próxima gota contigo."
-          ],
-          "dark": [
-            "E se a água subir?",
-            "Ele se levanta e estende para ti uma ponta da toalha. “{who} fica fora da tua lista. Se a água subir, segura esta ponta. Eu seguro a outra. Não vou soltar.” Ele espera que tu segures."
-          ]
-        }
-      },
-      "livro": {
-        "kind": "cult",
-        "play": "rite",
-        "title": "O livro emprestado",
-        "blurb": "A biblioteca deu falta de um livro que nunca esteve no catálogo. Quatro páginas dele estão soltas na praça. Lidas na ordem certa, fecham o que alguém abriu. Na errada, ele agradece.",
-        "lead": "{lu} mostra uma ficha de empréstimo: “Tombo das Águas de Baixo, trasladado por frei Anselmo, com firma reconhecida. Devolver em 1912.” \"A letra de quem pegou envelhece de uma linha para outra, {me}, e na última fica jovem de novo. Alguém daqui levou e arrancou o fim. Cada um tem um palpite sobre a ordem das páginas. Quatro acertam. Quem levou o livro mente.\"",
-        "hint": "Junta as quatro páginas, ouve os cinco e lê o final na beira da Fonte das Nereidas. Só uma ordem deixa uma única pessoa mentindo.",
-        "pages": [
-          "a Porta",
-          "a Chave",
-          "o Guardião",
-          "o Silêncio"
-        ],
-        "clues": [
-          {
-            "kind": "paper",
-            "name": "Página da Porta",
-            "look": "“A Porta não fica em lugar nenhum. É o lugar que fica nela.” O papel é quente como mão."
-          },
-          {
-            "kind": "paper",
-            "name": "Página da Chave",
-            "look": "“A Chave conhece quem a perdeu.” Na margem, alguém ensaiou a própria assinatura e desistiu na metade, como quem ouve chamar."
-          },
-          {
-            "kind": "paper",
-            "name": "Página do Guardião",
-            "look": "“O Guardião não dorme. Faz de conta, por gentileza.” Christopher não quer cheirar esta."
-          },
-          {
-            "kind": "paper",
-            "name": "Página do Silêncio",
-            "look": "Está em branco. Quem olha tempo demais lembra que já leu, e lembra a voz de quem lia."
-          }
-        ],
-        "say": {
-          "before": "{a} vem antes que {b}",
-          "next": "logo depois que se lê {a}, lê-se {b}",
-          "first": "{a} é a primeira página",
-          "last": "{a} é a última página",
-          "notfirst": "{a} não é a primeira página",
-          "notlast": "{a} não é a última página"
-        },
-        "ask": "Em que ordem se leem as páginas?",
-        "a": {
-          "bento": "De livro eu não entendo. De ordem de entrada, sim: {s}. Foi o que eu vi passar.",
-          "fiscal": "Conferi a numeração. Conferi de novo hoje cedo, e os números eram outros. Mantenho a primeira conferência: {s}.",
-          "tereza": "Minha avó rezava uma coisa parecida, de trás para diante, quando alguém demorava a voltar para casa. Lembro bem, meu bem: {s}.",
-          "guri": "Vi um resumo de quinze segundos, boss. O cara dizia que {s}. Depois o cara sumiu.",
-          "leitor": "Li na biblioteca, em pé, antes de me pedirem para sair. {s}. Isso eu garanto. O resto eu ainda ouço."
-        },
-        "reveal": {
-          "bento": "Peguei o livro no achados e perdidos. Ninguém vinha buscar, e isso me deu pena. Na segunda noite ele perguntou quem mais morava ali, e eu disse que só eu. Arranquei o fim porque o fim era ele se despedindo. E te dei a ordem errada: na certa ele fecha, e lá em casa fica quieto outra vez.",
-          "fiscal": "Eu ia só autuar o livro. Ele corrigiu a data do auto para o fim dos tempos, e a correção estava certa: na última página havia dia e hora. Arranquei. Declarei a ordem trocada, em falso, pela primeira vez na carreira. Fechado o livro, a data passa a valer.",
-          "tereza": "Tinha o nome da minha mãe na dedicatória, meu bem. Da que não voltou. Eu nunca soube o nome dela. No fim dizia para onde ela foi, e eu arranquei sem ler. Menti na ordem porque o livro, quando fecha, leva os nomes junto. Eu ainda estou decorando.",
-          "guri": "Eu ia só digitalizar, boss. Na página doze o scanner começou a rezar. Na treze, eu sabia a letra. Arranquei o fim para ninguém publicar antes de mim. Depois não publiquei. E falei a ordem errada porque, se alguém fecha o livro, a voz para. É a única que me acorda de manhã.",
-          "leitor": "Este livro prometia contar como eu terminava, e eu arranquei o fim para não ver. Só que uma página solta qualquer um junta. Então troquei a ordem para ti. Quem lesse direito ia saber de mim antes de mim, e ia me olhar com pena."
-        },
-        "end": "Lida a última página, as quatro se dobram sozinhas, como quem fecha as mãos. A água da fonte fica lisa. Por um segundo há um rosto lá embaixo, do tamanho da praça, com sono. Olha para vocês como criança olha para quem apaga a luz do quarto.",
-        "coda": "O livro foi devolvido. A multa por atraso, de cento e tantos anos, veio em nome de {lu}: “Pagável em silêncio.” Durou até quinta-feira, e foi muito bonito."
       },
       "balao": {
         "kind": "saucer",

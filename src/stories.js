@@ -27,10 +27,9 @@
         { id: 'carmen', cases: ['joia', 'favores', 'quarta', 'tenda'] },
         { id: 'notary', cases: ['firma', 'maranhao'] },
         { id: 'saucer', cases: ['balao', 'homens', 'sinais'] },
-        { id: 'cult', cases: ['sonho', 'mare', 'livro'] },
     ];
     /** The other stories, by the section of the library that has them. */
-    const SECTIONS = { period: ['sundial', 'vestido', 'boitata', 'onca'], special: ['sapos', 'amarelo', 'mestre', 'jarras'] };
+    const SECTIONS = { period: ['sundial', 'vestido', 'boitata', 'onca'], special: ['sapos', 'amarelo', 'mestre', 'jarras', 'sonho'] };
     const campaignOf = id => CAMPAIGNS.find(c => c.cases.includes(id)) || null;
     const DRAWN = STORIES.filter(c => !campaignOf(c.id));
     // The walk is no mystery: it has a card of its own in the library and is not in the draw.
@@ -91,9 +90,6 @@
             }
             if (this.readings?.length === 3 && !this.toFace)
                 return Localization.t('field.tell_statue') + this.bearing(this.landmark);
-            if (this.tale === 'livro' && this.complete)
-                return this.P(st.step === 'name' ? 'rite_name' : 'rite') + this.bearing(this.landmark);
-            if (this.tale === 'mare' && !this.complete) return this.P('lu_tide');
             return this.goal;
         }
         // A witness can help retrieve an accessible object. Buried, submerged and

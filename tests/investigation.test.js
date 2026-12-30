@@ -241,15 +241,15 @@ async function interruptions() {
     choose(favours.X('refuse'));
     assert.equal(favours.story.done, 1, 'the same favour cannot expire and be refused twice');
 
-    for (const [id, minute, index, visible] of [['mare', 7, 1, true], ['homens', 11, 0, false]]) {
-        const g = play(id, { ...ui });
+    {
+        const g = play('homens', { ...ui });
         let shown;
-        g.ui.update = () => { shown = g.hunted[index].x != null; };
-        assert.equal(g.hunted[index].x != null, !visible);
+        g.ui.update = () => { shown = g.hunted[0].x != null; };
+        assert.ok(g.hunted[0].x != null);
         // The men in black only start once the saucer has been looked at.
         g.story.step = 'gather';
-        g.advance(minute);
-        assert.equal(shown, visible, 'the object must change on screen without another step');
+        g.advance(11);
+        assert.equal(shown, false, 'the object must change on screen without another step');
     }
     const men = play('homens');
     const item = men.hunted[0];

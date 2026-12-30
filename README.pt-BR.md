@@ -21,12 +21,12 @@ Tem noite que é assassinato. Tem noite que é fofoca da cidade que passou do po
 - **História real, lendas e fofocas de Pelotas.** A praça, a fonte e os prédios em volta existem. Os objetos que você encontra contam histórias verdadeiras e causos da cidade, [com as fontes](docs/FINDS.md).
 - **Chuva, neblina, pixel art e jazz.** O tempo muda de uma partida para outra, a pedra molhada e o lago refletem os postes, que falham um setor por vez, e uma [trilha de jazz noir](docs/SOUNDTRACK.md) faz companhia.
 - **Mistério, comédia e horror cósmico.** Investigação séria, humor pelotense e coisas que deviam ter ficado debaixo da fonte dividem os mesmos bancos.
-- **42 casos.** São 22 crimes, em que você precisa acusar o culpado, e 20 noites mais estranhas, com enigmas próprios. Nos crimes, o culpado, as pistas e os depoimentos mudam a cada partida.
+- **40 casos.** São 22 crimes, em que você precisa acusar o culpado, e 18 noites mais estranhas, com enigmas próprios. Nos crimes, o culpado, as pistas e os depoimentos mudam a cada partida.
 - **Um passeio sem crime.** O Mistério 0, na Biblioteca de Mistérios, é só a praça à noite: gente passando, um fantasma de vez em quando, talvez uma garoa, e nada para resolver até a meia-noite. Pare diante de um monumento, e Antônio, o fantasma de um escultor, vem contar de quem é a obra e o que há por trás dela. Perto do próprio monumento, o fantasma do Coronel julga quem passa, até que alguém sobe do chão para buscá-lo. Na esquina do lado do Mercado, Zé Pilintra dança e se encanta pela Lu. E uma moça de preto atravessa para o Grande Hotel, a caminho de conquistar o Universo.
 - **Conversas que valem o banco.** No passeio, os frequentadores, alguns passantes e certos fantasmas têm conversas próprias, com escolhas: mate, futebol, sobrenomes antigos, uma nave espacial que alguém talvez tenha visto. Cláudio e Lu não respondem do mesmo jeito, então com o outro o passeio é outro.
 - **Suspeitos que se lembram.** O que contam depende do que viram, em quem confiam e do que estão escondendo.
-- **Quatro campanhas.** A cigana Carmen, a máfia dos cartórios debaixo da praça, o disco voador e o culto do lago, com dois a quatro episódios cada. Resolver um episódio leva ao próximo; se falhar, você pode tentar de novo.
-- **Noites especiais.** A Dra. Samantha Samman e seus sapos, o Rei Amarelo, a mesa de RPG do Dr. Emi e um datacenter que guarda os vizinhos em jarras.
+- **Três campanhas.** A cigana Carmen, a máfia dos cartórios debaixo da praça e o disco voador, com dois a quatro episódios cada. Resolver um episódio leva ao próximo; se falhar, você pode tentar de novo.
+- **Noites especiais.** A Dra. Samantha Samman e seus sapos, o Rei Amarelo, a mesa de RPG do Dr. Emi, um datacenter que guarda os vizinhos em jarras e um sonho que, dizem, a cidade inteira teve na mesma noite.
 
 <p align="center"><img src="docs/screenshots/cult-night.jpg" alt="Uma noite do culto: tentáculos saem do lago, criaturas da água estão na ilha e os postes brilham em verde" width="820"></p>
 
