@@ -54,7 +54,7 @@ CI runs the tests and builds the page; `.github/workflows/pages.yml` builds and 
 - `L(key)` resolves player-facing messages. `R(key)` resolves language-specific regular expressions. See `src/localization.js` for the exact API.
 - Update both catalogs together, preserving matching keys, interpolation variables and rule identifiers.
 - Keep canonical facts independent of display text. Model response fields and enumerated values use English in both locales.
-- Preserve proper names and stable legacy IDs. All 40 cases are bilingual. A challenge code selects the case, lead, mode and seed.
+- Preserve proper names and stable legacy IDs. All 41 cases are bilingual. A challenge code selects the case, lead, mode and seed.
 
 ## AI integration
 
@@ -131,7 +131,7 @@ npm run build:itch    # packs godot/ into a ZIP for itch.io in ~/Downloads; it p
 - `desktop/main.js` is the program inside the Linux packages: an Electron window that serves the game as `app://game/`. Its saves are in `~/.config/mystery-in-the-square`. The version and checksum of Electron are at the top of `scripts/build-linux.js`; move them forward now and then, for its security fixes.
 - `square/tools/portraits.gd` draws the portraits of the regulars in `src/portraits/`.
 - A game in progress is saved after each action (`Game.save`, `Game.load`). Raise `SAVE` in `src/game.js` when the shape of the state or its rules change.
-- The library shows sections. `CAMPAIGNS`, `SECTIONS` and `DRAWN` in `src/stories.js` say where each story belongs; a new story needs a place in one of the first two. Episodes of a campaign are never in the draw. How far each campaign has come is kept in `mp_story` (`camp`).
+- The library shows sections. `CAMPAIGNS`, `SECTIONS` and `DRAWN` in `src/stories.js` say where each story belongs; a new story needs a place in one of the first two. Episodes of a campaign are never in the draw. `FEASTS` says which story is the first one drawn on a given day of the year, by the clock of the device; the day of the last draw is kept in `mp_last_draw`. How far each campaign has come is kept in `mp_story` (`camp`).
 - `Game.goLive()` starts what only happens with a player: Lu walks, steps and questions take less time and the lamps last longer (`NIGHT` and `stretch`). After the first blackout, `pace()` slows the lamps down for as long as nothing new is found out (`trail`), so a beginner has a longer night than somebody who goes straight to the point. Tests and baselines do not call it, except the live ones.
 - `Localization.lead` is who the player is, `claudio` or `lu`. In the code the player is always `me` and the companion `lu`; `nm()` gives their names. `lead_lu` in the locales holds only the texts that differ. `game.js` and `prompts.js` keep texts from when they load, so `castLead()` in `ui.js` loads them again after a change. A save remembers its lead.
 - Small talk lives in the `talk` section of the locales, as `<person>.<subject>` lists; `me` is Cláudio as the companion. A subject is recognised by the rule `game.topic_<subject>`, in the order of `TOPICS`. The lines of `life` come in order and ask for the trust in `LIFE_TRUST`. No line may sound like a clue. The tests check that every person has every subject, with as many lines in both languages.

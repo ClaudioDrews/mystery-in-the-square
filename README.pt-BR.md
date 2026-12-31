@@ -20,13 +20,13 @@ Tem noite que é assassinato. Tem noite que é fofoca da cidade que passou do po
 
 ## O que te espera na praça
 
-- **40 casos.** São 22 crimes, em que você precisa acusar o culpado, e 18 noites mais estranhas, com regras próprias. Nos crimes, o culpado, as pistas e os depoimentos mudam a cada partida.
+- **41 casos.** São 22 crimes, em que você precisa acusar o culpado, e 19 noites mais estranhas, com regras próprias. Nos crimes, o culpado, as pistas e os depoimentos mudam a cada partida.
 - **Humor, servido seco.** Um porteiro que nunca viu um guarda-chuva secar. Um fiscal pronto para multar uma nave espacial. Uma máfia de cartórios que resolve tudo em três vias. E Seu Ariosto, que não sai do banco e tem uma dica curta, enigmática e um pouco debochada para cada passo de cada caso.
 - **Reviravoltas.** A cidade tem certeza de quem foi. A cidade erra bastante. Não vamos dizer mais nada.
 - **Suspeitos que se lembram.** O que contam depende do que viram, em quem confiam e do que estão escondendo.
 - **Três campanhas.** A cigana Carmen, culpada de alguma coisa assim que descobrirem de quê; a máfia dos cartórios debaixo da praça; e o disco voador que, oficialmente, é um balão. Cada uma tem de dois a quatro episódios. Resolver um leva ao próximo; se falhar, você pode tentar de novo.
 - **Casos de época.** Os números de bronze arrancados do relógio de sol, um vestido de noiva contrabandeado pela fronteira em 1912, um acendedor de lampiões achado morto em 1913 enquanto a cidade culpava uma cobra de fogo, e um homem que pagava tudo em ouro, uma moeda de cada vez.
-- **Noites especiais.** A Dra. Samantha Samman e seus sapos, o Rei de Amarelo, a mesa de RPG do Dr. Emi, um datacenter que guarda os vizinhos em jarras e um sonho que a cidade inteira teve na mesma noite.
+- **Noites especiais.** A Dra. Samantha Samman e seus sapos, o Rei de Amarelo, a mesa de RPG do Dr. Emi, um datacenter que guarda os vizinhos em jarras, um sonho que a cidade inteira teve na mesma noite e um Dia dos Namorados em que dois fantasmas muito bem vestidos resolvem seduzir a praça toda, e alguém precisa seduzir os dois. Ele aparece sozinho em 12 de junho e em 14 de fevereiro.
 - **Um passeio sem crime.** O Mistério 0 é só a praça à noite, sem nada para resolver até a meia-noite. Ande sem pressa, pare diante dos monumentos e repare em quem passa. Sente com os frequentadores e converse sobre mate, futebol e sobrenomes antigos: Cláudio e Lu não respondem do mesmo jeito, então com o outro o passeio é outro.
 - **Chuva, neblina, pixel art e jazz.** O tempo muda de uma partida para outra, a pedra molhada e o lago refletem os postes, e uma [trilha de jazz noir](docs/SOUNDTRACK.md) com onze faixas faz companhia.
 - **Niri.** Uma gata tuxedo que traduz línguas que ninguém mais consegue ler. Ela cobra adiantado.

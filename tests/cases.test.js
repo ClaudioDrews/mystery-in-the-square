@@ -101,6 +101,16 @@ for (let i = 0; i < 60; i++) { const g = new Game(page()); g.start(7000 + i * 99
 { const g = new Game(page()); g.start(88, 'mvp'); assert.ok(Game.load(page(), g.save())); g.w.away = 'tereza'; assert.throws(() => Game.load(page(), g.save()), /missing/); }
 const drawn = new Set(); for (let i = 0; i < 2000; i++) drawn.add(E.drawCase([], Stories.DRAWN).caseId);
 assert.deepEqual([...drawn].sort(), [...E.CASES, ...Stories.DRAWN].map(c => c.id).sort());
+// The first game drawn on Valentine's day, the Brazilian one or the other, is the night of its own; the next ones are like any other.
+{
+    const { feastOf, dayOf, DRAWN } = Stories, at = (m, d, h = 12) => new Date(2027, m - 1, d, h);
+    for (const [m, d] of [[2, 14], [6, 12]]) {
+        for (const h of [0, 23]) assert.equal(feastOf(at(m, d, h), null), 'namorados');
+        assert.equal(feastOf(at(m, d), dayOf(at(m, d - 1))), 'namorados'); assert.equal(feastOf(at(m, d), dayOf(new Date(2026, m - 1, d))), 'namorados');
+        assert.equal(feastOf(at(m, d), dayOf(at(m, d, 1))), null); assert.equal(feastOf(at(m, d - 1), null) || feastOf(at(m, d + 1), null), null);
+    }
+    assert.ok(DRAWN.some(s => s.id === 'namorados'));
+}
 // Every story has one place in the library: a section, or one episode of a campaign.
 {
     const { CAMPAIGNS, SECTIONS, DRAWN, STORIES } = Stories, episodes = CAMPAIGNS.flatMap(c => c.cases);

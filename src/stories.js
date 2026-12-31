@@ -19,8 +19,6 @@
     /** The hours missing from the dial, in the order the shadow meets them. */
     const HOURS = ['VIII', 'IX', 'X', 'XI', 'XII', 'I', 'II'];
     const PERIOD = Localization.period;
-    /** Valentine's night is still being made: it is in the library, and never in the draw. */
-    const DRAFTS = ['namorados'];
     const STORIES = [{ id: 'sundial', title: T('sundial.title'), context: T('sundial.blurb'), sheet: 'sundial.sheet' },
         ...Object.entries(PERIOD).map(([id, c]) => ({ id, title: c.title, context: c.blurb })),
         ...Object.entries({ ...Strange.NIGHTS, ...Campaigns.CASES }).map(([id, c]) => ({ id, title: c.title, context: c.blurb }))];
@@ -33,7 +31,12 @@
     /** The other stories, by the section of the library that has them. */
     const SECTIONS = { period: ['sundial', 'vestido', 'boitata', 'onca'], special: ['sapos', 'amarelo', 'mestre', 'jarras', 'sonho', 'namorados'] };
     const campaignOf = id => CAMPAIGNS.find(c => c.cases.includes(id)) || null;
-    const DRAWN = STORIES.filter(c => !campaignOf(c.id) && !DRAFTS.includes(c.id));
+    const DRAWN = STORIES.filter(c => !campaignOf(c.id));
+    /** Valentine's day, there and here, by the clock of the device: the first game drawn that day is the night of its own. */
+    const FEASTS = { '02-14': 'namorados', '06-12': 'namorados' };
+    const dayOf = date => [date.getFullYear(), date.getMonth() + 1, date.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+    /** The story of the day, or null on any other day or once a game was drawn (`last` is the day of the last one). */
+    const feastOf = (date, last) => dayOf(date) === last ? null : FEASTS[dayOf(date).slice(-5)] || null;
     // The walk is no mystery: it has a card of its own in the library and is not in the draw.
     const STROLL = { id: Walk.ID, title: T('stroll.title'), context: T('stroll.blurb') };
     const DIAL = { x: 18, y: 4 };
@@ -722,7 +725,7 @@
     }
     const KINDS = { sundial: Sundial, ...Object.fromEntries(Object.keys(PERIOD).map(id => [id, Period])),
         ...[Strange, Campaigns, Walk, Clear].reduce((all, { kinds }) => ({ ...all, ...kinds(Tale, { nm, T, fill, far, topicOf, NPCS, NODES, NODE_IDS, S, LU_TALK }) }), {}) };
-    const api = { load: () => load(root), STORIES, CLEAR: Clear.CASES, CAMPAIGNS, SECTIONS, DRAWN, campaignOf, STROLL, HOURS, DIAL, PERIOD, STRANGE: Strange.NIGHTS, text: S, tale: T, create: (id, ui) => new KINDS[id](ui, id), restore: (id, ui, text) => KINDS[id].load(ui, text) };
+    const api = { load: () => load(root), STORIES, CLEAR: Clear.CASES, CAMPAIGNS, SECTIONS, DRAWN, campaignOf, dayOf, feastOf, STROLL, HOURS, DIAL, PERIOD, STRANGE: Strange.NIGHTS, text: S, tale: T, create: (id, ui) => new KINDS[id](ui, id), restore: (id, ui, text) => KINDS[id].load(ui, text) };
     if (node)
         module.exports = api;
     else

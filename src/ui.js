@@ -1985,8 +1985,11 @@
             game.busy = false;
         }
         castLead(chosenLead);
-        const automatic = seed == null;
-        const selection = chosen ? { seed: automatic ? E.randomSeed() : Number(seed) >>> 0, caseId: chosen.id } : automatic ? (firstStart ? openingSelection : E.drawCase(recentCases, Stories.DRAWN)) : { seed: Number(seed) >>> 0, caseId: replayMap[mode + ':' + (Number(seed) >>> 0)] || null };
+        const automatic = seed == null, today = new Date();
+        const feast = automatic && !chosen && Stories.feastOf(today, store.get('mp_last_draw'));
+        if (automatic && !chosen)
+            store.set('mp_last_draw', Stories.dayOf(today));
+        const selection = chosen ? { seed: automatic ? E.randomSeed() : Number(seed) >>> 0, caseId: chosen.id } : feast ? { seed: E.randomSeed(), caseId: feast } : automatic ? (firstStart ? openingSelection : E.drawCase(recentCases, Stories.DRAWN)) : { seed: Number(seed) >>> 0, caseId: replayMap[mode + ':' + (Number(seed) >>> 0)] || null };
         return playStory(selection.caseId || E.caseFor(selection.seed).id, automatic ? null : selection.seed);
     }
     /** Starts a case that is not an accusation. */

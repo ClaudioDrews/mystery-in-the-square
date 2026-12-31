@@ -20,13 +20,13 @@ It is a detective game with a lot of humor, true history, local culture and twis
 
 ## What waits for you in the square
 
-- **40 cases.** There are 22 crimes to solve by accusing the culprit, and 18 stranger nights with rules of their own. In the crimes, the culprit, the clues and the testimony change from game to game.
+- **41 cases.** There are 22 crimes to solve by accusing the culprit, and 19 stranger nights with rules of their own. In the crimes, the culprit, the clues and the testimony change from game to game.
 - **Humor, served dry.** A doorman who has never seen an umbrella dry. An inspector ready to fine a spaceship. A mafia of notaries that does everything in triplicate. And Seu Ariosto, who never leaves his bench and has a short, enigmatic and slightly rude hint for every step of every case.
 - **Twists.** The town is sure it knows who did it. The town is often wrong. We will say no more.
 - **Suspects who remember.** What they tell you depends on what they saw, whom they trust and what they are hiding.
 - **Three campaigns.** Carmen the fortune-teller, guilty of something as soon as anybody finds out what; the notaries' mafia under the square; and the flying saucer that is officially a balloon. Each has two to four episodes. Solving one leads to the next; if you fail, you can try again.
 - **Cases from another time.** The bronze numerals torn off the sundial, a wedding dress smuggled across the border in 1912, a lamplighter found dead in 1913 while the town blamed a snake of fire, and a man who paid for everything in gold, one coin at a time.
-- **Special nights.** Dr. Samantha Samman and her toads, the King in Yellow, Dr. Emi's game table, a datacenter that keeps the neighbors in jars, and a dream that the whole town had on the same night.
+- **Special nights.** Dr. Samantha Samman and her toads, the King in Yellow, Dr. Emi's game table, a datacenter that keeps the neighbors in jars, a dream that the whole town had on the same night, and a Valentine's night when two very well-dressed ghosts set out to charm the whole square, and somebody has to charm them back. It turns up by itself on 14 February and on 12 June, Valentine's Day in Brazil.
 - **A walk with no crime.** Mystery 0 is only the square at night, with nothing to solve until midnight. Take your time, stop at the monuments and keep an eye on who goes by. Sit down with the regulars and talk about mate, football and old surnames: Cláudio and Lu do not answer alike, so it is another walk with the other one.
 - **Rain, fog, pixel art and jazz.** The weather changes from game to game, wet stone and the pond mirror the lamps, and a [noir jazz soundtrack](docs/SOUNDTRACK.md) of eleven tracks keeps you company.
 - **Niri.** A tuxedo cat who translates from languages nobody else can read. She charges in advance.
