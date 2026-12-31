@@ -21,7 +21,7 @@ In this repository, the content is mainly in:
 |---|---|
 | `locales/`, `square/lines.json` | Stories, dialogue and other texts |
 | `src/stories.js`, `src/campaigns.js`, `src/strange.js`, `src/things.js`, `src/things.json`, `src/prompts.js`, `src/game.js` | The creative texts and the plots in them; the program logic is code |
-| `src/portraits/`, `src/*.webp`, `app/icon.png`, `docs/*.jpg`, `docs/screenshots/` | Art |
+| `src/portraits/`, `src/loading/`, `src/*.webp`, `app/*.png`, `docs/*.jpg`, `docs/screenshots/` | Art |
 | `square/bank/`, `square/paintings/`, `square/scenes/`, `square/strange/`, `square/things/`, `square/world/` | Art |
 | `src/music/*.ogg` | Music |
 

@@ -351,3 +351,18 @@ body:has(#app.paint){background:#05060a}
 @media (orientation:portrait) and (max-height:680px){
  #app.paint.world.touring:not(.desk) #coach{max-height:calc(100dvh - var(--top-height,96px) - 260px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;font-size:13px;line-height:1.35}
 }
+/* The picture while the square is loaded (src/loading.js) */
+#loading{position:fixed;inset:0;z-index:300;background:#0b0a12;overflow:hidden;transition:opacity .5s;user-select:none;-webkit-user-select:none}
+#loading.gone{opacity:0;pointer-events:none}
+#loading img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 85%}
+#loading .foot{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:44px 24px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(5,6,10,.85) 55%)}
+#loading p{margin:0;min-height:1.4em;color:#f3d6a4;font:14px/1.4 system-ui,sans-serif;text-align:center;text-shadow:0 1px 3px #000}
+#loading .bar{position:relative;width:min(420px,78vw);height:10px;border:2px solid #c5973f;border-radius:3px;background:rgba(5,6,10,.8);overflow:hidden}
+#loading .bar i{position:absolute;inset:0;background:linear-gradient(#f7c463,#c9802a);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s}
+#loading .bar::after{content:"";position:absolute;inset:0 auto 0 0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,244,214,.85),transparent);transform:translateX(-100%);animation:loading-gleam 1.4s linear infinite}
+#loading button{padding:10px 18px;border:1px solid #c5973f;border-radius:4px;background:rgba(5,6,10,.8);color:#f3d6a4;font:14px system-ui,sans-serif}
+#loading button[hidden]{display:none}
+@keyframes loading-gleam{to{transform:translateX(290%)}}
+@media (min-aspect-ratio:1/1){#loading img{object-position:50% 60%}}
+@media (min-aspect-ratio:1/1) and (max-height:480px){#loading img{object-position:50% 92%}#loading .foot{gap:4px;padding:12px 24px 8px;background:none}#loading p{font-size:12px}#loading .bar{height:8px}#loading button{position:absolute;right:16px;bottom:10px}}
+@media (prefers-reduced-motion:reduce){#loading .bar::after{animation-duration:4s}}

@@ -26,9 +26,9 @@ const boot = `const {language,t}=window.Localization;\n`+
 `document.documentElement.lang=language;document.title=t('layout.mystery_in_the_square_0');\n`+
 `const escapeHTML=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));\n`+
 `document.body.innerHTML=${json(body)}.replace(/\\{\\{([^}]+)\\}\\}/g,(_,k)=>escapeHTML(t(k)));\n`+
-`const manifest=document.createElement('link');manifest.rel='manifest';manifest.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify({name:document.title,short_name:language==='en'?'Mystery':'Mistério',display:'standalone',orientation:'portrait',background_color:'#000000',theme_color:'#000000',start_url:location.pathname+location.hash}));document.head.append(manifest);\n`+
+`const manifest=document.createElement('link');manifest.rel='manifest';manifest.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify({name:document.title,short_name:language==='en'?'Mystery':'Mistério',display:'standalone',orientation:'portrait',background_color:'#000000',theme_color:'#000000',icons:[256,512].map(n=>({src:new URL(n===512?'icon-512.png':'icon.png',location.href).href,sizes:n+'x'+n,type:'image/png'})),start_url:location.pathname+location.hash}));document.head.append(manifest);\n`+
 `for(const a of document.querySelectorAll('[data-language]')){a.setAttribute('aria-current',String(a.dataset.language===language));a.addEventListener('click',e=>{e.preventDefault();if(a.dataset.language===language)return;const active=!document.getElementById('ovIntro').classList.contains('on')&&!document.getElementById('ovEnd').classList.contains('on');if(active&&!confirm(language==='en'?'Changing language starts a new game. Continue?':'Alterar o idioma inicia uma nova partida. Continuar?'))return;location.hash=a.dataset.language;location.reload();});}\n`;
-const html = shell + '<body>\n' + script('window.GameLocales='+json(catalogs)+';') + script(read('src/localization.js')) + script(boot) + script('window.PORTRAITS='+json(portraits)+';window.THINGS='+json(things)+';window.DREAM='+json(dream)+';')+script(read('src/godot-square.js'))+'\n'+script('window.SOUND_FILES='+json(sounds)+';')+script(read('src/sound.js'))+script('window.MUSIC_FILES='+json(music)+';')+script('window.REPLAY_MAP='+json('data:image/webp;base64,'+fs.readFileSync(path.join(root,'src/replay-map.webp')).toString('base64'))+';')+script(read('src/music.js'))+'\n'+['engine','game','stakeout','dream','strange','valentine','campaigns','stroll','clear','stories','ai','prompts','credits','things','runes','ui'].map(n=>script(read('src/'+n+'.js'))).join('\n')+'\n</body></html>\n';
+const html = shell + '<body>\n' + script(read('src/loading.js')) + script('window.GameLocales='+json(catalogs)+';') + script(read('src/localization.js')) + script(boot) + script('window.PORTRAITS='+json(portraits)+';window.THINGS='+json(things)+';window.DREAM='+json(dream)+';')+script(read('src/godot-square.js'))+'\n'+script('window.SOUND_FILES='+json(sounds)+';')+script(read('src/sound.js'))+script('window.MUSIC_FILES='+json(music)+';')+script('window.REPLAY_MAP='+json('data:image/webp;base64,'+fs.readFileSync(path.join(root,'src/replay-map.webp')).toString('base64'))+';')+script(read('src/music.js'))+'\n'+['engine','game','stakeout','dream','strange','valentine','campaigns','stroll','clear','stories','ai','prompts','credits','things','runes','ui'].map(n=>script(read('src/'+n+'.js'))).join('\n')+'\n</body></html>\n';
 const out = 'godot/index.html';
 fs.mkdirSync(path.dirname(path.join(root,out)),{recursive:true});
 fs.writeFileSync(path.join(root,out),html);
@@ -39,6 +39,10 @@ self.onmessage = ({data}) => {
     self.postMessage(sides, sides.map(channel => channel.buffer));
 };
 `);
+fs.rmSync(path.join(root, 'godot/loading'), { recursive: true, force: true });
+fs.cpSync(path.join(root, 'src/loading'), path.join(root, 'godot/loading'), { recursive: true });
+for (const f of ['icon.png', 'icon-512.png', 'icon-small.png'])
+    fs.copyFileSync(path.join(root, 'app', f), path.join(root, 'godot', f));
 fs.rmSync(path.join(root, 'godot/music'), { recursive: true, force: true });
 fs.mkdirSync(path.join(root, 'godot/music'));
 for (const f of tracks)

@@ -31,6 +31,9 @@ async function square(browser) {
     const page = await browser.newPage(), errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(home + '#en');
+    assert.ok(await page.evaluate(() => Loading.on && document.querySelector('#loading img').alt === Localization.t('layout.mystery_in_the_square_0')), 'a picture covers the page while the square is loaded');
+    await page.waitForFunction(() => !document.getElementById('loading'), null, { timeout: 90000 });
+    assert.ok(await page.evaluate(() => performance.getEntriesByType('resource').some(r => /loading\/(tall|wide)\.en\.webp$/.test(r.name))), 'the picture in the language of the page');
     await page.waitForFunction(() => document.getElementById('loadNote').hidden && !document.querySelector('.world3d').textContent, null, { timeout: 90000 });
     await page.click('#bTour');
     await page.click('#bBriefOk');

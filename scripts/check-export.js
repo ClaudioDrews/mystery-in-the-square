@@ -4,7 +4,9 @@ const path = require('node:path');
 
 module.exports = function checkExport(game) {
     const packs = ['index', 'art', 'walk', 'cult', 'saucer', 'screening', 'cafe', 'finale'];
-    const required = ['index.html', 'sound-worker.js', 'square/index.html', 'square/index.js',
+    const required = ['index.html', 'sound-worker.js', 'icon.png', 'icon-512.png', 'icon-small.png',
+        ...['tall', 'wide'].flatMap(shape => ['pt-BR', 'en'].map(language => `loading/${shape}.${language}.webp`)),
+        'square/index.html', 'square/index.js',
         'square/cache.js', 'square/pace.js', 'square/index.wasm', ...packs.map(name => 'square/' + name + '.pck')];
     for (const file of required) {
         const info = fs.statSync(path.join(game, file), { throwIfNoEntry: false });

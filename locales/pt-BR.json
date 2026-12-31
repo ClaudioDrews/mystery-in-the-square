@@ -1367,6 +1367,8 @@
     "ui.square_pack_failed": "Não foi possível carregar esta noite. Confere a conexão e tenta de novo.",
     "ui.eco": "Economizar bateria",
     "ui.eco_note": "Limita a praça a 30 quadros por segundo e reduz a resolução em telas de alta densidade.",
+    "ui.loading_note": "Preparando a praça, os personagens e a música…",
+    "ui.loading_skip": "Ir para o menu",
     "ui.square_loading": "Carregando a praça… {n}%",
     "ui.square_building": "Montando a praça…",
     "ui.square_slow": "A praça está demorando. Podes esperar ou tentar de novo.",

@@ -127,7 +127,8 @@
             });
             current.addEventListener('error', () => { if (fresh()) fail('unavailable'); });
             changed = Date.now();
-            watch = setInterval(check, 500);
+            // Often, or the page stops to put the square together before anybody says so.
+            watch = setInterval(check, 100);
             // A new address, or the browser may repeat the page that failed.
             current.src = 'square/index.html' + (attempt ? (reload ? '?retry=' : '?again=') + attempt : '');
         }
@@ -260,6 +261,7 @@
                 return timer = setTimeout(load, 50);
             startFrame(false);
         };
+        if (served) status('loading', 0);
         load();
         const api = {
             resize() {

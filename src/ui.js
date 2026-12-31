@@ -467,6 +467,7 @@
             squarePaused = false;
         }
         const text = what === 'ready' ? '' : fillIn(L('ui.square_' + what), { n: detail });
+        window.Loading?.update(what, detail, L('ui.loading_note'), L('ui.loading_skip'));
         // A slow square only offers to start over. Everything that works without it stays within reach.
         recovery.hidden = !squarePaused && !slow;
         recovery.classList.toggle('aside', !squarePaused);

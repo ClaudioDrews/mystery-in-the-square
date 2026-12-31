@@ -153,6 +153,7 @@ npm run build:itch    # packs godot/ into a ZIP for itch.io in ~/Downloads; it p
 - The battery saver setting persists in `mp_eco`. It caps movement at 30 updates per second and limits the square to 1.5 device pixels per CSS pixel where supported.
 - Check the title screen also in a window that is wide but not tall (983x519): there the page is still the one for computers (`.desk`), and phone rules must say `:not(.desk)`.
 - `PracaHost.rate()` says how many frames per second are worth drawing.
+- `src/loading.js` covers the page with a picture (`src/loading/`, one for tall and one for wide screens in each language) until the square answers, or until it fails or is slow, and the page then gives its own notice. After eight seconds of download it offers the menu.
 - `src/godot-square.js` offers `PracaWorld.mount`, and `src/ui.js` passes the state to its `sync()`. Godot runs in an iframe and asks `window.PracaHost` once per frame for the keys, the state and the clicks; `link.gd` is its side.
 - Cláudio walks freely, lawns and street included. On entering another cell, the game's Cláudio takes the steps to the closest cell its grid allows, each at its usual cost.
 - `PLAN` in `src/engine.js` is the walking grid inside the square. Changes to it affect generated worlds: check both sets of verified routes and preserve the historical fixtures as described above.
