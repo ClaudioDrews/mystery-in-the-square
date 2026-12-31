@@ -8,9 +8,11 @@
 
 [Play in English](https://claudiodrews.github.io/mystery-in-the-square/#en) · [README in English](README.md) · [Trilha sonora](docs/SOUNDTRACK.md)
 
-Uma noite noir numa praça que existe: chuva, neblina, jazz e um crime de que ninguém quer falar. A Praça Coronel Pedro Osório, em Pelotas, no sul do Brasil, aparece aqui em pixel art, e seus postes estão se apagando um a um.
+Uma noite noir numa praça que existe: chuva, neblina, jazz e um crime de que ninguém quer falar. A Praça Coronel Pedro Osório, em Pelotas, no sul do Brasil, aparece aqui em pixel art, seus postes estão se apagando um a um, e todo mundo nos bancos tem uma opinião.
 
-Tem noite que é assassinato. Tem noite que é fofoca da cidade que passou do ponto. E tem noite em que há um disco voador no gramado, e você precisa tomar os depoimentos mesmo assim.
+Tem noite que é assassinato. Tem noite que é fofoca da cidade que passou do ponto. E tem noite em que há um disco voador no gramado, e a única preocupação do Fiscal é que ele está sem placa.
+
+É um jogo de detetive com muito humor, história de verdade, cultura local e reviravoltas que ninguém nos bancos viu chegar. Nem o senhor que passou a noite inteira sentado ali.
 
 **Quando o último poste se apaga, o mistério fica sem solução.**
 
@@ -18,17 +20,30 @@ Tem noite que é assassinato. Tem noite que é fofoca da cidade que passou do po
 
 ## O que te espera na praça
 
-- **História real, lendas e fofocas de Pelotas.** A praça, a fonte e os prédios em volta existem. Os objetos que você encontra contam histórias verdadeiras e causos da cidade, [com as fontes](docs/FINDS.md).
-- **Chuva, neblina, pixel art e jazz.** O tempo muda de uma partida para outra, a pedra molhada e o lago refletem os postes, que falham um setor por vez, e uma [trilha de jazz noir](docs/SOUNDTRACK.md) faz companhia.
-- **Mistério, comédia e horror cósmico.** Investigação séria, humor pelotense e coisas que deviam ter ficado debaixo da fonte dividem os mesmos bancos.
-- **40 casos.** São 22 crimes, em que você precisa acusar o culpado, e 18 noites mais estranhas, com enigmas próprios. Nos crimes, o culpado, as pistas e os depoimentos mudam a cada partida.
-- **Um passeio sem crime.** O Mistério 0, na Biblioteca de Mistérios, é só a praça à noite: gente passando, um fantasma de vez em quando, talvez uma garoa, e nada para resolver até a meia-noite. Pare diante de um monumento, e Antônio, o fantasma de um escultor, vem contar de quem é a obra e o que há por trás dela. Perto do próprio monumento, o fantasma do Coronel julga quem passa, até que alguém sobe do chão para buscá-lo. Na esquina do lado do Mercado, Zé Pilintra dança e se encanta pela Lu. E uma moça de preto atravessa para o Grande Hotel, a caminho de conquistar o Universo.
-- **Conversas que valem o banco.** No passeio, os frequentadores, alguns passantes e certos fantasmas têm conversas próprias, com escolhas: mate, futebol, sobrenomes antigos, uma nave espacial que alguém talvez tenha visto. Cláudio e Lu não respondem do mesmo jeito, então com o outro o passeio é outro.
+- **40 casos.** São 22 crimes, em que você precisa acusar o culpado, e 18 noites mais estranhas, com regras próprias. Nos crimes, o culpado, as pistas e os depoimentos mudam a cada partida.
+- **Humor, servido seco.** Um porteiro que nunca viu um guarda-chuva secar. Um fiscal pronto para multar uma nave espacial. Uma máfia de cartórios que resolve tudo em três vias. E Seu Ariosto, que não sai do banco e tem uma dica curta, enigmática e um pouco debochada para cada passo de cada caso.
+- **Reviravoltas.** A cidade tem certeza de quem foi. A cidade erra bastante. Não vamos dizer mais nada.
 - **Suspeitos que se lembram.** O que contam depende do que viram, em quem confiam e do que estão escondendo.
-- **Três campanhas.** A cigana Carmen, a máfia dos cartórios debaixo da praça e o disco voador, com dois a quatro episódios cada. Resolver um episódio leva ao próximo; se falhar, você pode tentar de novo.
-- **Noites especiais.** A Dra. Samantha Samman e seus sapos, o Rei Amarelo, a mesa de RPG do Dr. Emi, um datacenter que guarda os vizinhos em jarras e um sonho que, dizem, a cidade inteira teve na mesma noite.
+- **Três campanhas.** A cigana Carmen, culpada de alguma coisa assim que descobrirem de quê; a máfia dos cartórios debaixo da praça; e o disco voador que, oficialmente, é um balão. Cada uma tem de dois a quatro episódios. Resolver um leva ao próximo; se falhar, você pode tentar de novo.
+- **Casos de época.** Os números de bronze arrancados do relógio de sol, um vestido de noiva contrabandeado pela fronteira em 1912, um acendedor de lampiões achado morto em 1913 enquanto a cidade culpava uma cobra de fogo, e um homem que pagava tudo em ouro, uma moeda de cada vez.
+- **Noites especiais.** A Dra. Samantha Samman e seus sapos, o Rei de Amarelo, a mesa de RPG do Dr. Emi, um datacenter que guarda os vizinhos em jarras e um sonho que a cidade inteira teve na mesma noite.
+- **Um passeio sem crime.** O Mistério 0 é só a praça à noite, sem nada para resolver até a meia-noite. O fantasma de um escultor conta o que há por trás de cada monumento, Zé Pilintra dança na esquina e se encanta pela Lu, e uma moça de preto atravessa para o Grande Hotel, a caminho de conquistar o Universo. Sente com os frequentadores e converse sobre mate, futebol e sobrenomes antigos: Cláudio e Lu não respondem do mesmo jeito, então com o outro o passeio é outro.
+- **Chuva, neblina, pixel art e jazz.** O tempo muda de uma partida para outra, a pedra molhada e o lago refletem os postes, e uma [trilha de jazz noir](docs/SOUNDTRACK.md) com onze faixas faz companhia.
+- **Niri.** Uma gata tuxedo que traduz línguas que ninguém mais consegue ler. Ela cobra adiantado.
 
-<p align="center"><img src="docs/screenshots/cult-night.jpg" alt="Uma noite do culto: tentáculos saem do lago, criaturas da água estão na ilha e os postes brilham em verde" width="820"></p>
+<p align="center"><img src="docs/screenshots/saucer.pt-BR.jpg" alt="Um disco voador meio enterrado no gramado, um homem de preto perto da fonte, e o Fiscal dizendo: Veículo sem placa em área verde. Falta-me o código da infração. Falta a todos." width="820"></p>
+
+## A parte que é verdade
+
+A praça, a fonte e os prédios em volta existem, e os objetos que você encontra pelo chão contam histórias reais de Pelotas, [cada uma com as suas fontes](docs/FINDS.pt-BR.md). Por exemplo:
+
+- Onde hoje está o chafariz francês, antes havia um pelourinho.
+- O teatro ao lado da praça fechou por causa do telhado e levou dezesseis anos para reabrir.
+- A cidade enterrou uma caixa em homenagem à sua Miss Universo, para ser aberta cinquenta anos depois. E esqueceu. Operários a acharam por acaso, com trinta e oito anos de atraso.
+- Existe um clube que se chama, de verdade, *Fica Ahí Pra Ir Dizendo*. Foi fundado pela gente negra da cidade, que não podia entrar nos bailes dos outros clubes.
+- O filme de ficção brasileiro mais antigo que ainda se pode ver foi feito aqui, em 1913. Sobraram uns quatro minutos e meio.
+
+Num dos bancos está sentado, em bronze, o escritor João Simões Lopes Neto. Sente ao lado dele e, na maioria das noites, ele responde com as próprias palavras, tiradas dos seus livros.
 
 ## Como uma investigação se desenrola
 
@@ -43,7 +58,7 @@ Primeira vez? Escolha **Tutorial** na tela inicial.
 
 ## Jogar
 
-**[Abra o jogo no navegador](https://claudiodrews.github.io/mystery-in-the-square/#pt-BR).** A primeira visita baixa cerca de 100 MB; no celular, prefira o Wi-Fi. O jogo está em português e inglês, com teclado, mouse ou toque.
+**[Abra o jogo no navegador](https://claudiodrews.github.io/mystery-in-the-square/#pt-BR).** A primeira visita baixa entre 55 e 90 MB; no celular, prefira o Wi-Fi. Depois disso, abre bem mais rápido. O jogo está em português e inglês, com teclado, mouse ou toque.
 
 ### Instalar no Linux
 

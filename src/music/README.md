@@ -1,6 +1,6 @@
 # Music
 
-Made by Claudio with Gemini for this game. All rights reserved: see [the content license](../../LICENSE-CONTENT.md). The originals (MP3, 192 kb/s) are kept outside this repository.
+Made by Cláudio Drews with Gemini (Google Lyra 4) for this game. All rights reserved: see [the content license](../../LICENSE-CONTENT.md). The originals (MP3, 192 kb/s) are kept outside this repository.
 These copies are Opus at 96 kb/s, all brought down to -18 LUFS, so no track is louder than another.
 
 | File | Original | Where it plays |

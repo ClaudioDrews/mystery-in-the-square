@@ -8,9 +8,11 @@
 
 [Jogar em português](https://claudiodrews.github.io/mystery-in-the-square/#pt-BR) · [README em português](README.pt-BR.md) · [Soundtrack](docs/SOUNDTRACK.md)
 
-A noir night in a real square in southern Brazil: rain, fog, jazz, and a crime nobody wants to talk about. Praça Coronel Pedro Osório, in Pelotas, is drawn here in pixel art, and its streetlights are going out one by one.
+A noir night in a real square in southern Brazil: rain, fog, jazz, and a crime nobody wants to talk about. Praça Coronel Pedro Osório, in Pelotas, is drawn here in pixel art, its streetlights are going out one by one, and everybody on its benches has an opinion.
 
-Some nights it is a murder. Some nights it is the town's gossip getting out of hand. And some nights there is a flying saucer on the lawn, and you still have to take statements.
+Some nights it is a murder. Some nights it is the town's gossip getting out of hand. And some nights there is a flying saucer on the lawn, and the Inspector's only concern is that it has no licence plate.
+
+It is a detective game with a lot of humor, true history, local culture and twists that nobody on the benches saw coming. Not even the man who has been sitting there all night.
 
 **When the last light goes out, the case goes cold.**
 
@@ -18,17 +20,30 @@ Some nights it is a murder. Some nights it is the town's gossip getting out of h
 
 ## What waits for you in the square
 
-- **Real history, local myths and Pelotas gossip.** The square, its fountain and the buildings around it exist. The objects you find tell true stories and local legends, [with their sources](docs/FINDS.md).
-- **Rain, fog, pixel art and jazz.** The weather changes from game to game, wet stone and the pond mirror the lamps, the lamps fail one sector at a time, and a [noir jazz soundtrack](docs/SOUNDTRACK.md) keeps you company.
-- **Mystery, comedy and cosmic horror.** Serious detective work, the humor of Pelotas and things that should have stayed under the fountain all share the same benches.
-- **40 cases.** There are 22 crimes to solve by accusing the culprit, and 18 stranger nights with puzzles of their own. In the crimes, the culprit, the clues and the testimony change from game to game.
-- **A walk with no crime.** Mystery 0, in the Mystery Library, is only the square at night: people crossing it, ghosts now and then, perhaps a drizzle, and nothing to solve until midnight. Stand still before a monument and Antônio, the ghost of a sculptor, comes to tell whose work it is and what is behind it. Near his own monument the ghost of the Coronel judges whoever passes by, until somebody comes up from the ground for him. At the corner towards the market Zé Pilintra dances, and falls for Lu. And a young woman in black crosses to the Grande Hotel, on her way to conquer the Universe.
-- **Conversations worth sitting down for.** On the walk, the regulars, a few passers-by and some of the ghosts have talks of their own, with choices: mate, football, old surnames, a spaceship somebody may have seen. Cláudio and Lu do not answer alike, so it is another walk with the other one.
+- **40 cases.** There are 22 crimes to solve by accusing the culprit, and 18 stranger nights with rules of their own. In the crimes, the culprit, the clues and the testimony change from game to game.
+- **Humor, served dry.** A doorman who has never seen an umbrella dry. An inspector ready to fine a spaceship. A mafia of notaries that does everything in triplicate. And Seu Ariosto, who never leaves his bench and has a short, enigmatic and slightly rude hint for every step of every case.
+- **Twists.** The town is sure it knows who did it. The town is often wrong. We will say no more.
 - **Suspects who remember.** What they tell you depends on what they saw, whom they trust and what they are hiding.
-- **Three campaigns.** Carmen the fortune-teller, the notaries' mafia under the square and the flying saucer, in two to four episodes each. Solving one leads to the next; if you fail, you can try it again.
-- **Special nights.** Dr. Samantha Samman and her toads, the King in Yellow, Dr. Emi's game table, a datacenter that keeps the neighbors in jars and a dream that the whole town is said to have had on the same night.
+- **Three campaigns.** Carmen the fortune-teller, guilty of something as soon as anybody finds out what; the notaries' mafia under the square; and the flying saucer that is officially a balloon. Each has two to four episodes. Solving one leads to the next; if you fail, you can try again.
+- **Cases from another time.** The bronze numerals torn off the sundial, a wedding dress smuggled across the border in 1912, a lamplighter found dead in 1913 while the town blamed a snake of fire, and a man who paid for everything in gold, one coin at a time.
+- **Special nights.** Dr. Samantha Samman and her toads, the King in Yellow, Dr. Emi's game table, a datacenter that keeps the neighbors in jars, and a dream that the whole town had on the same night.
+- **A walk with no crime.** Mystery 0 is only the square at night, with nothing to solve until midnight. The ghost of a sculptor tells what is behind each monument, Zé Pilintra dances at the corner and falls for Lu, and a young woman in black crosses to the Grande Hotel, on her way to conquer the Universe. Sit down with the regulars and talk about mate, football and old surnames: Cláudio and Lu do not answer alike, so it is another walk with the other one.
+- **Rain, fog, pixel art and jazz.** The weather changes from game to game, wet stone and the pond mirror the lamps, and a [noir jazz soundtrack](docs/SOUNDTRACK.md) of eleven tracks keeps you company.
+- **Niri.** A tuxedo cat who translates from languages nobody else can read. She charges in advance.
 
-<p align="center"><img src="docs/screenshots/cult-night.jpg" alt="A night of the cult: tentacles rise from the pond, creatures of the water stand on the island and the lamps burn green" width="820"></p>
+<p align="center"><img src="docs/screenshots/saucer.en.jpg" alt="A flying saucer half buried in the lawn, a man in black beside the fountain, and the Inspector saying: Unregistered vehicle on a green area. I lack the code for that offence. Everyone does." width="820"></p>
+
+## The part that is true
+
+The square, its fountain and the buildings around it exist, and the things you find on the ground tell real stories of Pelotas, [each with its sources](docs/FINDS.md). For instance:
+
+- Where the French fountain stands, there was a pillory first.
+- The theatre beside the square closed because of its roof and took sixteen years to open again.
+- The town buried a box in honor of its Miss Universe, to be opened fifty years later. Then it forgot. Workers found it by accident, thirty-eight years late.
+- There is a club whose real name is *Fica Ahí Pra Ir Dizendo*, "Stay There So You Can Keep Telling". It was founded by Black townspeople who were barred from the other clubs' balls.
+- The oldest Brazilian fiction film that can still be watched was made here in 1913. About four and a half minutes of it are left.
+
+On a bench sits, in bronze, the writer João Simões Lopes Neto. Sit beside him and, most nights, he answers in his own words, taken from his books.
 
 ## How a case unfolds
 
@@ -43,7 +58,7 @@ New here? Choose **Tutorial** on the title screen.
 
 ## Play
 
-**[Open the game in your browser](https://claudiodrews.github.io/mystery-in-the-square/#en).** The first visit downloads about 100 MB, so use Wi-Fi on a phone. It is in English and Brazilian Portuguese, with keyboard, mouse and touch controls.
+**[Open the game in your browser](https://claudiodrews.github.io/mystery-in-the-square/#en).** The first visit downloads between 55 and 90 MB, so use Wi-Fi on a phone; after that it opens much faster. It is in English and Brazilian Portuguese, with keyboard, mouse and touch controls.
 
 ### Install it on Linux
 
