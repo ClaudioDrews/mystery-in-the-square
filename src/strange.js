@@ -903,9 +903,9 @@
                     MEN.forEach(x => come(x, GUARD));
             }
             ending(win, why) {
-                const { culprit, last } = this.story, { reveal, end, coda } = this.c, who = nm(culprit), names = { who, lu: nm('lu'), me: nm('me') };
+                const { culprit, last } = this.story, { reveal, end, coda, home } = this.c, who = nm(culprit), names = { who, lu: nm('lu'), me: nm('me') };
                 return { face: !win ? 'lu' : culprit, vision: this.last, title: win ? this.P('end_title', { who }) : this.own('lost_title'),
-                    text: win ? [typeof reveal === 'string' ? reveal : `${who}: ${reveal[culprit]}`, fill(end, names), fill(typeof coda === 'string' ? coda : coda[culprit], names)] : [this.own('lost_' + why, { who: last && this.the(last) })] };
+                    text: win ? [typeof reveal === 'string' ? reveal : `${who}: ${reveal[culprit]}`, fill(end, names), fill(typeof coda === 'string' ? coda : coda[culprit], names), ...(home ? [home] : [])] : [this.own('lost_' + why, { who: last && this.the(last) })] };
             }
         }
         const Dream = dream(Night, { Localization, nm, fill, far, E, NPCS, NODES, NODE_IDS, GHOSTS: (node ? require('./game.js') : root.GameAPI).GHOSTS, S });

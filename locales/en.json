@@ -6553,7 +6553,8 @@
         },
         "reveal": "“You took your time coming for me.” It was all Niri said. And she crossed the square ahead of everyone, with her tail in the air.",
         "end": "The hatch opens before anybody can knock. Niri goes in first and lies down on the only seat. The pilot looks at her, looks at you, and settles on the floor. The hatch closes. The hatch opens. Niri comes out, picks up the empty Churu sachet and goes in again. “She really is a cat,” says {lu}. Through the gap, a three-fingered hand waves goodbye. This time, it is goodbye. The saucer rises slowly, with its five signs alight.",
-        "coda": "A round hole was left in the lawn, and the city planted it with pansies. Every Thursday somebody leaves an open Churu among the flowers. By morning only the sachet is left. The Inspector looked into it and concluded that it was the wind."
+        "coda": "A round hole was left in the lawn, and the city planted it with pansies. Every Thursday somebody leaves an open Churu among the flowers. By morning only the sachet is left. The Inspector looked into it and concluded that it was the wind.",
+        "home": "That same night Cláudio gets home, turns on the light and, to his surprise, finds Niri on the sofa, beside an empty sachet. She did not just have the same name. It was her. “Did you really think I would go? Who would look after you? And who would give me Churu?”"
       }
     },
     "greet": {

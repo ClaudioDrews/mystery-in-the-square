@@ -225,7 +225,7 @@ function lastNight(g, ui, { share, line, lost = [], again = x => x, lamps = fals
     g.act(P('bye'));
     assert.ok(g.over && ui.result.win && ui.result.face === 'gato' && ui.result.vision === 'leave');
     assert.ok(g.guests.gato.here && g.guests.piloto.here, 'they are there to go aboard');
-    assert.equal(ui.result.text.length, 3);
+    assert.equal(ui.result.text.length, 4);
     ok(ui.result.title); ui.result.text.forEach(ok);
     seen.won = g.min;
     return seen;
@@ -259,6 +259,8 @@ assert.ok(c.asks.length === 4 && cast.every(x => c.a[x].length === 4 && new Set(
             // Some accuse one of the eight on the way, and it can still be won.
             const seen = lastNight(first, ui, { share, again, lamps: true, lost: seed % 5 ? [] : [Strange.MORE[seed % 3]] });
             t.played++;
+            // She stays, after all: the last word of the campaign is hers, at home.
+            if (seen.won) assert.ok(c.home && ui.result.text.at(-1) === c.home);
             t[share ? 'shared' : 'alone'] = (t[share ? 'shared' : 'alone'] || 0) + !!seen.won;
             if (seen.won) { t.won++; t.minutes.push(seen.won); t.who.add('gato'); (t[share ? 'with' : 'without'] ||= []).push(Math.round(seen.won)); } else { t.dark++; assert.ok(ui.result && !ui.result.win); t[ui.result.why] = (t[ui.result.why] || 0) + 1; ui.result.text.forEach(ok); }
             if (seed > 8) continue;
