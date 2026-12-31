@@ -49,6 +49,8 @@ jobs:
           npm run build:godot
           test -s godot/square/index.wasm && test -s godot/square/index.pck
           test -s godot/square/art.pck && test -s godot/sound-worker.js
+      - name: Add the pages that are not the game
+        run: cp -r site/. godot/ && test -s godot/privacy/index.html
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
