@@ -9,7 +9,7 @@ copy=$(mktemp -d); trap 'rm -r -- "$copy"' EXIT
 mkdir -p "$copy/strange" "$copy/scenes" "$copy/things" "$copy/screening" "$copy/cafe" "$copy/finale" "$copy/world/sprites" "$copy/bank" "$copy/paintings/cast" "$copy/paintings/detail"
 cp project.godot square.tscn lines.json ./*.gdshader ./*.gdshaderinc "$copy/"
 for f in ./*.gd; do [ "$f" = ./check.gd ] || cp "$f" "$copy/"; done
-cp world/world.json world/dusk.webp world/corner.webp world/dusk-depth.png world/mask.png "$copy/world/"
+cp world/world.json world/flowers.json world/dusk.webp world/corner.webp world/dusk-depth.png world/mask.png "$copy/world/"
 cp world/sprites/*.webp "$copy/world/sprites/"
 cp bank/* "$copy/bank/"
 cp strange/* "$copy/strange/"

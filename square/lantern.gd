@@ -6,6 +6,9 @@ var light := 1.
 var sector := 0
 static var green := 0. # on the nights of the cult
 static var gold := 0. # and yellow instead, on the King's
+static var rose := 0. # hearts, on Valentine's night
+# Half of a heart, from the notch on top to the tip.
+const HEART = [Vector2(0,-.42),Vector2(.22,-.78),Vector2(.55,-.92),Vector2(.88,-.76),Vector2(1.02,-.40),Vector2(.92,-.02),Vector2(.60,.42),Vector2(0,1.05)]
 const IRON = Color("#11111c")
 const EDGE = Color("#575058")
 
@@ -36,9 +39,19 @@ func _draw():
 
 func globe(at: Vector2, r: float):
     draw_rect(Rect2(at+Vector2(-6,r-2), Vector2(12,8)),IRON)
+    if rose > 0.: return heart(at+Vector2(0,-r*.35),r*1.4)
     draw_circle(at,r+2,IRON)
     draw_circle(at,r,Color("#4b5468").lerp(Color("#ffd08a").lerp(Color("#6dffa4").lerp(Color("#ffe23a"),gold),green),light))
     draw_circle(at+Vector2(0,-1),r*.8,Color(1.-.22*green*(1.-gold),.98,.91-(.05+.5*gold)*green,.08+light*.89))
     draw_circle(at+Vector2(-3,-4),r*.31,Color(1,1,1,.25+light*.65))
     for i in 8:
         draw_circle(at,r*(1.1+i*.5),Color(1.-.7*green*(1.-gold),.68+(.32-.16*gold)*green,.31+(.2-.45*gold)*green,.06*light*(1.-i/8.)))
+
+func heart(at: Vector2, r: float):
+    for ring in [[r+2.4,IRON],[r,Color("#55404e").lerp(Color("#ff4d6d"),light)],[r*.72,Color("#6b5260").lerp(Color("#ff8fa3"),light)],[r*.36,Color("#80666f").lerp(Color("#ffe3e6"),light)]]:
+        var edge := PackedVector2Array()
+        for p in HEART: edge.append(at+p*ring[0])
+        for i in range(HEART.size()-2,0,-1): edge.append(at+HEART[i]*Vector2(-1,1)*ring[0])
+        draw_colored_polygon(edge,ring[1])
+    for i in 8:
+        draw_circle(at,r*(1.+i*.45),Color(1.,.24,.34,.055*light*(1.-i/8.)))

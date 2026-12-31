@@ -63,10 +63,10 @@ const TALE = {
     "bacharel": {"sheet":"bacharel", "pace":46., "stride":88.},
     "rimadora": {"sheet":"rimadora", "pace":66., "stride":88.},
     "momo": {"sheet":"momo", "pace":0., "stride":80., "still":true},
-    "soprano": {"sheet":"soprano", "pace":0., "stride":88., "ghost":true, "still":true},
+    "soprano": {"sheet":"soprano", "pace":0., "gait":34., "stride":88., "ghost":true, "still":true},
     "poeta": {"sheet":"poeta", "pace":0., "stride":88., "ghost":true, "still":true},
     "barqueiro": {"sheet":"barqueiro", "pace":0., "stride":88., "ghost":true, "still":true, "glow":Vector2(22,-34)},
-    "vedete": {"sheet":"vedete", "pace":0., "stride":88., "ghost":true, "still":true},
+    "vedete": {"sheet":"vedete", "pace":0., "gait":44., "stride":88., "ghost":true, "still":true},
     "doceira": {"sheet":"doceira", "pace":54., "stride":84.},
     "gauderio": {"sheet":"gauderio", "pace":62., "stride":92.},
     "herdeiro": {"sheet":"herdeiro", "pace":50., "stride":88.},
@@ -89,6 +89,11 @@ const TALE = {
     "flavio": {"sheet":"flavio", "pace":74., "stride":92.},
     "gato": {"sheet":"gato", "pace":84., "stride":30., "still":true}, # Niri: cat.gd decides her poses; she only walks where she is sent
     "piloto": {"sheet":"piloto", "pace":70., "stride":88.}, # strange.gd decides his poses
+    # Valentine's night: the two who take everybody along, in borrowed clothes for now, and who else may be taken.
+    "casanova": {"sheet":"poeta", "pace":46., "stride":88.},
+    "cavendish": {"sheet":"dama", "pace":44., "stride":88.},
+    "noemia": {"sheet":"noemia", "pace":36., "stride":70.},
+    "atriz": {"sheet":"atriz", "pace":38., "stride":88.},
     "jarra": {"sheet":"jarra", "pace":0., "stride":60.}, # drawn by scenes.gd in the place of the regulars
 }
 # Those of the walk with scenes of their own: they neither stroll nor take turns with the others (guide.gd, colonel.gd, ze.gd, miss.gd).
@@ -189,6 +194,10 @@ func setup(map: Callable):
             "round":route, "exit":data.get("exit",[]).map(func(p): return to_map.call(p)),
             "here":data.has("seat"), "shown":float(data.has("seat")), "stay":0.},true)
         walkers[id] = w
+
+# How fast a guest of a tale walks when sent somewhere; the "still" ones only do it where the game says so.
+static func gait(id: String) -> float:
+    return TALE[id].get("gait",TALE[id].pace)
 
 func present() -> Array:
     return walkers.keys().filter(func(id): return walkers[id].here)

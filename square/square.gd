@@ -31,6 +31,7 @@ var strange := preload("res://strange.gd").new()
 var scenes := preload("res://scenes.gd").new()
 var screening := preload("res://screening.gd").new()
 var cafe := preload("res://cafe.gd").new()
+var valentine := preload("res://valentine.gd").new()
 var finale := preload("res://finale.gd").new()
 var colonel := preload("res://colonel.gd").new()
 var ze := preload("res://ze.gd").new()
@@ -257,6 +258,7 @@ func _ready():
         lamp.triple = data[3] == "candelabra"
         lamp.material = lamp_mat
         lamp.sector = sectors.sector_at(lamp.position)
+        lamp.set_meta("rank",world.lamps.find(data))
         depth.add_child(lamp)
         lamps.append(lamp)
     for id in Places.CAST: people[id] = standing(Places.CAST[id])
@@ -303,6 +305,8 @@ func _ready():
     add_child(screening)
     cafe.setup(self)
     add_child(cafe)
+    valentine.setup(self)
+    add_child(valentine)
     finale.setup(self)
     add_child(finale)
     add_child(scenes)
@@ -427,6 +431,7 @@ func live(delta: float):
     bank.visits(delta,hero,func(at): return Rect2(view_corner(),view).grow_individual(70,20,70,130).has_point(at))
     birds.advance(delta)
     fireflies.advance(delta)
+    valentine.advance(delta)
     pane.advance(delta)
     strange.advance(delta)
     scenes.advance(delta)
@@ -615,9 +620,10 @@ func advance(delta: float):
     tell(lit_materials(),"outage",sectors.outage())
     change_weather(delta)
     var tint: float = snappedf(strange.eerie,.02)
-    var turned := Lamp.green != tint or Lamp.gold != strange.gold
+    var turned := Lamp.green != tint or Lamp.gold != strange.gold or Lamp.rose != valentine.rose
     Lamp.green = tint
     Lamp.gold = strange.gold
+    Lamp.rose = valentine.rose
     for lamp in lamps:
         var power := sectors.power(lamp.sector)
         if lamp.light != power or turned:
@@ -720,13 +726,18 @@ func make_fog():
     halos.draw.connect(paint_halos)
     add_child(halos)
 
+# A lamp by its order in world.json.
+func lamps_at(rank: int):
+    for lamp in lamps: if lamp.get_meta("rank") == rank: return lamp
+    return null
+
 func paint_halos():
     for lamp in lamps:
         if lamp.light <= 0.: continue
         var r: float = lamp.height*1.25
         var at: Vector2 = lamp.position-Vector2(0,lamp.height*.98)
         var mist := mist*scenes.left(lamp.position)
-        halos.draw_texture_rect(halo,Rect2(at-Vector2(r,r),Vector2(r,r)*2.),false,Color(1.,.72,.40,mist*lamp.light*.75).lerp(Color(.28,1.,.52,mist*lamp.light*.75).lerp(Color(1.,.80,.10,mist*lamp.light*.8),Lamp.gold),strange.eerie))
+        halos.draw_texture_rect(halo,Rect2(at-Vector2(r,r),Vector2(r,r)*2.),false,Color(1.,.72,.40,mist*lamp.light*.75).lerp(Color(1.,.26,.38,mist*lamp.light*.85),Lamp.rose).lerp(Color(.28,1.,.52,mist*lamp.light*.75).lerp(Color(1.,.80,.10,mist*lamp.light*.8),Lamp.gold),strange.eerie))
 
 func sync_actors(delta: float):
     var before := camera.position
@@ -801,7 +812,7 @@ func sync_actors(delta: float):
         for lamp in lamps:
             var offset: Vector2 = (body.position - lamp.position) * Vector2(1,1.8)
             warmth = maxf(warmth,lamp.light*(1.-offset.length()/(lamp.height*1.2)))
-        body.self_modulate = Color(.88,.90,1.).lerp(Color(1.35,1.18,1.).lerp(Color(.92,1.30,1.04).lerp(Color(1.34,1.16,.62),Lamp.gold),Lamp.green),warmth)
+        body.self_modulate = Color(.88,.90,1.).lerp(Color(1.35,1.18,1.).lerp(Color(1.38,1.04,1.08),Lamp.rose).lerp(Color(.92,1.30,1.04).lerp(Color(1.34,1.16,.62),Lamp.gold),Lamp.green),warmth)
 
 func place_of(id: String) -> Vector2:
     return people[id] if people.has(id) else bank.walkers[id].at

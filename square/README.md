@@ -33,6 +33,7 @@ dialogue and the interface are in JavaScript, in `../src`; `link.gd` is the side
 | `snake.gd` | The boitatá: whoever is accused turns into it and flees |
 | `screening.gd`, `screening/`, `audience.gdshader` | The film on the wall of the Theatro, at the end of "The Last Screening" |
 | `cafe.gd`, `cafe/` | The table at the Mercado, at the end of "The croaking" |
+| `valentine.gd` | Valentine's night: hearts for lamps, trees and bushes in bloom (`world/flowers.json` has where each flower of a bush stands), strings of warm bulbs over the centre |
 | `finale.gd`, `finale/` | The two ends of "The datacenter": the three in jars, and Hensen Juan off to Singapore |
 | `painting.gd` | What the scenes painted over the square share: `cafe.gd` and `finale.gd` |
 | `things/` | Things that lie on the ground |

@@ -259,6 +259,7 @@ func read(square: Node):
     square.fireflies.visible = bool(state.get("fireflies",false))
     square.strange.read(state.get("omen"),fresh)
     square.cafe.read(square.strange.omen)
+    square.valentine.read(square.strange.omen)
     square.finale.read(square.strange.omen,fresh)
     square.scenes.read(fresh)
     square.screening.read(state.get("screening"),fresh)
@@ -367,6 +368,7 @@ func attend(square: Node, fresh: bool):
         square.actors[id].material = square.bank_mat if not ghost else square.carmen_mat if id == "carmen" else square.ghost_mat
         var was: bool = w.get("spectral",false)
         w.spectral = ghost
+        w.still = square.bank.TALE[id].get("still",false) and not there[id].get("walks",false)
         var cell := Vector2i(int(there[id].x),int(there[id].y))
         if attending.get(id) == cell and not fresh and w.here: continue
         if w.get("led",false) and w.here and not fresh:
@@ -426,7 +428,7 @@ func errand(square: Node, id: String, goal: Vector2, haste: float):
     var w: Dictionary = square.bank.walkers[id]
     if w.get("led",false) or w.still and id != square.cat.WHO or w.at.distance_to(goal) < 6.: return
     w.merge({"route":way(w.at,goal),"next":1,"way":1,"rest":0.,"speed":0.,"loop":false,"errand":true,
-        "pace":square.bank.TALE[id].pace*haste},true)
+        "pace":square.bank.gait(id)*haste},true)
 
 func errands(square: Node, delta: float, who: String):
     var before := partner
@@ -437,7 +439,7 @@ func errands(square: Node, delta: float, who: String):
         square.people.erase(who)
         if goal != Vector2.INF:
             var far := ground(square,way(w.at,goal))
-            if far > 6. and far < DETOUR: errand(square,who,goal,clampf(far/(1.3*square.bank.TALE[who].pace),HASTE,3.4))
+            if far > 6. and far < DETOUR: errand(square,who,goal,clampf(far/(1.3*square.bank.gait(who)),HASTE,3.4))
         w.left = square.hero.x < w.at.x
     for id in attending:
         var w: Dictionary = square.bank.walkers[id]
