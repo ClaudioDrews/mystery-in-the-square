@@ -1491,15 +1491,17 @@
                 this.cig = 0;
             }
         }
+        /** She arrives two cells away, as far as can be from the nearest regular, to leave the way to them clear. */
         luArrive() {
-            const occ = this.occupied(), spots = [];
+            const occ = this.occupied(), spots = [], { p } = this, gap = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+            const first = NPCS.map(x => this.ent[x]).filter(e => e.here !== false).reduce((a, b) => a && gap(a, p) <= gap(b, p) ? a : b, null);
             occ.add(this.k(this.p));
             occ.delete(this.k(this.ent.lu));
             for (let y = this.p.y - 3; y <= this.p.y + 3; y++)
                 for (let x = this.p.x - 3; x <= this.p.x + 3; x++)
                     if (E.walkable(x, y) && !occ.has(x + ',' + y))
-                        spots.push({ x, y, d: Math.abs(Math.max(Math.abs(x - this.p.x), Math.abs(y - this.p.y)) - 2) });
-            spots.sort((a, b) => a.d - b.d);
+                        spots.push({ x, y, d: Math.abs(Math.max(Math.abs(x - this.p.x), Math.abs(y - this.p.y)) - 2), off: first ? gap({ x, y }, first) : 0 });
+            spots.sort((a, b) => a.d - b.d || b.off - a.off);
             if (spots[0])
                 this.ent.lu = { x: spots[0].x, y: spots[0].y };
             this.lu.rest = 2;
