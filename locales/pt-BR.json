@@ -7939,6 +7939,7 @@
           "nobody": "{who} está de vigia ali e nem se mexe. “Por aqui ela não passou.” Do outro lado da praça, saltos se afastam sem pressa. (−25 sanidade) Há mais uma chance.",
           "goal_favour": "Ouvir os pedidos de Carmen e reparar em quem cada um tira da esquina.",
           "goal_hunt": "Quatro esquinas, uma sem vigia. Por onde Carmen vai fugir?",
+          "goal_corner": "As esquinas já foram conferidas. Esperar por Carmen na que ficou sem vigia.",
           "lu_favour": "\"Vai lá ver o que ela quer agora. Eu fico de olho no movimento.\"",
           "lu_deliver": "\"É para {who}. Entrega e volta; não fica de conversa.\"",
           "lu_hunt": "\"Três saíram, mas nem toda esquina ficou vazia. Fala com eles, ou passa lá e olha.\"",

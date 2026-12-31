@@ -892,6 +892,8 @@
             hail0(x) { return x === 'doceira' && this.min < this.story.sore ? this.raw('sore') : super.hail0(x); }
             /** What the sweet-seller is ready to speak of now. */
             get lesson() { return ['paper', 'sign', 'secret'].find(k => !this.story.done.includes(k)); }
+            /** Her next lesson tells a detail that is still unknown. */
+            get teaches() { return this.lesson === 'paper' ? !this.certain(0) : this.lesson === 'sign' && !this.certain(2); }
             earn(k) {
                 const { done } = this.story;
                 if (!done.includes(k))
@@ -958,7 +960,7 @@
             }
             get hint() {
                 const st = this.story, sure = [0, 1, 2].filter(i => this.certain(i)).length;
-                return st.heard.length < NPCS.length ? 'hear' : sure < 3 ? this.lesson && this.lesson !== 'secret' ? 'detail' : 'find' : 'show';
+                return st.heard.length < NPCS.length ? 'hear' : sure < 3 ? this.teaches ? 'detail' : 'find' : 'show';
             }
             get goal() { return this.X('goal_' + this.hint); }
             /** Once the diary shows a lie in red, the screen sends the player there, and then to the liar. */
@@ -1130,7 +1132,7 @@
                 return n < 0 ? fill(this.c.stayed[x], { place }) : fill(this.c[x === back ? 'back' : 'away'][x], { place, caller }) + ' ' + this.c.excuses[n];
             }
             nextLead() {
-                return this.step === 'favour' ? this.story.on ? this.leadTo(this.target, 'deliver') : this.leadTo('carmen') : this.goal;
+                return this.step === 'favour' ? this.story.on ? this.leadTo(this.target, 'deliver') : this.leadTo('carmen') : this.X('goal_' + this.hint);
             }
             get corner() { return Object.keys(CORNERS).find(k => far(this.p, CORNERS[k]) <= 1); }
             things() {

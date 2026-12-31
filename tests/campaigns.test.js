@@ -212,6 +212,12 @@ const BOTS = {
         g.certain = () => false;
         assert.deepEqual(g.mistakes(liar), { parts: [], all: false });
         assert.ok(![g.X('look_diary'), g.X('name_liar')].includes(g.nextLead()));
+        // The sweet-seller is the way to go only while her next lesson tells something new.
+        const { heard: all, done } = g.story, hint = (known, taught) => { g.certain = i => known.includes(i); g.story.done = taught; return g.hint; };
+        g.story.heard = [...NPCS];
+        assert.equal(hint([], []), 'detail'); assert.ok(g.nextLead().startsWith(g.X('goal_detail')));
+        assert.equal(hint([0], []), 'find'); assert.equal(hint([0], ['paper']), 'detail'); assert.equal(hint([0, 2], ['paper']), 'find');
+        Object.assign(g.story, { heard: all, done });
         delete g.certain;
         if (g.ui.open?.who !== liar && !meet(g, liar)) return;
         sure(g, g.X('accuse'));
@@ -240,6 +246,7 @@ const BOTS = {
         const open = corners.filter(k => !claimed.includes(k));
         assert.deepEqual(open, [st.exit]);
         assert.equal(g.progress.text, '3/3');
+        assert.equal(g.nextLead(), g.X('goal_corner')); // which one it is stays for the player to work out
         // The diary marks the three that are watched and leaves the fourth to the player.
         assert.deepEqual(g.pages()[0].lines.filter(l => !l[3].parts.length).map(l => l[0]), [g.c.corners[open[0]]]);
         for (const [i, x] of st.who.entries()) assert.ok(g.account(x).includes(g.X(st.mine[i] ? 'caller_you' : 'caller_her')));

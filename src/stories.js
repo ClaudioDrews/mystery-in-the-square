@@ -80,7 +80,7 @@
                 return this.hint === 'ask' ? this.goal : this.goal + this.bearing(this.at('samman')); // whom to ask is for the player to work out
             if (this.tale === 'joia') {
                 if (this.hint === 'hear') return this.leadTo(NPCS.find(x => !st.heard.includes(x)), 'hear');
-                if (this.hint === 'detail') return this.leadTo('doceira');
+                if (this.hint === 'detail') return this.goal + this.bearing(this.at('doceira'));
                 if (this.hint === 'find' && !this.certain(1)) return this.leadTo('carmen');
                 return this.goal;
             }

@@ -7987,6 +7987,7 @@
           "nobody": "{who} is on watch there and does not move. “She did not come this way.” On the far side of the square, heels walk off unhurried. (−25 sanity) There is one more chance.",
           "goal_favour": "Hear Carmen's requests and notice whom each one draws away from a corner.",
           "goal_hunt": "Four corners, one unwatched. Which way will Carmen leave?",
+          "goal_corner": "The corners have been checked. Wait for Carmen at the one nobody is watching.",
           "lu_favour": "\"Go and see what she wants now. I'll keep an eye on the movement.\"",
           "lu_deliver": "\"It's for {who}. Hand it over and come back; no standing about chatting.\"",
           "lu_hunt": "\"Three of them left, but not every corner is empty. Talk to them, or go by and look.\"",
