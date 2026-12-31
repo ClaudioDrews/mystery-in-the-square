@@ -80,7 +80,7 @@
                 BOTTLES.forEach((id, i) => lay(id, 'ground', at[i]));
                 lay('note', 'ground', at[3]);
                 lay('dog', 'dig', at[4]);
-                lay('bouquet', 'ground', 'lixo', BED);
+                lay('bouquet', 'ground', null, { ...BED, locationPhrase: this.X('flower_bed') });
                 for (const side of ['men', 'women'])
                     this.story.fallen.push(...this.story[side].slice(0, FIRST));
                 [LADY, GENT].forEach(x => this.fallIn(x));

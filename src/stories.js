@@ -156,7 +156,7 @@
                     this.ui.log(S('dug'), 'clue');
                 return this.take(near);
             }
-            this.ui.log(near.how === 'dig' && n <= (near.reach ?? 4) ? S('sniff_dig', { n, arrow }) : S('sniff_far', { place: NODES[near.node].locationPhrase, n, arrow }), 'hint');
+            this.ui.log(near.how === 'dig' && n <= (near.reach ?? 4) ? S('sniff_dig', { n, arrow }) : S('sniff_far', { place: near.locationPhrase ?? NODES[near.node].locationPhrase, n, arrow }), 'hint');
             this.ui.update();
         }
         /** What the dog says when something is still missing and he smells none of it. An item with a "reach" is smelt only from that near. */

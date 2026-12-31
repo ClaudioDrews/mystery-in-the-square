@@ -51,7 +51,7 @@
                 const path = dice.shuffle([6, 7, 8].flatMap(y => [16, 17].map(x => ({ x, y }))).filter(at => E.walkable(at.x, at.y) && !occ.has(this.k(at))))[0];
                 occ.add(this.k(path));
                 const places = dice.shuffle(PLACES);
-                this.items = [{ id: 'statue', clue: 0, quest: true, kind: 'quest', how: 'ground', found: false, node: 'teatro', ...path },
+                this.items = [{ id: 'statue', clue: 0, quest: true, kind: 'quest', how: 'ground', found: false, node: E.nodeAt(path.x, path.y), ...path },
                     ...Array.from({ length: PAGES }, (_, i) => ({ id: 'page' + i, clue: i + 1, quest: true, kind: 'quest', how: 'ground', found: false, node: places[i], ...this.cellIn(places[i], occ) }))];
                 // Dr. Emi comes a little later.
                 this.guests = { emi: { x: 0, y: 0, here: false } };

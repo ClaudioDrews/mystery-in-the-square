@@ -138,6 +138,7 @@ for (let seed = 1; seed <= 200; seed++) {
     assert.equal(far(g.p, g.ent.lu), 1);
     assert.ok(g.p.y === 4 && things.length === 1 + PAGES && things.every(i => E.walkable(i.x, i.y) && far(i, FIRE) > 1));
     assert.ok(far(things[0], g.p) <= 4 && things[0].y >= 6);
+    assert.equal(things[0].node, E.nodeAt(things[0].x, things[0].y), 'the scent points to the path');
     const all = [...g.items, ...Object.values(g.ent), g.p].map(o => g.k(o));
     assert.equal(new Set(all).size, all.length, 'two things on one cell');
     assert.equal(Object.keys(g.w.blackout).sort((a, b) => g.w.blackout[a] - g.w.blackout[b])[0], GROVE);

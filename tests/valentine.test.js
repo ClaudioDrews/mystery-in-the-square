@@ -186,6 +186,13 @@ for (const seed of [21, 22, 23, 24, 25, 26]) {
     g.playScene(g.c.scenes.dance, DEAR); assert.equal(g.omen.show, lead === 'lu' ? 'niri' : 'dance'); pages = []; assert.equal(g.omen.show, null);
     g.playScene(g.c.scenes.note, DEAR); assert.equal(g.omen.show, null);
 }
+// The flower bed is outside the named paths. Christopher points to the column.
+{
+    const g = begin(1);
+    g.p = { x: 8, y: 8 };
+    g.sniff();
+    assert.match(g.ui.logs.at(-1), /Yolanda/);
+}
 // A scent works only close to the ghost; two bottles at once are a wrong one.
 {
     const set = () => { const g = begin(14); Object.assign(g.guests[DEAR], { x: 10, y: 10 }); Object.assign(g.p, { x: 25, y: 20 }); [...BOTTLES, 'dog'].forEach(id => Object.assign(g.items.find(i => i.clue === id), { found: true })); return g; };
