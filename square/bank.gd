@@ -87,7 +87,7 @@ const TALE = {
     "estagiario": {"sheet":"estagiario", "pace":70., "stride":66., "size":.8}, # a small lad with a big head
     "menendez": {"sheet":"menendez", "pace":58., "stride":88.},
     "flavio": {"sheet":"flavio", "pace":74., "stride":92.},
-    "gato": {"sheet":"gato", "pace":84., "stride":30., "still":true}, # cat.gd decides his poses; he only walks where he is sent
+    "gato": {"sheet":"gato", "pace":84., "stride":30., "still":true}, # Niri: cat.gd decides her poses; she only walks where she is sent
     "piloto": {"sheet":"piloto", "pace":70., "stride":88.}, # strange.gd decides his poses
     "jarra": {"sheet":"jarra", "pace":0., "stride":60.}, # drawn by scenes.gd in the place of the regulars
 }
@@ -447,7 +447,7 @@ func line(id: String, lines: Dictionary, dark: bool, sky := "") -> String:
     return all[n%all.size()] if all is Array else all
 
 func height(id: String) -> float:
-    # The cat's cells have room for his tail.
+    # The cat's cells have room for her tail.
     return walkers[id].cell.y/walkers[id].scale-(17. if id == "gato" else 6. if walkers[id].scale == 1. else 8.)
 
 func paint(body: Node2D, id: String, talking: bool, time: float, hero: Vector2):

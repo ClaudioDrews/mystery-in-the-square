@@ -1202,7 +1202,7 @@ func check_scenes(scene: Node, page: Page, run: Callable):
     page.me = left_at
     night.call(null)
     expect(lad.part == "" and not him.led,"The next night is without him")
-    # The cat: every place of his is in plain sight; his eyes shine only in the dark; he eats once.
+    # The cat: every place of hers is in plain sight; her eyes shine only in the dark; she eats once.
     var puss: Dictionary = scene.bank.walkers.gato
     for spot in [[7,4],[31,5],[13,15],[28,13],[1,21],[16,6]]:
         page.guests = {"gato":{"x":spot[0],"y":spot[1],"name":"Cat","fed":false}}
@@ -1213,19 +1213,29 @@ func check_scenes(scene: Node, page: Page, run: Callable):
         for dx in [-16,0,16]:
             var under := rows.get_pixelv(Vector2i((puss.at+Vector2(dx,-20))*.5))
             expect(under.r8 == 0 and under.g8 == 0,"The cat behind a bush: %s" % [spot])
-    expect(not link.pins(scene).any(func(p): return p[0] == "Cat"),"The map does not give him away")
-    expect(scene.cat.dark() < .1,"His eyes do not shine under the lamps")
+    expect(not link.pins(scene).any(func(p): return p[0] == "Cat"),"The map does not give her away")
+    expect(scene.cat.shining().is_empty() and scene.cat.dark() < .1,"Her eyes do not shine under the lamps")
     var lit: Dictionary = page.dark
     page.dark = {"Q1":true,"Q2":true,"Q3":true,"Q4":false}
     page.rev += 1
     run.call(6.)
     expect(scene.cat.dark() > .5,"They do where the lamps are out")
+    # Sitting she shows both, and one, from the side, on her way and in the air: always over her own head.
+    var still: Dictionary = puss.act
+    expect(scene.cat.shining().size() == 2,"Her eyes are not lit while she sits")
+    for side in [-1.,1.]:
+        for row in [1,2]:
+            for i in [8,4][row-1]:
+                puss.act = {"row":row,"frame":i,"side":side,"up":20.*(row-1)}
+                var lit_eyes: Array = scene.cat.shining()
+                expect(lit_eyes.size() == 1 and lit_eyes[0].x*side > 0. and lit_eyes[0].y < 0. and lit_eyes[0].y > -70.,"Her eye is not lit: row %d, %d, %s" % [row,i,lit_eyes])
+    puss.act = still
     page.guests.gato.fed = true
     page.rev += 1
     run.call(1.)
-    expect(puss.act.frame == scene.cat.EAT,"He eats")
+    expect(puss.act.frame == scene.cat.EAT,"She eats")
     run.call(6.)
-    expect(puss.act.frame != scene.cat.EAT,"And then he is done")
+    expect(puss.act.frame != scene.cat.EAT,"And then she is done")
     page.dark = lit
     page.guests = {}
     night.call(null)
@@ -1521,7 +1531,7 @@ func check_strange(scene: Node, page: Page, run: Callable):
         scene._process(1./30)
         going = going or flier.moving
     expect(going and flier.at.distance_to(link.middle(scene,Vector2i(19,16))) < 130.,"He walks to where he is wanted")
-    # The cat walks there himself, tail in the air, with the pilot behind.
+    # The cat walks there herself, tail in the air, with the pilot behind.
     page.guests.gato = {"x":22,"y":16,"name":"Cat","fed":true}
     page.guests.piloto = {"x":25,"y":17,"name":"Pilot"}
     page.rev += 1

@@ -461,7 +461,7 @@ func errands(square: Node, delta: float, who: String):
             if w.at.distance_to(home) < 40.: settle(square,id)
             else: errand(square,id,home,1.)
 
-# On the way to the saucer the cat goes first: the pilot waits until he is well behind, so as not to hide him.
+# On the way to the saucer the cat goes first: the pilot waits until he is well behind, so as not to hide her.
 func overtakes(square: Node, w: Dictionary) -> bool:
     var cat: Dictionary = square.bank.walkers[square.cat.WHO]
     return cat.here and cat.errand and w.at.distance_to(square.strange.DISC) < cat.at.distance_to(square.strange.DISC)+150.
@@ -694,7 +694,7 @@ func pins(square: Node) -> Array:
         var id: String = IDS[key]
         if entry(id).get("vis",false): all.append([name_of(id),square.people[id],Color("#9fd0e6") if key != "lu" else Color("#ff8a70")])
     for id in attending:
-        # Where the cat is, nobody knows until he is found.
+        # Where the cat is, nobody knows until she is found.
         if not square.bank.walkers[id].ghost and id != square.cat.WHO: all.append([name_of(id),square.bank.walkers[id].at,Color("#a8e0a0")])
     var scene = state.get("scene")
     if scene: all.append([scene.name,middle(square,Vector2i(int(scene.x),int(scene.y))),Color("#ffd25e")])

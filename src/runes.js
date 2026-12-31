@@ -19,7 +19,7 @@
 
 背面手写：他们坐在一起不说话。查明有何用处。`;
     // The service order of the last night, torn between one sign and the next.
-    const ORDER = `把黑猫带回家`;
+    const ORDER = `把妮莉带回家`;
     const SIGNS = {
         如: 'M1 4L9 7M1 13L5 7M5 4L9 1', 何: 'M1 4L5 10M1 4L9 7M5 7L9 10', 冒: 'M1 1L9 4M1 4L9 13M1 13L9 1', 充: 'M1 4L9 7M1 13L5 7M5 1L5 7',
         本: 'M1 10L5 4M5 1L5 13M5 4L9 10', 地: 'M1 4L9 7M1 10L5 7M5 7L5 13', 居: 'M1 4L9 10M1 10L9 13M1 13L9 1', 民: 'M1 4L9 13M1 13L5 10M5 1L5 7',
@@ -47,7 +47,7 @@
         答: 'M1 1L9 10M1 7L9 10M5 4L9 1', 背: 'M1 1L9 13M1 4L5 10M1 10L9 4', 面: 'M1 4L9 13M1 7L5 4M1 13L9 1', 手: 'M1 7L5 10M5 1L5 13M5 10L9 7',
         写: 'M1 1L9 10M1 10L9 1M5 13L9 10', 坐: 'M1 7L5 1M5 1L5 13M5 4L9 7', 在: 'M1 1L9 4M1 7L5 4M1 7L5 13', 起: 'M1 1L5 7M1 10L9 4M1 10L9 13',
         话: 'M1 1L9 10M1 13L9 4M5 13L9 10', 查: 'M1 7L5 4M1 13L5 10M5 1L5 13M5 4L9 7', 处: 'M1 1L5 4M1 7L9 4M1 13L5 7', 把: 'M1 4L9 1M1 10L5 4M1 13L9 1',
-        黑: 'M1 1L9 13M1 13L9 1M5 1L5 10', 猫: 'M1 4L9 7M1 7L9 10M5 1L5 7', 带: 'M1 7L5 1M5 1L5 13M5 1L9 7'
+        妮: 'M1 7L9 4M1 7L9 13M1 13L5 7', 莉: 'M1 1L9 4M1 7L5 4M1 10L9 4', 带: 'M1 7L5 1M5 1L5 13M5 1L9 7'
     };
     const DOT = 'M3 12L5 14M5 12L3 14';
     // What is written under the four drawings of the cult. It was put into Tamil and each syllable turned into a round
