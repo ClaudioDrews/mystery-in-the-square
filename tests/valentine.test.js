@@ -56,6 +56,7 @@ function left(g) {
     }
     assert.ok(all.every(x => !g.visible(x)) && g.visible('lu') && steps > 8, 'all of them, and not at once');
 }
+let hurried = 0;
 /** One night. `skill`: how often the gesture is read rightly; `gifts`: whether deeds beyond talk are done; `ask`: looks at the companion first. */
 function play(seed, { skill = 1, gifts = true, ask = false, wrong = false, check = false }) {
     let ui = page(), g = begin(seed, ui);
@@ -105,7 +106,12 @@ function play(seed, { skill = 1, gifts = true, ask = false, wrong = false, check
         const give = ['bouquet', 'note', 'dance', 'confront'].map(id => g.X('do_' + id)).find(l => ui.open.options.some(o => o.label === l));
         if (give) { const n = done.length; pick(g, give); assert.equal(g.story.done.length, n + 1); continue; }
         if (!g.canTalk) {
-            if (gifts) { g.pay('wait'); ui.closeDialog(); continue; }
+            if (gifts) {
+                // Nothing left to do: the next lamp does not keep him waiting.
+                assert.ok(g.stuck, 'something could still be done'); const lit = g.litCount(); hurried++;
+                for (let i = 0; i <= V.HURRY.out && !g.over && g.litCount() === lit; i++) { ui.closeDialog(); g.idle(); }
+                assert.ok(g.over || g.litCount() < lit); ui.closeDialog(); continue;
+            }
             break;
         }
         g.converse();
@@ -204,6 +210,20 @@ const ranks = c.rounds.flat().map(({ answers: [[right], ...others] }) => others.
 for (const rank of [0, 2]) assert.ok(ranks.filter(r => r === rank).length < ranks.length * .5, 'the right answer stands out');
 for (const x of [...V.MEN.always, ...V.MEN.drawn, ...V.WOMEN.always, ...V.WOMEN.drawn]) { const { call, knows, love, defends } = c.people[x]; [call, defends, ...love].forEach(ok); assert.ok(love.length > 1 && knows.includes('{clue}'), x); }
 
+// The two friends begin side by side; then the companion goes to the ghost of his own, who waits.
+for (let seed = 1; seed <= 40; seed++) {
+    const g = begin(seed * 37); assert.ok(far(g.p, g.ent.lu) === 1 && !g.story.joined, 'side by side'); sound(g);
+    g.ui.closeDialog(); let n = 0; while (!g.story.joined && n++ < 200) for (let i = 0; i < V.WALK.beat; i++) g.luStroll();
+    assert.ok(g.story.joined && far(g.ent.lu, g.at(OTHER)) <= 4, 'and joins the line');
+}
+// A bottle kept for later is in the bag, and can be put on from there; what is given stays there until it is given.
+{
+    const g = begin(15), all = [...BOTTLES, 'dog', 'note']; Object.assign(g.p, { x: 25, y: 20 }); assert.deepEqual(g.bag, []);
+    all.forEach(id => { g.items.find(i => i.clue === id).found = true; }); g.story.biscuit = true;
+    assert.deepEqual(g.bag.map(b => b.id), [...all, lead === 'lu' ? 'churu' : 'biscuit']); g.bag.forEach(b => { ok(b.name); ok(b.use ? b.act : b.note); });
+    assert.ok(!g.stuck); g.bag.find(b => b.id === g.story.right).use();
+    assert.ok(g.story.scents.includes(g.story.right) && !g.bag.some(b => b.id === g.story.right));
+}
 // Everything the player reads is spoken to the right friend, of the right ghost.
 {
     const said = []; (function walk(v, key) { if (typeof v === 'string') v && said.push([key, v]); else if (v) Object.entries(v).forEach(([k, o]) => k !== 'lu' && k !== 'quotes' && walk(o, key + '.' + k)); })(c, '');
@@ -219,7 +239,8 @@ for (const [way, how] of Object.entries(ways)) {
         t.win += r.win / many; t.min += r.min / many; t.san += r.san / many; t.en += r.en / many; t.whys[r.why] = (t.whys[r.why] || 0) + 1;
     }
 }
-if (process.env.WHY) console.log(JSON.stringify(tally, null, 1));
+assert.ok(hurried > 0);
+if (process.env.WHY) console.log(hurried, JSON.stringify(tally, null, 1));
 assert.ok(tally.perfect.win > .95 && tally.helped.win > .6 && tally.good.win > .45 && tally.fair.win > .2 && tally.fair.win < .55, JSON.stringify(tally));
 assert.ok(!tally.talker.win && tally.guesser.win < .02);
 console.log(`PASS: Valentine's night (${language}, ${lead}): won by whoever reads the gestures ${Math.round(tally.perfect.win * 100)}%, mostly ${Math.round(tally.good.win * 100)}%, at times ${Math.round(tally.fair.win * 100)}%, never by talk alone.`);

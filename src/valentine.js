@@ -26,6 +26,9 @@
     const SPIRITS = ['atriz', 'soprano', 'vedete']; // drawn as ghosts; tonight they cost nothing
     const LADY = 'cavendish', GENT = 'casanova';
     const EXIT = { beat: 2, beats: 10 }; // the lost night: calls of aftermath() to a cell, and until whoever is left is gone too
+    // With nothing left to do but wait for more people to be taken, the next lamp hurries: calls of idle() until it flickers, and until it is out.
+    const HURRY = { flickers: 4, out: 12 };
+    const LINGER = 4; // steps of the walk that the companion stays beside the player after the first scene
     const LAUGH = 9; // calls of idle() that the two friends go on laughing
     const SIDES = [[1, 0], [-1, 0], [0, 1], [0, -1]];
     /** The texts of Lu's version lie over those of Cláudio's: only what differs is there. */
@@ -65,7 +68,8 @@
                 const pools = this.c.rounds, picked = ACTS.flatMap((n, act) => dice.shuffle(pools[act].map((_, i) => [act, i])).slice(0, n));
                 this.sky0 = 'clear';
                 Object.assign(this.story, { step: 'court', points: START, round: 0, rounds: picked, done: [], lost: [], promises: [], scents: [], biscuit: false, march: { [LADY]: { goal: null, rest: 5 }, [GENT]: { goal: null, rest: 2 } },
-                    right: dice.pick(BOTTLES), men: draw(MEN), women: draw(WOMEN), fallen: [], tip: 0 });
+                    right: dice.pick(BOTTLES), men: draw(MEN), women: draw(WOMEN), fallen: [], tip: 0, joined: false, linger: LINGER, idle: 0 });
+                this.besideMe();
                 this.bring(LADY, 'monu');
                 this.bring(GENT, 'bnorte');
                 const rooms = dice.shuffle(PLACES);
@@ -80,6 +84,26 @@
                     this.story.fallen.push(...this.story[side].slice(0, FIRST));
                 [LADY, GENT].forEach(x => this.fallIn(x));
             }
+            /** The night opens with the two friends talking: the companion stands next to the player. */
+            besideMe() {
+                const full = this.occupied(), spot = SIDES.map(([dx, dy]) => ({ x: this.p.x + dx, y: this.p.y + dy })).find(c => E.walkable(c.x, c.y) && !full.has(this.k(c)));
+                full.delete(this.k(this.ent.lu));
+                this.stand('lu', spot || this.stepTo(this.p, c => this.k(c) !== this.k(this.p), full) || this.ent.lu);
+                this.occ.add(this.k(this.ent.lu));
+            }
+            /** From the player to the ghost of the companion's own, who waits; from then on the first of the line. */
+            joinLine() {
+                const st = this.story, lu = this.ent.lu, ghost = this.at(this.other), near = c => far(c, ghost) <= 2;
+                if (this.ui.talking?.() === 'lu' || st.linger-- > 0)
+                    return;
+                if (near(lu)) {
+                    st.joined = true;
+                    return;
+                }
+                const to = this.stepTo(lu, near, this.crowded) || this.stepTo(lu, near, this.without(this.crowded, this.free));
+                if (to)
+                    this.pass('lu', to);
+            }
             get crowd() { return [...this.story.men, ...this.story.women]; }
             gather() { this.company = []; }
             luArrive() {
@@ -92,6 +116,8 @@
                     return;
                 const before = this.whereabouts;
                 this.eased = new Set(); // who has already made room in this step
+                if (!this.story.joined && !this.parted)
+                    this.joinLine();
                 [LADY, GENT].forEach(x => this.parted ? this.depart(x) : this.march(x));
                 if (this.whereabouts !== before)
                     this.ui.update();
@@ -105,7 +131,7 @@
             idol(x) { return this.story.men.includes(x) ? LADY : GENT; }
             get whereabouts() { return [LADY, GENT, 'lu', ...this.crowd].map(x => this.k(this.at(x))).join(); }
             /** Who walks behind one of the two, in the order they were taken. */
-            train(x) { return [...x === this.other && !this.over ? ['lu'] : [], ...this.story.fallen.filter(o => this.idol(o) === x)]; }
+            train(x) { return [...x === this.other && this.story.joined && !this.over ? ['lu'] : [], ...this.story.fallen.filter(o => this.idol(o) === x)]; }
             stand(x, { x: cx, y: cy }) {
                 Object.assign(this.at(x), { x: cx, y: cy });
                 if (NPCS.includes(x) || x === 'lu')
@@ -175,7 +201,7 @@
                 // Somebody a little behind is waited for, a step or two; whoever is still far comes on his own.
                 const gap = [x, ...line].some((o, i, all) => i && [2, 3].includes(far(this.at(o), this.at(all[i - 1]))));
                 state.held = gap && (state.held || 0) < WALK.holds ? (state.held || 0) + 1 : 0;
-                if (far(me, this.p) > WALK.waits && !state.held && --state.rest <= 0) {
+                if ((x !== this.other || this.story.joined) && far(me, this.p) > WALK.waits && !state.held && --state.rest <= 0) {
                     state.goal ??= this.whereTo(x);
                     const [cx, cy] = NODES[state.goal].c, there = c => far(c, { x: cx, y: cy }) <= 2 && !this.items.some(i => !i.found && i.x === c.x && i.y === c.y);
                     if (there(me))
@@ -296,6 +322,32 @@
             get canTalk() { return this.linesLeft > 0 && !this.waits; }
             get gifts() { return ['bouquet', 'note'].filter(d => this.holds(d) && !this.did(d)); }
             get offers() { return this.gifts.length > 0 || this.story.scents.length > 0 || this.story.biscuit && !this.did('dance') || this.story.promises.length >= PROMISES && !this.did('confront'); }
+
+            /** Nothing left to say, to find or to give: only somebody else who is taken can help, once more lamps are out. */
+            get stuck() {
+                const { fallen, asked, lost, right, biscuit } = this.story;
+                if (this.over || this.parted || this.won || this.offers || this.canTalk)
+                    return false;
+                const wanted = [...['bouquet', 'note', 'dog'].filter(d => !this.did(d)), ...this.did('perfume') || lost.includes('perfume') ? [] : [right]];
+                return !wanted.length && (biscuit || this.did('dance')) && (this.did('confront') || !fallen.some(x => this.idol(x) === this.dear && !asked['denounce:' + x]));
+            }
+            /** The lamps wait for whoever is not getting anywhere, but not for whoever has nothing left to do. */
+            pace(dt) { if (!this.stuck) super.pace(dt); }
+            hurry() {
+                const st = this.story, { blackout } = this.w, next = E.QUADS.filter(q => !this.dark[q]).sort((a, b) => blackout[a] - blackout[b])[0];
+                if (!this.stuck)
+                    st.idle = 0;
+                else if (++st.idle === HURRY.flickers) {
+                    blackout[next] = Math.min(blackout[next], this.min + 2);
+                    this.ui.log(this.X('hurry'), 'warn');
+                    this.ui.update();
+                }
+                else if (st.idle >= HURRY.out) {
+                    st.idle = 0;
+                    this.accelerate();
+                    this.ui.update();
+                }
+            }
 
             // --- where the night stands
             get hint() { return this.parted ? 'tell' : this.won ? 'date' : this.offers ? 'give' : this.canTalk ? 'court' : 'deed'; }
@@ -445,6 +497,9 @@
                 if (this.step === 'laughing' && !this.over)
                     return this.laugh();
                 if (!this.over && !this.sceneBusy && !this.ui.talking?.()) {
+                    this.hurry();
+                    if (this.over)
+                        return;
                     const before = this.story.scents.length;
                     this.smelt();
                     if (before && !this.story.scents.length)
@@ -500,6 +555,14 @@
             }
             /** Bottles in the pocket that nobody has put on yet. */
             get bottles() { return [...BOTTLES, 'dog'].filter(id => this.holds(id) && !this.story.asked['used:' + id] && !(id === this.story.right && this.story.lost.includes('perfume'))); }
+            /** What the bag holds tonight: a bottle can be put on at any time, the rest waits for the ghost. */
+            get bag() {
+                const treat = this.dear === GENT ? 'churu' : 'biscuit', wait = this.X('bag_wait');
+                const thing = id => { const [name, look] = this.clueOf(id); return { id, item: { clue: id }, name, text: fill(look, this.names) }; };
+                return [...this.bottles.map(id => ({ ...thing(id), act: this.X(id === 'dog' ? 'wear_dog' : 'wear'), use: () => this.wear(id) })),
+                    ...this.gifts.map(id => ({ ...thing(id), note: wait })),
+                    ...this.story.biscuit && !this.did('dance') ? [{ id: treat, item: { id: treat }, name: this.X('bag_treat'), text: '', note: wait }] : []];
+            }
             offerBottle(item, text) {
                 const id = item.clue;
                 this.ui.dialog({ who: 'me', item, text, options: [this.option(this.X(id === 'dog' ? 'wear_dog' : 'wear'), () => this.wear(id), { cost: 'topic', hot: true }), { label: this.X('keep'), leave: true, fn: () => this.ui.closeDialog() }] });
@@ -615,7 +678,7 @@
             face(win) { return win ? this.dear : 'lu'; }
         };
     }
-    const api = { valentine, START, WIN, DEEDS, LINE, WRONG, STINK, NEAR, SCENT, WALK, ACTS, NEEDS, PROMISES, FIRST, EXIT, BOTTLES, MEN, WOMEN, LADY, GENT, BED };
+    const api = { valentine, START, WIN, DEEDS, LINE, WRONG, STINK, NEAR, SCENT, WALK, HURRY, ACTS, NEEDS, PROMISES, FIRST, EXIT, BOTTLES, MEN, WOMEN, LADY, GENT, BED };
     if (typeof module !== 'undefined' && module.exports)
         module.exports = api;
     else

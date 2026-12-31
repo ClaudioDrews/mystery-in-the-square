@@ -1268,11 +1268,17 @@
     $('dClose').onclick = closeDiary;
     function renderItems() {
         const g = game;
-        $('iBody').innerHTML = `${L("ui.monster_ultra_white_2675")}${g.monster} ${priceTag('monster').outerHTML}${smokes() ? `${L("ui.30_energy_and_faster_steps_for_10_min_agitation_4_san__2676")}${g.cig} ${priceTag('cigarette').outerHTML}${L("ui.12_san_clears_up_to_2_false_diary_notes_4_hp_ember_vis_2677")}` : L("ui.monster_for_lu")}${Math.round(g.hp)} · ${L("ui.bar_sanity")} ${Math.round(g.san)} · ${L("ui.bar_energy")} ${Math.round(g.en)}${L("ui.san_below_35_causes_your_mind_to_invent_notes_2680")}${L("ui.hp_role_note")}`;
+        $('iBody').innerHTML = `${(g.bag || []).map(b => `<div class="card carried"${b.use ? ` role="button" tabindex="0" data-use="${b.id}"` : ''}>${picture(window.Things.of(g, b.item))}<div class="m">${esc(b.name.toUpperCase())}</div>${esc(b.text)}${b.use ? `<b>${esc(b.act)}</b>` : `<i>${esc(b.note)}</i>`}</div>`).join('')}${L("ui.monster_ultra_white_2675")}${g.monster} ${priceTag('monster').outerHTML}${smokes() ? `${L("ui.30_energy_and_faster_steps_for_10_min_agitation_4_san__2676")}${g.cig} ${priceTag('cigarette').outerHTML}${L("ui.12_san_clears_up_to_2_false_diary_notes_4_hp_ember_vis_2677")}` : L("ui.monster_for_lu")}${Math.round(g.hp)} · ${L("ui.bar_sanity")} ${Math.round(g.san)} · ${L("ui.bar_energy")} ${Math.round(g.en)}${L("ui.san_below_35_causes_your_mind_to_invent_notes_2680")}${L("ui.hp_role_note")}`;
     }
+    $('iBody').addEventListener('click', e => {
+        const thing = e.target.closest('[data-use]') && game.bag?.find(b => b.id === e.target.closest('[data-use]').dataset.use);
+        if (!thing?.use || game.over || game.busy) return;
+        $('ovItems').classList.remove('on');
+        thing.use();
+    });
     $('iBody').addEventListener('click', e => { const c = e.target.closest('[data-i]'); if (!c)
         return; game.useItem(c.dataset.i); renderItems(); $('iBody').querySelector(`[data-i=${c.dataset.i}]`)?.focus(); });
-    $('iBody').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-i]')) {
+    $('iBody').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-i],[data-use]')) {
         e.preventDefault();
         e.target.click();
     } });
