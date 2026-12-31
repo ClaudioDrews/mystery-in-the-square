@@ -142,7 +142,7 @@ for (const seed of [21, 22, 23, 24, 25, 26]) {
     g.p = { x: 0, y: 0 }; g.dog = { x: 1, y: 0 };
     const places = { [LADY]: new Set(), [GENT]: new Set() }; let gaps = 0, wide = 0, seen = 0;
     for (let beat = 0; beat < 900; beat++) {
-        if (beat % 250 === 249) { const q = Object.keys(g.dark).length ? E.QUADS.find(q => !g.dark[q]) : E.QUADS[0]; g.dark[q] = true; g.blackout(q); assert.ok(!g.over); }
+        if (beat % 250 === 249) { const q = Object.keys(g.dark).length ? E.QUADS.find(q => !g.dark[q]) : E.QUADS[0]; const line = g.story.fallen.map(x => ({ ...g.at(x) })); g.dark[q] = true; g.blackout(q); assert.ok(!g.over); assert.deepEqual(g.story.fallen.slice(0, line.length).map(x => ({ ...g.at(x) })), line, 'nobody leaves the line in the dark'); }
         const before = all();
         for (let i = 0; i < WALK.beat; i++) g.luStroll();
         const now = all();

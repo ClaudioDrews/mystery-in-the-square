@@ -128,6 +128,7 @@
 
             // --- who has been taken
             fallen(x) { return this.story.fallen.includes(x); }
+            follows(x) { return !this.parted && this.fallen(x); }
             /** The one somebody runs after: the men after the lady, the women after the gentleman. */
             idol(x) { return this.story.men.includes(x) ? LADY : GENT; }
             get whereabouts() { return [LADY, GENT, 'lu', ...this.crowd].map(x => this.k(this.at(x))).join(); }

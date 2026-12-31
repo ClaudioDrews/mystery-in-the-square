@@ -833,6 +833,8 @@
         }
         /** Footprints last at least as long as in the verified route, and longer on a dry night. */
         get tracksGone() { return this.min >= this.w.rain && (!this.weather || this.soaked); }
+        /** Whoever walks behind somebody else does not run from the dark on their own. */
+        follows() { return false; }
         blackout(q) {
             this.dark[q] = true;
             for (const x of NPCS)
@@ -845,7 +847,7 @@
             const talking = this.socialWorld && this.ui.talking?.();
             for (const x of [...NPCS, 'lu']) {
                 // A witness answering a question stays in reach for the next one.
-                if (x === talking || this.ent[x].here === false || NODES[this.npcNode[x]].q !== q)
+                if (x === talking || this.follows(x) || this.ent[x].here === false || NODES[this.npcNode[x]].q !== q)
                     continue;
                 if (x === 'lu' && this.socialWorld) {
                     this.luLeave();
