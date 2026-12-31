@@ -300,10 +300,10 @@
                 this.ui.log(this.X('up', { n: DEEDS[id] }), 'clue');
             }
             get linesLeft() { return this.story.rounds.length - this.story.round; }
+            doable(d) { return !this.did(d) && !this.story.lost.includes(d) && !(d === 'dog' && this.tired); }
             /** The most that can still be reached. */
             get best() {
-                const { points, done, lost } = this.story;
-                return points + this.linesLeft * LINE + Object.keys(DEEDS).filter(d => !done.includes(d) && !lost.includes(d) && !(d === 'dog' && this.tired)).reduce((n, d) => n + DEEDS[d], 0);
+                return this.story.points + this.linesLeft * LINE + Object.keys(DEEDS).filter(d => this.doable(d)).reduce((n, d) => n + DEEDS[d], 0);
             }
             get won() { return this.story.points >= WIN; }
             /** A mistake costs charm, sanity and energy, and the night when it can no longer be won. */
@@ -328,11 +328,9 @@
             get tired() { return !this.holds('dog') && !this.affords('sniff') && !this.monster; }
             /** Nothing left to say, to find or to give: only the same promise can still be heard once more. */
             get cornered() {
-                const { lost, right, biscuit } = this.story;
                 if (this.over || this.parted || this.won || this.offers || this.canTalk)
                     return false;
-                const open = d => !this.did(d) && !lost.includes(d) && !(d === 'dog' && this.tired);
-                return !['bouquet', 'note', 'dog', 'perfume'].some(open) && (biscuit || this.did('dance'));
+                return !['bouquet', 'note', 'dog', 'perfume'].some(d => this.doable(d)) && (this.story.biscuit || this.did('dance'));
             }
             /** Whoever is in the line and has not been asked yet, the closest one first. */
             get unasked() { return this.story.fallen.filter(x => this.idol(x) === this.dear && !this.story.asked['denounce:' + x]).sort((a, b) => far(this.at(a), this.p) - far(this.at(b), this.p))[0]; }
@@ -643,7 +641,7 @@
             luNextText() {
                 if (this.won)
                     return this.X('lu_date');
-                const open = Object.keys(DEEDS).filter(d => !this.did(d) && !this.story.lost.includes(d) && !this.story.scents.some(id => (id === 'dog' ? 'dog' : 'perfume') === d));
+                const open = Object.keys(DEEDS).filter(d => this.doable(d) && !this.story.scents.some(id => (id === 'dog' ? 'dog' : 'perfume') === d));
                 return open.length ? this.X('tip_' + open[this.story.tip++ % open.length]) : this.X('tip_none');
             }
 

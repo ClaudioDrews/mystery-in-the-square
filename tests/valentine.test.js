@@ -243,6 +243,14 @@ for (let seed = 1; seed <= 40; seed++) {
     assert.ok(!g.stuck); g.bag.find(b => b.id === g.story.right).use();
     assert.ok(g.story.scents.includes(g.story.right) && !g.bag.some(b => b.id === g.story.right));
 }
+// Only suggest digging if the player can still afford to sniff or recover the energy.
+{
+    const g = begin(1), tips = () => Object.keys(DEEDS).map(() => g.luNextText());
+    g.en = 0; g.monster = 0;
+    assert.ok(!tips().includes(g.X('tip_dog')));
+    g.monster = 1;
+    assert.ok(tips().includes(g.X('tip_dog')));
+}
 // With one person left to ask the goal says who, and the lamps do not stop; with nothing left the night is over by itself.
 {
     const set = () => { const g = begin(16), st = g.story; g.ui.closeDialog(); g.items.forEach(i => { if (i.clue) i.found = true; }); [...BOTTLES, 'dog'].forEach(b => { st.asked['used:' + b] = true; });
