@@ -10,6 +10,7 @@
     const DEEDS = { dance: 12, confront: 10, bouquet: 7, note: 7, dog: 7, perfume: 5 };
     const LINE = 5, WRONG = { points: 4, san: 6, en: 4 }, STINK = { points: 7, san: 6, en: 4 };
     const NEAR = { cells: 2, san: 2, rest: 5 }; // what being close to one of the two ghosts costs, and minutes away before it costs again
+    const SCENT = 1; // how close the ghost has to be to smell anything: side by side, as for talking
     // Lines in each act of the conversation, and how many deeds the ghost expects before the act begins.
     const ACTS = [4, 5, 5], NEEDS = [0, 1, 2];
     const PROMISES = 3; // how many have to repeat the same promise before the ghost can be told of it
@@ -137,8 +138,6 @@
                         this.ui.log(this.X('near_' + x) + this.haunt(NEAR.san), 'warn');
                     left[x] = null;
                 }
-                if (!this.sceneBusy && !this.ui.talking?.())
-                    this.smelt();
             }
             /** A sector goes dark: one more man and one more woman, and the ghosts go where there is light. */
             blackout(q) {
@@ -280,9 +279,16 @@
                 this.story.step = 'done';
                 this.win('win');
             }
+            /** The scent waits for him to stand still: on the way around a line of people his cell may pass right by the ghost. */
             idle() {
                 super.idle();
                 this.sceneOver();
+                if (!this.over && !this.sceneBusy && !this.ui.talking?.()) {
+                    const before = this.story.scents.length;
+                    this.smelt();
+                    if (before && !this.story.scents.length)
+                        this.ui.update();
+                }
             }
 
             // --- everybody else
@@ -344,7 +350,7 @@
             /** Close enough, the ghost smells whatever is new on the two of them. One wrong bottle spoils any other. */
             smelt() {
                 const st = this.story, all = st.scents, own = all.filter(id => id !== 'dog');
-                if (!all.length || this.over || far(this.guests[this.dear], this.p) > NEAR.cells)
+                if (!all.length || this.over || far(this.guests[this.dear], this.p) > SCENT)
                     return;
                 st.scents = [];
                 if (all.includes('dog')) {
@@ -403,7 +409,7 @@
             face(win) { return win ? this.dear : 'lu'; }
         };
     }
-    const api = { valentine, START, WIN, DEEDS, LINE, WRONG, STINK, NEAR, ACTS, NEEDS, PROMISES, FIRST, BOTTLES, MEN, WOMEN, LADY, GENT, BED };
+    const api = { valentine, START, WIN, DEEDS, LINE, WRONG, STINK, NEAR, SCENT, ACTS, NEEDS, PROMISES, FIRST, BOTTLES, MEN, WOMEN, LADY, GENT, BED };
     if (typeof module !== 'undefined' && module.exports)
         module.exports = api;
     else
