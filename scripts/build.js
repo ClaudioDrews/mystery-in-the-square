@@ -17,10 +17,11 @@ const sounds = { roost: ['roost-1','roost-2','roost-3'].map(sound), thunder: [so
 // Music is streamed from files beside the page.
 const tracks = fs.readdirSync(path.join(root, 'src/music')).filter(f => f.endsWith('.ogg')).sort();
 const music = { title: 'music/theme.ogg', credits: 'music/credits.ogg', ze: 'music/ze-midnight-fever.ogg', game: tracks.filter(f => !['theme.ogg', 'credits.ogg', 'ze-midnight-fever.ogg'].includes(f)).map(f => 'music/' + f) };
-// The page uses fonts of the system, so nothing is fetched.
+// The page uses fonts of the system, so nothing is fetched. Only the arrows are its own (scripts/arrows.py): phones draw some as emoji.
 const [head, rest] = read('src/layout.html').split('<body>');
 const body = rest.split('</body>')[0];
-const css = read('src/style.css');
+const arrows = `@font-face{font-family:Arrows;src:url(data:font/woff2;base64,${fs.readFileSync(path.join(root, 'src/arrows.woff2')).toString('base64')});unicode-range:U+2190-2193,U+2196-2199,U+25B2,U+25B6,U+25BC,U+25C0}\n`;
+const css = arrows + read('src/style.css');
 const shell = head.replace('{{language}}', 'pt-BR').replace(/<title>.*?<\/title>/s,'<title>Mistério na Praça / Mystery in the Square</title>').replace(/<style[^>]*><\/style>/, `<style>\n${css}\n${read('src/painted.css')}\nhtml[lang=en] .card.key .m::after{content:" ★ trade"}\n</style>`);
 const boot = `const {language,t}=window.Localization;\n`+
 `document.documentElement.lang=language;document.title=t('layout.mystery_in_the_square_0');\n`+

@@ -1,7 +1,7 @@
 /* The page around the painted square (godot/index.html): the square fills the window and the
  * panels are the dark plaques with gold and cream of its own signs. Loaded after style.css. */
 #app.paint{--g0:rgba(197,158,105,.24);--g1:#b09a76;--g2:#e9dfcc;--g3:#edba76;--glow:none;--plate:rgba(7,8,12,.9);--ts:1;
-  --font:'Adwaita Sans','Noto Sans',system-ui,sans-serif;--serif:'Noto Serif','Liberation Serif',Georgia,serif;
+  --font:Arrows,'Adwaita Sans','Noto Sans',system-ui,sans-serif;--serif:Arrows,'Noto Serif','Liberation Serif',Georgia,serif;
   font-family:var(--font);color:var(--g2);max-width:560px}
 body:has(#app.paint){background:#05060a}
 #app.paint::after{display:none}
