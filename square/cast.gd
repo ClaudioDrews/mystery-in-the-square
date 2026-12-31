@@ -1,5 +1,7 @@
 extends RefCounted
 
+const Bow = preload("res://bow.gd")
+
 # Crop in coordinates of a 740 px wide contact sheet unless a width is given.
 # Each layer is [sheet, crop, horizontal center, bottom, height] in a 100-unit body.
 const ROOT = "res://paintings/cast/"
@@ -146,8 +148,10 @@ func paint(node: Node2D, id: String, height: float, flip: bool, frame: int, lift
         node.draw_circle(Vector2.ZERO, height*r, Color(0,0,0,.28))
     node.draw_set_transform(Vector2(0,-lift),0,Vector2(-1 if flip else 1,1+breath)*height/100.)
     var poses = bodies[id]
+    var bow: float = node.get_meta("bow",0.)
     for part in poses[frame % poses.size()]:
-        node.draw_texture_rect_region(part[0],part[2],part[1])
+        if bow > 0.: Bow.draw(node,part[0],part[2],part[1],100.,bow,200./height)
+        else: node.draw_texture_rect_region(part[0],part[2],part[1])
     node.draw_set_transform(Vector2.ZERO)
 
 

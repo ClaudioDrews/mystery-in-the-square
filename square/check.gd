@@ -1148,6 +1148,25 @@ func check_scenes(scene: Node, page: Page, run: Callable):
     # The two friends laugh, and nobody dances to it.
     night.call({"kind":"valentine","deep":0,"end":"","show":"laugh"})
     expect(scene.valentine.laughing() and not scene.valentine.winds() and not scene.ze.dances(),"They laugh")
+    # Those who were left behind hang their heads, regulars and guests alike, and raise them again.
+    night.call({"kind":"valentine","deep":0,"end":"","sad":["bento","cavendish"]})
+    run.call(3.)
+    for who in ["Seu Bento","cavendish"]: expect(scene.actors[who].get_meta("bow",0.) == 1.,"Bent: "+who)
+    expect(scene.actors["Fiscal"].get_meta("bow",0.) == 0.,"And nobody else")
+    var Bow = preload("res://bow.gd")
+    expect(Bow.bent(0.,1.) == Vector2.ZERO and Bow.bent(1.,1.).x > .1 and Bow.bent(1.,1.).y > .05 and Bow.bent(1.,0.) == Vector2.ZERO,"The head comes forward and down, the feet stay")
+    night.call({"kind":"valentine","deep":0,"end":""})
+    run.call(3.)
+    expect(scene.actors["Seu Bento"].get_meta("bow",0.) == 0. and v.bows.is_empty(),"Upright again")
+    # The lost night: with everybody gone the view goes to the man on the bench, and nobody else is there.
+    night.call({"kind":"valentine","deep":4,"end":"empty","show":"alone"})
+    run.call(5.)
+    var bench: Vector2 = scene.bank.walkers[scene.bank.SITTER].at
+    expect(Rect2(scene.view_corner(),scene.view).grow(-60.).has_point(bench) and scene.actors[scene.bank.SITTER].visible,"Seu Ariosto in the picture")
+    for who in [scene.HERO,scene.DOG,"Lu"]: expect(scene.actors[who].modulate.a == 0.,"Gone home: "+who)
+    night.call({"kind":"valentine","deep":0,"end":""})
+    run.call(1.)
+    expect(scene.actors[scene.HERO].modulate.a == 1. and scene.view_corner() == v.watch(scene.view_corner()),"Another night, and he is back")
     # Niri goes to and fro at the feet of Casanova, before and behind him, and is gone.
     var niri: Dictionary = scene.bank.walkers.gato
     night.call({"kind":"valentine","deep":0,"end":"","show":"niri"})

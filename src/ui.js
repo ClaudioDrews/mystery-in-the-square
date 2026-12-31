@@ -2073,9 +2073,10 @@
     let beheld = null;
     function behold(r) {
         // Who rises and what flies away are seen to the end: no key or touch cuts them short, or reaches the end page by accident.
-        const from = Date.now(), g = game, free = { calm: 900, without: 9000, tarp: 5000, film: 2500, blank: 2500, cafe: 2500, jacket: 2500, grid: 9000, dance: 6000 }[r.vision] ?? Infinity, types = ['pointerdown', 'click', 'keydown'];
+        const from = Date.now(), g = game, free = { calm: 900, without: 9000, tarp: 5000, film: 2500, blank: 2500, cafe: 2500, jacket: 2500, grid: 9000, dance: 6000, empty: 5000 }[r.vision] ?? Infinity, types = ['pointerdown', 'click', 'keydown'];
         const go = () => {
             clearTimeout(timer);
+            clearInterval(steps);
             beheld = null;
             types.forEach(type => document.removeEventListener(type, skip, true));
             $('app').classList.remove('beholding');
@@ -2085,7 +2086,9 @@
         const skip = e => { if (squarePaused) return; e.preventDefault(); e.stopImmediatePropagation(); if (e.type !== 'click' && Date.now() - from >= free) go(); };
         // He needs 4.6 s to come up (strange.gd), and stays for a moment; the King first runs up (king.gd). The square says when the saucer is
         // out of sight ('away'), after some 6 to 8 s, and so with the boitatá (snake.gd) and the painted scenes (cafe.gd, finale.gd); the time here is only in case it never does.
-        const timer = setTimeout(go, { rise: 7000, king: 12800, grid: 36000, leave: 26000, hop: 28000, call: 30000, tarp: 26000, without: 26000, calm: 3500, film: 17800, blank: 9000, snake: 12000, cafe: 26000, jacket: 26000, dance: 20000 }[r.vision]);
+        const timer = setTimeout(go, { rise: 7000, king: 12800, grid: 36000, leave: 26000, hop: 28000, call: 30000, tarp: 26000, without: 26000, calm: 3500, film: 17800, blank: 9000, snake: 12000, cafe: 26000, jacket: 26000, dance: 20000, empty: 21000 }[r.vision]);
+        // Who still has to leave the square does it a step at a time.
+        const steps = r.vision === 'empty' && setInterval(() => { if (game === g && !squarePaused) { g.aftermath(); render(); } }, 700);
         types.forEach(type => document.addEventListener(type, skip, true));
         beheld = ['leave', 'without', 'hop', 'call', 'tarp', 'snake', 'cafe', 'jacket', 'grid', 'dance'].includes(r.vision) ? go : null;
         stopMove();

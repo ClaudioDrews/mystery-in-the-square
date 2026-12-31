@@ -47,6 +47,19 @@ var show := ""
 var left := 0.
 var way := 1. # of Niri
 
+# Once the two ghosts are gone, whoever they had taken hangs his head ("sad" in the omen), and stands up again little by little.
+const BOWS = 1.6 # seconds it takes, one way or the other
+const TEAR = 2.6 # seconds from one to the next
+const HEAD = Vector2(9,-58)
+var sad := []
+var bows := {} # who -> how far bent
+
+# The night is lost ("empty" as the end): the ghosts take everybody away, and when nobody is left ("alone") the two friends
+# go home too, and the view goes to the man on the bench.
+const HOME = 1.4 # seconds
+const TURN = 3.2
+var alone := 0. # seconds
+
 func setup(where: Node):
     square = where
     texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -57,7 +70,10 @@ func setup(where: Node):
 
 func read(omen: Dictionary):
     var now: bool = omen.get("kind","") == "valentine"
-    var asked = omen.get("show") if now else null
+    sad = omen.get("sad",[]) if now else []
+    if not now or omen.get("show") != "alone": alone = 0.
+    elif alone == 0.: alone = .001
+    var asked = omen.get("show") if now and alone == 0. else null
     if asked:
         if asked != show: begin(asked)
         left = INF
@@ -278,15 +294,54 @@ func advance(delta: float):
         if left <= 0.: finish()
         elif winds(): wind(delta)
     burn(delta)
+    if alone > 0.: alone += delta
+    for id in bows.keys()+sad:
+        bows[id] = move_toward(bows.get(id,0.),float(sad.has(id)),delta/BOWS)
+        square.actors[actor(id)].set_meta("bow",smoothstep(0.,1.,bows[id]))
+        if bows[id] == 0.: bows.erase(id)
     for b in blooms: b.node.self_modulate.a = b.tree.fade
     queue_redraw()
     glow.queue_redraw()
+
+# The game has names of its own for the regulars.
+func actor(id: String) -> String: return square.link.IDS.get(id,id)
+
+func turning() -> bool: return alone > 0. and alone < TURN+1.
+
+# From wherever the player was to the bench, once there is nobody else to look at.
+func watch(from: Vector2) -> Vector2:
+    if alone <= HOME*.5: return from
+    var bench: Vector2 = square.bank.walkers[square.bank.SITTER].at-Vector2(0,40)
+    return from.lerp((bench-square.view*.5).clamp(Vector2.ZERO,square.extent-square.view),smoothstep(HOME*.5,TURN,alone))
+
+# The two friends and the dog are not there any more either.
+func leave():
+    var left_ := 1.-clampf(alone/HOME,0.,1.)
+    for id in [square.HERO,square.DOG]:
+        square.actors[id].modulate.a = left_
+        square.actors[id].visible = left_ > 0. # and with them their names
+    if alone > 0.:
+        square.actors["Lu"].modulate.a = minf(square.actors["Lu"].modulate.a,left_)
+        square.actors["Lu"].visible = square.actors["Lu"].modulate.a > 0.
+
+# A tear now and then, from whoever hangs his head.
+func paint_tears():
+    for id in bows:
+        var body: Node2D = square.actors[actor(id)]
+        if not body.visible or bows[id] < .9 or not square.in_view(body.position): continue
+        var beat := fmod(clock+float(id.hash()%26)*.1,TEAR)
+        if beat > .9: continue
+        var way_ := -1. if square.link.IDS.has(id) and square.hero.x < body.position.x else 1.
+        var at := body.position+HEAD*Vector2(way_,1.)+Vector2(0,46.*beat*beat)
+        draw_circle(at,2.2,Color(.62,.84,1.,.95*(1.-smoothstep(.6,.9,beat))))
+        draw_circle(at-Vector2(0,2.2),1.2,Color(.85,.95,1.,.95*(1.-smoothstep(.6,.9,beat))))
 
 func light(b: Dictionary) -> float:
     return b.by.light*(.93+.07*sin(clock*1.3+b.beat))
 
 func _draw():
     for c in carried(): paint_stick(self,c[0],9.,c[1],c[2])
+    paint_tears()
     for line in lines:
         draw_polyline(line,WIRE,2.)
     for b in bulbs:

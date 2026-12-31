@@ -665,7 +665,7 @@ func view_corner() -> Vector2:
     if link.on() and view.y > view.x:
         corner.y = maxf(corner.y,minf(hero.y-view.y*.53,maxf(extent.y-view.y,hero.y-view.y*.68)))
     var low := maxf(corner.y,hero.y-view.y*.40)
-    return strange.watch(Vector2(corner.x,lerpf(corner.y,low,talk_lift))).round()
+    return valentine.watch(strange.watch(Vector2(corner.x,lerpf(corner.y,low,talk_lift)))).round()
 
 # Sends a value to the shaders only when it is another one: each change uploads the material again.
 func tell(mats: Array, what: String, value):
@@ -757,6 +757,7 @@ func sync_actors(delta: float):
         actors[id].position = bank.walkers[id].at.round()
         actors[id].modulate.a = bank.walkers[id].shown*bank.walkers[id].veil
         actors[id].visible = bank.walkers[id].shown > 0.
+    valentine.leave()
     scenes.lift()
     if things: glints.queue_redraw()
     var corner := view_corner()
@@ -809,7 +810,7 @@ func sync_actors(delta: float):
         t.node.self_modulate.a = t.fade
         still = still and t.fade == aim
     settled = still
-    moving = camera.position != before or sectors.failing >= 0 or sectors.lid >= 0. or not settled or birds.airborne > 0 or strange.leaving() or strange.over() == "dance" or scenes.stirring() or screening.on() or cafe.on() or finale.on()
+    moving = camera.position != before or sectors.failing >= 0 or sectors.lid >= 0. or not settled or birds.airborne > 0 or strange.leaving() or strange.over() == "dance" or scenes.stirring() or screening.on() or cafe.on() or finale.on() or valentine.turning()
     for id in actors:
         var body: Node2D = actors[id]
         if not body.visible or not in_view(body.position): continue

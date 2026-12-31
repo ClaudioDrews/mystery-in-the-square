@@ -19,11 +19,11 @@
     /** The hours missing from the dial, in the order the shadow meets them. */
     const HOURS = ['VIII', 'IX', 'X', 'XI', 'XII', 'I', 'II'];
     const PERIOD = Localization.period;
-    /** Valentine's night is still being made: it is in the library for Cláudio alone, and never in the draw. */
-    const DRAFTS = ['namorados'], UNWRITTEN = Localization.lead === 'lu' ? DRAFTS : [];
+    /** Valentine's night is still being made: it is in the library, and never in the draw. */
+    const DRAFTS = ['namorados'];
     const STORIES = [{ id: 'sundial', title: T('sundial.title'), context: T('sundial.blurb'), sheet: 'sundial.sheet' },
         ...Object.entries(PERIOD).map(([id, c]) => ({ id, title: c.title, context: c.blurb })),
-        ...Object.entries({ ...Strange.NIGHTS, ...Campaigns.CASES }).filter(([id]) => !UNWRITTEN.includes(id)).map(([id, c]) => ({ id, title: c.title, context: c.blurb }))];
+        ...Object.entries({ ...Strange.NIGHTS, ...Campaigns.CASES }).map(([id, c]) => ({ id, title: c.title, context: c.blurb }))];
     /** The campaigns, each with its episodes in order. An episode opens when the one before it is solved, so none is in the draw. */
     const CAMPAIGNS = [
         { id: 'carmen', cases: ['joia', 'favores', 'quarta', 'tenda'] },
@@ -31,7 +31,7 @@
         { id: 'saucer', cases: ['balao', 'homens', 'sinais'] },
     ];
     /** The other stories, by the section of the library that has them. */
-    const SECTIONS = { period: ['sundial', 'vestido', 'boitata', 'onca'], special: ['sapos', 'amarelo', 'mestre', 'jarras', 'sonho', 'namorados'].filter(id => !UNWRITTEN.includes(id)) };
+    const SECTIONS = { period: ['sundial', 'vestido', 'boitata', 'onca'], special: ['sapos', 'amarelo', 'mestre', 'jarras', 'sonho', 'namorados'] };
     const campaignOf = id => CAMPAIGNS.find(c => c.cases.includes(id)) || null;
     const DRAWN = STORIES.filter(c => !campaignOf(c.id) && !DRAFTS.includes(c.id));
     // The walk is no mystery: it has a card of its own in the library and is not in the draw.

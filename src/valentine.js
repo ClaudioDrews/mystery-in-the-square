@@ -25,16 +25,23 @@
     const WOMEN = { always: ['tereza'], drawn: ['doceira', 'irma', 'carmen', 'noemia', 'atriz', 'soprano', 'vedete'], many: 5 };
     const SPIRITS = ['atriz', 'soprano', 'vedete']; // drawn as ghosts; tonight they cost nothing
     const LADY = 'cavendish', GENT = 'casanova';
+    const EXIT = { beat: 2, beats: 10 }; // the lost night: calls of aftermath() to a cell, and until whoever is left is gone too
     const LAUGH = 9; // calls of idle() that the two friends go on laughing
     const SIDES = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    /** The texts of Lu's version lie over those of Cláudio's: only what differs is there. */
+    const isTable = v => v && typeof v === 'object' && !Array.isArray(v);
+    const over = (all, own) => Object.fromEntries([...new Set([...Object.keys(all), ...Object.keys(own)])].map(k => [k, !(k in own) ? all[k] : isTable(own[k]) && isTable(all[k]) ? over(all[k], own[k]) : own[k]]));
     const beside = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1;
     const BED = { x: 6, y: 6 }; // beside the flower bed of the column of Yolanda
 
     /** The class of this night. */
     function valentine(Night, { Localization, nm, fill, far, E, NPCS, NODES, NODE_IDS }) {
         const PLACES = NODE_IDS.filter(n => n !== 'teatro');
+        let texts = null;
         return class Valentine extends Night {
             get look() { return 'valentine'; }
+            get c() { const all = super.c; return Localization.lead === 'lu' ? texts ??= over(all, all.lu) : all; }
+            get asides() { return { ...super.asides, ...this.c.bench }; }
             get lamps() { return 1.5; }
             /** Whom the player courts, and whom the companion keeps busy. */
             get dear() { return Localization.lead === 'lu' ? GENT : LADY; }
@@ -45,7 +52,7 @@
             get candles() { return true; }
             at(x) { return x === 'me' ? this.p : super.at(x); }
             visible(x) { const at = this.at(x); return !!at && at.here !== false; }
-            get omen() { return { ...super.omen, fallen: this.story.fallen, courted: Math.min(1, this.story.points / WIN), show: this.laughs ? 'laugh' : this.sceneBusy && this.story.show || null }; }
+            get omen() { return { ...super.omen, fallen: this.story.fallen, courted: Math.min(1, this.story.points / WIN), sad: this.parted && this.step !== 'laughing' ? this.story.fallen : [], show: this.emptied ? 'alone' : this.laughs ? 'laugh' : this.sceneBusy && this.story.show || null }; }
             /** Christopher dances around the Lady, Niri goes to and fro at the feet of Casanova: only while their scene is read. */
             playScene(lines, who) {
                 this.story.show = lines !== this.c.scenes.dance ? null : this.dear === GENT ? 'niri' : 'dance';
@@ -98,7 +105,7 @@
             idol(x) { return this.story.men.includes(x) ? LADY : GENT; }
             get whereabouts() { return [LADY, GENT, 'lu', ...this.crowd].map(x => this.k(this.at(x))).join(); }
             /** Who walks behind one of the two, in the order they were taken. */
-            train(x) { return [...x === this.other ? ['lu'] : [], ...this.story.fallen.filter(o => this.idol(o) === x)]; }
+            train(x) { return [...x === this.other && !this.over ? ['lu'] : [], ...this.story.fallen.filter(o => this.idol(o) === x)]; }
             stand(x, { x: cx, y: cy }) {
                 Object.assign(this.at(x), { x: cx, y: cy });
                 if (NPCS.includes(x) || x === 'lu')
@@ -543,7 +550,7 @@
                 if (!this.story.biscuit)
                     o.push(this.option(this.X('ask_treat'), () => {
                         this.story.biscuit = true;
-                        this.luSay(this.X('ask_treat'), this.X('treat'), { id: 'biscuit' });
+                        this.luSay(this.X('ask_treat'), this.X('treat'), { id: this.dear === GENT ? 'churu' : 'biscuit' });
                     }, { cost: 'topic', hot: true }));
                 return o;
             }
@@ -564,11 +571,51 @@
             }
 
             // --- the end
-            fall(why, win) { return win ? 'hearts' : ''; }
+            fall(why, win) { return win ? 'hearts' : 'empty'; }
+            /** The night is lost: the two ghosts leave by the closest side of the square with everybody behind them, while the
+             *  companion comes back to the player. Called by the page a step at a time; at last only the man on the bench is left. */
+            aftermath() {
+                const st = this.story, all = [LADY, GENT, ...this.crowd];
+                if (this.emptied)
+                    return;
+                if (!st.out) {
+                    st.out = { beats: 0, side: this.at(this.dear).x < E.W / 2 ? 0 : E.W - 1 };
+                    st.fallen = [...st.fallen, ...this.crowd.filter(x => !this.fallen(x))];
+                }
+                if (st.out.beats >= EXIT.beats * EXIT.beat || all.every(x => !this.visible(x))) {
+                    all.forEach(x => { this.at(x).here = false; });
+                    this.emptied = true;
+                    return;
+                }
+                if (st.out.beats++ % EXIT.beat)
+                    return;
+                const walks = (x, done) => { const at = this.at(x), full = this.crowded; full.delete(this.k(at)); return this.stepTo(at, done, full); };
+                for (const x of [LADY, GENT]) {
+                    let before = null, left = null; // whoever goes before, and the cell he has just left
+                    for (const o of [x, ...this.train(x)]) {
+                        const at = this.at(o), from = { x: at.x, y: at.y };
+                        if (at.here === false)
+                            continue;
+                        if (at.x === st.out.side) {
+                            at.here = false;
+                            continue;
+                        }
+                        const out = c => c.x === st.out.side, near = c => far(c, before) <= 1;
+                        const to = left && beside(at, left) && !this.crowded.has(this.k(left)) ? left : before && far(at, before) <= 1 ? null : before && walks(o, near) || walks(o, out);
+                        if (to)
+                            this.stand(o, to);
+                        left = to && from;
+                        before = at;
+                    }
+                }
+                const to = far(this.ent.lu, this.p) > 1 && walks('lu', c => far(c, this.p) <= 1);
+                if (to)
+                    this.stand('lu', to);
+            }
             face(win) { return win ? this.dear : 'lu'; }
         };
     }
-    const api = { valentine, START, WIN, DEEDS, LINE, WRONG, STINK, NEAR, SCENT, WALK, ACTS, NEEDS, PROMISES, FIRST, BOTTLES, MEN, WOMEN, LADY, GENT, BED };
+    const api = { valentine, START, WIN, DEEDS, LINE, WRONG, STINK, NEAR, SCENT, WALK, ACTS, NEEDS, PROMISES, FIRST, EXIT, BOTTLES, MEN, WOMEN, LADY, GENT, BED };
     if (typeof module !== 'undefined' && module.exports)
         module.exports = api;
     else

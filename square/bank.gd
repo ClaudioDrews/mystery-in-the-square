@@ -3,6 +3,7 @@ extends RefCounted
 # The character bank. Each one is a sheet in bank/ made by tools/bank.py, with rows of steps
 # and gestures, plus a route in units of the plan. New characters only need an entry here.
 const Stilts = preload("res://stilts.gd")
+const Bow = preload("res://bow.gd")
 const DIR = "res://bank/"
 # "guest" characters come and go (see visits below); a "seat" is a fixed place on the plan.
 const CAST = {
@@ -569,7 +570,11 @@ func figures(w: Dictionary) -> int: return int(4096./w.cell.x)
 func stamp(body: Node2D, w: Dictionary, frame: int, row: int):
     var size: Vector2 = w.cell/w.scale
     var many := figures(w)
-    body.draw_texture_rect_region(sheet(w)[frame/many],Rect2(Vector2(-size.x*.5,-size.y),size),Rect2(Vector2(frame%many,row)*w.cell,w.cell))
+    var to := Rect2(Vector2(-size.x*.5,-size.y),size)
+    var from := Rect2(Vector2(frame%many,row)*w.cell,w.cell)
+    var bow: float = body.get_meta("bow",0.)
+    if bow > 0.: Bow.draw(body,sheet(w)[frame/many],to,from,size.y,bow)
+    else: body.draw_texture_rect_region(sheet(w)[frame/many],to,from)
 
 # The man on the bench reads his paper, looks around, and puts it down to speak.
 func sit(body: Node2D, w: Dictionary, time: float, speaking: bool, hero: Vector2):

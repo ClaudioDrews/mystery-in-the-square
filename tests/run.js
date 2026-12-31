@@ -80,7 +80,7 @@ const Stories=require('../src/stories.js'),byStory={period:Object.keys(Stories.P
 (async()=>{
 const both=['pt-BR','en'];
 const [a,b,...others]=await Promise.all([...both.map(lang=>start('engine',lang).then(({out,err})=>{process.stderr.write(err);return JSON.parse(out);})),
- ...['ai','godot-square','sound','music'].map(file=>start(file)),...['period','strange','campaigns'].flatMap(file=>byStory[file].flatMap(id=>both.map(lang=>start(file,lang,id)))),...both.map(lang=>start('dream',lang,'','lu')),...['dream','valentine','cases','clear','stakeout','stories','investigation','visitors','things','stroll','goal','life'].flatMap(file=>both.map(lang=>start(file,lang)))]);
+ ...['ai','godot-square','sound','music'].map(file=>start(file)),...['period','strange','campaigns'].flatMap(file=>byStory[file].flatMap(id=>both.map(lang=>start(file,lang,id)))),...['dream','valentine'].flatMap(file=>both.map(lang=>start(file,lang,'','lu'))),...['dream','valentine','cases','clear','stakeout','stories','investigation','visitors','things','stroll','goal','life'].flatMap(file=>both.map(lang=>start(file,lang)))]);
 for(const {out,err} of others){process.stderr.write(err);process.stdout.write(out);}
 assert.deepEqual(a,b);
 const {createHash}=require('node:crypto');
