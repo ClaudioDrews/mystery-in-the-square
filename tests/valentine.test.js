@@ -125,6 +125,21 @@ function play(seed, { skill = 1, gifts = true, ask = false, wrong = false, check
     return { win: !!ui.result?.win, why: ui.result?.why || 'stuck', min: g.min, san: g.san, en: g.en, points: g.story.points };
 }
 
+// What is drawn lies all over the square: each thing in a cell and a place of its own, seldom two around the fountain. The bouquet keeps its bed.
+{
+    let nights = 0, edges = 0, both = 0;
+    for (let seed = 1; seed <= 200; seed++) {
+        const g = begin(3000 + seed), things = g.items.filter(i => i.clue && i.clue !== 'bouquet'), bed = g.items.find(i => i.clue === 'bouquet');
+        assert.deepEqual([bed.x, bed.y, things.length], [6, 6, 5]);
+        assert.ok(things.every(i => E.MAP.T[i.y][i.x] === 'g' && E.NODES[i.node]), 'on the pavement');
+        assert.equal(new Set(things.map(i => i.x + ',' + i.y)).size, 5); assert.equal(new Set(things.map(i => i.locationPhrase ?? E.NODES[i.node].locationPhrase)).size, 5);
+        assert.ok(things.filter(i => i.node === 'monu').length <= 1);
+        nights += things.some(i => i.node === 'monu'); edges += things.filter(i => i.locationPhrase).length;
+        both += things.some(i => i.x < 6) && things.some(i => i.x > 27);
+    }
+    assert.ok(nights > 20 && nights < 80, 'around the fountain in ' + nights); assert.ok(edges > 300 && both > 40, [edges, both].join());
+}
+
 // Close to a ghost: a little sanity, once; again only after some minutes away, and never the last of it.
 {
     const g = begin(11, page()), { NEAR } = V, away = { x: 0, y: 0 }, beside = x => ({ x: g.at(x).x + NEAR.cells, y: g.at(x).y });

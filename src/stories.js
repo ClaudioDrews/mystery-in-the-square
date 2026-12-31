@@ -40,6 +40,17 @@
     // The walk is no mystery: it has a card of its own in the library and is not in the draw.
     const STROLL = { id: Walk.ID, title: T('stroll.title'), context: T('stroll.blurb') };
     const DIAL = { x: 18, y: 4 };
+    /** Where things may lie besides the places of the plot: the corners and the two long sides of the square. Nobody is sent
+     *  there by a clue; `node` is the closest place of the plot, `beside` the places too close to have something the same night. */
+    const EDGES = {
+        theatro: { zone: [6, 4, 21, 5], node: 'bnorte', beside: ['prefeitura_theatro', 'theatro_museu'] },
+        hotel: { zone: [6, 21, 17, 22], node: 'lixo', beside: ['hotel_prefeitura', 'museu_hotel', 'farm'] },
+        prefeitura_theatro: { zone: [0, 4, 4, 8], node: 'leitorb', beside: ['theatro'] },
+        theatro_museu: { zone: [28, 4, 33, 8], node: 'gurib', beside: ['theatro'] },
+        museu_hotel: { zone: [28, 17, 33, 22], node: 'farm', beside: ['hotel', 'farm'] },
+        hotel_prefeitura: { zone: [0, 17, 5, 22], node: 'lixo', beside: ['hotel'] },
+    };
+    const MIDDLE = 'monu', IN_THE_MIDDLE = 0.25; // how often something lies around the fountain, where everybody goes by anyway
     const PRINTER_ASKS = 4;
 
     /** What the cases of another kind share: nobody of the square to accuse, things to find, a companion
@@ -123,8 +134,8 @@
             } }];
         }
         /** A free paved cell of a place, away from whatever is already taken. */
-        cellIn(place, occ) {
-            const [x0, y0, x1, y1] = NODES[place].zone, cells = [];
+        cellIn(place, occ, [x0, y0, x1, y1] = NODES[place].zone) {
+            const cells = [];
             for (let y = y0; y <= y1; y++)
                 for (let x = x0; x <= x1; x++)
                     if (MAP.T[y][x] === 'g' && !occ.has(x + ',' + y) && far({ x, y }, DIAL) > 1 && far({ x, y }, STATUE) > 1)
@@ -132,6 +143,20 @@
             const cell = this.dice.pick(cells);
             occ.add(this.k(cell));
             return cell;
+        }
+        /** Cells for things that may lie anywhere, all over the square and each in a place of its own (at most five).
+         *  What has a fixed place, or a witness who tells of it, does not come from here. */
+        strewn(count, occ) {
+            const { dice } = this, all = dice.shuffle([...NODE_IDS.filter(n => n !== 'teatro' && n !== MIDDLE), ...Object.keys(EDGES)]);
+            const places = dice.f() < IN_THE_MIDDLE ? [MIDDLE] : [], close = (a, b) => EDGES[a]?.beside.includes(b) || EDGES[b]?.beside.includes(a);
+            for (const place of all)
+                if (places.length < count && !places.some(p => close(p, place)))
+                    places.push(place);
+            return dice.shuffle(places).map(place => {
+                const edge = EDGES[place];
+                return edge ? { node: edge.node, locationPhrase: Localization.t('place.' + place), ...this.cellIn(edge.node, occ, edge.zone) }
+                    : { node: place, ...this.cellIn(place, occ) };
+            });
         }
         /** A tale brings its own people and things. */
         dress() {}

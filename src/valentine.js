@@ -75,12 +75,12 @@
                 this.bring(GENT, 'bnorte');
                 const rooms = dice.shuffle(PLACES);
                 this.crowd.filter(x => !NPCS.includes(x)).forEach((x, i) => this.bring(x, rooms[i % rooms.length], SPIRITS.includes(x) ? { shade: true, walks: true } : {}));
-                const at = dice.shuffle(PLACES);
-                const lay = (id, how, node, cell) => this.items.push({ id: 'clue_' + id, clue: id, quest: true, kind: id === 'note' ? 'paper' : 'quest', how, found: false, node, ...(cell || this.cellIn(node, this.occ)) });
+                const at = this.strewn(5, this.occ);
+                const lay = (id, how, where) => this.items.push({ id: 'clue_' + id, clue: id, quest: true, kind: id === 'note' ? 'paper' : 'quest', how, found: false, ...where });
                 BOTTLES.forEach((id, i) => lay(id, 'ground', at[i]));
                 lay('note', 'ground', at[3]);
                 lay('dog', 'dig', at[4]);
-                lay('bouquet', 'ground', null, { ...BED, locationPhrase: this.X('flower_bed') });
+                lay('bouquet', 'ground', { node: null, ...BED, locationPhrase: this.X('flower_bed') });
                 for (const side of ['men', 'women'])
                     this.story.fallen.push(...this.story[side].slice(0, FIRST));
                 [LADY, GENT].forEach(x => this.fallIn(x));
