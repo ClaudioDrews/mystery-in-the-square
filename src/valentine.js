@@ -593,7 +593,7 @@
             /** Close enough, the ghost smells whatever is new on the two of them. One wrong bottle spoils any other. */
             smelt() {
                 const st = this.story, all = st.scents, own = all.filter(id => id !== 'dog');
-                if (!all.length || this.over || far(this.guests[this.dear], this.p) > SCENT)
+                if (!all.length || this.over || this.parted || far(this.guests[this.dear], this.p) > SCENT)
                     return;
                 st.scents = [];
                 if (all.includes('dog')) {

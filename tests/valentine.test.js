@@ -200,6 +200,18 @@ for (const seed of [21, 22, 23, 24, 25, 26]) {
     g = set(); g.story.points = 40; g.wear(wrong); g.wear(g.story.right); Object.assign(g.p, { x: 10 + V.SCENT, y: 10 }); g.idle();
     assert.ok(g.story.lost.includes('perfume') && g.story.points === 40 - V.STINK.points);
 }
+// Once the date is made, even a wrong perfume cannot cost the night while the ghost is leaving.
+{
+    const g = begin(14), wrong = BOTTLES.find(b => b !== g.story.right);
+    g.items.find(i => i.clue === wrong).found = true;
+    g.story.points = WIN;
+    assert.ok(to(g, () => g.at(DEAR)));
+    g.talkGuest(DEAR); pick(g, g.X('do_date'));
+    g.san = V.STINK.san;
+    g.bag.find(b => b.id === wrong).use();
+    g.idle();
+    assert.ok(!g.over && g.parted && g.won && g.san === V.STINK.san);
+}
 // The sums of the night: talk alone is not enough, and there is room for three mistakes and no more.
 const lines = ACTS.reduce((a, b) => a + b), all = V.START + lines * LINE + Object.values(DEEDS).reduce((a, b) => a + b);
 assert.ok(V.START + lines * LINE < WIN && all - 3 * (LINE + V.WRONG.points) >= WIN && all - 4 * (LINE + V.WRONG.points) < WIN);
