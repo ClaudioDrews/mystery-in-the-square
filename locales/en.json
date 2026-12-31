@@ -6230,6 +6230,26 @@
             "Those hooded ones are not dead. I would know. That is what troubles me."
           ]
         },
+        "passers_lu": {
+          "Herdeiro": [
+            [
+              "I dreamt of an immense city, all of stone. I asked if it belonged to the family. They said the family belonged to it.",
+              "I had the same dream as my creditor. You see, madam, what we have come to.",
+              "The fellow with the octopus face didn’t rise when I came in. I knew the manner: a person of property."
+            ],
+            "A bonfire on the lawn, and no invitations. In my great-grandfather’s day, things were burnt with more ceremony.",
+            "That is good cloth in those robes. Somebody there paid the tailor, which rules out my family."
+          ],
+          "Mãe Noemia": [
+            [
+              "The same dream for everybody is no message, my daughter. A message is addressed to someone.",
+              "I know the waters here, and they know me. The one in the dream went past me without a greeting.",
+              "They came to ask me if this is my doing. My daughter, what is mine has a name, a drum and food. This has nothing."
+            ],
+            "People light a fire to bring others round it. For that one, I walk around the block.",
+            "They dance without a drum, my daughter. Then who is giving orders to their feet?"
+          ]
+        },
         "visitors": {
           "menendez": "I did, but I won’t tell it, I’ve heard that dream twelve times today. I’ll tell you something else. People tell a dream laughing, with their mouths full. These told it in a low voice, watching the door. It was like people reporting a crime.",
           "noemia": "I did, {son}. I got up, poured water into a glass and watched it until daylight. Water always tells me something. This one kept quiet. In sixty years, it was the first time I saw water afraid.",

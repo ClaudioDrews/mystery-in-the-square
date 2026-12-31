@@ -81,7 +81,10 @@
             /** What each of them says, by the name in the square: of the fire and of the dance too, once there are any. */
             get words() {
                 const { lit } = this.story, dance = this.dancers > 0;
-                return Object.fromEntries(Object.entries(this.c.passers).map(([who, [dream, fire, dancing]]) => [who, [...dance ? [dancing] : [], ...lit ? [fire] : [], ...dream]]));
+                return Object.fromEntries(Object.entries(this.c.passers).map(([who, base]) => {
+                    const [dream, fire, dancing] = Localization.lead === 'lu' && this.c.passers_lu?.[who] || base;
+                    return [who, [...dance ? [dancing] : [], ...lit ? [fire] : [], ...dream]];
+                }));
             }
             ghostLines(x) { return this.words[GHOSTS[x]]; }
             visitorAsk(x) { return [this.W('ask'), this.c.visitors[x]]; }
