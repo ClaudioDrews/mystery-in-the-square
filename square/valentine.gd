@@ -32,6 +32,14 @@ var bushes := []
 var glow := Node2D.new()
 var mat := ShaderMaterial.new()
 
+# Where the lamps have gone out, candles at the foot of each of them, lit one after the other, and one in the hand of
+# everybody but the two ghosts: the dark hides nobody tonight.
+const WAX = [[Vector2(-15,3),13.],[Vector2(-8,7),8.],[Vector2(9,6),15.],[Vector2(16,2),9.],[Vector2(1,10),6.]] # foot of each, and its height
+const REACH = 140. # as the height of a lamp: how far their light goes
+const LIGHTING = 3.5 # seconds until the last one burns
+const HAND = Vector2(13,-43)
+var candles := {} # lamp -> its candles: node, how far lit, seconds to wait
+
 # What the dog or the cat does for the ghost, while the scene of it is read and a little after ("show" in the omen).
 const AFTER = 5. # seconds
 const WEAVE = 46. # how far to each side of his feet she goes
@@ -63,7 +71,10 @@ func read(omen: Dictionary):
     for b in bushes: b.queue_free()
     blooms = []
     bushes = []
+    for lamp in candles: candles[lamp].node.queue_free()
+    candles = {}
     if on:
+        set_candles()
         bloom()
         hang()
     square.tell(square.lit_materials(),"rose",rose)
@@ -141,6 +152,69 @@ func bloom():
         bushes.append(node)
         i += 1
 
+func set_candles():
+    for lamp in square.lamps:
+        var node := Node2D.new()
+        node.position = lamp.position+Vector2(0,1)
+        node.visible = false
+        square.depth.add_child(node)
+        # Those already burning when the night is opened again do not have to be lit.
+        candles[lamp] = {"node":node,"lit":float(square.sectors.dark[lamp.sector]),"wait":0.}
+        node.draw.connect(paint_candles.bind(lamp))
+
+# The light that a lamp gives, or its candles once it is out: where, how high, how much.
+func burning(lamp: Node2D) -> Vector4:
+    var c = candles.get(lamp)
+    if not c or c.lit <= 0. or lamp.light > .3: return Vector4(lamp.position.x,lamp.position.y,lamp.height,lamp.light)
+    return Vector4(lamp.position.x,lamp.position.y,REACH,maxf(lamp.light,c.lit*.85))
+
+func burn(delta: float):
+    for lamp in candles:
+        var c: Dictionary = candles[lamp]
+        var out: bool = square.sectors.fade[lamp.sector] >= 1.
+        if not out:
+            c.lit = 0.
+            c.wait = randf_range(.4,LIGHTING)
+        elif c.wait > 0.: c.wait -= delta
+        elif c.lit < 1.:
+            c.lit = move_toward(c.lit,1.,delta*1.4)
+            square.glow += 1
+        c.node.visible = c.lit > 0. and square.in_view(lamp.position)
+        if c.node.visible: c.node.queue_redraw()
+
+func flicker(beat: float) -> float: return .86+.09*sin(clock*7.3+beat)+.05*sin(clock*12.7+beat*2.3)
+
+func paint_stick(on_what: CanvasItem, foot: Vector2, tall: float, lit: float, beat: float):
+    on_what.draw_rect(Rect2(foot+Vector2(-2,-tall),Vector2(5,tall)),Color("#b98a5a"))
+    on_what.draw_rect(Rect2(foot+Vector2(-2,-tall),Vector2(3,tall)),Color("#f3dcae"))
+    on_what.draw_rect(Rect2(foot+Vector2(0,-tall-2),Vector2(1,2)),Color("#3a2a24"))
+    if lit <= 0.: return
+    var up: float = roundf(6.*lit*flicker(beat))
+    on_what.draw_rect(Rect2(foot+Vector2(-1,-tall-2-up),Vector2(3,up)),Color("#ff9d3c"))
+    on_what.draw_rect(Rect2(foot+Vector2(0,-tall-1-up),Vector2(1,up)),Color("#fff3c0"))
+
+func paint_candles(lamp: Node2D):
+    var c: Dictionary = candles[lamp]
+    for i in WAX.size(): paint_stick(c.node,WAX[i][0],WAX[i][1],c.lit,lamp.position.x+i*2.1)
+
+# Whoever carries a candle, where it is and how much of its light is needed.
+func carried() -> Array:
+    var all := []
+    for who in square.link.homes.keys()+square.link.attending.keys():
+        var body: Node2D = square.actors[who]
+        if not body.visible or SHINE.has(who) or who == square.cat.WHO: continue
+        var dim: float = square.sectors.darkness(body.position)*body.modulate.a
+        if dim < .05: continue
+        var w: Dictionary = square.bank.residents[who] if square.people.has(who) else square.bank.walkers[who]
+        all.append([body.position+HAND*Vector2(-1. if w.left else 1.,1.),dim,float(who.hash()%19)])
+    return all
+
+# How much their own candle lifts them out of the dark: less where the player's sight (figure.gdshader) already shows them.
+func lit_by_hand(id: String, at: Vector2) -> float:
+    if not on or SHINE.has(id) or not (square.link.homes.has(id) or square.link.attending.has(id)): return 1.
+    var sight := exp(-((at-square.hero)/Vector2(300,200)).length_squared()*1.5)
+    return lerpf(1.,maxf(1.,.56/(.07+.57*sight)),square.sectors.darkness(at))
+
 func hang():
     bulbs = []
     lines = []
@@ -200,6 +274,7 @@ func advance(delta: float):
         left -= delta
         if left <= 0.: finish()
         elif winds(): wind(delta)
+    burn(delta)
     for b in blooms: b.node.self_modulate.a = b.tree.fade
     queue_redraw()
     glow.queue_redraw()
@@ -208,6 +283,7 @@ func light(b: Dictionary) -> float:
     return b.by.light*(.93+.07*sin(clock*1.3+b.beat))
 
 func _draw():
+    for c in carried(): paint_stick(self,c[0],9.,c[1],c[2])
     for line in lines:
         draw_polyline(line,WIRE,2.)
     for b in bulbs:
@@ -227,8 +303,21 @@ func paint_ghosts():
         for r in [[Vector2(112,62),4.,.42],[Vector2(150,150),50.,.17]]:
             glow.draw_texture_rect(square.halo,Rect2(w.at-Vector2(0,r[1])-r[0]*breath,r[0]*2.*breath),false,Color(SHINE[id],r[2]*w.shown*breath))
 
+func paint_flames():
+    for lamp in candles:
+        var c: Dictionary = candles[lamp]
+        if not c.node.visible: continue
+        var much: float = c.lit*flicker(lamp.position.x)
+        for r in [[Vector2(34,30),14.,.42],[Vector2(215,122),4.,.50]]:
+            glow.draw_texture_rect(square.halo,Rect2(c.node.position-Vector2(0,r[1])-r[0],r[0]*2.),false,Color(AMBER,r[2]*much))
+    for c in carried():
+        var much: float = c[1]*flicker(c[2])
+        glow.draw_texture_rect(square.halo,Rect2(c[0]-Vector2(16,28),Vector2(32,32)),false,Color(AMBER,.5*much))
+        glow.draw_texture_rect(square.halo,Rect2(c[0]-Vector2(84,70),Vector2(168,140)),false,Color(AMBER,.34*much))
+
 func paint_glow():
     paint_ghosts()
+    paint_flames()
     for b in bulbs:
         if not square.in_view(b.at): continue
         var much := light(b)

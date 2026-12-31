@@ -771,7 +771,7 @@ func sync_actors(delta: float):
     var lights := PackedVector4Array()
     for lamp in lamps:
         if near.has_point(lamp.position) and lights.size() < MAX_LAMPS:
-            lights.append(Vector4(lamp.position.x,lamp.position.y,lamp.height,lamp.light))
+            lights.append(valentine.burning(lamp))
     var count := lights.size()
     lights.resize(MAX_LAMPS)
     var lit := [floor_mat,piece_mat,tree_mat,fountain_mat]
@@ -810,17 +810,21 @@ func sync_actors(delta: float):
         still = still and t.fade == aim
     settled = still
     moving = camera.position != before or sectors.failing >= 0 or sectors.lid >= 0. or not settled or birds.airborne > 0 or strange.leaving() or strange.over() == "dance" or scenes.stirring() or screening.on() or cafe.on() or finale.on()
-    for body in actors.values():
+    for id in actors:
+        var body: Node2D = actors[id]
         if not body.visible or not in_view(body.position): continue
         body.queue_redraw()
-        var here := Vector3(body.position.x,body.position.y,glow)
-        if body.get_meta("warm",Vector3.INF) == here: continue
+        var held: float = valentine.lit_by_hand(id,body.position)
+        var here := Vector4(body.position.x,body.position.y,glow,held)
+        if body.get_meta("warm",Vector4.INF) == here: continue
         body.set_meta("warm",here)
         var warmth := 0.
         for lamp in lamps:
             var offset: Vector2 = (body.position - lamp.position) * Vector2(1,1.8)
-            warmth = maxf(warmth,lamp.light*(1.-offset.length()/(lamp.height*1.2)))
+            var fire: Vector4 = valentine.burning(lamp)
+            warmth = maxf(warmth,fire.w*(1.-offset.length()/(fire.z*1.2)))
         body.self_modulate = Color(.88,.90,1.).lerp(Color(1.35,1.18,1.).lerp(Color(1.38,1.04,1.08),Lamp.rose).lerp(Color(.92,1.30,1.04).lerp(Color(1.34,1.16,.62),Lamp.gold),Lamp.green),warmth)
+        if held > 1.: body.self_modulate *= Color(held*1.12,held,held*.82)
 
 func place_of(id: String) -> Vector2:
     return people[id] if people.has(id) else bank.walkers[id].at

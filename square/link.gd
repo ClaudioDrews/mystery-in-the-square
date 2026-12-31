@@ -371,7 +371,8 @@ func attend(square: Node, fresh: bool):
         w.spectral = ghost
         w.still = square.bank.TALE[id].get("still",false) and not there[id].get("walks",false)
         var cell := Vector2i(int(there[id].x),int(there[id].y))
-        if attending.get(id) == cell and not fresh and w.here: continue
+        var known = attending.get(id)
+        if known == cell and not fresh and w.here: continue
         if w.get("led",false) and w.here and not fresh:
             attending[id] = cell
             continue
@@ -394,6 +395,10 @@ func attend(square: Node, fresh: bool):
                 var ahead: Dictionary = square.bank.walkers[square.cat.WHO]
                 haste = 1.1 if ahead.here and ahead.errand else clampf(w.at.distance_to(home)/110.,1.1,3.)
             errand(square,id,home,haste)
+            # In the line behind a ghost each walks a cell at a time, as Lu does: it takes as long as the next order to come.
+            if square.valentine.on and w.errand and known != null and absi(known.x-cell.x)+absi(known.y-cell.y) == 1:
+                w.pace = clampf(ground(square,w.route)/STROLL,40.,BRISK)
+                w.speed = w.pace
 
 # Carmen's table or tent stands on the lawn beside her cell: she waits next to it, not a whole cell away.
 func place_of(square: Node, id: String, cell: Vector2i) -> Vector2:

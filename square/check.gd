@@ -1116,6 +1116,23 @@ func check_scenes(scene: Node, page: Page, run: Callable):
     night.call({"kind":"valentine","deep":0,"end":""})
     expect(scene.actors["cavendish"].material == scene.lady_mat and scene.actors["casanova"].material == scene.gent_mat,"Valentine's ghosts let the light through")
     expect(scene.valentine.SHINE.keys().all(func(id): return scene.bank.walkers.has(id)),"And each has a light")
+    # Where the lamps go out candles are lit, one after the other, and with the lamps they are gone.
+    var v = scene.valentine
+    expect(v.candles.size() == scene.lamps.size() and v.candles.values().all(func(c): return c.lit == 0. or scene.sectors.dark.has(true)),"A set of candles for each lamp")
+    var lamps_on: Dictionary = page.dark.duplicate()
+    page.dark = {"Q1":true,"Q2":false,"Q3":false,"Q4":false}
+    page.rev += 1
+    run.call(8.)
+    for lamp in scene.lamps:
+        var fire: Vector4 = v.burning(lamp)
+        expect(v.candles[lamp].lit == float(scene.sectors.dark[lamp.sector]) and fire.w > .3,"Light everywhere: %s" % fire)
+    page.dark = lamps_on
+    # A line walks a cell at a time, without a stop at each.
+    page.guests.casanova.x = 14
+    page.rev += 1
+    run.call(1.)
+    expect(scene.bank.walkers.casanova.errand and scene.bank.walkers.casanova.moving,"He walks on")
+    page.guests.casanova.x = 13
     # Christopher dances around the Lady while the scene is read, and a little after; then he trots back.
     night.call({"kind":"valentine","deep":0,"end":"","show":"dance"})
     var sides := {}

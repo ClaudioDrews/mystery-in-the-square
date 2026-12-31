@@ -45,6 +45,7 @@ vec3 odd(vec3 green, vec3 yellow) {
 vec3 night(vec2 p, float d) {
     vec3 lit = vec3(.56,.62,.80)*sky*mix(vec3(1.),vec3(1.14,.86,.86),rose)*mix(vec3(1.),odd(vec3(.62,.98,.80),vec3(1.06,.90,.50)),eerie);
     vec3 gloom = mix(vec3(.045,.06,.105),odd(vec3(.030,.082,.066),vec3(.066,.054,.026)),eerie)+mix(vec3(.24,.28,.38),odd(vec3(.18,.33,.29),vec3(.36,.30,.17)),eerie)*sight(p);
+    gloom += vec3(.10,.06,.055)*rose; // candles all around
     return mix(lit,gloom+vec3(.05,.21,.12)*risen,d);
 }
 

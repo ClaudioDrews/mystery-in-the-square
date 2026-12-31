@@ -15,12 +15,17 @@
     const ACTS = [4, 5, 5], NEEDS = [0, 1, 2];
     const PROMISES = 3; // how many have to repeat the same promise before the ghost can be told of it
     const FIRST = 2; // of each side, already taken when the night begins
+    // The walk of the two ghosts: calls of idle() to a cell (as the companion's), how many cells from the player they stop and
+    // wait, for how many steps they wait for whoever lags behind, and for how many they rest in each place.
+    const WALK = { beat: 3, waits: 3, holds: 2, rest: [6, 12] };
     const BOTTLES = ['violeta', 'laranja', 'tabaco'];
     // The regulars and who else is drawn: six men and six women in all.
     const MEN = { always: ['bento', 'fiscal', 'guri', 'leitor'], drawn: ['gauderio', 'vigia', 'herdeiro', 'ramiro', 'flavio', 'menendez'], many: 2 };
     const WOMEN = { always: ['tereza'], drawn: ['doceira', 'irma', 'carmen', 'noemia', 'atriz', 'soprano', 'vedete'], many: 5 };
     const SPIRITS = ['atriz', 'soprano', 'vedete']; // drawn as ghosts; tonight they cost nothing
     const LADY = 'cavendish', GENT = 'casanova';
+    const SIDES = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    const beside = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1;
     const BED = { x: 6, y: 6 }; // beside the flower bed of the column of Yolanda
 
     /** The class of this night. */
@@ -49,7 +54,7 @@
                 const draw = ({ always, drawn, many }) => dice.shuffle([...always, ...dice.shuffle(drawn).slice(0, many)]);
                 const pools = this.c.rounds, picked = ACTS.flatMap((n, act) => dice.shuffle(pools[act].map((_, i) => [act, i])).slice(0, n));
                 this.sky0 = 'clear';
-                Object.assign(this.story, { step: 'court', points: START, round: 0, rounds: picked, done: [], lost: [], promises: [], scents: [], biscuit: false,
+                Object.assign(this.story, { step: 'court', points: START, round: 0, rounds: picked, done: [], lost: [], promises: [], scents: [], biscuit: false, march: { [LADY]: { goal: null, rest: 5 }, [GENT]: { goal: null, rest: 2 } },
                     right: dice.pick(BOTTLES), men: draw(MEN), women: draw(WOMEN), fallen: [], tip: 0 });
                 this.bring(LADY, 'monu');
                 this.bring(GENT, 'bnorte');
@@ -63,7 +68,7 @@
                 lay('bouquet', 'ground', 'lixo', BED);
                 for (const side of ['men', 'women'])
                     this.story.fallen.push(...this.story[side].slice(0, FIRST));
-                this.regroup();
+                [LADY, GENT].forEach(x => this.fallIn(x));
             }
             get crowd() { return [...this.story.men, ...this.story.women]; }
             gather() { this.company = []; }
@@ -71,8 +76,16 @@
                 this.lu.rest = 2;
                 this.playScene(this.c.scenes.open, 'lu');
             }
-            /** The companion stays with the ghost that is not the player's. */
-            luStroll() {}
+            /** The companion goes with the ghost that is not the player's, first of the line. */
+            luStroll() {
+                if (++this.lu.beat % WALK.beat || this.sceneBusy)
+                    return;
+                const before = this.whereabouts;
+                this.eased = new Set(); // who has already made room in this step
+                [LADY, GENT].forEach(x => this.march(x));
+                if (this.whereabouts !== before)
+                    this.ui.update();
+            }
             /** Nobody whispers of anything else tonight. */
             nearbyPair() { return null; }
 
@@ -80,51 +93,118 @@
             fallen(x) { return this.story.fallen.includes(x); }
             /** The one somebody runs after: the men after the lady, the women after the gentleman. */
             idol(x) { return this.story.men.includes(x) ? LADY : GENT; }
-            /** A free cell around somebody, from so many steps on. */
-            around(at, occ, from) {
-                for (let r = from; r < 9; r++)
-                    for (let y = at.y - r; y <= at.y + r; y++)
-                        for (let x = at.x - r; x <= at.x + r; x++)
-                            if (far({ x, y }, at) === r && E.walkable(x, y) && !occ.has(x + ',' + y)) {
-                                occ.add(x + ',' + y);
-                                return { x, y };
-                            }
-                return { x: at.x, y: at.y };
+            get whereabouts() { return [LADY, GENT, 'lu', ...this.crowd].map(x => this.k(this.at(x))).join(); }
+            /** Who walks behind one of the two, in the order they were taken. */
+            train(x) { return [...x === this.other ? ['lu'] : [], ...this.story.fallen.filter(o => this.idol(o) === x)]; }
+            stand(x, { x: cx, y: cy }) {
+                Object.assign(this.at(x), { x: cx, y: cy });
+                if (NPCS.includes(x) || x === 'lu')
+                    this.npcNode[x] = E.nodeAt(cx, cy) || this.npcNode[x];
             }
-            /** Whoever was taken stands around their idol, a step back, so that there is room to come close; the companion right beside. */
-            regroup() {
-                const talking = this.ui.talking?.(), occ = this.occupied(), mine = this.story.fallen.filter(x => x !== talking);
-                occ.add(this.k(this.p));
-                mine.forEach(x => occ.delete(this.k(this.at(x))));
-                if (talking !== 'lu') {
-                    occ.delete(this.k(this.ent.lu));
-                    Object.assign(this.ent.lu, this.around(this.guests[this.other], occ, 1));
-                    this.npcNode.lu = E.nodeAt(this.ent.lu.x, this.ent.lu.y) || this.npcNode.lu;
-                }
-                for (const x of mine) {
-                    Object.assign(this.at(x), this.around(this.guests[this.idol(x)], occ, 2));
-                    if (NPCS.includes(x))
-                        this.npcNode[x] = E.nodeAt(this.at(x).x, this.at(x).y) || this.npcNode[x];
-                }
-            }
-            /** The two ghosts go somewhere else, each to a place of its own, and everybody goes along. */
-            roam() {
-                const dice = E.RNG((this.w.seed + 977 * this.story.round + 31 * this.story.fallen.length) >>> 0), occ = this.occupied(), talking = this.ui.talking?.();
-                occ.add(this.k(this.p));
-                this.items.forEach(i => !i.found && i.x != null && occ.add(this.k(i)));
-                const lit = PLACES.filter(n => !this.isDark(NODES[n].q)), taken = new Set();
-                for (const x of [LADY, GENT]) {
-                    const here = E.nodeAt(this.guests[x].x, this.guests[x].y);
-                    if (x === talking) {
-                        taken.add(here);
-                        continue;
+            /** Cells nobody can step on: people, the player and the dog. */
+            get crowded() { return this.occupied().add(this.k(this.p)); }
+            /** The first step from one cell to the closest that will do; null when there is none, or he is there already. */
+            stepTo(from, done, full) {
+                const queue = [[from, null]], seen = new Set([this.k(from)]);
+                for (const [c, first] of queue) {
+                    if (done(c))
+                        return first;
+                    for (const [dx, dy] of SIDES) {
+                        const n = { x: c.x + dx, y: c.y + dy }, k = this.k(n);
+                        if (E.walkable(n.x, n.y) && !full.has(k) && !seen.has(k)) {
+                            seen.add(k);
+                            queue.push([n, first || n]);
+                        }
                     }
-                    const node = dice.shuffle(PLACES).filter(n => n !== here && !taken.has(n)).sort((a, b) => lit.includes(b) - lit.includes(a))[0];
-                    taken.add(node);
-                    occ.delete(this.k(this.guests[x]));
-                    Object.assign(this.guests[x], this.placeIn(node, occ));
                 }
-                this.regroup();
+                return null;
+            }
+            /** Without another way, somebody who still stands there free makes room. */
+            without(full, people) { const rest = new Set(full); people.forEach(o => rest.delete(this.k(this.at(o)))); return rest; }
+            get free() { return this.crowd.filter(x => !this.fallen(x) && !this.eased.has(x)); }
+            /** One of them steps to a cell, and whoever was there and is free changes places. */
+            pass(x, to) {
+                const at = this.at(x), from = { x: at.x, y: at.y }, other = this.free.find(o => this.k(this.at(o)) === this.k(to));
+                this.stand(x, to);
+                if (other) {
+                    this.stand(other, from);
+                    this.eased.add(other);
+                }
+                return other ? null : from;
+            }
+            /** How the night finds them: each in the free cell closest to whoever goes before. */
+            fallIn(x) {
+                let last = this.at(x);
+                for (const o of this.train(x)) {
+                    const full = this.crowded;
+                    full.delete(this.k(this.at(o)));
+                    const queue = [last], seen = new Set([this.k(last)]);
+                    for (const c of queue) {
+                        if (c !== last && !full.has(this.k(c))) {
+                            this.stand(o, c);
+                            break;
+                        }
+                        for (const [dx, dy] of SIDES) {
+                            const n = { x: c.x + dx, y: c.y + dy };
+                            if (E.walkable(n.x, n.y) && !seen.has(this.k(n))) {
+                                seen.add(this.k(n));
+                                queue.push(n);
+                            }
+                        }
+                    }
+                    last = this.at(o);
+                }
+            }
+            /** One step of a ghost and of the line behind: each goes where the one before was. With the player near, or
+             *  talking to any of them, the ghost stands still; whoever was left behind catches up. */
+            march(x) {
+                const state = this.story.march[x], talking = this.ui.talking?.(), line = this.train(x), me = this.at(x);
+                if (talking === x || line.includes(talking))
+                    return;
+                let left = null, swapped = null; // the cell just left by whoever goes before; who changed places with the ghost
+                // Somebody a little behind is waited for, a step or two; whoever is still far comes on his own.
+                const gap = [x, ...line].some((o, i, all) => i && [2, 3].includes(far(this.at(o), this.at(all[i - 1]))));
+                state.held = gap && (state.held || 0) < WALK.holds ? (state.held || 0) + 1 : 0;
+                if (far(me, this.p) > WALK.waits && !state.held && --state.rest <= 0) {
+                    state.goal ??= this.whereTo(x);
+                    const [cx, cy] = NODES[state.goal].c, there = c => far(c, { x: cx, y: cy }) <= 2 && !this.items.some(i => !i.found && i.x === c.x && i.y === c.y);
+                    if (there(me))
+                        Object.assign(state, { goal: null, rest: this.luRng.int(...WALK.rest) });
+                    else {
+                        const full = this.crowded;
+                        // Through the line only when there is no other way: it closes up behind.
+                        const to = this.stepTo(me, there, full) || this.stepTo(me, there, this.without(full, [...line, ...this.free]));
+                        if (!to)
+                            Object.assign(state, { goal: null, rest: 2 });
+                        else {
+                            // Somebody of the line stands there: those before close up behind, or, with gaps between them, the two change places.
+                            const met = line.findIndex(o => this.k(this.at(o)) === this.k(to)), chain = [x, ...line.slice(0, met + 1)].map(o => this.at(o));
+                            const closed = chain.every((c, i) => !i || beside(c, chain[i - 1]));
+                            left = this.pass(x, to);
+                            if (met >= 0 && !closed) {
+                                this.stand(swapped = line[met], left);
+                                left = null;
+                            }
+                        }
+                    }
+                }
+                let before = me;
+                for (const o of line) {
+                    const at = this.at(o), full = this.crowded;
+                    full.delete(this.k(at));
+                    let to = null;
+                    const goal = left && !full.has(this.k(left)) ? left : null, near = goal ? c => c.x === goal.x && c.y === goal.y : c => far(c, before) <= 1;
+                    if (o !== swapped && (goal || far(at, before) > 1))
+                        to = goal && beside(at, goal) ? goal : this.stepTo(at, near, full) || this.stepTo(at, near, this.without(full, this.free));
+                    left = to && this.pass(o, to);
+                    before = at;
+                }
+            }
+            /** The next place to be seen at: with light, if there is any, and not where the other one is or goes. */
+            whereTo(x) {
+                const o = x === LADY ? GENT : LADY, at = this.guests, not = [E.nodeAt(at[x].x, at[x].y), E.nodeAt(at[o].x, at[o].y), this.story.march[o].goal];
+                const free = PLACES.filter(n => !not.includes(n)), lit = free.filter(n => !this.isDark(NODES[n].q));
+                return this.luRng.pick(lit.length ? lit : free);
             }
             /** Close to either of them the head goes light: a little sanity, and again only after some minutes away. */
             meetApparitions() {
@@ -148,7 +228,12 @@
                     return;
                 if (gone.length)
                     this.ui.log(this.X('taken', { who: gone.map(nm).join(this.X('and')) }), 'warn');
-                this.roam();
+                // Away from the dark at once, if that is where they were or were going.
+                for (const x of [LADY, GENT]) {
+                    const state = this.story.march[x], to = state.goal || E.nodeAt(this.guests[x].x, this.guests[x].y);
+                    if (!to || this.isDark(NODES[to].q))
+                        Object.assign(state, { goal: null, rest: 0 });
+                }
             }
 
             // --- the score
@@ -409,7 +494,7 @@
             face(win) { return win ? this.dear : 'lu'; }
         };
     }
-    const api = { valentine, START, WIN, DEEDS, LINE, WRONG, STINK, NEAR, SCENT, ACTS, NEEDS, PROMISES, FIRST, BOTTLES, MEN, WOMEN, LADY, GENT, BED };
+    const api = { valentine, START, WIN, DEEDS, LINE, WRONG, STINK, NEAR, SCENT, WALK, ACTS, NEEDS, PROMISES, FIRST, BOTTLES, MEN, WOMEN, LADY, GENT, BED };
     if (typeof module !== 'undefined' && module.exports)
         module.exports = api;
     else

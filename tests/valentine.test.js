@@ -6,6 +6,9 @@ const { nm, STATUE } = require('../src/game.js');
 const Stories = require('../src/stories.js');
 const V = require('../src/valentine.js');
 const { language, campaign, tale } = require('../src/localization.js');
+globalThis.window = { location: { protocol: 'http:' } };
+const { PracaWorld: { route } } = (require('../src/godot-square.js'), window);
+delete globalThis.window;
 const { NPCS } = E, ID = 'namorados', c = campaign.cases[ID], { DEEDS, WIN, LINE, ACTS, BOTTLES, LADY, GENT } = V;
 
 const far = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)), ok = t => assert.ok(t && !/undefined|\{\w+\}|NaN|null/.test(t), t);
@@ -16,25 +19,14 @@ const page = () => {
 };
 const begin = (seed, ui = page()) => { const g = Stories.create(ID, ui); g.start(seed); g.goLive(null, []); return g; };
 const pick = (g, label) => { const o = g.ui.open?.options.find(o => o.label === label); assert.ok(o, label + ' | ' + g.ui.open?.options.map(o => o.label).join(' / ')); o.fn(); };
+/** Walks up to somebody or something as the page does, past whoever stands in between, changing places on narrow ground. */
 function to(g, at) {
     for (let guard = 0; guard < 250 && !g.over && far(g.p, at()) > 1; guard++) {
-        const blocked = g.occupied(true), queue = [g.p], seen = new Map([[g.k(g.p), null]]);
-        let end = null;
-        for (const free of [false, true]) {
-            for (const c of queue) {
-                if (far(c, at()) <= 1) { end = c; break; }
-                for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-                    const n = { x: c.x + dx, y: c.y + dy }, k = g.k(n);
-                    if (E.walkable(n.x, n.y) && (!blocked.has(k) || free && g.shutsTheWay(n.x, n.y)) && !seen.has(k)) { seen.set(k, c); queue.push(n); }
-                }
-            }
-            if (end) break;
-        }
-        assert.ok(end, 'no way');
-        while (seen.get(g.k(end)) !== g.p) end = seen.get(g.k(end));
-        g.move(end.x - g.p.x, end.y - g.p.y);
+        const people = g.occupied(true), edges = g.reachableEdges(people), [step] = route(g.p, at().x, at().y, { W: E.W, H: E.H, canEnter: E.walkable, taken: (x, y) => people.has(x + ',' + y), yields: (x, y) => g.shutsTheWay(x, y, edges) });
+        if (step) g.move(...step);
         if (!g.over) g.idle();
     }
+    assert.ok(g.over || far(g.p, at()) <= 1, 'never got there');
     return !g.over;
 }
 /** What holds at every moment of the night. */
@@ -111,6 +103,32 @@ function play(seed, { skill = 1, gifts = true, ask = false, wrong = false, check
     assert.equal(at(away, 41), 0); assert.equal(at(beside(LADY), 42), 0); at(away, 43);
     assert.equal(at(beside(GENT), 44), 44 - 10 >= NEAR.rest ? NEAR.san : 0); assert.equal(at(beside(LADY), 43 + NEAR.rest), NEAR.san);
     at(away, 60); g.san = 1; assert.equal(at(beside(LADY), 90), 0); assert.ok(!g.over);
+}
+// Whoever was taken walks in a line behind their idol, step by step, wherever the two of them go; the player near stops them.
+for (const seed of [21, 22, 23, 24, 25, 26]) {
+    const g = begin(seed), { WALK } = V, all = () => [LADY, GENT, 'lu', ...g.crowd].map(x => ({ ...g.at(x) }));
+    g.p = { x: 0, y: 0 }; g.dog = { x: 1, y: 0 };
+    const places = { [LADY]: new Set(), [GENT]: new Set() }; let gaps = 0, wide = 0, seen = 0;
+    for (let beat = 0; beat < 900; beat++) {
+        if (beat % 250 === 249) { const q = Object.keys(g.dark).length ? E.QUADS.find(q => !g.dark[q]) : E.QUADS[0]; g.dark[q] = true; g.blackout(q); assert.ok(!g.over); }
+        const before = all();
+        for (let i = 0; i < WALK.beat; i++) g.luStroll();
+        const now = all();
+        now.forEach((c, i) => assert.ok(Math.abs(c.x - before[i].x) + Math.abs(c.y - before[i].y) <= 1 && E.walkable(c.x, c.y), 'one cell at a time: ' + JSON.stringify([seed, beat, i, before[i], c])));
+        assert.equal(new Set([...now, g.p].map(c => g.k(c))).size, now.length + 1, 'nobody shares a cell');
+        for (const x of [LADY, GENT]) {
+            places[x].add(E.nodeAt(g.at(x).x, g.at(x).y));
+            [x, ...g.train(x)].reduce((a, b) => { seen++; const d = far(g.at(a), g.at(b)); if (d > 1) gaps++; if (d > 3) wide++; return b; });
+        }
+    }
+    if (process.env.WHY) console.log('line', seed, gaps, wide, seen, ...[LADY, GENT].map(x => places[x].size));
+    assert.ok(gaps < seen * .2, 'a line, not a crowd: ' + gaps / seen);
+    assert.ok([LADY, GENT].every(x => places[x].size >= 5), 'they are seen everywhere');
+    assert.deepEqual(g.train(GENT).slice(0, 1), ['lu']);
+    const by = g.at(LADY), spot = { x: by.x, y: by.y };
+    g.p = { x: by.x + WALK.waits, y: by.y };
+    for (let i = 0; i < 90; i++) g.luStroll();
+    assert.deepEqual({ x: by.x, y: by.y }, spot, 'she waits for him');
 }
 // The man of bronze has a passage for each mood and each moment, with a remark for either friend; only the first one rests.
 {
