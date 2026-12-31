@@ -1180,6 +1180,11 @@ func check_scenes(scene: Node, page: Page, run: Callable):
     night.call({"kind":"valentine","deep":0,"end":""})
     run.call(7.)
     expect(not niri.here,"And gone")
+    # Leaving before the two friends laugh must not carry the bows into the next case.
+    night.call({"kind":"valentine","deep":0,"end":"","sad":["bento","cavendish"]})
+    run.call(3.)
+    night.call(null)
+    for who in ["Seu Bento","cavendish"]: expect(scene.actors[who].get_meta("bow",0.) == 0.,"Still bent in the next case: "+who)
     page.guests = {"carmen":{"x":16,"y":17,"name":"Carmen","ghost":false}}
     page.rev += 1
     run.call(3.)

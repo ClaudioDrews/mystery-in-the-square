@@ -93,6 +93,10 @@ func read(omen: Dictionary):
         set_candles()
         bloom()
         hang()
+    else:
+        # The actors are reused, and advance() no longer runs to straighten them.
+        for id in bows: square.actors[actor(id)].set_meta("bow",0.)
+        bows.clear()
     square.tell(square.lit_materials(),"rose",rose)
 
 func dab(sheet: Image, at: Vector2i, big: bool, colors: Array, size: int):
