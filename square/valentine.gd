@@ -9,6 +9,7 @@ const GAP = 44. # pixels between two bulbs
 const SAG = .15 # of the length
 const WIRE = Color("#14131c")
 const AMBER = Color(1.,.68,.28)
+const SHINE = {"cavendish":Color(.42,1.,.58), "casanova":Color(1.,.88,.36)}
 # Petal, light petal and heart of the flower.
 const PINK = [Color("#e0618c"),Color("#ffabc4"),Color("#ffe08a")]
 const RED = [Color("#c22f45"),Color("#ef6a70"),Color("#ffd76e")]
@@ -169,7 +170,18 @@ func _draw():
         draw_circle(b.at,5.,Color("#5b4a3c").lerp(Color("#ffb347"),lit))
         draw_circle(b.at,3.2,Color("#7d6b58").lerp(Color("#fff0c4"),lit))
 
+# The two ghosts are not flesh: a pale light goes with each of them, and breathes.
+func paint_ghosts():
+    for id in SHINE:
+        var w: Dictionary = square.bank.walkers.get(id,{})
+        if not w or w.shown <= 0.: continue
+        var breath: float = .92+.08*sin(clock*1.6+SHINE[id].r*9.)
+        # Most of it on the ground and around, so that the colours of the figure stay.
+        for r in [[Vector2(112,62),4.,.42],[Vector2(150,150),50.,.17]]:
+            glow.draw_texture_rect(square.halo,Rect2(w.at-Vector2(0,r[1])-r[0]*breath,r[0]*2.*breath),false,Color(SHINE[id],r[2]*w.shown*breath))
+
 func paint_glow():
+    paint_ghosts()
     for b in bulbs:
         if not square.in_view(b.at): continue
         var much := light(b)

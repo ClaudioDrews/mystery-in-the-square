@@ -1112,6 +1112,10 @@ func check_scenes(scene: Node, page: Page, run: Callable):
     run.call(3.)
     expect(scenes.burning() > .9 and scene.crown.z > .7 and scene.told.ember == scenes.ROSE and not scenes.embers.is_empty(),"Her ghost has a light of its own")
     expect(scene.actors["carmen"].material == scene.carmen_mat,"And her own colours")
+    page.guests = {"cavendish":{"x":16,"y":17,"name":"Lady","ghost":true,"walks":true},"casanova":{"x":13,"y":9,"name":"Casanova","ghost":true,"walks":true}}
+    night.call({"kind":"valentine","deep":0,"end":""})
+    expect(scene.actors["cavendish"].material == scene.lady_mat and scene.actors["casanova"].material == scene.gent_mat,"Valentine's ghosts let the light through")
+    expect(scene.valentine.SHINE.keys().all(func(id): return scene.bank.walkers.has(id)),"And each has a light")
     page.guests = {"carmen":{"x":16,"y":17,"name":"Carmen","ghost":false}}
     page.rev += 1
     run.call(3.)

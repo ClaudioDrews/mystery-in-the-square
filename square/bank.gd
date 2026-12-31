@@ -89,9 +89,9 @@ const TALE = {
     "flavio": {"sheet":"flavio", "pace":74., "stride":92.},
     "gato": {"sheet":"gato", "pace":84., "stride":30., "still":true}, # Niri: cat.gd decides her poses; she only walks where she is sent
     "piloto": {"sheet":"piloto", "pace":70., "stride":88.}, # strange.gd decides his poses
-    # Valentine's night: the two who take everybody along, in borrowed clothes for now, and who else may be taken.
-    "casanova": {"sheet":"poeta", "pace":46., "stride":88.},
-    "cavendish": {"sheet":"dama", "pace":44., "stride":88.},
+    # Valentine's night: the two who take everybody along, and who else may be taken.
+    "casanova": {"sheet":"casanova", "pace":46., "stride":88.},
+    "cavendish": {"sheet":"cavendish", "pace":44., "stride":88.},
     "noemia": {"sheet":"noemia", "pace":36., "stride":70.},
     "atriz": {"sheet":"atriz", "pace":38., "stride":88.},
     "jarra": {"sheet":"jarra", "pace":0., "stride":60.}, # drawn by scenes.gd in the place of the regulars

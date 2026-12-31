@@ -97,6 +97,17 @@ function play(seed, { skill = 1, gifts = true, ask = false, wrong = false, check
     return { win: !!ui.result?.win, why: ui.result?.why || 'stuck', min: g.min, san: g.san, en: g.en, points: g.story.points };
 }
 
+// Close to a ghost: a little sanity, once; again only after some minutes away, and never the last of it.
+{
+    const g = begin(11, page()), { NEAR } = V, away = { x: 0, y: 0 }, beside = x => ({ x: g.at(x).x + NEAR.cells, y: g.at(x).y });
+    Object.assign(g.guests[LADY], { x: 10, y: 10 }); Object.assign(g.guests[GENT], { x: 25, y: 10 });
+    const at = (p, min) => { const before = g.san; Object.assign(g.p, p); g.min = min; g.meetApparitions(); return before - g.san; };
+    assert.equal(at(away, 10), 0);
+    assert.equal(at(beside(LADY), 20), NEAR.san); assert.equal(at(beside(LADY), 40), 0, 'staying costs nothing more');
+    assert.equal(at(away, 41), 0); assert.equal(at(beside(LADY), 42), 0); at(away, 43);
+    assert.equal(at(beside(GENT), 44), 44 - 10 >= NEAR.rest ? NEAR.san : 0); assert.equal(at(beside(LADY), 43 + NEAR.rest), NEAR.san);
+    at(away, 60); g.san = 1; assert.equal(at(beside(LADY), 90), 0); assert.ok(!g.over);
+}
 // The sums of the night: talk alone is not enough, and there is room for three mistakes and no more.
 const lines = ACTS.reduce((a, b) => a + b), all = V.START + lines * LINE + Object.values(DEEDS).reduce((a, b) => a + b);
 assert.ok(V.START + lines * LINE < WIN && all - 3 * (LINE + V.WRONG.points) >= WIN && all - 4 * (LINE + V.WRONG.points) < WIN);

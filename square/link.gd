@@ -365,7 +365,7 @@ func attend(square: Node, fresh: bool):
             continue
         # Anybody may come as somebody of the past.
         var ghost: bool = there[id].get("ghost",false)
-        square.actors[id].material = square.bank_mat if not ghost else square.carmen_mat if id == "carmen" else square.ghost_mat
+        square.actors[id].material = square.lady_mat if id == "cavendish" else square.gent_mat if id == "casanova" else square.bank_mat if not ghost else square.carmen_mat if id == "carmen" else square.ghost_mat
         var was: bool = w.get("spectral",false)
         w.spectral = ghost
         w.still = square.bank.TALE[id].get("still",false) and not there[id].get("walks",false)

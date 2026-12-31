@@ -9,6 +9,7 @@
     // What each deed is worth, and what a mistake takes.
     const DEEDS = { dance: 12, confront: 10, bouquet: 7, note: 7, dog: 7, perfume: 5 };
     const LINE = 5, WRONG = { points: 4, san: 6, en: 4 }, STINK = { points: 7, san: 6, en: 4 };
+    const NEAR = { cells: 2, san: 2, rest: 5 }; // what being close to one of the two ghosts costs, and minutes away before it costs again
     // Lines in each act of the conversation, and how many deeds the ghost expects before the act begins.
     const ACTS = [4, 5, 5], NEEDS = [0, 1, 2];
     const PROMISES = 3; // how many have to repeat the same promise before the ghost can be told of it
@@ -118,6 +119,19 @@
                     Object.assign(this.guests[x], this.placeIn(node, occ));
                 }
                 this.regroup();
+            }
+            /** Close to either of them the head goes light: a little sanity, and again only after some minutes away. */
+            meetApparitions() {
+                const left = this.story.left = this.story.left || {}; // when he went away from each; null beside it
+                for (const x of [LADY, GENT]) {
+                    if (far(this.guests[x], this.p) > NEAR.cells) {
+                        left[x] ??= this.min;
+                        continue;
+                    }
+                    if (left[x] !== null && this.min - (left[x] ?? -99) >= NEAR.rest)
+                        this.ui.log(this.X('near_' + x) + this.haunt(NEAR.san), 'warn');
+                    left[x] = null;
+                }
             }
             /** A sector goes dark: one more man and one more woman, and the ghosts go where there is light. */
             blackout(q) {
@@ -356,7 +370,7 @@
             face(win) { return win ? this.dear : 'lu'; }
         };
     }
-    const api = { valentine, START, WIN, DEEDS, LINE, WRONG, STINK, ACTS, NEEDS, PROMISES, FIRST, BOTTLES, MEN, WOMEN, LADY, GENT, BED };
+    const api = { valentine, START, WIN, DEEDS, LINE, WRONG, STINK, NEAR, ACTS, NEEDS, PROMISES, FIRST, BOTTLES, MEN, WOMEN, LADY, GENT, BED };
     if (typeof module !== 'undefined' && module.exports)
         module.exports = api;
     else
