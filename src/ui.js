@@ -1942,7 +1942,7 @@
         render();
     };
     const TOUR_SEED = 4292, TOUR_CASE = 'relogio';
-    let firstStart = true;
+    let firstStart = true, unsavedDraw = null;
     var gameCount = 0; // tells the drawn square one case from the next
     /** Puts a game, new or saved, on the screen. */
     function enter(g, m) {
@@ -1985,10 +1985,11 @@
             game.busy = false;
         }
         castLead(chosenLead);
-        const automatic = seed == null, today = new Date();
-        const feast = automatic && !chosen && Stories.feastOf(today, store.get('mp_last_draw'));
+        const automatic = seed == null, today = new Date(), day = Stories.dayOf(today);
+        // A failed write must not make every draw in this tab the first one of the day.
+        const feast = automatic && !chosen && day !== unsavedDraw && Stories.feastOf(today, store.get('mp_last_draw'));
         if (automatic && !chosen)
-            store.set('mp_last_draw', Stories.dayOf(today));
+            unsavedDraw = store.set('mp_last_draw', day) ? null : day;
         const selection = chosen ? { seed: automatic ? E.randomSeed() : Number(seed) >>> 0, caseId: chosen.id } : feast ? { seed: E.randomSeed(), caseId: feast } : automatic ? (firstStart ? openingSelection : E.drawCase(recentCases, Stories.DRAWN)) : { seed: Number(seed) >>> 0, caseId: replayMap[mode + ':' + (Number(seed) >>> 0)] || null };
         return playStory(selection.caseId || E.caseFor(selection.seed).id, automatic ? null : selection.seed);
     }
@@ -2238,6 +2239,7 @@
         }
         catch (e) { }
         replayMap = {};
+        unsavedDraw = null;
         recentCases = [];
         lastPlace = null;
         offerSave();

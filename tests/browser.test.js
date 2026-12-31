@@ -49,6 +49,36 @@ async function disk(browser) {
     console.log('PASS: opened from disk');
 }
 
+// An explicit challenge leaves the first draw alone. A failed write must not repeat it.
+async function valentineDraw(browser) {
+    const page = await browser.newPage();
+    await withoutGodot(page);
+    await page.goto(home + '#en');
+    const draws = await page.evaluate(() => {
+        const ids = [], create = Stories.create, NativeDate = Date;
+        Stories.create = (id, ui) => { ids.push(id); return create(id, ui); };
+        for (const [m, d] of [[2, 14], [6, 12]]) {
+            window.Date = class extends NativeDate { constructor(...args) { super(...(args.length ? args : [2027, m - 1, d])); } };
+            if (m === 6) {
+                const set = Storage.prototype.setItem;
+                Storage.prototype.setItem = function(k, v) {
+                    if (k === 'mp_last_draw') throw new DOMException('Full', 'QuotaExceededError');
+                    set.call(this, k, v);
+                };
+            }
+            document.getElementById('cSeed').value = 'P1-sundial-N-C-53';
+            for (const button of ['cNew', 'cRand', 'cRand']) document.getElementById(button).click();
+        }
+        return ids;
+    });
+    assert.equal(draws.length, 6);
+    for (const i of [0, 3]) {
+        assert.deepEqual(draws.slice(i, i + 2), ['sundial', 'namorados']);
+        assert.notEqual(draws[i + 2], 'namorados');
+    }
+    await page.close();
+}
+
 async function saveFailure(browser) {
     const page = await browser.newPage();
     await withoutGodot(page);
@@ -490,6 +520,7 @@ async function library(browser, language) {
     const browser = await chromium.launch({ executablePath: process.env.CHROMIUM, args: ['--enable-unsafe-swiftshader'] });
     try {
         await Promise.all([square(browser), disk(browser), touch(browser), ...['pt-BR', 'en'].flatMap(language => [check(browser, language), library(browser, language), wiping(browser, language), readings(browser, language), clearCrime(browser, language)])]);
+        await valentineDraw(browser);
         await saveFailure(browser);
         await audio(browser, false);
         await audio(browser, true);
