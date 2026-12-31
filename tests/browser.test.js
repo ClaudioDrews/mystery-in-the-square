@@ -261,6 +261,11 @@ async function check(browser, language) {
         await click('cTitle');
     };
     await start('P1-sundial-N-L-53');
+    // A bare 53 would restart as a different case.
+    await click('menuBtn');
+    assert.equal(await page.locator('#cSeed').inputValue(), 'P1-sundial-N-L-53');
+    await click('cNew');
+    await click('bBriefOk');
     assert.equal(Object.keys((await state(page)).guests).length, 2);
     assert.ok((await state(page)).scene);
     assert.equal((await state(page)).fireflies, true, 'a period case');

@@ -1711,7 +1711,7 @@
         stopMove();
         $('cKey').value = cfg.key;
         $('cModel').value = cfg.model;
-        $('cSeed').value = curSeed ?? '';
+        $('cSeed').value = curSeed == null ? '' : challenge(game) ?? curSeed;
         $('cStatus').textContent = cfg.key ? `${L("ui.key_loaded_requests_this_game_2744")}${aiCalls}/25.` + (aiState === 'fallback' && lastAIError ? ' ' + L("ui.last_ai_error") + lastAIError : '') : L("ui.no_key_conversation_uses_local_rules_2746");
         $('bDirectCfg').hidden = $('cTitle').hidden = $('ovIntro').classList.contains('on');
         askWipe(false);
