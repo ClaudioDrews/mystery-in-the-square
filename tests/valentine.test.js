@@ -267,6 +267,8 @@ for (let seed = 1; seed <= 40; seed++) {
     const wrong = language === 'en' ? [/[ãõçêô]/i, lead === 'lu' ? /\bmy son\b|, son\b|\bson,|\bSon,|\b[Ss]ir\b|\bdear fellow\b|\bher gesture/ : /\bmy daughter\b|\b[Mm]iss[,.]|\bma'am\b|signorina|\bhis gesture/] : lead === 'lu' ? [/meu filho/, /\brapaz\b/i, /\bO senhor (?:está|queira|não o|não repita)/, /meu car[oa] senhor|meu caro\b/, /\bdela\b.*\bgesto|gesto dela/, /Leque dela/] : [/minha filha/, /signorina/, /\b[Mm]oça\b.*anos de portaria/, /gesto dele/];
     for (const [key, text] of said) { ok(text.replace(/\{\w+\}/g, '·')); for (const w of wrong) assert.ok(!w.test(text), key + ': ' + text); }
     if (lead === 'lu') assert.ok(Object.keys(c.people).every(x => c.lu.people[x]) && c.rounds !== Localization.campaign.cases[ID].rounds);
+    // Companion tip after the date: the ghost just courted, not the other one.
+    assert.match(c.x.lu_date, lead === 'lu' ? (language === 'en' ? /He's ready/ : /Ele tá pronto/) : (language === 'en' ? /She's ready/ : /Ela tá pronta/));
 }
 const ways = { perfect: { check: true }, good: { skill: .85 }, fair: { skill: .7 }, helped: { skill: .9, ask: true }, stinks: { wrong: true }, talker: { gifts: false }, guesser: { skill: 1 / 3 } }, tally = {};
 for (const [way, how] of Object.entries(ways)) {
