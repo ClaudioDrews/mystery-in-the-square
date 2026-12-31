@@ -2,6 +2,16 @@
 const assert = require('node:assert/strict');
 const Localization = require('../src/localization.js'), E = require('../src/engine.js'), Game = require('../src/game.js'), Stories = require('../src/stories.js');
 const V = Localization.campaign.visitors;
+// The question itself takes a minute. Count what is left when Flávio answers.
+for (const left of [1, 2]) {
+    const ui = { log() {}, update() {}, closeDialog() {}, dialog(d) { this.last = d; } };
+    const g = Stories.create('medalha', ui);
+    g.start(1); g.goLive();
+    g.advance(Math.min(...Object.values(g.w.blackout)) - left - 1);
+    g.visitorNear(Game.VISITORS.flavio); g.talkVisitor();
+    ui.last.options.find(o => o.label === V.flavio.lamps).fn();
+    assert.match(ui.last.text, left === 1 ? /\b(one minute|um minuto)\b/ : /\b2 (minutes|minutos)\b/);
+}
 let talks = 0;
 function visit(g, who, ui, lead) {
     g.visitorNear(Game.VISITORS[who]);

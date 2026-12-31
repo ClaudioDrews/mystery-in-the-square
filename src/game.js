@@ -2632,7 +2632,10 @@
                         return this.faces ? this.X('proof_law') : this.story ? S(F.tale) : S(n && m ? F.both : n ? F.hearsay : m ? F.mute : F.none, { n, m });
                     }), ask(F.lamps, () => {
                         const q = QUADS.filter(z => !this.dark[z]).sort((a, b) => this.w.blackout[a] - this.w.blackout[b])[0];
-                        return q ? S(F.left, { where: E.QUAD_OF[q], n: Math.max(1, Math.round(this.w.blackout[q] - this.min)) }) : S(F.dark);
+                        if (!q)
+                            return S(F.dark);
+                        const n = Math.max(1, Math.round(this.w.blackout[q] - this.min));
+                        return S(n === 1 ? F.left_one : F.left, { where: E.QUAD_OF[q], n });
                     }), ask(F.vague, () => S(turn('lecture', F.lecture))));
                 }
             }

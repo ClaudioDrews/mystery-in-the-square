@@ -6816,6 +6816,7 @@
         "both": "You have {n} statements and {m} traces. Look for two people who cannot both be telling the truth. One of them is your case.",
         "tale": "There is no offence on the books for what is going on here tonight. I checked. Write down everything you are told, in order, and compare. That is what one does when the law is missing.",
         "left": "The lamps by {where} go out in {n} minutes, more or less. A deadline is a deadline. There is no appeal.",
+        "left_one": "The lamps by {where} go out in one minute, more or less. A deadline is a deadline. There is no appeal.",
         "dark": "Everything is out already. The deadline has lapsed.",
         "says": {
           "energy": "Eat. {sir}, you can barely stand. The incapacitated perform no valid acts. (He pushes a plate closer and goes back to reading, as if he had done nothing.)",
