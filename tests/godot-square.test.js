@@ -30,6 +30,15 @@ for (let gy = 3; gy <= 23; gy++)
         if (E.walkable(gx, gy))
             assert.deepEqual(at, { x: gx, y: gy }, 'every walkable cell is reached');
     }
+// Somebody in between is passed in one step, not walked around; nobody ends on his cell.
+{
+    const open = { W: 9, H: 9, canEnter: (x, y) => y === 4 || x === 0 || x === 8 || y === 0 }, at = (...cells) => (x, y) => cells.some(c => c[0] === x && c[1] === y);
+    const go = (gx, gy, ...cells) => JSON.stringify(route({ x: 3, y: 4 }, gx, gy, { ...open, taken: at(...cells) }));
+    assert.equal(go(5, 4, [4, 4]), '[[2,0]]');
+    assert.equal(go(7, 4, [4, 4], [5, 4]), '[[3,0],[1,0]]', 'two of them');
+    assert.equal(go(4, 4, [4, 4]), '[]', 'he waits before him');
+    assert.equal(go(3, 4, [3, 4]), '[]');
+}
 let probes = 0;
 const next = route({ x: 3, y: 3 }, 4, 3, { ...grid, canEnter() { probes++; return true; } });
 assert.equal(next.length, 1);

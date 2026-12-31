@@ -1,7 +1,8 @@
 /* The square drawn by Godot. Godot runs in an iframe (square/index.html, made by the square project's tools/web.sh)
  * and pulls from window.PracaHost once per frame: the keys held, the state to draw and the clicks.
  * The game stays the authority. Cláudio walks freely there, lawns included; when he enters another
- * cell, step() walks the game's Cláudio to the closest cell its rules allow, one paid step at a time. */
+ * cell, step() walks the game's Cláudio to the closest cell its rules allow, one paid step at a time, past whoever
+ * stands in between. */
 (function(root) {
     'use strict';
     // A page opened from disk may not load WebAssembly: the player is told so.
@@ -9,18 +10,20 @@
     const SIDES = [[1, 0], [-1, 0], [0, 1], [0, -1]];
     // A cell on the ground of the square, in pixels of its map.
     const CELL = [128, 115.2];
-    /** Steps from one cell to the free cell closest to (gx, gy). */
-    function route(from, gx, gy, { W, H, canEnter }) {
+    /** Steps from one cell to the free cell closest to (gx, gy). `taken` tells where somebody stands: he slips past them,
+     *  as he does in the picture, in one step that lands beyond, and never ends on such a cell. */
+    function route(from, gx, gy, { W, H, canEnter, taken = () => false }) {
         const key = (x, y) => y * W + x, seen = new Map([[key(from.x, from.y), null]]), queue = [[from.x, from.y]];
         const gap = (x, y) => Math.hypot((x - gx) * CELL[0], (y - gy) * CELL[1]);
         let best = [from.x, from.y], least = gap(from.x, from.y);
         for (const [x, y] of queue) {
             // Only an unreachable destination needs the closest-cell fallback.
-            if (x === gx && y === gy) {
+            const free = !taken(x, y);
+            if (free && x === gx && y === gy) {
                 best = [x, y];
                 break;
             }
-            if (gap(x, y) < least - .01) {
+            if (free && gap(x, y) < least - .01) {
                 least = gap(x, y);
                 best = [x, y];
             }
@@ -33,8 +36,14 @@
             }
         }
         const steps = [];
-        for (let back = seen.get(key(...best)); back; back = seen.get(key(back[0], back[1])))
-            steps.unshift([back[2], back[3]]);
+        let [x, y] = best;
+        for (let back = seen.get(key(x, y)); back; back = seen.get(key(back[0], back[1]))) {
+            const [px, py] = back;
+            if (seen.get(key(px, py)) && taken(px, py))
+                continue;
+            steps.unshift([x - px, y - py]);
+            [x, y] = [px, py];
+        }
         return steps;
     }
     function mount(container, opts) {

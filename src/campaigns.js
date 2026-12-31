@@ -529,14 +529,15 @@
                 // Only count actual steps taken after the warning appeared.
                 if (!king || this.over || this.p === before)
                     return;
-                if (dx === king.side) {
+                // A step that passes somebody lands two cells away.
+                if (Math.sign(dx) === king.side) {
                     king.away = 0;
                     st.cold++;
                     this.shake(2);
                     if (!this.over)
                         this.ui.log(this.X(st.cold < 3 ? 'looked' : 'looked_cold'), 'warn');
                 }
-                else if ((king.away += dx ? 1 : .5) >= 3) {
+                else if ((king.away += Math.abs(dx) || .5) >= 3) {
                     st.king = null;
                     st.next = this.min + 5;
                     this.ui.log(this.X('king_gone'), 'dim');

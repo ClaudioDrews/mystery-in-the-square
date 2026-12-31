@@ -403,7 +403,7 @@
         world3d = window.PracaWorld.mount($('mapwrap'), {
             language, eco: () => eco.checked,
             canMove: () => canWalk(),
-            grid: () => ({ W, H, canEnter: canWalkThrough(true) }),
+            grid: () => { const people = game.occupied(true); return { W, H, canEnter: E.walkable, taken: (x, y) => people.has(x + ',' + y) }; },
             onStep(dx, dy) {
                 if (!canWalk()) return null;
                 game.move(dx, dy);

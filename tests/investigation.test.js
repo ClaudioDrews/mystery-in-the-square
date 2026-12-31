@@ -82,6 +82,23 @@ for (const {id} of S.STORIES) {
         g.p = { x: E.W - 1, y: 8 };
         g.move(1, 0);
         assert.equal(g.san, san);
+        // Passing somebody lands two cells away: towards him it is still looking, and away from him it counts both.
+        const free = (x, y) => E.walkable(x, y) && !g.occupied(true).has(x + ',' + y);
+        const jump = dx => {
+            for (let y = 0; y < E.H; y++)
+                for (let x = 2; x < E.W - 2; x++)
+                    if (free(x, y) && free(x + dx, y)) {
+                        g.p = { x, y };
+                        return g.move(dx, 0);
+                    }
+        };
+        const { cold } = g.story;
+        g.story.king = { side: 1, away: 1, stare: 0 };
+        jump(2);
+        assert.equal(g.story.cold, cold + 1);
+        assert.equal(g.story.king.away, 0);
+        jump(-2);
+        assert.equal(g.story.king.away, 2);
     }
     if (id === 'mestre') {
         const i = g.hunted.find(i => i.how === 'ground');
