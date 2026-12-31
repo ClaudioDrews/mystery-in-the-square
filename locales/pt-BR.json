@@ -9985,14 +9985,15 @@
             ],
             "defends": "“O senhor não o conhece. Ele me disse que sou a única que o compreende. Esperei sessenta anos por uma frase. Não me peça para examinar a gramática.”"
           },
-          "rimadora": {
-            "call": "“E aí. Esse tiozão de rabo de cavalo mandou um verso pra mim. Fraco. Mas o olhar rimou.”",
-            "knows": "“Papo reto: {clue}. Eu vi. Ia botar na rima, mas é tua.”",
+          "carmen": {
+            "call": "“Chega mais, meu destino. Li a mão daquele homem. A linha do coração dá a volta e sai pelo pulso.”",
+            "knows": "“Isso não veio das cartas, meu destino, veio dos meus olhos: {clue}. Não cobro. Hoje é promoção.”",
             "love": [
-              "“Escrevi ‘Casanova’ no caderno e rimei com ‘prova’, ‘cova’ e ‘vida nova’. Tô perdida.”",
-              "“Eu odeio esse tipo de cara. Olha esse cara. Olha a bota dele.”"
+              "“Tirei as cartas três vezes para saber se ele presta. Três vezes, não. Tirei a quarta.”",
+              "“Ele me deu a mão para ler, e eu esqueci de devolver. Trinta anos de profissão, meu destino.”",
+              "“Eu avisei a mim mesma que ele vinha. Me arrumei para o aviso.”"
             ],
-            "defends": "“Não vem com essa. Ele falou que eu sou a única que compreende ele. Eu sei que é papo. Eu vivo de papo, e esse aí é bom.”"
+            "defends": "“Se é mentira, meu destino, eu sou do ramo e reconheço trabalho bom. Ele disse que eu sou a única que o compreende. Eu já sabia que ele ia dizer. Mesmo assim, sentei.”"
           },
           "noemia": {
             "call": "“Boa noite, meu filho. Aquele moço está morto há muito tempo e ainda não sossegou. Já vi vivo assim.”",

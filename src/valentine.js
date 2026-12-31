@@ -18,7 +18,7 @@
     const BOTTLES = ['violeta', 'laranja', 'tabaco'];
     // The regulars and who else is drawn: six men and six women in all.
     const MEN = { always: ['bento', 'fiscal', 'guri', 'leitor'], drawn: ['gauderio', 'vigia', 'herdeiro', 'ramiro', 'flavio', 'menendez'], many: 2 };
-    const WOMEN = { always: ['tereza'], drawn: ['doceira', 'irma', 'rimadora', 'noemia', 'atriz', 'soprano', 'vedete'], many: 5 };
+    const WOMEN = { always: ['tereza'], drawn: ['doceira', 'irma', 'carmen', 'noemia', 'atriz', 'soprano', 'vedete'], many: 5 };
     const SPIRITS = ['atriz', 'soprano', 'vedete']; // drawn as ghosts; tonight they cost nothing
     const LADY = 'cavendish', GENT = 'casanova';
     const BED = { x: 6, y: 6 }; // beside the flower bed of the column of Yolanda
