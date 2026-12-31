@@ -206,6 +206,9 @@ for (const seed of [21, 22, 23, 24, 25, 26]) {
     assert.ok(!g.did('perfume') && g.story.points === points - V.STINK.points - DEEDS.perfume, 'beside her, at once');
     g = set(); g.story.points = 40; g.wear(wrong); g.wear(g.story.right); Object.assign(g.p, { x: 10 + V.SCENT, y: 10 }); g.idle();
     assert.ok(g.story.lost.includes('perfume') && g.story.points === 40 - V.STINK.points);
+    // The right bottle in the pocket breaks too, not only the one still on the ground.
+    g = set(); g.story.points = 40; assert.ok(g.holds(g.story.right)); g.wear(wrong); Object.assign(g.p, { x: 10 + V.SCENT, y: 10 }); g.idle();
+    assert.ok(g.story.lost.includes('perfume') && !g.holds(g.story.right) && !g.have.some(i => i.clue === g.story.right));
 }
 // Once the date is made, even a wrong perfume cannot cost the night while the ghost is leaving.
 {

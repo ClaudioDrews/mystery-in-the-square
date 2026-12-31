@@ -610,7 +610,7 @@
                     if (!st.lost.includes('perfume'))
                         st.lost.push('perfume');
                     const right = this.items.find(i => i.clue === st.right);
-                    if (!right.found)
+                    if (!right.gone)
                         Object.assign(right, { found: true, gone: true });
                     if (!this.miss({ ...STINK, points: STINK.points + (had ? DEEDS.perfume : 0) }))
                         this.playScene(this.c.scenes.stink, this.dear);
