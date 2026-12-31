@@ -446,12 +446,19 @@
                 return [known.shoe && this.X('trace_shoe'), known.smell && this.X('trace_smell')].filter(Boolean);
             }
             // --- the scene and the dog
+            // A lamp that is out makes it dearer and never impossible: the trace is what the rest of the night hangs on.
+            get examineKind() { return this.node && this.isDark(NODES[this.node].q) ? 'dark' : 'examine'; }
             examine(n) {
-                if (n !== this.truth.scene || this.known.shoe || this.isDark(NODES[n].q))
+                const dark = this.isDark(NODES[n].q), nothing = n !== this.truth.scene || this.known.shoe;
+                if (nothing && !dark)
                     return super.examine(n);
-                this.pay('examine');
+                this.pay(dark ? 'dark' : 'examine');
                 if (this.over)
                     return;
+                if (dark)
+                    this.ui.log(this.X(nothing ? 'dark_nothing' : 'dark_look'), 'dim');
+                if (nothing)
+                    return this.ui.update();
                 if (this.searching)
                     return this.unearth();
                 this.found.obj = true;

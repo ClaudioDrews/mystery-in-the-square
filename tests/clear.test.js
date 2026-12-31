@@ -80,6 +80,17 @@ const follow = g => {
         }
     }
 };
+// With the lamp of the place out the ground can still be read, for some sanity more; and the night can still be lost.
+for (const id of E.CASES.map(c => c.id)) for (let seed = 1; seed <= 4; seed++) {
+    const said = [], ui = page(), g = Stories.create(id, ui); ui.log = t => { ok(t); said.push(t); }; g.start(seed * 6007); g.goLive(null, []);
+    const { scene } = g.truth, q = E.NODES[scene].q, other = E.NODE_IDS.find(n => n !== scene && E.NODES[n].q === q), there = n => { const [x, y] = E.NODES[n].c; g.p = { x, y }; };
+    g.dark[q] = true; there(scene); const { san, min } = g; assert.equal(g.nearby().find(o => o.id === 'examine').cost, 'dark');
+    if (g.searching) { g.examine(scene); assert.ok(!g.searching && !g.known.shoe); }
+    g.examine(scene); assert.ok(g.known.shoe && said.includes(g.X('dark_look')) && g.san < san && g.min > min && g.plan().stage === 'sniff_scene');
+    g.sniff('ground'); assert.ok(g.known.smell);
+    if (other) { const before = JSON.stringify(g.known); there(other); g.examine(other); assert.ok(said.includes(g.X('dark_nothing')) && JSON.stringify(g.known) === before); }
+    for (let i = 0; i < 400 && !g.over; i++) { g.san = g.hp = 100; g.advance(1); } assert.equal(ui.ended.why, 'blackout'); assert.ok(!ui.ended.win);
+}
 assert.deepEqual(Clear.CASES, E.CASES.map(c => c.id));
 assert.ok(Clear.HERE.every(id => Clear.CASES.includes(id)));
 const lead = Localization.lead;

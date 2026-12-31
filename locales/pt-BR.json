@@ -2323,6 +2323,8 @@
       "open_out": "Às {time}, alguém passou pela praça e deixou para trás uma coisa que era de {victim}. Quem fez isso é quem matou. Cinco pessoas estavam aqui a essa hora. Quem mais aparecer chegou depois.",
       "question_search": "O que ficou de {victim} na praça?",
       "found_it": "No chão: {object}. Quem deixou isto aqui matou {victim}. Convém examinar o chão em volta.",
+      "dark_look": "O poste apagou. A luz do celular tem que servir.",
+      "dark_nothing": "À luz do celular, o chão é só chão.",
       "scene_out": "No mesmo lugar, no chão, uma pegada de {shoe}. É de quem matou.",
       "do_search": "Procura no chão da praça, ou pergunta às pessoas o que viram",
       "do_look": "{who} viu alguma coisa {place}. Procura lá",

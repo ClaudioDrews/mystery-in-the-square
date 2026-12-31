@@ -455,7 +455,7 @@
     const COSTS = {
         question: { min: 2, en: 3 }, about: { min: 1, en: 1 }, opinion: { min: 1 }, victim: { min: 1 }, topic: { min: 1 },
         free: { min: 2 }, fiber: { min: 1 }, challenge: { min: 2, en: 2 }, insist: { min: 2, en: 6 }, trade: { min: 1 },
-        ghost: { min: 1, san: 6 }, think: { min: 1 }, mind: { min: 3 }, listen: { min: 1 }, examine: { min: 2 }, grope: { min: 1 }, sniff: { min: 2, en: 2 }, statue: { min: 2 },
+        ghost: { min: 1, san: 6 }, think: { min: 1 }, mind: { min: 3 }, listen: { min: 1 }, examine: { min: 2 }, grope: { min: 1 }, dark: { min: 2, san: 2 }, sniff: { min: 2, en: 2 }, statue: { min: 2 },
         wait: { min: 1 }, monster: { min: 0.5 }, cigarette: { min: 2 }, board: { min: 1, en: 10, san: 5 }, confront: { min: 3, en: 4, san: 3 },
     };
     const REFUSAL = { bento: L("game.son_after_that_accusation_i_ve_got_nothing_else_to_say_1350"), fiscal: L("game.we_re_done_i_will_provide_you_with_no_further_informat_1351"), tereza: L("game.my_dear_after_that_i_d_rather_stay_quiet_1352"), guri: L("game.my_advisers_recommend_silence_i_won_t_cooperate_anymor_1353"), leitor: L("game.i_ve_already_paid_dearly_for_something_i_didn_t_do_lea_1354") };

@@ -2323,6 +2323,8 @@
       "open_out": "At {time}, somebody crossed the square and left behind something that was {victim}'s. Whoever did that is the killer. Five people were here at that hour. Anybody else you meet came later.",
       "question_search": "What was left of {victim}'s in the square?",
       "found_it": "On the ground: {object}. Whoever left this here killed {victim}. The ground around it is worth examining.",
+      "dark_look": "The lamp is out. The light of a phone will have to do.",
+      "dark_nothing": "By the light of a phone, the ground is only ground.",
       "scene_out": "On the ground, in the same spot, a footprint: {shoe}. It belongs to the killer.",
       "do_search": "Search the ground of the square, or ask people what they have seen",
       "do_look": "{who} saw something {place}. Look there",
