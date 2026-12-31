@@ -2,10 +2,10 @@
  * never, with and without the gifts. Run by tests/run.js; WHY=1 prints how the nights went. */
 const assert = require('node:assert/strict');
 const E = require('../src/engine.js');
-const { nm } = require('../src/game.js');
+const { nm, STATUE } = require('../src/game.js');
 const Stories = require('../src/stories.js');
 const V = require('../src/valentine.js');
-const { language, campaign } = require('../src/localization.js');
+const { language, campaign, tale } = require('../src/localization.js');
 const { NPCS } = E, ID = 'namorados', c = campaign.cases[ID], { DEEDS, WIN, LINE, ACTS, BOTTLES, LADY, GENT } = V;
 
 const far = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)), ok = t => assert.ok(t && !/undefined|\{\w+\}|NaN|null/.test(t), t);
@@ -107,6 +107,22 @@ function play(seed, { skill = 1, gifts = true, ask = false, wrong = false, check
     assert.equal(at(away, 41), 0); assert.equal(at(beside(LADY), 42), 0); at(away, 43);
     assert.equal(at(beside(GENT), 44), 44 - 10 >= NEAR.rest ? NEAR.san : 0); assert.equal(at(beside(LADY), 43 + NEAR.rest), NEAR.san);
     at(away, 60); g.san = 1; assert.equal(at(beside(LADY), 90), 0); assert.ok(!g.over);
+}
+// The man of bronze has a passage for each mood and each moment, with a remark for either friend; only the first one rests.
+{
+    const ui = page(), g = begin(12, ui), keys = Object.keys(c.quotes);
+    assert.deepEqual([...keys].sort(), [...Object.keys(c.moods), 'deed', 'date'].sort(), 'a passage for everything');
+    for (const { by, text, says, says_lu } of Object.values(c.quotes)) [by, text, says, says_lu].forEach(ok);
+    Object.assign(g.p, STATUE); g.san = 50;
+    const listen = () => { g.menuStatue(); pick(g, tale('statue.listen')); };
+    assert.equal(g.bench.passage, g.now.mood, 'he reads for the mood to come');
+    const first = g.bench.passage; g.menuStatue(); assert.equal(ui.open.text, c.bench_first); listen();
+    assert.ok(ui.open.text.includes(c.quotes[first].text) && ui.open.text.includes(c.quotes[first].says) && g.san > 50);
+    g.menuStatue(); assert.ok(!ui.open.options.some(o => o.label === tale('statue.listen')), 'once each');
+    while (g.now.mood === first) g.story.round++;
+    const san = g.san; listen(); assert.ok(ui.open.text.includes(c.quotes[g.now.mood].text) && g.san <= san, 'only the first one rests');
+    g.story.round = ACTS[0]; g.story.done = []; assert.equal(g.bench.passage, 'deed'); g.story.points = WIN; assert.equal(g.bench.passage, 'date');
+    g.story.points = 4; g.story.round = g.story.rounds.length; assert.ok(c.quotes[g.bench.passage]);
 }
 // The sums of the night: talk alone is not enough, and there is room for three mistakes and no more.
 const lines = ACTS.reduce((a, b) => a + b), all = V.START + lines * LINE + Object.values(DEEDS).reduce((a, b) => a + b);

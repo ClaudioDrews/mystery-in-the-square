@@ -47,7 +47,7 @@ assert.equal(new Set(own).size, own.length, 'each case has a passage of its own'
 for (const c of E.CASES) assert.ok(simoes.cases[c.id], c.id);
 const nights = Object.values(Stories.PERIOD).flatMap(c => [c.start, c.finish, ...c.clues.map(x => x.passage)]);
 assert.deepEqual([...new Set([...own, ...nights])].sort(), Object.keys(simoes.passages).sort(), 'every passage is heard somewhere');
-const all = [...E.CASES, Stories.STROLL, ...Stories.STORIES].map(c => c.id).filter(id => !Stories.PERIOD[id]);
+const all = [...E.CASES, Stories.STROLL, ...Stories.STORIES].map(c => c.id).filter(id => !Stories.PERIOD[id] && id !== 'namorados'); // on Valentine's night he reads from the books of others: see valentine.test.js
 for (const id of Object.keys(simoes.cases)) assert.ok(all.includes(id), id);
 for (const id of all) {
     const ui = page(), crime = E.CASES.some(c => c.id === id), g = crime ? new Game(ui) : Stories.create(id, ui), said = simoes.cases[id];

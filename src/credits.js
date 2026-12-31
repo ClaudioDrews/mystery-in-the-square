@@ -13,7 +13,7 @@
         { key: 'column', names: [['Ana Cláudia Dias', 'memorias']] },
         { key: 'music', names: ['Google Lyra 4'] },
         { key: 'testers', names: [] },
-        { key: 'literature', names: [['João Simões Lopes Neto', 'simoes'], ['Robert W. Chambers', 'chambers'], ['H. P. Lovecraft', 'lovecraft']] },
+        { key: 'literature', names: [['João Simões Lopes Neto', 'simoes'], ['Robert W. Chambers', 'chambers'], ['H. P. Lovecraft', 'lovecraft'], ['José de Alencar', 'alencar'], ['Eça de Queirós', 'eca'], ['D. H. Lawrence', 'lawrence']] },
         // The licences of these ask for the credit: see src/sounds/README.md.
         { key: 'recordings', names: [['Pablo H Capovilla', 'cowbirds'], ['Douglas (douglas-u-oliveira)', 'cowbirds'], ['National Park Service', 'thunder']] },
         { key: 'photo', names: [['Eugenio Hansen, OFS', 'sundial'], ['Scheridon', 'theatro']] },

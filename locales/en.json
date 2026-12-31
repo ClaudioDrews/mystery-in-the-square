@@ -1216,6 +1216,9 @@
     "credits.simoes": "Passages from his books, checked on Wikisource",
     "credits.chambers": "“The King in Yellow”, 1895 · inspiration and quotation in “The Special Play”",
     "credits.lovecraft": "Inspiration for the nights of cosmic horror",
+    "credits.alencar": "“Lucíola”, 1862 · passages in “Dia dos Namorados na Praça”",
+    "credits.eca": "“O Primo Basílio”, 1878 · passages in “Dia dos Namorados na Praça”",
+    "credits.lawrence": "“Lady Chatterley's Lover”, 1928 · passage in “Dia dos Namorados na Praça”",
     "credits.recordings": "Recordings",
     "credits.cowbirds": "Shiny cowbirds · iNaturalist · CC BY 4.0, edited",
     "credits.thunder": "Thunder · United States · public domain",
@@ -9544,7 +9547,7 @@
                   "“A lua já me escreveu pedindo que parassem com isso.”"
                 ],
                 [
-                  "“Então falo de mim. Nasci numa terça-feira, em Pelotas, de parto normal...”",
+                  "“Então falo de mim. Nasci numa terça-feira, em Rio Grande, de cesárea...”",
                   "“E eu morri num domingo. Viu como dá para resumir?”"
                 ]
               ]
@@ -9978,13 +9981,14 @@
             "defends": "“Calúnia. Ela me confiou que sou o único que a compreende. Uma Cavendish não diz isso a qualquer sobrenome.”"
           },
           "ramiro": {
-            "call": "“Boa noite. Essa mulher anda em três por quatro, repara. E todo mundo atrás, em dois por quatro.”",
-            "knows": "“Entre uma música e outra eu reparei: {clue}. Dá uma milonga. Tudo dá.”",
+            "call": "“Boa noite. Repara: ela passou, e o frio ficou mais nítido. Não é elogio. É precisão.”",
+            "knows": "“Fiquei quieto, e quem fica quieto vê: {clue}. Coisa pequena. É dessas que se faz milonga.”",
             "love": [
-              "“Compus onze músicas desde as dez. Todas têm o mesmo nome. Todas têm o mesmo refrão. É o nome.”",
-              "“Quebrou uma corda do violão. Ela sorriu. Quebrei outra, para ver.”"
+              "“Procuro uma nota só que diga o nome dela. Já tirei onze. Estou quase no silêncio.”",
+              "“Eu sempre defendi o frio: o rigor, a clareza, a distância. Ela sorriu, e eu tirei o cachecol.”",
+              "“Tentei ler o nome dela de trás para diante, como faço com a cidade. Também não adiantou.”"
             ],
-            "defends": "“Não faz assim, parceiro. Ela me disse, em lá menor, que eu sou o único que a compreende. Ninguém mente em lá menor.”"
+            "defends": "“Fala mais baixo. Ela me disse que eu sou o único que a compreende. Disse uma vez, sem enfeite, e parou. Uma frase que sabe parar não mente.”"
           },
           "flavio": {
             "call": "“Boa noite. Já redigi um pacto antenupcial, por precaução. Não é para mim. É para quem precisar.”",
@@ -10066,6 +10070,51 @@
               "“Ele pediu para segurar o mastro um pouquinho. Faz uma hora. Estou de braços leves e coração pesado.”"
             ],
             "defends": "“Não estraga o meu carnaval! Ele disse que eu sou a única que o compreende. Quarta-feira eu penso nisso.”"
+          }
+        },
+        "bench_first": "O bronze está frio, mas o banco, não. Nas outras noites ele só diz o que escreveu. Hoje é Dia dos Namorados, e ele abriu uma exceção: trouxe os livros dos outros.",
+        "quotes": {
+          "vain": {
+            "by": "José de Alencar, em Lucíola",
+            "text": "Esta comédia de amor pode divertir os mocinhos de 18 anos e os velhos de 50; mas afianço-te que não lhe acho a menor graça.",
+            "says": "\"Viu? Quando ela tá no palco, apaixonado é figurante. Não aplaude. Implica.\"",
+            "says_lu": "\"Quando ele tá no palco, não bate palma. Implica com a peça.\""
+          },
+          "bored": {
+            "by": "Eça de Queirós, em O Primo Basílio",
+            "text": "De cada vez imagino que é uma paixão, e de cada vez me sai uma maçada!",
+            "says": "\"Maçada é chatice. Se ela já tá olhando para o relógio, não conta tudo. Deixa ela querer o resto.\"",
+            "says_lu": "\"Maçada é chatice. Se ele bocejar, para no meio da frase. Eu nunca consegui, mas dizem que funciona.\""
+          },
+          "innocent": {
+            "by": "Eça de Queirós, em O Primo Basílio",
+            "text": "Começou a fazer-se “uma pobre mulher”, com afetações de zelo, um ar de sofrer tudo, os olhos no chão.",
+            "says": "\"Conheço esse olho no chão. É teatro, e do bom. Não acende a luz da plateia: sobe no palco também.\"",
+            "says_lu": "\"Homem também faz esse número. Não desmente. Faz um pior.\""
+          },
+          "wary": {
+            "by": "José de Alencar, em Lucíola",
+            "text": "Se pensas que valho tanto como os outros, não percas o tempo a fingir o que não és.",
+            "says": "\"Se ela desconfiar, não inventa. Mas também não despeja tudo, Cláudio. Tu tem essa mania.\"",
+            "says_lu": "\"Se ele desconfiar, nem mentira, nem relatório. Um pedaço da verdade, e chega.\""
+          },
+          "unmasked": {
+            "by": "D. H. Lawrence, em O Amante de Lady Chatterley",
+            "text": "Quando os olhos paravam de rir, pareciam ter sofrido muito, sem por isso perder o calor.",
+            "says": "\"Se ela parar de rir, tu para também. Aí não é hora de frase bonita. É hora de pergunta.\"",
+            "says_lu": "\"Se ele parar de rir, não consola nem promete. Pergunta, e espera a resposta.\""
+          },
+          "deed": {
+            "by": "José de Alencar, em Lucíola",
+            "text": "As mulheres, a senhora o sabe por experiência, agradecem mais essas pequenas atenções de que a cercam, do que os verdadeiros sacrifícios.",
+            "says": "\"Pequenas atenções. Ouviu? Ninguém pediu para tu se atirar na fonte.\"",
+            "says_lu": "\"Ele diz ‘as mulheres’. Homem é igual, só que não confessa.\""
+          },
+          "date": {
+            "by": "Eça de Queirós, em O Primo Basílio",
+            "text": "Por um feliz acaso descobri o que precisávamos, um ninho discreto para nos vermos...",
+            "says": "\"Um ninho discreto. E longe, Cláudio. O mais longe que tu conseguir inventar.\"",
+            "says_lu": "\"Ninho discreto. Quanto mais longe daqui, mais discreto.\""
           }
         },
         "scenes": {
@@ -10366,6 +10415,7 @@
           "tip_dance": "\"Tu tem um schnauzer. Ela tem duzentos anos e nunca viu um schnauzer dançar. Pensa.\"",
           "tip_confront": "\"Fala mal dela para os que tão na fila, e escuta bem o que eles respondem. Todos têm a mesma cara. Vai ver têm a mesma frase.\"",
           "tip_none": "\"Não tem mais truque. Agora é conversa. Olha o gesto dela antes de abrir a boca.\"",
+          "bench_again": "Ele já está com outro livro aberto. Marcou a página com o dedo de bronze.",
           "near_cavendish": "Uma luz verde, um perfume, e por um instante tu esquece o que ia dizer.",
           "near_casanova": "Uma luz amarela, um sorriso, e por um instante tu ajeita a gola sem saber por quê.",
           "call_cavendish": "“Mais um? Ponha-se na fila, querido.”",

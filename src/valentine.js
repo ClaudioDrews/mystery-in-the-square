@@ -185,6 +185,20 @@
             get hint() { return this.won ? 'date' : this.offers ? 'give' : this.canTalk ? 'court' : 'deed'; }
             get goal() { return this.X('goal_' + this.hint); }
             get tally() { return `${this.story.points}/${WIN}`; }
+            /** The man of bronze reads from the books of others tonight, and what he picks fits the mood the ghost will be in, or
+             *  what the night asks for. Each of the readings can be listened to once; only the first one rests. */
+            get bench() {
+                const passage = { court: this.linesLeft && this.now.mood, give: 'deed' }[this.hint] || this.hint, { says, says_lu } = this.c.quotes[passage];
+                return { passage, says: Localization.lead === 'lu' ? says_lu : says };
+            }
+            get benchFirst() { return this.heard?.length ? this.X('bench_again') : this.c.bench_first; }
+            get benchCalm() { return this.heard?.length ? 0 : super.benchCalm; }
+            quote(id) {
+                const { by, text } = this.c.quotes[id];
+                if (!(this.heard = this.heard || []).includes(id))
+                    this.heard.push(id);
+                return `“${text}”\n— ${by}`;
+            }
             nextLead() { return this.over ? '' : this.goal + (this.hint === 'deed' ? '' : this.bearing(this.guests[this.dear])); }
             get landmark() { const { x, y } = this.guests[this.dear]; return { x, y, name: nm(this.dear) }; }
             get noScent() { return this.X('no_scent'); }

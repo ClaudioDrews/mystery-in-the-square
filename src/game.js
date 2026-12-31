@@ -1200,6 +1200,8 @@
         /** What he has to say tonight: the passage of this case, with what the companion makes of it. Most nights have one. */
         get bench() { return Localization.simoes.cases[this.w.scenario.id]; }
         get statueSpeaks() { return !!this.bench; }
+        get benchFirst() { return T('statue.first'); }
+        get benchCalm() { return 8; }
         /** A passage as it is shown: his words, then where they are from. It goes to the readings kept by the page. */
         quote(id) {
             const { work, book, text } = Localization.simoes.passages[id];
@@ -1213,7 +1215,7 @@
                 return this.ui.closeDialog();
             this.lines = [];
             const heard = this.heard?.includes(this.bench.passage);
-            this.ui.dialog({ who: 'simoes', text: heard ? this.benchText() : T('statue.first'), options: [
+            this.ui.dialog({ who: 'simoes', text: heard ? this.benchText() : this.benchFirst, options: [
                     ...(heard ? [] : [{ label: T('statue.listen'), cost: 'statue', hot: true, fn: () => this.listenStatue() }]),
                     this.leaving()
                 ] });
@@ -1229,7 +1231,7 @@
                 return;
             // A pause that does good, once a night.
             const before = this.san;
-            this.san = Math.max(before, Math.min(100, before + 8));
+            this.san = Math.max(before, Math.min(100, before + this.benchCalm));
             const calm = Math.round(this.san - before);
             this.ui.log(this.quote(this.bench.passage) + (calm ? fill(T('statue.calm'), { n: calm }) : ''), 'npc');
             this.menuStatue();
