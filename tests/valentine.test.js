@@ -237,7 +237,7 @@ for (let seed = 1; seed <= 40; seed++) {
 // Everything the player reads is spoken to the right friend, of the right ghost.
 {
     const said = []; (function walk(v, key) { if (typeof v === 'string') v && said.push([key, v]); else if (v) Object.entries(v).forEach(([k, o]) => k !== 'lu' && k !== 'quotes' && walk(o, key + '.' + k)); })(c, '');
-    const wrong = language !== 'pt-BR' ? [] : lead === 'lu' ? [/meu filho/, /\brapaz\b/i, /\bO senhor (?:está|queira|não o|não repita)/, /meu car[oa] senhor|meu caro\b/, /\bdela\b.*\bgesto|gesto dela/, /Leque dela/] : [/minha filha/, /signorina/, /\b[Mm]oça\b.*anos de portaria/, /gesto dele/];
+    const wrong = language === 'en' ? [/[ãõçêô]/i, lead === 'lu' ? /\bmy son\b|, son\b|\bson,|\bSon,|\b[Ss]ir\b|\bdear fellow\b|\bher gesture/ : /\bmy daughter\b|\b[Mm]iss[,.]|\bma'am\b|signorina|\bhis gesture/] : lead === 'lu' ? [/meu filho/, /\brapaz\b/i, /\bO senhor (?:está|queira|não o|não repita)/, /meu car[oa] senhor|meu caro\b/, /\bdela\b.*\bgesto|gesto dela/, /Leque dela/] : [/minha filha/, /signorina/, /\b[Mm]oça\b.*anos de portaria/, /gesto dele/];
     for (const [key, text] of said) { ok(text.replace(/\{\w+\}/g, '·')); for (const w of wrong) assert.ok(!w.test(text), key + ': ' + text); }
     if (lead === 'lu') assert.ok(Object.keys(c.people).every(x => c.lu.people[x]) && c.rounds !== Localization.campaign.cases[ID].rounds);
 }
