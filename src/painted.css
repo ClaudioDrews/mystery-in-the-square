@@ -128,7 +128,7 @@ body:has(#app.paint){background:#05060a}
 #app.paint #crClose{background:var(--plate)}
 @media (prefers-reduced-motion:reduce){#app.paint #ovCredits.ov{animation:none}}
 #app.paint .thing{display:block;background-image:var(--things);background-repeat:no-repeat}
-#app.paint .sheet .thing{float:right;width:104px;height:104px;margin:0 0 8px 16px}
+#app.paint .sheet .thing,#app.paint #dlgText .thing{float:right;width:104px;height:104px;margin:0 0 8px 16px}
 #app.paint .album button .thing{width:72px;height:72px;margin:0 auto 4px}
 
 /* Briefing and history on the painted page: the scrim shows the square behind it. */

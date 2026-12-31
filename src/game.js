@@ -2354,14 +2354,14 @@
         /** Lu knows the whole diary: whatever Cláudio wrote down, he has told her. */
         get luDiary() { return this.cards.map(publicSnapshot); }
         luNear() { return !this.over && !this.busy && this.adjacentAll().includes('lu'); }
-        talkLu() {
+        talkLu(item) {
             const opts = [...this.luExtras(),
                 { label: L("game.lu_opt_think"), cost: 'think', fn: () => this.luThink(), hot: true },
                 { label: L("game.lu_opt_mind"), cost: 'mind', fn: () => this.luMind() },
                 { label: L("game.lu_opt_free"), cost: 'free', fn: () => this.ui.freeAsk('lu') },
                 { label: L("game.leave_1560"), leave: true, fn: () => this.ui.closeDialog() },
             ];
-            this.ui.dialog({ who: 'lu', text: this.luText || this.luOpening(), options: opts });
+            this.ui.dialog({ who: 'lu', item, text: this.luText || this.luOpening(), options: opts });
             this.luText = null;
         }
         /** What only this case has to ask of the companion. */
@@ -2682,13 +2682,14 @@
             const text = [clash ? this.luClashText(clash, !fresh) : this.cards.some(c => c.k === 'claim') ? L("game.lu_clash_none") : '', hunch, this.luNextText()].filter(Boolean).join('\n\n');
             this.luSay(L("game.lu_ask_think"), text);
         }
-        luSay(q, text) {
+        /** `item`: what she hands over, drawn beside the words. */
+        luSay(q, text, item) {
             this.luRemember(q, text);
             this.ui.log(nm('me') + ': ' + q, 'me');
             this.ui.log(nm('lu') + ': ' + text, 'npc');
             this.luText = text;
             this.ui.update();
-            this.talkLu();
+            this.talkLu(item);
         }
         /** "No que tens pensado?": Lu herself, the victim, the night. A rest for Cláudio. */
         luMind() {

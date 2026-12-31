@@ -922,7 +922,7 @@
         if (d.text === null)
             $('dlgText').innerHTML = qh + L("ui.thinking_2301");
         else {
-            $('dlgText').innerHTML = qh + esc(d.text) + (d.learn ? `<div class="learn">${esc(d.learn)}</div>` : '');
+            $('dlgText').innerHTML = qh + (d.item ? picture(window.Things.of(game, d.item)) : '') + esc(d.text) + (d.learn ? `<div class="learn">${esc(d.learn)}</div>` : '');
             if (who && d.text) {
                 const line = `${nm(who)}: ${d.text}`;
                 if (!logLines.length || logLines[logLines.length - 1].t !== line) {

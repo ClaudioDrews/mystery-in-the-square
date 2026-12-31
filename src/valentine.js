@@ -414,14 +414,17 @@
                     return super.take(item);
                 super.take(item);
                 if (item.clue === 'dog' || BOTTLES.includes(item.clue)) {
-                    this.offerBottle(item.clue, this.clueText(item));
+                    this.offerBottle(item, this.clueText(item));
                     return true;
                 }
+                const [title, look] = this.clueOf(item.clue);
+                this.ui.paper({ title, text: fill(look, this.names) }, item);
             }
             /** Bottles in the pocket that nobody has put on yet. */
             get bottles() { return [...BOTTLES, 'dog'].filter(id => this.holds(id) && !this.story.asked['used:' + id] && !(id === this.story.right && this.story.lost.includes('perfume'))); }
-            offerBottle(id, text) {
-                this.ui.dialog({ who: 'me', text, options: [this.option(this.X(id === 'dog' ? 'wear_dog' : 'wear'), () => this.wear(id), { cost: 'topic', hot: true }), { label: this.X('keep'), leave: true, fn: () => this.ui.closeDialog() }] });
+            offerBottle(item, text) {
+                const id = item.clue;
+                this.ui.dialog({ who: 'me', item, text, options: [this.option(this.X(id === 'dog' ? 'wear_dog' : 'wear'), () => this.wear(id), { cost: 'topic', hot: true }), { label: this.X('keep'), leave: true, fn: () => this.ui.closeDialog() }] });
             }
             /** To put it on is one thing; what it does is felt only close to the ghost. */
             wear(id) {
@@ -469,7 +472,7 @@
                 if (!this.story.biscuit)
                     o.push(this.option(this.X('ask_treat'), () => {
                         this.story.biscuit = true;
-                        this.luSay(this.X('ask_treat'), this.X('treat'));
+                        this.luSay(this.X('ask_treat'), this.X('treat'), { id: 'biscuit' });
                     }, { cost: 'topic', hot: true }));
                 return o;
             }

@@ -21,8 +21,7 @@
         joia: { shoe: 'muddy_sandals', earring: 'gold_hoop', deck: 'marked_deck' },
         mestre: { page1: 'scene_leader', page2: 'scene_moon', page3: 'scene_table' },
         firma: { stamp: 'notary_stamp', copy: 'signed_napkin', ticket: 'duty_roster' },
-        // Borrowed drawings, until those of the night are made.
-        namorados: { violeta: 'dye_vial', laranja: 'rat_poison', tabaco: 'medicine_box', dog: 'glitter_jar', bouquet: 'crushed_rose', note: 'love_letter' },
+        namorados: { violeta: 'perfume_violet', laranja: 'perfume_orange', tabaco: 'perfume_tobacco', dog: 'dog_cologne', bouquet: 'garden_bouquet', note: 'unsigned_note' },
         maranhao: { white: 'ransom_white', yellow: 'ransom_yellow', pink: 'ransom_pink' },
     };
     const NUMBERS = ['num_VIII', 'num_IX', 'num_X', 'num_XI', 'num_XII', 'num_I', 'num_II'];
@@ -62,7 +61,7 @@
             return CASES[game.w.scenario.id]?.[game.w.scenario.objects.indexOf(game.w.object) + 1] || PAPER;
         if (item.id === 'case')
             return CASES[game.w.scenario.id]?.[0] || PAPER;
-        return { reel: 'film_canister', half_1: 'torn_note', half_2: 'torn_note_end', news: 'newspaper', churu: 'churu', verse: 'glass_ring_paper' }[item.id] || ODDS[item.id] || PAPER;
+        return { reel: 'film_canister', half_1: 'torn_note', half_2: 'torn_note_end', news: 'newspaper', churu: 'churu', biscuit: 'bone_biscuit', verse: 'glass_ring_paper' }[item.id] || ODDS[item.id] || PAPER;
     }
     /** The drawing at the crime scene, or null for tales and collected evidence. */
     function evidence(game) {
@@ -70,7 +69,7 @@
         return (!game.story || game.here) && !game.found.obj && i >= 0 && CASES[scenario.id]?.[i + 1] || null;
     }
     const api = { ODDS, CLUES, NUMBERS, CASES, PAPER, of, evidence,
-        all: () => [...new Set([...ODDS, ...Object.values(CLUES).flatMap(c => Object.values(c)), ...NUMBERS, ...Object.values(CASES).flat(), PAPER, 'torn_note', 'torn_note_end', 'newspaper', 'glass_ring_paper', 'tied_shoe', 'churu'])] };
+        all: () => [...new Set([...ODDS, ...Object.values(CLUES).flatMap(c => Object.values(c)), ...NUMBERS, ...Object.values(CASES).flat(), PAPER, 'torn_note', 'torn_note_end', 'newspaper', 'glass_ring_paper', 'tied_shoe', 'churu', 'bone_biscuit'])] };
     if (typeof module !== 'undefined' && module.exports)
         module.exports = api;
     else
