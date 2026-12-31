@@ -45,6 +45,12 @@ for(const id of Object.keys(pt.cases)){
  for(const t of [...m,...n]) assert.ok(t.length>10&&!/[{}]/.test(t)&&!/[.]$/.test(t),id+' motive');
 }
 assert.deepEqual(shape(pt.period),shape(en.period));assert.deepEqual(shape(pt.strange),shape(en.strange));assert.deepEqual(shape(pt.campaign),shape(en.campaign));assert.deepEqual(Object.entries(pt.simoes.cases).map(([k,c])=>[k,c.passage]),Object.entries(en.simoes.cases).map(([k,c])=>[k,c.passage]));assert.deepEqual(Object.keys(pt.simoes.passages),Object.keys(en.simoes.passages));
+// The old man on the bench: as many lines in both languages, short enough for his balloon, and never a name.
+assert.deepEqual(shape(pt.bench),shape(en.bench));
+for(const lang of [pt,en]) for(const [id,stages] of Object.entries(lang.bench)) for(const [stage,lines] of Object.entries(stages)){
+ assert.ok(lines.length>1&&new Set(lines).size===lines.length,id+'.'+stage);
+ for(const line of lines) assert.ok(line.length<120&&!/[{}]|\b(Niri|Lu|Cláudio|Bento|Tere[sz]a|Antônio|Orlanda|Milton|Emi|Rosa)\b/.test(line),id+'.'+stage+': '+line);
+}
 // The campaigns: the same places to fill in, text by text.
 (function same(a,b,at){if(typeof a==='string'){const marks=t=>[...new Set(t.match(/\{\w+\}/g)||[])].sort();assert.deepEqual(marks(a),marks(b),at);assert.equal(!a,!b,at);}else for(const k in a){assert.equal([].concat(a[k]).length,[].concat(b[k]).length,at+k);same(a[k],b[k],at+k+'.');}})(pt.campaign,en.campaign,'');
 for(const lang of [pt,en]) for(const rule of Object.values(lang.rules))new RegExp(rule.source,rule.flags);

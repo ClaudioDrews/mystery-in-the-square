@@ -66,6 +66,7 @@ function play(seed, style) {
         if (g.en < 12 && g.monster > 1)
             g.useItem('monster');
         const move = g.nextMove(), missing = g.numbers.filter(i => !i.found);
+        assert.ok(g.benchSays().length > 1, 'the old man is silent: ' + g.benchStage);
         assert.ok(g.luNextText().length > 10 && Array.isArray(g.hints));
         if (move.kind === 'witness' && style !== 'dog') {
             const x = missing.find(i => i.witness && !g.story.told[i.witness]).witness;

@@ -45,6 +45,10 @@
             this.forecast = this.forecast.slice(0, 1);
         }
         guide() {}
+        /** Where the search stands, for the old man on the bench, and what he makes of it: short, sideways and never by name. */
+        get benchStage() { return ''; }
+        get asides() { return Localization.bench[this.tale]; }
+        benchSays() { return this.asides?.[this.benchStage] || Localization.bench.common[this.benchStage] || []; }
         // In a tale nobody has been murdered. Use the same lines as on the walk.
         ghostLines(x) { return Walk.GHOST_LINES[x].map(i => Localization.t(`game.ghost_${x}_${i}`)); }
         // Follow one actionable lead. Do not point to a hidden clue until someone mentions it.
@@ -402,9 +406,7 @@
                 return { kind: 'catador' };
             return { kind: 'tipografo' };
         }
-        benchSays() {
-            return [S('bench.' + (this.story.step === 'look' ? 'look' : this.have.length === 7 ? 'solve' : 'gather'))];
-        }
+        get benchStage() { return this.nextMove().kind; }
         // --- who only comes for this case
         menuGuest(x, text, q) {
             const item = this.numbers.find(i => i.how === x), o = [], verse = this.papers.find(i => i.id === 'verse');
@@ -694,10 +696,11 @@
         }
         luGreeting() { return this.lu.trust < 45 ? super.luGreeting() : this.luNextText(); }
         luNextText() {
-            const [who] = this.silent;
-            return this.story.step === 'sit' ? this.P('lu_sit') : this.unread.length ? this.P('lu_show') : this.readings.length < 3 ? this.witnessHint() || this.P('lu_find') : who ? this.P('lu_ask', { who: nm(who) }) : this.P(this.toFace ? 'lu_say_face' : 'lu_say');
+            const [who] = this.silent, stage = this.benchStage;
+            return stage === 'find' && this.witnessHint() || this.P('lu_' + stage + (stage === 'say' && this.toFace ? '_face' : ''), { who: who && nm(who) });
         }
-        benchSays() { return [this.P('bench')]; }
+        get benchStage() { return this.story.step === 'sit' ? 'sit' : this.unread.length ? 'show' : this.readings.length < 3 ? 'find' : this.silent.length ? 'ask' : 'say'; }
+        get asides() { return Localization.bench.period; }
         /** What the diary holds: the clues with what he answered, and what each of the four said. */
         diary() {
             const { clues, people } = this.c;

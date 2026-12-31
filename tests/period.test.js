@@ -99,7 +99,7 @@ for (const id of chosen) for (let seed = 1; seed <= 24; seed++) for (const sure 
         walk(g, () => left);
         if (g.over) break;
         if (left.how === 'dig') g.sniff(); else g.take(left);
-        ok(g.luNextText()); ok(g.goal);
+        assert.ok(g.benchSays().length > 1, 'the old man is silent: ' + g.benchStage); ok(g.luNextText()); ok(g.goal);
     }
     // Without the statue there is nothing to ask.
     if (!g.over) { const x = g.cast[0]; g.p = { ...g.guests[x] }; g.talkGuest(x); assert.ok(!c.clues.some(q => ui.open.options.some(o => o.label === q.ask)) && !g.cast.some(y => { g.p = { ...g.guests[y] }; g.talkGuest(y); return ui.open.options.some(o => o.label === P('accuse_face')); })); ui.closeDialog(); }
@@ -130,7 +130,7 @@ for (const id of chosen) for (let seed = 1; seed <= 24; seed++) for (const sure 
         walk(g, () => STATUE);
         if (g.over) continue;
         g.menuStatue(); assert.ok(!ui.open.options.some(o => o.label === P('accuse'))); ui.closeDialog();
-        ok(g.goal); ok(g.nextLead()); ok(g.luNextText());
+        assert.ok(g.benchSays().length > 1, 'the old man is silent: ' + g.benchStage); ok(g.goal); ok(g.nextLead()); ok(g.luNextText());
         const wrong = sure ? [] : g.cast.filter(x => x !== fit[0]).slice(0, seed % 3 === 0 ? 2 : 1);
         for (const x of [...wrong, fit[0]]) {
             walk(g, () => g.guests[x]);

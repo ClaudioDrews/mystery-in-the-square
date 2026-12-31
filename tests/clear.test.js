@@ -49,7 +49,7 @@ const reason = g => {
 };
 const follow = g => {
     for (let n = 0; n < 60 && !g.over; n++) {
-        const { known, truth } = g; ok(g.goal); ok(g.luNextText()); ok(g.question); g.faces().forEach(f => { ok(f.says); ok(f.state); if (f.out) ok(f.why); });
+        const { known, truth } = g; assert.ok(g.benchSays().length > 1, 'the old man is silent: ' + g.benchStage); ok(g.goal); ok(g.luNextText()); ok(g.question); g.faces().forEach(f => { ok(f.says); ok(f.state); if (f.out) ok(f.why); });
         g.en = g.san = g.hp = 100;
         if (!g.story.lesson) { if (known.with.length === 5) reason(g); else assert.equal(g.possible.length, 5, 'nobody is ruled out by the game'); }
         // The button for the goal is the first one, wherever it can be done; only what lies there to be picked up goes before it.

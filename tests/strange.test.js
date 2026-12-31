@@ -64,6 +64,7 @@ function fetchCat(g, ui, seed) {
     assert.ok(E.walkable(gato.x, gato.y) && far(gato, Strange.DISC) > 1);
     assert.equal(g.goal, P('goal_cat'));
     assert.equal(g.questions('bento').length, 0);
+    assert.ok(g.benchSays().length > 1, 'the old man is silent: ' + g.benchStage);
     ok(g.luNextText());
     if (seed % 2) {
         // With empty hands he only holds out a paw.
@@ -123,7 +124,7 @@ function fetchBall(g, ui, seed) {
 /** The last night, from the pilot's plea to the take-off. `share`: whether the companion is given her half; `lost`: names accused on the way. */
 function lastNight(g, ui, { share, line, lost = [], again = x => x, lamps = false }) {
     const P = (k, v) => g.P(k, v), c = g.c, seen = { sent: 0 }, done = () => g.over;
-    const quiet = () => { const said = [g.goal, g.nextLead(), g.luNextText(), ...ui.logs, ...g.diary().flatMap(d => [d.title, d.note || '', ...d.lines.flat()])].join(' | '); assert.ok(!/\b(gatos?|cats?)\b/i.test(said), 'he is given away: ' + said.match(/.{40}\b(gatos?|cats?)\b.{20}/i)?.[0]); };
+    const quiet = () => { const said = [g.goal, g.nextLead(), g.luNextText(), ...g.benchSays(), ...ui.logs, ...g.diary().flatMap(d => [d.title, d.note || '', ...d.lines.flat()])].join(' | '); assert.ok(!/\b(niri|gat[oa]s?|cats?)\b/i.test(said), 'she is given away: ' + said.match(/.{40}\b(gatos?|cats?)\b.{20}/i)?.[0]); };
     const meet = x => { to(g, () => g.at(x)); if (!g.over) NPCS.includes(x) ? g.talk(x) : g.talkGuest(x); return !g.over; };
     const aim = why => { g.aimed = null; ok(g.nextLead()); assert.ok(g.aimed, why + ': ' + g.nextLead()); return { x: g.aimed.x, y: g.aimed.y }; };
     const strong = () => { if (!lamps) g.san = g.hp = g.en = 100; else if (g.en < 14 && g.monster) g.useItem('monster'); };
@@ -245,7 +246,7 @@ for (const [id, c] of Object.entries(Strange.NIGHTS).filter(([id]) => chosen.inc
         const quiet = [c.title, c.blurb, c.lead, c.hint, c.disc, ...c.asks, ...cast.flatMap(x => c.a[x]), ...Object.values(Strange.NIGHTS.homens.reveal), ...tale('chat.piloto'), tale('call.piloto'),
             ...['goal_meet', 'goal_missing', 'lead_talk', 'lead_wait', 'lead_scrap', 'lead_sixth', 'lead_churu', 'scrap_look', 'pilot_who', 'pilot_rule', 'pilot_thanks', 'plan', 'plan_lu', 'pilot_again', 'team_done', 'nobody', 'pilot_back', 'pilot_sixth', 'pilot_go', 'churu_lost',
                 'lu_look_missing', 'lu_say_missing', 'lu_scraps', 'lu_sixth', 'lu_churu2', 'wrong_sinais', ...['blackout', 'wrong', 'sanity', 'health'].map(k => `lost_${k}_sinais`)].map(k => tale('strange.' + k))];
-        quiet.forEach(line => assert.ok(!/\b(gatos?|cats?|miau|meow|patas?|paws?|ronron\w*|purr\w*|cauda|tail|pequeno|small)\b/i.test(line), 'it gives him away: ' + line));
+        quiet.forEach(line => assert.ok(!/\b(niri|gat[oa]s?|cats?|miau|meow|patas?|paws?|ronron\w*|purr\w*|cauda|tail|pequeno|small)\b/i.test(line), 'it gives him away: ' + line));
 assert.ok(c.asks.length === 4 && cast.every(x => c.a[x].length === 4 && new Set(c.a[x]).size === 4));
     }
     const t = tally[id] = { won: 0, played: 0, dark: 0, minutes: [], who: new Set() };
@@ -292,7 +293,7 @@ assert.ok(c.asks.length === 4 && cast.every(x => c.a[x].length === 4 && new Set(
         again();
         // Things first when they are close, people as they come.
         for (let guard = 0; guard < 60 && !g.over; guard++) {
-            ok(g.goal); ok(g.luNextText()); ok(g.nextLead()); ok(g.progress.text);
+            assert.ok(g.benchSays().length > 1, 'the old man is silent: ' + g.benchStage); ok(g.goal); ok(g.luNextText()); ok(g.nextLead()); ok(g.progress.text);
             const things = g.hunted.filter(i => !i.found && i.x != null), men = g.hunted.find(i => !i.found && i.how === 'men'), ball = g.hunted.find(i => !i.found && i.how === 'cat'), who = g.silent;
             if (!things.length && !men && !ball && !who.length) {
                 if (g.complete) break;

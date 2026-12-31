@@ -584,28 +584,30 @@
                 if (this.searching) {
                     const thing = this.itemNear?.id === 'evidence' ? ['pick'] : [];
                     if (this.told.length)
-                        return { text: this.X('do_look', { who: who(this.told[0]) }), acts: [...thing, ...(there ? ['examine'] : [])] };
-                    return { text: this.X('do_search'), acts: [...thing, ...beside(this.near(PEOPLE.filter(x => !known.saw.includes(x)))), 'examine'] };
+                        return { stage: 'search', text: this.X('do_look', { who: who(this.told[0]) }), acts: [...thing, ...(there ? ['examine'] : [])] };
+                    return { stage: 'search', text: this.X('do_search'), acts: [...thing, ...beside(this.near(PEOPLE.filter(x => !known.saw.includes(x)))), 'examine'] };
                 }
                 if (!known.shoe)
-                    return { text: this.X(this.here ? 'do_scene' : 'do_scene_out'), at: this.landmark, acts: there ? ['examine'] : [] };
+                    return { stage: 'scene', text: this.X(this.here ? 'do_scene' : 'do_scene_out'), at: this.landmark, acts: there ? ['examine'] : [] };
                 if (!known.smell)
-                    return { text: this.X('do_scent'), at: this.landmark, acts: there ? ['sniff:ground'] : [] };
+                    return { stage: 'sniff_scene', text: this.X('do_scent'), at: this.landmark, acts: there ? ['sniff:ground'] : [] };
                 // Once, so that nobody waits for the game to do it.
                 if (!story.lesson && possible.length === 5 && PEOPLE.some(x => this.reasons(x).some(r => !this.weigh(x, r.id).no)))
-                    return { text: this.X('do_first') };
+                    return { stage: 'first', text: this.X('do_first') };
                 const silent = this.unheard(), smell = beside(this.unsmelt).map(x => 'sniff:' + x);
                 if (silent.length)
-                    return { text: this.X('do_ask', { who: who(silent[0]), n: silent.length }), at: this.ent[silent[0]], acts: beside(silent) };
+                    return { stage: silent.length > 1 ? 'people' : 'person', text: this.X('do_ask', { who: who(silent[0]), n: silent.length }), at: this.ent[silent[0]], acts: beside(silent) };
                 if (!story.lesson && possible.length > 1)
-                    return { text: this.X('do_rule'), acts: smell };
+                    return { stage: 'rule', text: this.X('do_rule'), acts: smell };
                 if (possible.length > 1 && this.unsmelt.length)
-                    return { text: this.X('do_smell', { who: who(this.unsmelt[0]) }), at: this.ent[this.unsmelt[0]], acts: smell };
-                return { text: this.X('do_accuse'), acts: possible.length === 1 ? beside(possible) : [] };
+                    return { stage: 'sniff', text: this.X('do_smell', { who: who(this.unsmelt[0]) }), at: this.ent[this.unsmelt[0]], acts: smell };
+                return { stage: 'confront', text: this.X('do_accuse'), acts: possible.length === 1 ? beside(possible) : [] };
             }
             luNextText() { return this.searching ? this.nextLead() : [this.question, ...this.traces(), this.X(this.possible.length > 1 ? 'left' : 'left_one', { who: list(this.possible) }), ...this.clashed, this.nextLead()].join('\n'); }
             luGreeting() { return this.nextLead(); }
-            benchSays() { return [this.X('rule')]; }
+            get asides() { return Localization.bench.crime; }
+            get benchStage() { return this.plan().stage; }
+            benchSays() { return super.benchSays().length ? super.benchSays() : this.benchUsual(this.benchStage) || []; }
             diary() { return []; }
             /** Won or lost, the end tells how it could be known. */
             explain() {

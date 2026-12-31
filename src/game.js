@@ -2497,6 +2497,8 @@
         }
         /** His lines for the steps of a tale. */
         benchSays() { return []; }
+        /** What he says of a usual step, in the cases that have it too. */
+        benchUsual(kind) { return BENCH_SAYS[kind]; }
         /** What the man on the bench says to Cláudio beside him: the same next move, never by name. */
         get hints() {
             if (!this.socialWorld || this.over || Math.max(Math.abs(this.p.x - BENCH.x), Math.abs(this.p.y - BENCH.y)) > 5)

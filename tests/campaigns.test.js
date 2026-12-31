@@ -525,7 +525,7 @@ function wander(g, dice) {
             o.fn();
         }
         if (!g.over && !g.ui.open) { const t = g.things().filter(t => t.fn); if (t.length) dice.pick(t).fn(); }
-        if (!g.over) { ok(g.goal); ok(g.nextLead()); ok(g.luNextText()); ok(g.progress.text); g.diary().forEach(p => p.lines.forEach(([a, b]) => { ok(a); ok(b); })); JSON.stringify(g.omen); g.idle(); g.ui.closeDialog(); g.pay('wait'); }
+        if (!g.over) { assert.ok(g.benchSays().length > 1, 'the old man is silent: ' + g.benchStage); ok(g.goal); ok(g.nextLead()); ok(g.luNextText()); ok(g.progress.text); g.diary().forEach(p => p.lines.forEach(([a, b]) => { ok(a); ok(b); })); JSON.stringify(g.omen); g.idle(); g.ui.closeDialog(); g.pay('wait'); }
     }
 }
 const ids = Object.keys(CASES), tally = {};

@@ -2712,9 +2712,6 @@
     "sundial.next.catador": "\"O Seu Platão, o do papelão, anda perto do lago. Ele troca coisas, e adora papel escrito. Um Monster também deve servir.\"",
     "sundial.next.tipografo": "\"O Seu Inácio, o tipógrafo, está para o lado da Prefeitura. Com quatro números na mão, ele entrega o dele.\"",
     "sundial.next.solve": "\"Temos os sete! Vamos ao relógio de sol. E presta atenção nos números que ficaram: eles mostram para que lado a sombra anda.\"",
-    "sundial.bench.look": "Relógio sem hora, em frente ao Theatro. Já viu coisa mais honesta?",
-    "sundial.bench.gather": "Quem passa a noite sentado vê muito pé. Pergunta para quem está em pé.",
-    "sundial.bench.solve": "Aqui no Sul até a sombra anda ao contrário. Pensa nisso antes de montar.",
     "sundial.d_goal": "O que falta",
     "sundial.d_have": "Números ({have} de 7)",
     "sundial.d_notes": "O que te disseram",
@@ -2943,7 +2940,6 @@
     "period.lu_show": "\"Isso que tu tens no bolso não fala sozinho. Leva para o Simões.\"",
     "period.lu_ask": "\"Temos as perguntas. Falta fazer todas para {who}.\"",
     "period.lu_say": "\"Já ouvimos todo mundo. Vê no diário quem combina com as três provas, e vamos dizer isso ao Simões.\"",
-    "period.bench": "Aquele de bronze sentou depois de mim e já ouviu mais do que eu.",
     "strange.hud_pieces": "Peças",
     "strange.hud_local": "Conversas",
     "strange.ask": "Viu alguma coisa estranha por aí?",
@@ -12708,6 +12704,387 @@
           }
         }
       }
+    }
+  },
+  "bench": {
+    "common": {
+      "find": [
+        "O que se perde nesta praça não vai longe. Vai para o chão.",
+        "Tens um focinho na outra ponta da guia. Era para enfeite?",
+        "Quem não faz nada a noite toda vê tudo. Eu, por exemplo, mas não me perguntaram."
+      ]
+    },
+    "crime": {
+      "first": [
+        "Cinco na lista? Eu sempre começo riscando. É a parte que não cansa.",
+        "Desconfiar de todo mundo dá o mesmo resultado que não desconfiar de ninguém."
+      ],
+      "rule": [
+        "Só uma pessoa aqui precisa inventar. Para as outras, a verdade dá menos trabalho.",
+        "Se três contam a mesma noite e um conta outra, eu não perderia tempo com os três."
+      ],
+      "search": [
+        "Perguntaste, cheiraste e pensaste. Olhar para baixo ficou para quando?",
+        "Prova é como moeda: quem deixou cair não volta para avisar."
+      ],
+      "reel": [
+        "Pescador não corre atrás do peixe. Larga a isca e finge que está olhando a paisagem.",
+        "Todo mundo aqui sabe que filme não se assiste de pé no meio do caminho. Senta, some, espera."
+      ]
+    },
+    "sundial": {
+      "look": [
+        "Relógio sem hora, em frente ao Theatro. Já viu coisa mais honesta?",
+        "Roubaram o tempo e deixaram a pedra. Ladrão sem estudo."
+      ],
+      "witness": [
+        "Quem passa a noite sentado vê muito pé. Pergunta para quem está em pé.",
+        "Alguém tropeçou no que procuras. Está só esperando que perguntes do tombo."
+      ],
+      "ground": [
+        "Já te disseram onde. Queres que alguém se abaixe por ti também?",
+        "Bronze não cria raiz. Mas, se demorares, cria dono."
+      ],
+      "guri": [
+        "Tem gente que acha uma coisa e não devolve: faz proposta.",
+        "Procura quem está com cara de negócio. A cara é maior do que o negócio."
+      ],
+      "catador": [
+        "Papel escrito não vale nada. Pergunta a quem vive de papel.",
+        "Nem tudo nesta praça se compra. Algumas coisas só se trocam."
+      ],
+      "tipografo": [
+        "Quem passou a vida lendo ao contrário não ia deixar isso no chão.",
+        "Tens letras nas costas do que achaste. Mostra a quem entende de letra."
+      ],
+      "solve": [
+        "Aqui no Sul até a sombra anda ao contrário. Pensa nisso antes de montar.",
+        "Juntar tudo no bolso não faz um relógio. Faz peso."
+      ]
+    },
+    "period": {
+      "sit": [
+        "Aquele de bronze sentou depois de mim e já ouviu mais do que eu.",
+        "Tem um banco ali com lugar vago ao lado de quem não levanta nunca."
+      ],
+      "show": [
+        "Coisa velha no bolso é só coisa velha. Falta quem conte a história.",
+        "Mostra isso ao de bronze. Ele tem cem anos de paciência, eu não tenho cem minutos."
+      ],
+      "ask": [
+        "Esperaram mais de cem anos por uma pergunta. E tu aqui, fazendo render.",
+        "Morto não tem pressa. Mas também não gosta que pulem a vez dele."
+      ],
+      "say": [
+        "Já ouviste todos. Agora lê o que anotaste, que letra ruim também é prova.",
+        "Quem serve em duas provas quase serve. Quase não prende ninguém."
+      ]
+    },
+    "sapos": {
+      "listen": [
+        "Quando alguém ensaia uma história, o educado é deixar terminar. O esperto também.",
+        "História triste, voz baixa, perfume bom. Já paguei muita conta por menos."
+      ],
+      "probe": [
+        "Mentira decorada só tem um caminho. Pergunta pelo atalho.",
+        "Ninguém ensaia a resposta da pergunta boba."
+      ],
+      "ask": [
+        "Ela falou demais. Alguém nesta praça entende do assunto e está louco para ser consultado.",
+        "Quem conta história sempre deixa um fiapo. Leva o fiapo a quem costura."
+      ],
+      "show": [
+        "Tens a resposta contigo e estás gastando em banco de praça.",
+        "Verdade guardada no bolso amassa. Vai entregar."
+      ],
+      "invite": [
+        "Convite bom demais se responde com um compromisso. Inventado serve.",
+        "Tem gente que só foi salva na vida por uma visita inconveniente."
+      ],
+      "truth": [
+        "Acabaram as histórias. Agora vem a parte difícil, que é sem enfeite.",
+        "Quando a mentira cansa, vale a pena ficar mais um pouco."
+      ]
+    },
+    "amarelo": {
+      "gather": [
+        "Eu tenho relógio. Muita gente aqui também devia ter. Confere.",
+        "Tem quem fale bonito de medo. E tem quem nem saiba que horas são."
+      ],
+      "stage": [
+        "Teatro ruim só termina quando alguém faz o que não estava no papel.",
+        "Eu saí no primeiro ato. Ler até a última linha dele já basta."
+      ]
+    },
+    "quarta": {
+      "wait": [
+        "Previsão é como ônibus: não vem porque estás olhando.",
+        "Destino pontual sempre me pareceu suspeito."
+      ],
+      "track": [
+        "O destino não deixa sujeira. Gente deixa. Vai lá ver.",
+        "Assustaram-se todos com o milagre, e ninguém olhou para o chão embaixo dele."
+      ],
+      "ask": [
+        "Milagre com impressão digital. Falta achar o dedo.",
+        "Repara nas pessoas. O corpo não combina a versão com a boca."
+      ],
+      "say": [
+        "Três pistas, uma pessoa. Até eu, que não gosto de conta, sei fazer essa.",
+        "Escreveste tudo. Ler é que ninguém quer."
+      ]
+    },
+    "joia": {
+      "hear": [
+        "Todo mundo viu a mesma coisa. Eu nunca vi todo mundo ver a mesma coisa.",
+        "Certeza, aqui, é o que sobra quando faltam detalhes."
+      ],
+      "detail": [
+        "Tem uma pessoa de quem todos falam e com quem ninguém fala.",
+        "Com doce na mão, a conversa anda. Já vi segredo sair por um quindim."
+      ],
+      "find": [
+        "Viram a mulher correr e não sabem dizer como ela é. Tu já olhaste?",
+        "Quem perde uma coisa na praça perde também um pedaço da resposta."
+      ],
+      "show": [
+        "Volta lá e conta que a história deles tem um furo. Repara em quem traz a agulha.",
+        "Gente honesta erra e se encolhe. O outro tipo erra e melhora."
+      ]
+    },
+    "favores": {
+      "favour": [
+        "Ninguém é tão gentil assim numa quinta-feira. Aceita e repara em quem sai do lugar.",
+        "Favor pequeno é porta grande."
+      ],
+      "deliver": [
+        "Encomenda na mão, conversa no banco. Alguém está esperando.",
+        "Leva logo. E, na volta, conta as esquinas."
+      ],
+      "hunt": [
+        "Uma praça tem quatro cantos. Fugir só precisa de um.",
+        "Quem sai deixa um buraco. Às vezes alguém tapa. Às vezes, não."
+      ],
+      "corner": [
+        "Quatro menos três. Devagar, que eu espero.",
+        "Já sabes onde ela não vai passar. O resto é geografia."
+      ]
+    },
+    "tenda": {
+      "0": [
+        "Se te esperam onde disseste que ias, o erro foi dizer. Ou foi ir.",
+        "Avisa a todos aonde vais. Depois te perde."
+      ],
+      "1": [
+        "Mentira só funciona uma vez com quem mente melhor.",
+        "Quando todo mundo espera uma mentira, sobra um esconderijo muito velho."
+      ],
+      "2": [
+        "O teu cachorro não diz aonde vai. Por isso ninguém espera por ele.",
+        "Experimenta ir aonde nem tu sabes. Alguém de quatro patas sabe."
+      ],
+      "last": [
+        "Cinco histórias, todas bonitas. A verdadeira costuma ser a que não escolhe.",
+        "Ela já esperou bastante. Hoje quem se atrasa és tu."
+      ]
+    },
+    "mestre": {
+      "ask": [
+        "Tem gente aqui com três perguntas sobrando. As perguntas é que são esquisitas.",
+        "Pergunta com cara séria. Bobagem dita a sério vira interrogatório."
+      ],
+      "emi": [
+        "Duas pessoas engasgaram na resposta. Para engasgo, chama-se um médico.",
+        "Tem um profissional comendo churrasco por aí. Dá trabalho a ele."
+      ],
+      "say": [
+        "Três cenas e um retrato falado. Só falta dizer o nome na cara do dono.",
+        "Quem não respondeu não está escondendo tudo. Só o que falta."
+      ],
+      "finale": [
+        "Toda história tem fim escrito. Jogador é aquele que não leu.",
+        "O coro está na fonte esperando o final. Decepciona essa gente."
+      ]
+    },
+    "jarras": {
+      "meet": [
+        "Vem vindo um homem de jaqueta de couro para salvar a cidade. Segura a carteira.",
+        "Não precisas procurar vendedor. Vendedor te acha."
+      ],
+      "pitch": [
+        "Não gasta luz, não gasta água. Pergunta o que gasta.",
+        "Deixa ele falar. Vendedor feliz conta até o defeito."
+      ],
+      "grass": [
+        "A grama se mexeu, e hoje não tem vento. Eu ficava por perto. Tu, digo.",
+        "Cogumelo que nasce de um dia para o outro tem pressa de quê?"
+      ],
+      "emi": [
+        "Viste uma coisa que não sabes explicar. Tem um doutor que joga com isso às quintas.",
+        "Não guarda isso contigo. Conta para quem é pago para ouvir."
+      ],
+      "place": [
+        "O laguinho nunca foi verde de noite. Nem de dia, se fores olhar bem.",
+        "A ilha está acesa, e o resto da praça se apagando. Que coincidência."
+      ],
+      "net": [
+        "Ninguém pensa sozinho hoje em dia. Nem máquina. Procura por onde ela puxa conversa.",
+        "Raiz branca não é raiz. Teu cachorro já sabia."
+      ],
+      "contract": [
+        "Flor não precisa de letra miúda. Aquelas têm.",
+        "Homem apaixonado carrega tudo errado, até documento."
+      ],
+      "wait": [
+        "Está sobrando banco nesta praça. Pergunta para onde vai quem levanta.",
+        "Conversa com quem ainda está. O verbo é esse: ainda."
+      ],
+      "test": [
+        "Para saber se tem gente em casa, bate-se na porta. O doutor sabe como.",
+        "Desconfiar não prova nada. Pede um teste a quem inventa testes."
+      ],
+      "word": [
+        "Diz uma bobagem que ninguém mais diria. Depois espera para ver quem repete.",
+        "Segredo se testa contando para um só."
+      ],
+      "read": [
+        "Falaste num canto. Agora vai ouvir no outro.",
+        "Fofoca boa chega antes de ti. Confere se já chegou."
+      ],
+      "accuse": [
+        "Tens tudo e estás contando para um banco. O dono do negócio está de pé.",
+        "Quem vende o futuro detesta que leiam o contrato em voz alta."
+      ],
+      "loop": [
+        "Já viste alguém que só escuta a si mesmo? Esquece tudo em uma semana.",
+        "Corre. Eu guardo o banco."
+      ]
+    },
+    "firma": {
+      "follow": [
+        "Homem de terno que sai do chão também volta. Repara por onde, e não faz barulho.",
+        "Quem passa a noite aqui já viu tampa abrir. Só falta alguém perguntar."
+      ],
+      "wait": [
+        "Ronda boa termina onde começou. Falta pouco para fechar a tua conta.",
+        "Cartório é assim: descobre o guichê e espera sentado."
+      ],
+      "boss": [
+        "Chegou o que carimba. Fala agora, que depois tem fila.",
+        "Chefe quando aparece é porque a coisa é séria. Ou porque acabou o café."
+      ]
+    },
+    "maranhao": {
+      "before": [
+        "Anda um pouco. Ficar parado em cima de chão que bate não é saudável.",
+        "Três batidas embaixo da praça. Eu não abro para ninguém."
+      ],
+      "gather": [
+        "Alguém sumiu e a praça ficou educada demais. Desconfia.",
+        "Três coisas ficaram para trás. Quem trabalha com pressa não varre."
+      ],
+      "who": [
+        "Três vias e carimbo. Bandido comum não gasta tinta.",
+        "Pensa em quem leva uma pessoa e ainda pede assinatura."
+      ],
+      "meet": [
+        "Tem um senhor muito educado esperando com papel na mão. Eu preferia um assaltante.",
+        "Conversa com ele, mas deixa a caneta no bolso."
+      ],
+      "read": [
+        "Letra miúda é onde guardam a letra grande.",
+        "Eu assinei uma coisa sem ler em 1974. Ainda estou sentado aqui."
+      ],
+      "arms": [
+        "Essa gente já incomodou meia praça. A outra metade só não contou.",
+        "Contra papel, só papel. Ou alguém com boa memória e muita raiva."
+      ],
+      "deal": [
+        "Risca o que morde. O que só late, deixa.",
+        "Agora sabes onde dói em cada linha. Ele também sabe. Vai lá."
+      ]
+    },
+    "balao": {
+      "look": [
+        "Balão com porta. No meu tempo balão tinha criança chorando embaixo.",
+        "Está todo mundo olhando para o céu, e a coisa está na grama."
+      ],
+      "cat": [
+        "Livro que ninguém lê, só entregando a quem finge que não sabe ler.",
+        "Quem te acompanha tem mais petisco no bolso do que juízo."
+      ],
+      "churu": [
+        "Tem dois faróis verdes por aí que não gastam luz.",
+        "Procurar não adianta: ela é que se deixa achar. Pergunta quem teve a honra."
+      ],
+      "ask": [
+        "Conversa de praça é prova difícil. Só passa quem nasceu aqui, ou estudou muito errado.",
+        "Pergunta de mate, de futebol, de doce. Ninguém mente sobre isso; só erra."
+      ],
+      "say": [
+        "Uma pessoa aqui aprendeu a cidade num folheto. O diário te mostra qual.",
+        "Dois tropeços na mesma conversa não é distração. É sotaque."
+      ]
+    },
+    "homens": {
+      "look": [
+        "Puseram fita em volta. É assim que se avisa que não tem nada para ver.",
+        "Falta alguma coisa naquele balão. Além da vergonha."
+      ],
+      "men": [
+        "Óculos escuros à noite: ou é músico, ou está com o que é teu.",
+        "Eles gostam de uma assinatura. E, pela cara, de alguma coisa que dê energia."
+      ],
+      "ball": [
+        "Tem uma peça na mão de quem não tem mão. E ela não trabalha de graça.",
+        "Quem te acompanha sabe com que moeda se paga."
+      ],
+      "churu": [
+        "Estás com o pagamento. Falta achar a credora, que só aparece quando quer.",
+        "Dois olhos verdes, um smoking e nenhuma pressa. Alguém viu passar."
+      ],
+      "ask": [
+        "Peça perdida reconhece o dono antes de o dono abrir a boca.",
+        "Não olha para quem responde. Olha para o que tens na mão."
+      ],
+      "say": [
+        "As coisas já te disseram quem é. Gente é que complica.",
+        "Os de preto também sabem ler diário. Anda."
+      ]
+    },
+    "sinais": {
+      "look": [
+        "Tem um sujeito tomando mate ao lado de um disco voador. E as pessoas perguntam por que eu não saio do banco.",
+        "De poncho, sem disfarce. É a pessoa mais honesta da praça. Vai lá dar boa-noite."
+      ],
+      "gather": [
+        "Oito conversas, e trouxeste companhia. Divide, que ninguém dá medalha.",
+        "Quarenta anos aqui e ninguém notou. Eu notei, mas ninguém me perguntou."
+      ],
+      "scraps": [
+        "O vento desta praça não leva nada embora. Só muda de lugar.",
+        "Papel rasgado, alguém pisou, alguém viu. Sempre os mesmos cinco."
+      ],
+      "wait": [
+        "A tua parte está feita. Falta a de quem fala mais.",
+        "Senta. Entrevista dos outros sempre parece mais comprida."
+      ],
+      "sixth": [
+        "Se ninguém errou, a pergunta é que estava errada.",
+        "Quem voltou correndo com um mate na mão tem coisa séria para dizer."
+      ],
+      "churu": [
+        "Tradutor bom cobra adiantado. O pagamento está no chão.",
+        "Teu cachorro já achou, e está com vergonha de querer."
+      ],
+      "page": [
+        "Tanta pergunta para gente. Ninguém perguntou a quem lava a pata no meio do caminho.",
+        "Entre o disco e a fonte tem alguém esperando há muito tempo. E com fome."
+      ],
+      "home": [
+        "Então era isso. Quarenta anos dividindo a praça e nem um miado de despedida.",
+        "Vai lá se despedir. Eu não gosto. Fico daqui."
+      ]
     }
   }
 }

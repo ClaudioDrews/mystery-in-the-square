@@ -233,7 +233,7 @@
             get hint() { return this.hunted.some(i => !i.found && i.x != null) ? 'find' : this.step; }
             luNextText() { return (this.hint === 'find' && this.tale !== 'sapos' && this.witnessHint()) || this.X('lu_' + this.hint, this.hintValues); }
             get hintValues() { return {}; }
-            benchSays() { return [this.luNextText().replace(/^"|"$/g, '')]; }
+            get benchStage() { return this.hint; }
             diary() {
                 return [
                     { title: this.X('d_clues'), lines: this.have.map(i => { const [name, look] = this.clueOf(i.clue); return [name, fill(look, this.names)]; }) },
@@ -1476,6 +1476,7 @@
                 return step === 'plan' && this.guests.emi.here && !asked['emi.who'] && away?.x === 'hensen' ? 'emi' : this.hint;
             }
             luNextText() { return this.X('lu_' + this.now); }
+            get benchStage() { return this.now; }
             get proofs() { return PLAN.filter(f => this.knows(f)); }
             get tally() { return this.step === 'loop' ? `${this.story.copies}/${this.c.copies.length}` : `${this.proofs.length}/4`; }
             get progress() { return { label: this.X(this.step === 'loop' ? 'hud_loop' : 'hud'), text: this.tally }; }

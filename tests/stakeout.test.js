@@ -93,7 +93,7 @@ for (let seed = 0; seed < 60; seed++) {
     }
     else {
         tally.denied++;
-        assert.ok(g.clashed.length === 1 && g.conflicts(x, deal.other)); good(g.clashed[0]); good(g.luNextText());
+        assert.ok(g.clashed.length === 1 && g.conflicts(x, deal.other)); good(g.clashed[0]); assert.ok(g.benchSays().length > 1, 'the old man is silent: ' + g.benchStage); good(g.luNextText());
         const said = g.rule(x, id); assert.ok(!said.ok && !g.out[x]); good(said.text);
     }
     g.menuNPC(x);

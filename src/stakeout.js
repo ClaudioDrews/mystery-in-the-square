@@ -309,8 +309,8 @@
             const r = this.reel, near = at => far(this.p, at) <= 1;
             if (!r || !this.known.smell || this.possible.length === 1 && r.step !== 'out')
                 return super.plan();
-            const ask = (text, x) => ({ text, at: this.ent[x], acts: this.adjacentAll().includes(x) ? [x] : [] });
-            const pick = (text, at) => ({ text, at, acts: near(at) ? ['pick'] : [] });
+            const ask = (text, x) => ({ stage: 'reel', text, at: this.ent[x], acts: this.adjacentAll().includes(x) ? [x] : [] });
+            const pick = (text, at) => ({ stage: 'reel', text, at, acts: near(at) ? ['pick'] : [] });
             if (r.step === 'his' && !this.refusing[r.holder])
                 return ask(T('lead_ask', { who: nm(r.holder) }), r.holder);
             if (r.step === 'out') {
@@ -318,17 +318,17 @@
                 // Nowhere to watch it from, or nobody left to come: it is better taken elsewhere.
                 if (r.empty || flaw && !spot)
                     return pick(T('lead_back'), r.at);
-                return spot ? { text: T('lead_hide'), at: spot } : { text: T(this.staking ? 'lead_waiting' : 'lead_wait'), acts: [T('stake')] };
+                return spot ? { stage: 'reel', text: T('lead_hide'), at: spot } : { stage: 'reel', text: T(this.staking ? 'lead_waiting' : 'lead_wait'), acts: [T('stake')] };
             }
             for (const [y, c] of Object.entries(r.caught))
                 if (c.told && !c.answer)
                     return ask(T('lead_check', { who: nm(y), other: the(c.other) }), c.other);
             if (r.step === 'gone' && r.missed && !r.scent)
-                return { text: T('lead_scent'), at: r.at, acts: far(this.p, r.at) <= CLOSE ? ['sniff'] : [] };
+                return { stage: 'reel', text: T('lead_scent'), at: r.at, acts: far(this.p, r.at) <= CLOSE ? ['sniff'] : [] };
             if (r.step === 'hidden')
                 return pick(T('lead_find', { where: NODES[this.bait.node].locationPhrase }), this.bait);
             if (r.step === 'held' && !r.came.length)
-                return { text: T('lead_leave'), acts: this.hideout(this.p) ? [T('leave')] : [] };
+                return { stage: 'reel', text: T('lead_leave'), acts: this.hideout(this.p) ? [T('leave')] : [] };
             return super.plan();
         }
         // --- the show, or the blank wall

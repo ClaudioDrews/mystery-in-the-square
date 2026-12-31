@@ -41,7 +41,9 @@
     const walk = catalog.walk;
     /** The campaigns, whole (src/campaigns.js). */
     const campaign = catalog.campaign;
-    const api = { interview: id => catalog.interviews?.[id], interrogation: catalog.interrogation, campaign, strange, walk, language, t, regex, talk, tale, told, story, simoes, period, get lead() { return lead; }, set lead(who) { lead = who === 'lu' ? 'lu' : 'claudio'; } };
+    /** What the old man on the bench lets drop, by case and by where the search stands. */
+    const bench = catalog.bench;
+    const api = { bench, interview: id => catalog.interviews?.[id], interrogation: catalog.interrogation, campaign, strange, walk, language, t, regex, talk, tale, told, story, simoes, period, get lead() { return lead; }, set lead(who) { lead = who === 'lu' ? 'lu' : 'claudio'; } };
     if (isNode) module.exports = api;
     else root.Localization = api;
 })(typeof window !== 'undefined' ? window : globalThis);

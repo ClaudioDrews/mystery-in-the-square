@@ -11,11 +11,11 @@
     const { nights: NIGHTS, greet: GREET } = Localization.strange;
     // Where the saucer lies: the lawn by the bust of Dr. Urbano, seen from the path next to it.
     const DISC = { x: 23, y: 17 };
-    // Where the black cat may be sitting: open ground, with nothing in front. Their names are in "cat_spots".
+    // Where Niri, the tuxedo cat, may be sitting: open ground, with nothing in front. Their names are in "cat_spots".
     const SPOTS = [{ x: 7, y: 4 }, { x: 31, y: 5 }, { x: 13, y: 15 }, { x: 28, y: 13 }, { x: 1, y: 21 }, { x: 16, y: 6 }];
-    // On the last night he sits between the saucer and the fountain, where everybody passes, and nothing says a word of it; and where the men in black stand when they cover it.
+    // On the last night she sits between the saucer and the fountain, where everybody passes, and nothing says a word of it; and where the men in black stand when they cover it.
     const HOME = [{ x: 18, y: 15 }, { x: 18, y: 16 }, { x: 18, y: 14 }, { x: 19, y: 16 }];
-    // When it is all over he comes closer, into the picture.
+    // When it is all over she comes closer, into the picture.
     const FAREWELL = [{ x: 22, y: 16 }, { x: 23, y: 16 }, { x: 21, y: 16 }, { x: 21, y: 15 }, { x: 20, y: 15 }];
     const GUARD = [{ x: 24, y: 17 }, { x: 25, y: 17 }, { x: 25, y: 18 }, { x: 24, y: 18 }, { x: 23, y: 16 }];
     // How the saucer looks when each of its nights is over: it leaves only on the third.
@@ -77,7 +77,7 @@
                         occ.add(x + ',' + y);
                 this.items = clues.map((clue, i) => ({ id: 'clue' + i, clue: i, quest: true, kind: clue.kind === 'odd' ? 'quest' : clue.kind, how: i === dig ? 'dig' : 'ground', found: false, node: places[i], witness: witness[i], ...this.cellIn(places[i], occ) }));
                 if (c.men)
-                    // The round one is with the cat, and nobody but he gives it back.
+                    // The round one is with the cat, and nobody but she gives it back.
                     Object.assign(this.items[BALL], { x: null, y: null, how: 'cat' });
                 if (c.play === 'missing') {
                     this.guests = { gato: { ...this.freeOf(HOME, occ), here: true, fed: true }, piloto: { ...pilot, here: true } };
@@ -313,7 +313,7 @@
                             this.ui.update();
                         } }];
             }
-            /** Two have seen the cat and say where; the others have only something to say about it. */
+            /** Two have seen Niri and say where; the others have only something to say about it. */
             askCat(x) {
                 const st = this.story, saw = st.sighted.includes(x), text = this.capital(this.P(`${saw ? 'cat_saw' : 'cat_not'}.${x}`, { place: T('strange.cat_spots')[st.spot] }));
                 st.catAsked.push(x);
@@ -478,7 +478,7 @@
                 const { step, signs, read } = this.story, all = step !== 'look' && step !== 'gather';
                 return { title: this.P('order'), text: read ? this.P('order_text') : this.P('scrap_look'), runes: !read, signs: signs.filter((_, i) => all || this.items.some(o => o.clue === i && o.found)) };
             }
-            /** On the last night he is only there, and nothing points to him, until there is something to read. */
+            /** On the last night she is only there, and nothing points to her, until there is something to read. */
             menuStray(text, q) {
                 const st = this.story, o = [], say = (key, then) => o.push({ label: this.P(key), cost: key === 'page_give' ? 'trade' : undefined, hot: true, fn: () => then(this.P(key)) });
                 if (st.step === 'page' && !st.read)
@@ -842,12 +842,16 @@
             }
             // --- the companion, who knows where the search stands
             luGreeting() { return this.lu.trust < 45 ? super.luGreeting() : this.luNextText(); }
+            /** The next thing to do, in one word. */
+            get stage() {
+                const { step, churu } = this.story, missing = this.hunted.filter(i => !i.found);
+                return step === 'look' ? 'look' : step === 'cat' ? churu ? 'churu' : 'cat' : missing.some(i => i.how === 'men') ? 'men' : missing.some(i => i.x != null) ? 'find' : missing.some(i => i.how === 'cat') ? churu ? 'churu' : 'ball' : this.silent.length ? 'ask' : 'say';
+            }
             luNextText() {
                 if (this.c.play === 'missing')
                     return this.luLast();
-                const { step } = this.story, [who] = this.silent, missing = this.hunted.filter(i => !i.found);
-                const key = step === 'look' ? 'lu_look' : step === 'cat' ? this.story.churu ? 'lu_churu' : 'lu_cat' : missing.some(i => i.how === 'men') ? 'lu_men' : missing.some(i => i.x != null) ? 'lu_find' : missing.some(i => i.how === 'cat') ? this.story.churu ? 'lu_churu' : 'lu_ball' : who ? 'lu_ask' : 'lu_say';
-                return (key === 'lu_find' && this.witnessHint()) || this.P(key, { who: who && nm(who) });
+                const { stage } = this, [who] = this.silent;
+                return (stage === 'find' && this.witnessHint()) || this.P('lu_' + stage, { who: who && nm(who) });
             }
             luLast() {
                 const { step, team } = this.story, item = this.items.find(i => i.id === 'churu'), [who] = this.unasked;
@@ -857,7 +861,12 @@
                     return this.sharing.length ? this.P('lu_say_missing') : this.complete && who ? this.P('lu_ask', { who: nm(who) }) : this.witnessHint() || this.P('lu_scraps');
                 return this.P({ look: 'lu_look_missing', sixth: 'lu_sixth', churu: 'lu_churu2', page: 'lu_page' }[step] || 'lu_home', { place: item && NODES[item.node].locationPhrase });
             }
-            benchSays() { return [this.luNextText().replace(/^"|"$/g, '')]; }
+            get benchStage() {
+                if (this.c.play !== 'missing')
+                    return this.stage;
+                const { step } = this.story;
+                return step !== 'gather' ? step : this.unasked.length ? 'gather' : this.complete ? 'wait' : 'scraps';
+            }
             diary() {
                 const { step } = this.story;
                 const list = [{ title: this.P('d_clues'), lines: this.have.map(({ clue: i }) => [this.clues[i].name, this.look(i)]) }];

@@ -2712,9 +2712,6 @@
     "sundial.next.catador": "\"Seu Platão, the one with the cardboard, is by the pond. He trades things and loves paper with writing. A Monster might do too.\"",
     "sundial.next.tipografo": "\"Seu Inácio, the printer, is over by the Prefeitura. With four numbers in hand, he will give you his.\"",
     "sundial.next.solve": "\"We have all seven! To the sundial. And look at the numbers that were left: they show which way the shadow turns.\"",
-    "sundial.bench.look": "A clock with no hours, in front of the Theatro. Ever seen anything more honest?",
-    "sundial.bench.gather": "Whoever sits all night sees a lot of feet. Ask the ones who are standing.",
-    "sundial.bench.solve": "Down here in the South even shadows turn the other way. Think of that before you set it.",
     "sundial.d_goal": "What is left",
     "sundial.d_have": "Numbers ({have} of 7)",
     "sundial.d_notes": "What they told you",
@@ -2943,7 +2940,6 @@
     "period.lu_show": "\"What you have in your pocket won’t speak by itself. Take it to Simões.\"",
     "period.lu_ask": "\"We have the questions. {who} still has to answer them all.\"",
     "period.lu_say": "\"We have heard everyone. See in the diary who fits all three clues, and let us tell Simões.\"",
-    "period.bench": "That bronze one sat down after me and has already heard more than I have.",
     "strange.hud_pieces": "Pieces",
     "strange.hud_local": "Talks",
     "strange.ask": "Seen anything strange around here?",
@@ -12756,6 +12752,387 @@
           }
         }
       }
+    }
+  },
+  "bench": {
+    "common": {
+      "find": [
+        "What gets lost in this square doesn’t go far. It goes to the ground.",
+        "You have a nose at the other end of that lead. Was it meant as decoration?",
+        "Whoever does nothing all night sees everything. Me, for one, but nobody asked."
+      ]
+    },
+    "crime": {
+      "first": [
+        "Five on the list? I always start by crossing out. It’s the part that isn’t tiring.",
+        "Suspecting everybody gets you as far as suspecting nobody."
+      ],
+      "rule": [
+        "Only one person here needs to make things up. For the others, the truth is less work.",
+        "If three tell the same night and one tells another, I wouldn’t waste time on the three."
+      ],
+      "search": [
+        "You asked, you sniffed, you thought. When were you going to look down?",
+        "Proof is like a coin: whoever dropped it won’t come back to say so."
+      ],
+      "reel": [
+        "A fisherman doesn’t chase the fish. He drops the bait and pretends to admire the view.",
+        "Everybody knows you don’t watch a film standing in the way. Sit down, vanish, wait."
+      ]
+    },
+    "sundial": {
+      "look": [
+        "A clock with no hours, in front of the Theatro. Ever seen anything more honest?",
+        "They stole the time and left the stone. No schooling, that thief."
+      ],
+      "witness": [
+        "Whoever sits all night sees a lot of feet. Ask those who are standing.",
+        "Somebody tripped over what you want. They’re only waiting to be asked about the fall."
+      ],
+      "ground": [
+        "They already told you where. Do you want somebody to bend down for you too?",
+        "Bronze doesn’t grow roots. Leave it long enough, though, and it grows an owner."
+      ],
+      "guri": [
+        "Some people find a thing and don’t give it back: they make an offer.",
+        "Look for the face that means business. The face is bigger than the business."
+      ],
+      "catador": [
+        "Paper with writing on it is worthless. Ask somebody who lives off paper.",
+        "Not everything in this square can be bought. Some things are only swapped."
+      ],
+      "tipografo": [
+        "A man who spent his life reading backwards wouldn’t leave that on the ground.",
+        "What you found has letters on its back. Show them to somebody who knows letters."
+      ],
+      "solve": [
+        "Down here even the shadow walks backwards. Think about that before you put it together.",
+        "Keeping it all in your pocket doesn’t make a clock. It makes a weight."
+      ]
+    },
+    "period": {
+      "sit": [
+        "That bronze fellow sat down after me and has already heard more than I have.",
+        "There’s a bench over there with a free seat beside a man who never gets up."
+      ],
+      "show": [
+        "An old thing in a pocket is just an old thing. It wants somebody to tell the story.",
+        "Show that to the bronze one. He has a hundred years of patience. I haven’t a hundred minutes."
+      ],
+      "ask": [
+        "They waited over a hundred years for a question. And here you are, making it last.",
+        "The dead are in no hurry. But they don’t like being skipped either."
+      ],
+      "say": [
+        "You’ve heard them all. Now read what you wrote down; bad handwriting is evidence too.",
+        "Whoever fits two proofs almost fits. Almost never put anybody away."
+      ]
+    },
+    "sapos": {
+      "listen": [
+        "When somebody has rehearsed a story, it’s polite to let it finish. It’s also smart.",
+        "Sad story, low voice, good perfume. I’ve paid many a bill for less."
+      ],
+      "probe": [
+        "A memorised lie only knows one road. Ask about the shortcut.",
+        "Nobody rehearses the answer to the silly question."
+      ],
+      "ask": [
+        "She said too much. Somebody in this square knows the subject and is dying to be consulted.",
+        "Storytellers always leave a loose thread. Take it to somebody who sews."
+      ],
+      "show": [
+        "You have the answer on you, and you’re spending it on a park bench.",
+        "Truth creases when you keep it in a pocket. Go and deliver it."
+      ],
+      "invite": [
+        "An invitation that good is answered with a prior engagement. A made-up one will do.",
+        "Some people were only ever saved by an inconvenient interruption."
+      ],
+      "truth": [
+        "The stories are over. Now comes the hard part, which has no trimmings.",
+        "When the lying gets tired, it’s worth staying a little longer."
+      ]
+    },
+    "amarelo": {
+      "gather": [
+        "I own a watch. Plenty of people here ought to as well. Check.",
+        "Some people talk pretty because they’re scared. And some don’t even know what time it is."
+      ],
+      "stage": [
+        "Bad theatre only ends when somebody does what wasn’t in the script.",
+        "I left after the first act. Reading it to the last line is quite enough."
+      ]
+    },
+    "quarta": {
+      "wait": [
+        "Predictions are like buses: they don’t come because you’re looking.",
+        "I’ve always found punctual destiny suspicious."
+      ],
+      "track": [
+        "Fate leaves no mess. People do. Go and look.",
+        "The miracle scared everybody, and nobody looked at the ground under it."
+      ],
+      "ask": [
+        "A miracle with fingerprints. All you need is the finger.",
+        "Watch people. The body never agrees its story with the mouth."
+      ],
+      "say": [
+        "Three clues, one person. Even I can do that sum, and I hate sums.",
+        "You wrote it all down. It’s the reading nobody wants to do."
+      ]
+    },
+    "joia": {
+      "hear": [
+        "Everybody saw the same thing. I’ve never seen everybody see the same thing.",
+        "Around here, certainty is what’s left when the details run out."
+      ],
+      "detail": [
+        "There’s one person everybody talks about and nobody talks to.",
+        "Conversation moves better with sweets in hand. I’ve seen secrets go for a quindim."
+      ],
+      "find": [
+        "They saw the woman run and can’t say what she looks like. Have you looked?",
+        "Whoever loses something in the square loses a piece of the answer too."
+      ],
+      "show": [
+        "Go back and tell them their story has a hole. Notice who brings a needle.",
+        "Honest people get it wrong and shrink. The other kind get it wrong and improve."
+      ]
+    },
+    "favores": {
+      "favour": [
+        "Nobody is that kind on a Thursday. Accept, and notice who leaves their post.",
+        "A small favour is a wide door."
+      ],
+      "deliver": [
+        "Parcel in hand, chatting on a bench. Somebody is waiting.",
+        "Take it already. And on the way back, count the corners."
+      ],
+      "hunt": [
+        "A square has four corners. Running away only takes one.",
+        "Whoever leaves makes a gap. Sometimes somebody fills it. Sometimes not."
+      ],
+      "corner": [
+        "Four minus three. Take your time, I’ll wait.",
+        "You already know which ways she won’t go. The rest is geography."
+      ]
+    },
+    "tenda": {
+      "0": [
+        "If they wait for you where you said you’d be, the mistake was saying it. Or going.",
+        "Tell everybody where you’re going. Then get lost."
+      ],
+      "1": [
+        "Lying only works once on a better liar.",
+        "When everybody expects a lie, there’s one very old hiding place left."
+      ],
+      "2": [
+        "Your dog never says where he’s going. That’s why nobody waits for him.",
+        "Try going where not even you know. Somebody on four legs does."
+      ],
+      "last": [
+        "Five stories, all pretty. The true one is usually the one that doesn’t choose.",
+        "She has waited long enough. Tonight, you’re the late one."
+      ]
+    },
+    "mestre": {
+      "ask": [
+        "Some people here still have three questions coming. It’s the questions that are odd.",
+        "Ask with a straight face. Nonsense said seriously becomes an interrogation."
+      ],
+      "emi": [
+        "Two people choked on an answer. For choking, one calls a doctor.",
+        "There’s a professional eating barbecue around here. Give him some work."
+      ],
+      "say": [
+        "Three scenes and a description. All that’s missing is saying the name to its owner’s face.",
+        "Whoever didn’t answer isn’t hiding everything. Only what’s missing."
+      ],
+      "finale": [
+        "Every story has a written ending. A player is somebody who hasn’t read it.",
+        "The chorus is at the fountain, waiting for the ending. Disappoint them."
+      ]
+    },
+    "jarras": {
+      "meet": [
+        "A man in a leather jacket is coming to save the city. Hold on to your wallet.",
+        "You never need to look for a salesman. He finds you."
+      ],
+      "pitch": [
+        "It uses no power and no water. Ask what it does use.",
+        "Let him talk. A happy salesman will even tell you what’s wrong with it."
+      ],
+      "grass": [
+        "The grass moved, and there’s no wind tonight. I’d stay close. You, I mean.",
+        "Mushrooms that come up overnight: what’s the hurry?"
+      ],
+      "emi": [
+        "You saw something you can’t explain. There’s a doctor who plays with that on Thursdays.",
+        "Don’t keep that to yourself. Tell somebody who is paid to listen."
+      ],
+      "place": [
+        "The pond never was green at night. Nor by day, if you look closely.",
+        "The island is lit and the rest of the square is going dark. What a coincidence."
+      ],
+      "net": [
+        "Nobody thinks alone these days. Not even machines. Look for how it makes conversation.",
+        "A white root is no root. Your dog knew already."
+      ],
+      "contract": [
+        "Flowers don’t need small print. Those have some.",
+        "A man in love carries everything wrong, even documents."
+      ],
+      "wait": [
+        "There are more and more free benches here. Ask where people go when they get up.",
+        "Talk to whoever is still here. That’s the word: still."
+      ],
+      "test": [
+        "To know if anybody’s home, you knock. The doctor knows how.",
+        "Suspecting proves nothing. Ask for a test from somebody who invents them."
+      ],
+      "word": [
+        "Say some nonsense nobody else would. Then wait and see who repeats it.",
+        "You test a secret by telling just one person."
+      ],
+      "read": [
+        "You spoke in one corner. Now go and listen in the other.",
+        "Good gossip gets there before you do. Go and see if it has."
+      ],
+      "accuse": [
+        "You have it all, and you’re telling a bench. The owner of the business is standing.",
+        "Whoever sells the future hates to hear the contract read aloud."
+      ],
+      "loop": [
+        "Ever met somebody who only listens to himself? Forgets everything within a week.",
+        "Run. I’ll mind the bench."
+      ]
+    },
+    "firma": {
+      "follow": [
+        "A man in a suit who comes out of the ground goes back too. See where, and keep quiet.",
+        "Whoever spends the night here has seen a lid open. Somebody only has to ask."
+      ],
+      "wait": [
+        "A good round ends where it began. Your sum is nearly closed.",
+        "That’s notaries for you: find the right window, then sit and wait."
+      ],
+      "boss": [
+        "The one with the stamp is here. Speak now; later there’s a queue.",
+        "When the boss shows up, it’s serious. Or they’re out of coffee."
+      ]
+    },
+    "maranhao": {
+      "before": [
+        "Take a walk. Standing still on ground that knocks isn’t healthy.",
+        "Three knocks under the square. I don’t open to anybody."
+      ],
+      "gather": [
+        "Somebody is gone and the square has turned far too polite. Be suspicious.",
+        "Three things were left behind. People who work in a hurry don’t sweep up."
+      ],
+      "who": [
+        "Three copies and a stamp. Ordinary crooks don’t waste ink.",
+        "Think of who would take a person and still ask for a signature."
+      ],
+      "meet": [
+        "There’s a very polite gentleman waiting with papers. I’d rather have a mugger.",
+        "Talk to him, but leave the pen in your pocket."
+      ],
+      "read": [
+        "Small print is where they keep the big print.",
+        "I signed something without reading it in 1974. I’m still sitting here."
+      ],
+      "arms": [
+        "Those people have bothered half the square. The other half just hasn’t said so.",
+        "Against paper, only paper. Or somebody with a good memory and a grudge."
+      ],
+      "deal": [
+        "Cross out what bites. What only barks, leave.",
+        "Now you know where each line hurts. So does he. Off you go."
+      ]
+    },
+    "balao": {
+      "look": [
+        "A balloon with a door. In my day a balloon had a child crying under it.",
+        "Everybody is looking at the sky, and the thing is on the lawn."
+      ],
+      "cat": [
+        "A book nobody can read wants a reader who pretends not to know how.",
+        "Your companion has more treats than sense in those pockets."
+      ],
+      "churu": [
+        "There are two green lamps around here that use no power.",
+        "Looking is no use: she lets herself be found. Ask who has had the honour."
+      ],
+      "ask": [
+        "Small talk is a hard exam. You pass if you were born here. Studying can go badly wrong.",
+        "Ask about mate, football, sweets. Nobody lies about those. They only get them wrong."
+      ],
+      "say": [
+        "Somebody here learnt the city from a leaflet. The diary will show you who.",
+        "Two slips in one conversation isn’t absent-mindedness. It’s an accent."
+      ]
+    },
+    "homens": {
+      "look": [
+        "They put tape around it. That’s how you announce there’s nothing to see.",
+        "Something is missing from that balloon. Besides shame."
+      ],
+      "men": [
+        "Dark glasses at night: either a musician, or he has something of yours.",
+        "They like a signature. And, by the look of them, anything that gives them a kick."
+      ],
+      "ball": [
+        "One piece is held by somebody without hands. And she doesn’t work for free.",
+        "Your companion knows what currency she takes."
+      ],
+      "churu": [
+        "You have the payment. Now find the creditor, who only shows up when she likes.",
+        "Two green eyes, a tuxedo and no hurry. Somebody saw her go by."
+      ],
+      "ask": [
+        "A lost piece knows its owner before the owner says a word.",
+        "Don’t watch who answers. Watch what’s in your hand."
+      ],
+      "say": [
+        "The things have already told you who it is. It’s people who complicate matters.",
+        "The men in black can read a diary too. Get moving."
+      ]
+    },
+    "sinais": {
+      "look": [
+        "Somebody is drinking mate beside a flying saucer. And people ask why I never leave this bench.",
+        "Poncho, no disguise. The most honest soul in the square. Go and say good evening."
+      ],
+      "gather": [
+        "Eight conversations, and you brought company. Share them out; there’s no medal.",
+        "Forty years here and nobody noticed. I did, but nobody asked me."
+      ],
+      "scraps": [
+        "The wind in this square takes nothing away. It only moves it around.",
+        "Torn paper: somebody stepped on it, somebody saw. Always the same five."
+      ],
+      "wait": [
+        "Your share is done. Now for the one who talks more.",
+        "Sit down. Other people’s interviews always seem longer."
+      ],
+      "sixth": [
+        "If nobody got it wrong, it was the question that was wrong.",
+        "Whoever comes running with a mate in hand has something serious to say."
+      ],
+      "churu": [
+        "A good translator charges in advance. The payment is on the ground.",
+        "Your dog has found it already, and is ashamed of wanting it."
+      ],
+      "page": [
+        "So many questions for people. Nobody asked the one washing a paw in the middle of the way.",
+        "Between the saucer and the fountain somebody has been waiting a long time. And is hungry."
+      ],
+      "home": [
+        "So that was it. Forty years sharing a square, and not one meow of goodbye.",
+        "Go and say goodbye. I don’t care for it. I’ll stay here."
+      ]
     }
   }
 }
