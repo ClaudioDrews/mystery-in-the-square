@@ -49,12 +49,12 @@ CI runs the tests and builds the page; `.github/workflows/pages.yml` builds and 
 
 ## Gameplay and localization conventions
 
-- The player-facing Normal and Advanced modes correspond to the internal IDs `mvp` and `advanced`. The historical v15 fixtures use `avancado` for Advanced; the regression runner maps this to `advanced`.
+- Every current case is played in the one mode, `mvp`. The engine and the regression fixtures still know the old `advanced` mode (`avancado` in the v15 fixtures), which changes nothing for the player.
 - Use English for implementation identifiers, comments and internal protocol fields.
 - `L(key)` resolves player-facing messages. `R(key)` resolves language-specific regular expressions. See `src/localization.js` for the exact API.
 - Update both catalogs together, preserving matching keys, interpolation variables and rule identifiers.
 - Keep canonical facts independent of display text. Model response fields and enumerated values use English in both locales.
-- Preserve proper names and stable legacy IDs. All 41 cases are bilingual. A challenge code selects the case, lead, mode and seed.
+- Preserve proper names and stable legacy IDs. All 41 cases are bilingual. A challenge code selects the case, lead and seed.
 
 ## AI integration
 
