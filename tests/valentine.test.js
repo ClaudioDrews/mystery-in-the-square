@@ -109,7 +109,7 @@ function play(seed, { skill = 1, gifts = true, ask = false, wrong = false, check
             if (gifts) {
                 // Nothing left to do: the next lamp does not keep him waiting.
                 assert.ok(g.stuck, 'something could still be done'); const lit = g.litCount(); hurried++;
-                for (let i = 0; i <= V.HURRY.out && !g.over && g.litCount() === lit; i++) { ui.closeDialog(); g.idle(); }
+                for (let i = 0; i <= V.HURRY.stuck.out && !g.over && g.litCount() === lit; i++) { ui.closeDialog(); g.idle(); }
                 assert.ok(g.over || g.litCount() < lit); ui.closeDialog(); continue;
             }
             break;
@@ -223,6 +223,16 @@ for (let seed = 1; seed <= 40; seed++) {
     assert.deepEqual(g.bag.map(b => b.id), [...all, lead === 'lu' ? 'churu' : 'biscuit']); g.bag.forEach(b => { ok(b.name); ok(b.use ? b.act : b.note); });
     assert.ok(!g.stuck); g.bag.find(b => b.id === g.story.right).use();
     assert.ok(g.story.scents.includes(g.story.right) && !g.bag.some(b => b.id === g.story.right));
+}
+// With one person left to ask the goal says who, and the lamps do not stop; with nothing left the night is over by itself.
+{
+    const set = () => { const g = begin(16), st = g.story; g.ui.closeDialog(); g.items.forEach(i => { if (i.clue) i.found = true; }); [...BOTTLES, 'dog'].forEach(b => { st.asked['used:' + b] = true; });
+        Object.assign(st, { biscuit: true, round: st.rounds.length, points: 80, done: Object.keys(DEEDS).filter(d => d !== 'confront') }); return g; };
+    const lamps = (g, most) => { const lit = g.litCount(); for (let i = 0; i < most && !g.over && g.litCount() === lit; i++) { ui0(g); g.idle(); } return g.over || g.litCount() < lit; }, ui0 = g => g.ui.closeDialog();
+    let g = set(); assert.ok(g.cornered && !g.stuck && g.goal.includes(nm(g.unasked)) && g.landmark.name === nm(g.unasked));
+    for (let i = 0; i < 4; i++) assert.ok(lamps(g, V.HURRY.cornered.out + 1)); assert.ok(g.over && !g.ui.result.win, 'one lamp after the other');
+    g = set(); g.story.done.pop(); g.story.points = 73; g.items.find(i => i.clue === 'dog').found = false; g.story.done = g.story.done.filter(d => d !== 'dog'); g.monster = 1; g.en = 0;
+    ui0(g); g.idle(); assert.ok(!g.over && !g.cornered, 'there is still something to drink'); g.monster = 0; g.idle(); assert.ok(g.over && !g.ui.result.win, 'nothing left to hope for');
 }
 // Everything the player reads is spoken to the right friend, of the right ghost.
 {

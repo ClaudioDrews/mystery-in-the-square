@@ -10517,6 +10517,8 @@
           "tip_dance": "\"Tu tem um schnauzer. Ela tem duzentos anos e nunca viu um schnauzer dançar. Pensa.\"",
           "tip_confront": "\"Fala mal dela para os que tão na fila, e escuta bem o que eles respondem. Todos têm a mesma cara. Vai ver têm a mesma frase.\"",
           "tip_none": "\"Não tem mais truque. Agora é conversa. Olha o gesto dela antes de abrir a boca.\"",
+          "goal_ask": "Conversa com {who}, que está na fila de {dear}",
+          "goal_wait": "Espera um pouco: mais alguém vai entrar na fila",
           "hurry": "As lâmpadas piscam antes da hora. Alguém mais vai entrar na fila, e {dear} já ensaia a frase.",
           "bag_wait": "Para entregar quando {dear} estiver por perto.",
           "bag_treat": "Biscoito em forma de osso",

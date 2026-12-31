@@ -26,8 +26,9 @@
     const SPIRITS = ['atriz', 'soprano', 'vedete']; // drawn as ghosts; tonight they cost nothing
     const LADY = 'cavendish', GENT = 'casanova';
     const EXIT = { beat: 2, beats: 10 }; // the lost night: calls of aftermath() to a cell, and until whoever is left is gone too
-    // With nothing left to do but wait for more people to be taken, the next lamp hurries: calls of idle() until it flickers, and until it is out.
-    const HURRY = { flickers: 4, out: 12 };
+    // With nothing left to do but wait for more people to be taken, or with only one of them left to ask, the next lamp
+    // hurries: calls of idle() (0.7 s each) until it flickers, and until it is out.
+    const HURRY = { stuck: { flickers: 4, out: 12 }, cornered: { flickers: 30, out: 42 } };
     const LINGER = 4; // steps of the walk that the companion stays beside the player after the first scene
     const LAUGH = 9; // calls of idle() that the two friends go on laughing
     const SIDES = [[1, 0], [-1, 0], [0, 1], [0, -1]];
@@ -302,7 +303,7 @@
             /** The most that can still be reached. */
             get best() {
                 const { points, done, lost } = this.story;
-                return points + this.linesLeft * LINE + Object.keys(DEEDS).filter(d => !done.includes(d) && !lost.includes(d)).reduce((n, d) => n + DEEDS[d], 0);
+                return points + this.linesLeft * LINE + Object.keys(DEEDS).filter(d => !done.includes(d) && !lost.includes(d) && !(d === 'dog' && this.tired)).reduce((n, d) => n + DEEDS[d], 0);
             }
             get won() { return this.story.points >= WIN; }
             /** A mistake costs charm, sanity and energy, and the night when it can no longer be won. */
@@ -323,26 +324,38 @@
             get gifts() { return ['bouquet', 'note'].filter(d => this.holds(d) && !this.did(d)); }
             get offers() { return this.gifts.length > 0 || this.story.scents.length > 0 || this.story.biscuit && !this.did('dance') || this.story.promises.length >= PROMISES && !this.did('confront'); }
 
-            /** Nothing left to say, to find or to give: only somebody else who is taken can help, once more lamps are out. */
-            get stuck() {
-                const { fallen, asked, lost, right, biscuit } = this.story;
+            /** What is buried stays there without the strength to hold the leash, and nothing left to drink. */
+            get tired() { return !this.holds('dog') && !this.affords('sniff') && !this.monster; }
+            /** Nothing left to say, to find or to give: only the same promise can still be heard once more. */
+            get cornered() {
+                const { lost, right, biscuit } = this.story;
                 if (this.over || this.parted || this.won || this.offers || this.canTalk)
                     return false;
-                const wanted = [...['bouquet', 'note', 'dog'].filter(d => !this.did(d)), ...this.did('perfume') || lost.includes('perfume') ? [] : [right]];
-                return !wanted.length && (biscuit || this.did('dance')) && (this.did('confront') || !fallen.some(x => this.idol(x) === this.dear && !asked['denounce:' + x]));
+                const open = d => !this.did(d) && !lost.includes(d) && !(d === 'dog' && this.tired);
+                return !['bouquet', 'note', 'dog', 'perfume'].some(open) && (biscuit || this.did('dance'));
             }
-            /** The lamps wait for whoever is not getting anywhere, but not for whoever has nothing left to do. */
-            pace(dt) { if (!this.stuck) super.pace(dt); }
+            /** Whoever is in the line and has not been asked yet, the closest one first. */
+            get unasked() { return this.story.fallen.filter(x => this.idol(x) === this.dear && !this.story.asked['denounce:' + x]).sort((a, b) => far(this.at(a), this.p) - far(this.at(b), this.p))[0]; }
+            /** Not even that: somebody else has to be taken first, once more lamps are out. */
+            get stuck() { return this.cornered && (this.did('confront') || !this.unasked); }
+            /** The lamps wait for whoever is not getting anywhere, but not for whoever has nearly nothing left to do. */
+            pace(dt) { if (!this.cornered) super.pace(dt); }
+            /** With one way left, or none, the lamps go out one after the other; and without any the night ends at once. */
             hurry() {
                 const st = this.story, { blackout } = this.w, next = E.QUADS.filter(q => !this.dark[q]).sort((a, b) => blackout[a] - blackout[b])[0];
-                if (!this.stuck)
+                if (!this.parted && !this.won && this.best < WIN)
+                    return this.lose('cold');
+                if (!this.cornered) {
                     st.idle = 0;
-                else if (++st.idle === HURRY.flickers) {
+                    return;
+                }
+                const { flickers, out } = HURRY[this.stuck ? 'stuck' : 'cornered'];
+                if (++st.idle === flickers) {
                     blackout[next] = Math.min(blackout[next], this.min + 2);
                     this.ui.log(this.X('hurry'), 'warn');
                     this.ui.update();
                 }
-                else if (st.idle >= HURRY.out) {
+                else if (st.idle >= out) {
                     st.idle = 0;
                     this.accelerate();
                     this.ui.update();
@@ -351,7 +364,7 @@
 
             // --- where the night stands
             get hint() { return this.parted ? 'tell' : this.won ? 'date' : this.offers ? 'give' : this.canTalk ? 'court' : 'deed'; }
-            get goal() { return this.X('goal_' + this.hint); }
+            get goal() { return this.cornered ? this.stuck ? this.X('goal_wait') : this.X('goal_ask', { who: nm(this.unasked) }) : this.X('goal_' + this.hint); }
             get tally() { return `${this.story.points}/${WIN}`; }
             /** The man of bronze reads from the books of others tonight, and what he picks fits the mood the ghost will be in, or
              *  what the night asks for. Each of the readings can be listened to once; only the first one rests. */
@@ -371,10 +384,11 @@
                     this.heard.push(id);
                 return `“${text}”\n— ${by}`;
             }
-            nextLead() { return this.over || this.step === 'laughing' ? '' : this.goal + (this.hint === 'deed' ? '' : this.bearing(this.goalAt)); }
+            nextLead() { return this.over || this.step === 'laughing' ? '' : this.goal + (this.hint === 'deed' && (!this.cornered || this.stuck) ? '' : this.bearing(this.goalAt)); }
             /** Whom the goal is about: the ghost and, when there is a date, the companion, who has to hear of it. */
-            get goalAt() { return this.parted ? this.ent.lu : this.guests[this.dear]; }
-            get landmark() { const { x, y } = this.goalAt; return { x, y, name: nm(this.parted ? 'lu' : this.dear) }; }
+            get goalOf() { return this.parted ? 'lu' : this.cornered && !this.stuck ? this.unasked : this.dear; }
+            get goalAt() { return this.at(this.goalOf); }
+            get landmark() { const { x, y } = this.goalAt; return { x, y, name: nm(this.goalOf) }; }
             get noScent() { return this.X('no_scent'); }
 
             // --- the conversation
