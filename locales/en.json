@@ -10385,11 +10385,17 @@
             ],
             [
               "",
-              "Lá adiante, Casanova beija a mão de Lu e sai quase correndo. Ele e a Lady se cruzam na esquina, sem se olhar, cada um com pressa de ser feliz."
+              "Ela te dá as costas e vai embora sozinha, sem fila. Lá adiante, Casanova beija a mão de Lu e sai quase correndo para o outro lado."
             ],
             [
               "",
-              "Atrás fica a fila, de ombros caídos. Alguém funga. O sorriso vai saindo dos rostos devagar, como maquiagem."
+              "Quem estava na fila fica, de ombros caídos. Alguém funga. O sorriso vai saindo dos rostos devagar, como maquiagem."
+            ]
+          ],
+          "tell": [
+            [
+              "C",
+              "Ela vai me esperar à meia-noite."
             ],
             [
               "L",
@@ -10397,7 +10403,7 @@
             ],
             [
               "C",
-              "No bondinho do Laranjal. À meia-noite."
+              "No bondinho do Laranjal."
             ],
             [
               "L",
@@ -10410,13 +10416,37 @@
             [
               "L",
               "Na estação do metrô de Pelotas. Na plataforma dois."
+            ],
+            [
+              "C",
+              "Pelotas não tem metrô."
+            ],
+            [
+              "L",
+              "Ele quis saber se a plataforma dois é coberta. Eu disse para ele levar um guarda-chuva."
+            ],
+            [
+              "",
+              "Tu tenta ficar sério. {lu} também. Não dura dois segundos."
             ]
+          ]
+        },
+        "broken": {
+          "cavendish": [
+            "“Ela foi embora. Nem olhou para trás. Eu olhei por nós dois.”",
+            "“Ela disse que eu era o único. Era o que ela dizia, não era? Para todos.”",
+            "“Eu vou ficar bem. Só não hoje.”"
+          ],
+          "casanova": [
+            "“Ele foi embora correndo. De mim ninguém corria desde o ginásio.”",
+            "“Tinha um cabelo tão bonito. Pena que tinha o resto.”",
+            "“Passa. Da outra vez também passou. Levou onze anos, mas passou.”"
           ]
         },
         "end": {
           "win": [
             "Dois corações na plataforma dois",
-            "Pelotas não tem metrô. Tu te apoia num poste, {lu} se apoia em ti, e os dois riem até o Christopher sentar para esperar.",
+            "Tu te apoia num poste, {lu} se apoia em ti, e os dois riem até o Christopher sentar para esperar.",
             "O pessoal volta aos poucos. Endireita as costas, procura os óculos, pergunta que horas são. Ninguém comenta nada. Alguém ainda suspira, mas pode ser do frio.",
             "{lu}: \"E se eles se encontrarem no caminho?\" Tu pensa nisso. Dois fantasmas perdidos, bem vestidos, sem ninguém para impressionar. \"Aí\", tu diz, \"eu acho que dá certo.\""
           ],
@@ -10488,6 +10518,14 @@
           "tip_confront": "\"Fala mal dela para os que tão na fila, e escuta bem o que eles respondem. Todos têm a mesma cara. Vai ver têm a mesma frase.\"",
           "tip_none": "\"Não tem mais truque. Agora é conversa. Olha o gesto dela antes de abrir a boca.\"",
           "bench_again": "Ele já está com outro livro aberto. Marcou a página com o dedo de bronze.",
+          "goal_tell": "Conta para {lu} do encontro",
+          "they_leave": "Lady Cavendish e Casanova vão embora, cada um para um lado. A fila se desfaz.",
+          "leaves_cavendish": "“Meia-noite, no bondinho. Não se atrase. Eu nunca disse isso a ninguém.”",
+          "leaves_casanova": "“Perdão, meu caro, tenho um compromisso. Um só! Que sensação curiosa.”",
+          "tell_open": "\"O meu saiu quase correndo. E a tua? Por que tu tá com um leque?\"",
+          "tell": "“Marquei um encontro.”",
+          "laugh_lu": "“Ha ha ha! O bondinho!”",
+          "laugh_me": "“Ha ha! Plataforma dois!”",
           "near_cavendish": "Uma luz verde, um perfume, e por um instante tu esquece o que ia dizer.",
           "near_casanova": "Uma luz amarela, um sorriso, e por um instante tu ajeita a gola sem saber por quê.",
           "call_cavendish": "“Mais um? Ponha-se na fila, querido.”",

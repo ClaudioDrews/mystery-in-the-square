@@ -16,14 +16,16 @@
     const PROMISES = 3; // how many have to repeat the same promise before the ghost can be told of it
     const FIRST = 2; // of each side, already taken when the night begins
     // The walk of the two ghosts: calls of idle() to a cell (as the companion's), how many cells from the player they stop and
-    // wait, for how many steps they wait for whoever lags behind, and for how many they rest in each place.
-    const WALK = { beat: 3, waits: 3, holds: 2, rest: [6, 12] };
+    // wait, for how many steps they wait for whoever lags behind, for how many they rest in each place,
+    // and how many they take before they vanish, once they leave.
+    const WALK = { beat: 3, waits: 3, holds: 2, rest: [6, 12], away: 8 };
     const BOTTLES = ['violeta', 'laranja', 'tabaco'];
     // The regulars and who else is drawn: six men and six women in all.
     const MEN = { always: ['bento', 'fiscal', 'guri', 'leitor'], drawn: ['gauderio', 'vigia', 'herdeiro', 'ramiro', 'flavio', 'menendez'], many: 2 };
     const WOMEN = { always: ['tereza'], drawn: ['doceira', 'irma', 'carmen', 'noemia', 'atriz', 'soprano', 'vedete'], many: 5 };
     const SPIRITS = ['atriz', 'soprano', 'vedete']; // drawn as ghosts; tonight they cost nothing
     const LADY = 'cavendish', GENT = 'casanova';
+    const LAUGH = 9; // calls of idle() that the two friends go on laughing
     const SIDES = [[1, 0], [-1, 0], [0, 1], [0, -1]];
     const beside = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1;
     const BED = { x: 6, y: 6 }; // beside the flower bed of the column of Yolanda
@@ -41,8 +43,9 @@
             X(key, values) { return super.X(key, { dear: nm(this.dear), other: nm(this.other), ...values }); }
             /** Candles are lit where the lamps go out: the dark hides nobody and wears nobody down. */
             get candles() { return true; }
+            at(x) { return x === 'me' ? this.p : super.at(x); }
             visible(x) { const at = this.at(x); return !!at && at.here !== false; }
-            get omen() { return { ...super.omen, fallen: this.story.fallen, courted: Math.min(1, this.story.points / WIN), show: this.sceneBusy && this.story.show || null }; }
+            get omen() { return { ...super.omen, fallen: this.story.fallen, courted: Math.min(1, this.story.points / WIN), show: this.laughs ? 'laugh' : this.sceneBusy && this.story.show || null }; }
             /** Christopher dances around the Lady, Niri goes to and fro at the feet of Casanova: only while their scene is read. */
             playScene(lines, who) {
                 this.story.show = lines !== this.c.scenes.dance ? null : this.dear === GENT ? 'niri' : 'dance';
@@ -78,11 +81,11 @@
             }
             /** The companion goes with the ghost that is not the player's, first of the line. */
             luStroll() {
-                if (++this.lu.beat % WALK.beat || this.sceneBusy)
+                if (++this.lu.beat % WALK.beat || this.sceneBusy || ['telling', 'laughing'].includes(this.step))
                     return;
                 const before = this.whereabouts;
                 this.eased = new Set(); // who has already made room in this step
-                [LADY, GENT].forEach(x => this.march(x));
+                [LADY, GENT].forEach(x => this.parted ? this.depart(x) : this.march(x));
                 if (this.whereabouts !== before)
                     this.ui.update();
             }
@@ -121,7 +124,7 @@
             }
             /** Without another way, somebody who still stands there free makes room. */
             without(full, people) { const rest = new Set(full); people.forEach(o => rest.delete(this.k(this.at(o)))); return rest; }
-            get free() { return this.crowd.filter(x => !this.fallen(x) && !this.eased.has(x)); }
+            get free() { return this.crowd.filter(x => (this.parted || !this.fallen(x)) && !this.eased.has(x)); }
             /** One of them steps to a cell, and whoever was there and is free changes places. */
             pass(x, to) {
                 const at = this.at(x), from = { x: at.x, y: at.y }, other = this.free.find(o => this.k(this.at(o)) === this.k(to));
@@ -200,6 +203,17 @@
                     before = at;
                 }
             }
+            /** With a date to keep, each of the two goes off alone to a side of its own, and fades on the way. */
+            depart(x) {
+                const g = this.guests[x], state = this.story.march[x], side = x === LADY ? 0 : E.W - 1;
+                if (!g.here)
+                    return;
+                const to = (state.gone = (state.gone || 0) + 1) <= WALK.away && this.stepTo(g, c => c.x === side, this.without(this.crowded, this.free));
+                if (to)
+                    this.pass(x, to);
+                else
+                    g.here = false;
+            }
             /** The next place to be seen at: with light, if there is any, and not where the other one is or goes. */
             whereTo(x) {
                 const o = x === LADY ? GENT : LADY, at = this.guests, not = [E.nodeAt(at[x].x, at[x].y), E.nodeAt(at[o].x, at[o].y), this.story.march[o].goal];
@@ -208,6 +222,8 @@
             }
             /** Close to either of them the head goes light: a little sanity, and again only after some minutes away. */
             meetApparitions() {
+                if (this.parted)
+                    return;
                 const left = this.story.left = this.story.left || {}; // when he went away from each; null beside it
                 for (const x of [LADY, GENT]) {
                     if (far(this.guests[x], this.p) > NEAR.cells) {
@@ -221,6 +237,8 @@
             }
             /** A sector goes dark: one more man and one more woman, and the ghosts go where there is light. */
             blackout(q) {
+                if (this.parted)
+                    return;
                 const gone = ['men', 'women'].map(side => this.story[side].find(x => !this.fallen(x))).filter(Boolean);
                 this.story.fallen.push(...gone);
                 super.blackout(q);
@@ -273,14 +291,14 @@
             get offers() { return this.gifts.length > 0 || this.story.scents.length > 0 || this.story.biscuit && !this.did('dance') || this.story.promises.length >= PROMISES && !this.did('confront'); }
 
             // --- where the night stands
-            get hint() { return this.won ? 'date' : this.offers ? 'give' : this.canTalk ? 'court' : 'deed'; }
+            get hint() { return this.parted ? 'tell' : this.won ? 'date' : this.offers ? 'give' : this.canTalk ? 'court' : 'deed'; }
             get goal() { return this.X('goal_' + this.hint); }
             get tally() { return `${this.story.points}/${WIN}`; }
             /** The man of bronze reads from the books of others tonight, and what he picks fits the mood the ghost will be in, or
              *  what the night asks for. Each of the readings can be listened to once; only the first one rests. */
             get bench() {
                 const { rounds, round, done } = this.story, mood = ([act, i]) => this.c.rounds[act][i].mood;
-                const about = this.hint === 'court' ? this.now.mood : this.hint === 'give' ? 'deed' : this.hint, pool = this.c.quotes[about];
+                const about = this.hint === 'court' ? this.now.mood : { give: 'deed', tell: 'date' }[this.hint] || this.hint, pool = this.c.quotes[about];
                 // The same mood again, or another deed: another book, if there is one.
                 const past = about === 'deed' ? done.length : about === 'date' ? 0 : rounds.slice(0, round).filter(r => mood(r) === about).length;
                 const n = (this.w.seed + past) % pool.length, { says, says_lu } = pool[n];
@@ -294,8 +312,10 @@
                     this.heard.push(id);
                 return `“${text}”\n— ${by}`;
             }
-            nextLead() { return this.over ? '' : this.goal + (this.hint === 'deed' ? '' : this.bearing(this.guests[this.dear])); }
-            get landmark() { const { x, y } = this.guests[this.dear]; return { x, y, name: nm(this.dear) }; }
+            nextLead() { return this.over || this.step === 'laughing' ? '' : this.goal + (this.hint === 'deed' ? '' : this.bearing(this.goalAt)); }
+            /** Whom the goal is about: the ghost and, when there is a date, the companion, who has to hear of it. */
+            get goalAt() { return this.parted ? this.ent.lu : this.guests[this.dear]; }
+            get landmark() { const { x, y } = this.goalAt; return { x, y, name: nm(this.parted ? 'lu' : this.dear) }; }
             get noScent() { return this.X('no_scent'); }
 
             // --- the conversation
@@ -329,6 +349,8 @@
             menuGuest(x, text, q) {
                 if (this.over)
                     return;
+                if (this.parted && [LADY, GENT].includes(x))
+                    return this.ui.dialog({ who: x, text: this.X('leaves_' + x), options: [this.leaving()] });
                 if (x === this.dear)
                     return this.menuDear(text, q);
                 if (x === this.other)
@@ -351,7 +373,8 @@
                 o.push(this.leaving());
                 this.ui.dialog({ who: this.dear, q, text: text || this.X(this.won ? 'dear_won' : this.waits ? 'dear_waits' : this.canTalk ? 'dear_open' : 'dear_silent'), options: o });
             }
-            /** The last conversation; the page calls sceneOver() after its last line. */
+            /** The date is made: the two ghosts leave, the companion hears of it, and they laugh. The page calls sceneOver()
+             *  after the last line of a scene. */
             date() {
                 this.story.step = 'leaving';
                 this.ui.closeDialog();
@@ -359,15 +382,61 @@
                 this.sceneOver();
             }
             sceneOver() {
-                if (this.over || this.story.step !== 'leaving' || this.sceneBusy)
+                if (this.over || this.sceneBusy)
                     return;
-                this.story.step = 'done';
+                if (this.step === 'leaving') {
+                    this.story.step = 'after';
+                    this.ui.log(this.X('they_leave'), 'npc');
+                }
+                else if (this.step === 'telling') {
+                    Object.assign(this.story, { step: 'laughing', laugh: LAUGH });
+                    this.lines = []; // nobody else has the word now
+                    ['lu', 'me'].forEach(who => this.say(who, this.X('laugh_' + who)));
+                }
+                else
+                    return;
+                this.ui.update();
+            }
+            /** The date is made, and nothing can go wrong any more. */
+            get parted() { return ['after', 'telling', 'laughing', 'done'].includes(this.step); }
+            get laughs() { return this.step === 'laughing' || this.step === 'telling' && this.pagesToRead?.length <= 3; }
+            get failing() { return this.parted ? null : super.failing; }
+            checkDeath() {
+                if (this.parted) {
+                    this.hp = Math.max(1, this.hp);
+                    this.san = Math.max(1, this.san);
+                }
+                super.checkDeath();
+            }
+            luHail() { if (!this.parted) super.luHail(); }
+            talkLu(item) {
+                if (!this.parted)
+                    return super.talkLu(item);
+                if (this.step === 'after')
+                    this.ui.dialog({ who: 'lu', text: this.X('tell_open'), options: [{ label: this.X('tell'), hot: true, fn: () => this.tell() }, this.leaving()] });
+            }
+            tell() {
+                this.story.step = 'telling';
+                for (const x of [LADY, GENT])
+                    this.guests[x].here = false;
+                this.ui.closeDialog();
+                this.playScene(this.c.scenes.tell, 'lu');
+                this.sceneOver();
+            }
+            /** They laugh for a while in the square before the night ends. */
+            laugh() {
+                const st = this.story;
+                if (st.laugh-- > 0)
+                    return this.ui.update();
+                st.step = 'done';
                 this.win('win');
             }
             /** The scent waits for him to stand still: on the way around a line of people his cell may pass right by the ghost. */
             idle() {
                 super.idle();
                 this.sceneOver();
+                if (this.step === 'laughing' && !this.over)
+                    return this.laugh();
                 if (!this.over && !this.sceneBusy && !this.ui.talking?.()) {
                     const before = this.story.scents.length;
                     this.smelt();
@@ -382,10 +451,12 @@
             callOf(x) { return x === this.dear || x === this.other ? this.X('call_' + x) : this.wordOf(x); }
             hail0(x) { return this.callOf(x); }
             /** What somebody says unasked: whoever was taken speaks of nothing else. */
-            wordOf(x) { const { call, love } = this.c.people[x]; return this.fallen(x) ? this.next(x, love) : call; }
+            wordOf(x) { const { call, love } = this.c.people[x]; return !this.fallen(x) ? call : this.parted ? this.next(x, this.c.broken[this.idol(x)]) : this.next(x, love); }
             menuPerson(x, text, q) {
                 const { knows, love, defends } = this.c.people[x], o = [], again = (label, answer) => this.option(label, () => this.menuPerson(x, answer(), label), { cost: 'topic', hot: true });
-                if (this.fallen(x)) {
+                if (this.parted)
+                    o.push({ ...again(this.X('talk'), () => this.wordOf(x)), hot: false });
+                else if (this.fallen(x)) {
                     if (!this.story.asked['denounce:' + x])
                         o.push(this.option(this.X(this.idol(x) === LADY ? 'denounce_lady' : 'denounce_gent'), () => {
                             this.story.asked['denounce:' + x] = true;

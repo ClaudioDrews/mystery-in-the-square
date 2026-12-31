@@ -52,7 +52,16 @@ function play(seed, { skill = 1, gifts = true, ask = false, wrong = false, check
         rest(); if (g.over) break;
         sound(g);
         if (check && guard % 5 === 0) again();
-        if (g.won) { if (to(g, () => g.at(LADY))) { g.talkGuest(LADY); pick(g, g.X('do_date')); } break; }
+        if (g.won) { if (to(g, () => g.at(LADY))) { g.talkGuest(LADY); pick(g, g.X('do_date')); }
+            // The two of them leave; the companion hears of the date, they laugh, and only then is the night over.
+            assert.ok(!g.over && g.step === 'after' && g.hint === 'tell'); ok(g.nextLead());
+            g.san = 1; g.min = 500; g.advance(1); assert.ok(!g.over, 'nothing goes wrong any more');
+            for (let i = 0; i < 40 && [LADY, GENT].some(x => g.at(x).here); i++) { ui.closeDialog(); g.idle(); }
+            assert.ok([LADY, GENT].every(x => !g.at(x).here), 'both are gone');
+            for (const x of g.story.fallen.slice(0, 3)) ok(g.wordOf(x));
+            again(); assert.ok(to(g, () => g.ent.lu)); g.talkLu(); pick(g, g.X('tell'));
+            assert.ok(!g.over && g.omen.show === 'laugh'); for (let i = 0; i < 12 && !g.over; i++) g.idle(); assert.ok(ui.result.win);
+            break; }
         const { done, promises, lost } = g.story;
         if (gifts && !g.did('perfume') && !lost.includes('perfume')) {
             // Those who are still free tell what she likes; two are enough to be sure.

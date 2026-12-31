@@ -847,7 +847,7 @@ func paint_actor(body: Node2D, id: String):
     var lift := 0.
     var breath := .009*sin(elapsed*2.6+float(id.hash()%17))
     var looks := looks_of(id)
-    if id in [HERO,"Lu"] and (ze.laughing() or miss.laughing()): breath -= .07*absf(sin(elapsed*11.+(1. if id == HERO else 0.)))
+    if id in [HERO,"Lu"] and (ze.laughing() or miss.laughing() or valentine.laughing()): breath -= .07*absf(sin(elapsed*11.+(1. if id == HERO else 0.)))
     if id == HERO:
         flip = facing_left
         var talks: bool = dialogue and not speaker.is_empty()

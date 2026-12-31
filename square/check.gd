@@ -1145,6 +1145,9 @@ func check_scenes(scene: Node, page: Page, run: Callable):
     expect(scene.ze.dances(),"One more round")
     run.call(14.)
     expect(not scene.ze.dances() and scene.ze.pup == Vector2.INF,"And back to the player")
+    # The two friends laugh, and nobody dances to it.
+    night.call({"kind":"valentine","deep":0,"end":"","show":"laugh"})
+    expect(scene.valentine.laughing() and not scene.valentine.winds() and not scene.ze.dances(),"They laugh")
     # Niri goes to and fro at the feet of Casanova, before and behind him, and is gone.
     var niri: Dictionary = scene.bank.walkers.gato
     night.call({"kind":"valentine","deep":0,"end":"","show":"niri"})

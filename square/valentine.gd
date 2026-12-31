@@ -237,13 +237,16 @@ func hang():
                 bulbs.append({"at":at+Vector2(0,5),"by":a if t < .5 else b,"beat":beat})
         lines.append(line)
 
+# The two friends, over the dates they have made.
+func laughing() -> bool: return show == "laugh"
+
 func winds() -> bool: return show == "niri"
 
 func begin(what: String):
     finish()
     show = what
     if show == "dance": square.ze.partner = "cavendish"
-    else:
+    elif show == "niri":
         # She comes out of nowhere, as cats do, and only ever for a price.
         var puss: Dictionary = square.bank.walkers[square.cat.WHO]
         way = 1.
