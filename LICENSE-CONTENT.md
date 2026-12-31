@@ -56,8 +56,16 @@ These terms do not cover the following, which keeps its own:
   in the square. The rights in the sculpture stay with its author.
 - **The other monuments of the square:** the drawings follow the works of Antônio Caringi, Hildegardo Leão Veloso,
   Antonio Campins, Sylvio Barbedo and the Durenne foundry. The rights in them stay with their authors and heirs.
-- **Literature:** quotations from João Simões Lopes Neto and Robert W. Chambers (“The King in Yellow”, 1895), and
-  ideas from H. P. Lovecraft, are in the public domain.
+- **Literature in the public domain:** quotations from João Simões Lopes Neto, Robert W. Chambers (“The King in Yellow”,
+  1895), José de Alencar (“Lucíola”, 1862), Eça de Queirós (“O Primo Basílio”, 1878) and D. H. Lawrence (“Lady
+  Chatterley's Lover”, 1928), and ideas from H. P. Lovecraft.
+- **Literature under copyright:** Valentine's night has one short quotation from each of these authors: James Salter (“A
+  Sport and a Pastime”, 1967), Julia Quinn (“The Duke and I”, 2000), Sarah Waters (“Fingersmith”, 2002), Yael van der
+  Wouden (“The Safekeep”, 2024), Mário Donato (“Presença de Anita”, 1948), Anaïs Nin (“Little Birds”, 1979) and Cassandra
+  Rios. The rights stay with the authors, their heirs and publishers, who took no part in the game and do not endorse
+  it. The passages are a sentence or two long, name their author, and are commented on by the characters. They are used as
+  fair use and under the right of quotation (in Brazil, article 46 of Law 9.610/1998). Some are translated, or translated
+  back from the Portuguese. This license gives no right to them.
 - **Godot Engine:** MIT License, from its authors. See the credits of the game.
 
 ---
@@ -110,6 +118,14 @@ Estes termos não cobrem o que segue, que mantém os seus:
   Os direitos sobre a escultura continuam com o autor.
 - **Os outros monumentos da praça:** os desenhos seguem as obras de Antônio Caringi, Hildegardo Leão Veloso, Antonio
   Campins, Sylvio Barbedo e da fundição Durenne. Os direitos sobre elas continuam com os autores e herdeiros.
-- **Literatura:** as citações de João Simões Lopes Neto e de Robert W. Chambers (“O Rei de Amarelo”, 1895) e as ideias
-  de H. P. Lovecraft estão em domínio público.
+- **Literatura em domínio público:** as citações de João Simões Lopes Neto, Robert W. Chambers (“O Rei de Amarelo”, 1895),
+  José de Alencar (“Lucíola”, 1862), Eça de Queirós (“O Primo Basílio”, 1878) e D. H. Lawrence (“O Amante de Lady
+  Chatterley”, 1928), e as ideias de H. P. Lovecraft.
+- **Literatura com direitos autorais:** a noite do Dia dos Namorados tem uma citação curta de cada um destes autores: James
+  Salter (“A Sport and a Pastime”, 1967), Julia Quinn (“O Duque e Eu”, 2000), Sarah Waters (“Fingersmith”, 2002), Yael van
+  der Wouden (“The Safekeep”, 2024), Mário Donato (“Presença de Anita”, 1948), Anaïs Nin (“Little Birds”, 1979) e Cassandra
+  Rios. Os direitos continuam com os autores, herdeiros e editoras, que não participaram do jogo nem o endossam. Os trechos
+  têm uma ou duas frases, trazem o nome do autor e são comentados pelos personagens. São usados como uso justo (*fair use*) e pelo
+  direito de citação (no Brasil, artigo 46 da Lei 9.610/1998). Alguns são traduzidos, ou retraduzidos do português. Esta
+  licença não dá nenhum direito sobre eles.
 - **Godot Engine:** licença MIT, dos seus autores. Veja os créditos do jogo.
