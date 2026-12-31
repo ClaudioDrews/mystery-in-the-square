@@ -47,6 +47,32 @@ const reason = g => {
         }
     }
 };
+// Whoever is named by somebody is the next to be heard. They are told of it, and say something to it before the usual answer.
+{
+    const cited = Localization.tale('clear.cited'), lines = [], kinds = { named: 0, yes: 0, no: 0 };
+    for (const x of NPCS) {
+        assert.deepEqual(Object.keys(cited[x]).sort(), NPCS.filter(y => y !== x).sort());
+        for (const y in cited[x]) { assert.deepEqual(Object.keys(cited[x][y]), ['named', 'yes', 'no']); lines.push(...Object.values(cited[x][y])); }
+    }
+    assert.equal(new Set(lines).size, 60);
+    for (const t of lines) { ok(t); assert.ok(t.length <= 100 && /[.!?…]$/.test(t) && !/["“”—–]/.test(t) && !/\b(rapaz|moça|meu filho|minha filha|o senhor|a senhora|sir|madam)\b/i.test(t), t); }
+    for (let seed = 1; seed <= 60; seed++) {
+        const g = Stories.create('medalha', page()); g.start(seed); g.goLive(null, []); g.examine(g.truth.scene);
+        const { truth, known } = g; Object.assign(known, { shoe: true, smell: true }); g.story.lesson = !!(seed % 2);
+        assert.ok(!g.citer(g.unheard()[0]));
+        const by = NPCS.find(x => truth.with[x].length), x = truth.with[by][0];
+        known.where.push(by); known.with.push(by);
+        const next = g.unheard()[0]; assert.ok(truth.with[by].includes(next) && g.citer(next) === by && !g.citer(by));
+        if (g.story.lesson) assert.ok(g.goal.includes(Localization.tale('clear.names')[next]) && g.plan().at === g.ent[next]);
+        for (const kind of ['where', 'with']) {
+            g.en = g.san = g.hp = 100; beside(g, g.ent[x]); g.talk(x);
+            const o = g.ui.open.options[0], said = cited[x][by][kind === 'where' ? 'named' : truth.with[x].includes(by) ? 'yes' : 'no'];
+            assert.ok(o.label.toLowerCase().includes(Localization.tale('clear.names')[by].toLowerCase()), o.label); o.fn();
+            assert.equal(g.ui.open.text, said + ' ' + g.answer(kind, x)); kinds[Object.keys(cited[x][by]).find(k => cited[x][by][k] === said)]++;
+        }
+    }
+    assert.ok(Object.values(kinds).every(Boolean), JSON.stringify(kinds));
+}
 const follow = g => {
     for (let n = 0; n < 60 && !g.over; n++) {
         const { known, truth } = g; assert.ok(g.benchSays().length > 1, 'the old man is silent: ' + g.benchStage); ok(g.goal); ok(g.luNextText()); ok(g.question); g.faces().forEach(f => { ok(f.says); ok(f.state); if (f.out) ok(f.why); });

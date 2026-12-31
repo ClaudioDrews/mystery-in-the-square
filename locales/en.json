@@ -2399,7 +2399,8 @@
       "prove_wrong": "The two stories do not fit, but {who} is not the one lying. A sector of the square went dark. One more mistake and the case is over.",
       "do_scene": "Go to where {victim} died and examine the ground",
       "do_scent": "Let Christopher sniff the footprint",
-      "do_ask": "Ask where everybody was. {n} to go. Nearest: {who}",
+      "do_ask": "Ask where everybody was. Nearest: {who}",
+      "do_cited": "{by} claims to have been with {who}. Hear the other side of it",
       "do_smell": "Let Christopher sniff {who}",
       "do_accuse": "Click the face that is left and accuse",
       "win_title": "Case solved: {who}",
@@ -2423,7 +2424,9 @@
         "saw": "I have. {object}, {place}. I didn't touch a thing.",
         "none": "I saw nothing. And I notice things.",
         "ask_where": "Seu Bento, where were you at {time}?",
+        "ask_where_cited": "Seu Bento, {by} mentioned you. Where were you at {time}?",
         "ask_with": "Was anybody with you?",
+        "ask_with_cited": "{by} claims to have been with you. True?",
         "where": "{place}. Got there at nine, left at half past.",
         "alone": "Nobody. I was on my own the whole time.",
         "pal": "{who}. Right there with me the whole time.",
@@ -2434,7 +2437,9 @@
         "saw": "I have. {object}, {place}. Improper disposal. The fine is pending.",
         "none": "I saw nothing. Nothing to record.",
         "ask_where": "Inspector, where were you at {time}?",
+        "ask_where_cited": "Inspector, {by} mentioned you. Where were you at {time}?",
         "ask_with": "Was anybody with you?",
+        "ask_with_cited": "{by} claims to have been with you. Is that correct?",
         "where": "{place}, from nine to half past. You may write that down.",
         "alone": "Nobody. Had there been anybody, I would have recorded it.",
         "pal": "{who}. Remained on site for the entire period.",
@@ -2445,7 +2450,9 @@
         "saw": "I have, my angel. {object}, {place}. I thought it best not to go near.",
         "none": "I saw nothing, my dear. My mind was elsewhere.",
         "ask_where": "Dona Tereza, where were you at {time}?",
+        "ask_where_cited": "Dona Tereza, {by} mentioned you. Where were you at {time}?",
         "ask_with": "Who was with you?",
+        "ask_with_cited": "{by} claims to have been with you. Is it true?",
         "where": "{place}, my dear. I sat down at nine and got up at half past.",
         "alone": "Nobody. Just me and my handbag.",
         "pal": "{who}. We talked the whole time.",
@@ -2456,7 +2463,9 @@
         "saw": "Yep. {object}, {place}. Didn't even try to sell it. That thing smells of trouble.",
         "none": "Saw nothing. If I had, it'd have an owner by now.",
         "ask_where": "Guri, where were you at {time}?",
+        "ask_where_cited": "Guri, {by} mentioned you. Where were you at {time}?",
         "ask_with": "Who was with you?",
+        "ask_with_cited": "{by} claims to have been with you. That right?",
         "where": "{place}, nine to half past. Prime location, slow traffic.",
         "alone": "Nobody. Not even a customer.",
         "pal": "{who}. Right there with me, start to finish.",
@@ -2467,11 +2476,125 @@
         "saw": "I have. {object}, {place}. I went straight back to my book.",
         "none": "I saw nothing. I had my nose in the book.",
         "ask_where": "Where were you at {time}?",
+        "ask_where_cited": "{by} mentioned you. Where were you at {time}?",
         "ask_with": "Did anybody keep you company?",
+        "ask_with_cited": "{by} claims to have kept you company. Is that so?",
         "where": "{place}, from nine to half past. Reading, or trying to.",
         "alone": "Nobody. That was the best part.",
         "pal": "{who}. I did not ask for company, but I had it.",
         "pals": "{who}. I did not ask for company, but I had it."
+      }
+    },
+    "clear.cited": {
+      "bento": {
+        "fiscal": {
+          "named": "The Inspector? If he said it, it's already in writing.",
+          "yes": "He was. He asked for my ID. Fair enough.",
+          "no": "With me? No. Odd, the Inspector doesn't usually get an address wrong."
+        },
+        "tereza": {
+          "named": "Dona Tereza? Is that all she told you, or is there more?",
+          "yes": "She was. She does the talking, I put in the full stops.",
+          "no": "She wasn't. And I don't like disagreeing with Dona Tereza."
+        },
+        "guri": {
+          "named": "Guri, was it? Next he'll want a copy of the key.",
+          "yes": "He was. He talks, I nod. Like the front desk on moving day.",
+          "no": "No. When the list is one name short, Guri puts mine."
+        },
+        "leitor": {
+          "named": "The Reader remembered me? Must have been between two complaints.",
+          "yes": "He was. We didn't say a word to each other. It was very pleasant.",
+          "no": "Not with me. He's quiet, but not that quiet."
+        }
+      },
+      "fiscal": {
+        "bento": {
+          "named": "Cited by Seu Bento? He says little. It must have been necessary.",
+          "yes": "Confirmed. We exchanged three words. Two were good evening.",
+          "no": "Not confirmed. I regret it, as Seu Bento is a punctual man."
+        },
+        "tereza": {
+          "named": "In what terms? Dona Tereza chooses hers well.",
+          "yes": "That is correct. She corrected my posture twice.",
+          "no": "That is incorrect. I would rather somebody else informed her."
+        },
+        "guri": {
+          "named": "If Guri knows my name, then he did receive the notice.",
+          "yes": "Confirmed. I declined a partnership in three companies.",
+          "no": "Not confirmed. Guri declares a great many things. Income is not one of them."
+        },
+        "leitor": {
+          "named": "The Reader cited me? With the commas in place, I hope.",
+          "yes": "Confirmed. We disagreed from beginning to end, in perfect order.",
+          "no": "That does not add up. And the Reader is usually good with sums."
+        }
+      },
+      "tereza": {
+        "bento": {
+          "named": "Seu Bento spoke of me? Then he has used up his words for the month.",
+          "yes": "He was, my dear. He sighed twice. I didn't ask, and he was grateful.",
+          "no": "Not with me, my angel. A pity. I even had sweets to offer."
+        },
+        "fiscal": {
+          "named": "The Inspector? I'm sure he gave you my full name.",
+          "yes": "He was, my dear. I paid him a compliment. He wanted it in writing.",
+          "no": "He wasn't, my angel. But break it to him gently. He takes things to heart."
+        },
+        "guri": {
+          "named": "That sweet boy. How much is he asking for?",
+          "yes": "He was, my dear. I came away a partner in something.",
+          "no": "Not with me, my angel. I would have come back owning a plot of land."
+        },
+        "leitor": {
+          "named": "Grumbling, I hope. Otherwise I shall worry about him.",
+          "yes": "He was, my dear. He complained of my company and never budged.",
+          "no": "No, my angel. That grumble I would remember."
+        }
+      },
+      "guri": {
+        "bento": {
+          "named": "Seu Bento talked about me? Talked, talked? With words?",
+          "yes": "He was. I pitched him my whole project. He said hm. It was a strong hm.",
+          "no": "Not with me, boss. But if he's after a partnership, we can talk."
+        },
+        "fiscal": {
+          "named": "Was it a compliment, or did it have a deadline? With the Inspector I always ask.",
+          "yes": "He was. A meeting with the public sector, boss. That opens doors.",
+          "no": "With me? No, man. I avoid him. It's called tax planning."
+        },
+        "tereza": {
+          "named": "Did she use my full name? Uh-oh. Then it's serious.",
+          "yes": "She was, boss. Investors' meeting. There were gumdrops.",
+          "no": "She wasn't, boss. And I never forget an investor."
+        },
+        "leitor": {
+          "named": "The Reader? Was it in the paper, or just in person?",
+          "yes": "He was. He killed one of my ideas. Free consulting, man.",
+          "no": "Not with me, boss. All my ideas from today are still alive."
+        }
+      },
+      "leitor": {
+        "bento": {
+          "named": "Seu Bento spoke? I must have missed that edition.",
+          "yes": "He was. We split the silence down the middle. No interest.",
+          "no": "Not with me. And he is one of the few I would have accepted."
+        },
+        "fiscal": {
+          "named": "With a reference number or without? The Inspector cites nobody for free.",
+          "yes": "He was. He found a mistake in my crossword. He was right, you know.",
+          "no": "No. I never forget a bill, and he looks like one."
+        },
+        "tereza": {
+          "named": "Kindly, I suppose. There is no helping Dona Tereza.",
+          "yes": "She was. She asked for her horoscope. I made up a good one. It was weakness.",
+          "no": "She was not. I would rather like to say yes. But she was not."
+        },
+        "guri": {
+          "named": "Guri? Then the story came out with a correction attached.",
+          "yes": "He was, unfortunately. He asked for advice. He will do the opposite.",
+          "no": "No. Guri puts me down as guarantor for everything."
+        }
       }
     },
     "library.about": "Choose where to begin.",
@@ -7794,7 +7917,7 @@
           "goal_find": "One detail is still unchecked. Ask Carmen about what can be seen on her, or look for what she lost in the square.",
           "look_diary": "Look at your diary.",
           "name_liar": "Talk to whoever got everything wrong, and accuse them.",
-          "d_colors": "Yellow: a wrong detail. Red: every detail wrong.",
+          "d_colors": "Yellow: a wrong detail. Red: every detail wrong, and nothing taken back.",
           "goal_show": "Take the details back to the witnesses, until only one story is left that keeps mending itself.",
           "lu_detail": "\"Carmen won't defend herself, I know that face. And the sweet-seller turned a board to the wall when we went by. Don't push, {me}. Buy a sweet and stay.\"",
           "lu_detail_lu": "\"Carmen won't defend herself. And the sweet-seller turned a board to the wall when we went by. Don't push. You're better at this than I am: buy a sweet and stay.\"",

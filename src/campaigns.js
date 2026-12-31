@@ -873,10 +873,11 @@
             }
             get tally() { return `${this.story.back.length}/4`; }
             account(x) { return fill(this.c.saw[x], Object.fromEntries([0, 1, 2].map(i => ['d' + i, this.c.marks[i][+this.story.wrong[x].includes(i)]]))); }
-            /** What a witness got wrong, as far as the details are known: for the diary to mark. All three is a lie. */
+            /** What a witness got wrong, as far as the details are known: for the diary to mark. All three is a lie, but only
+             *  once the witness was shown one of them and did not take it back: until then the player does the counting. */
             mistakes(x) {
                 const parts = this.story.wrong[x].filter(i => this.certain(i)).map(i => this.c.marks[i][1]);
-                return { parts, all: parts.length === Jewel.MARKS.length };
+                return { parts, all: parts.length === Jewel.MARKS.length && !!this.story.shown[x]?.length };
             }
             /** A detail is known from the thing itself or from somebody who was there. */
             certain(i) { return this.holds(Jewel.MARKS[i]) || this.knows('mark' + i); }

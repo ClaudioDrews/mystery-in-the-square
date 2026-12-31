@@ -2399,7 +2399,8 @@
       "prove_wrong": "As duas histórias não combinam, mas quem mente não é {who}. Um setor da praça se apagou. No próximo erro, o caso acaba.",
       "do_scene": "Vai até onde {victim} morreu e examina o chão",
       "do_scent": "Deixa Christopher cheirar a pegada",
-      "do_ask": "Pergunta onde cada um estava. Falta ouvir: {n}. Mais perto: {who}",
+      "do_ask": "Pergunta onde cada um estava. Mais perto: {who}",
+      "do_cited": "{by} diz que estava com {who}. Falta ouvir a outra versão",
       "do_smell": "Deixa Christopher cheirar {who}",
       "do_accuse": "Clica no rosto de quem sobrou e acusa",
       "win_title": "Caso resolvido: {who}",
@@ -2423,7 +2424,9 @@
         "saw": "Vi, sim. {object}, {place}. Não mexi em nada.",
         "none": "Não vi nada. E olha que eu reparo.",
         "ask_where": "Seu Bento, onde o senhor estava às {time}?",
+        "ask_where_cited": "Seu Bento, {by} falou no senhor. Onde o senhor estava às {time}?",
         "ask_with": "Tinha alguém com o senhor?",
+        "ask_with_cited": "{by} diz que estava com o senhor. Estava mesmo?",
         "where": "{place}. Cheguei às nove e só saí às nove e meia.",
         "alone": "Ninguém. Fiquei sozinho o tempo todo.",
         "pal": "{who}. Ficou ali comigo o tempo todo.",
@@ -2434,7 +2437,9 @@
         "saw": "Vi. {object}, {place}. Descarte irregular. Ainda não autuei.",
         "none": "Não vi nada. Nada a registrar.",
         "ask_where": "Fiscal, onde o senhor estava às {time}?",
+        "ask_where_cited": "Fiscal, {by} citou o senhor. Onde o senhor estava às {time}?",
         "ask_with": "Alguém estava com o senhor?",
+        "ask_with_cited": "{by} declarou que estava com o senhor. Confere?",
         "where": "{place}, das nove às nove e meia. Pode anotar.",
         "alone": "Ninguém. Se houvesse alguém, eu teria registrado.",
         "pal": "{who}. Permaneceu no local durante todo o período.",
@@ -2445,7 +2450,9 @@
         "saw": "Vi, meu anjo. {object}, {place}. Achei melhor não chegar perto.",
         "none": "Não vi nada, meu bem. Eu estava distraída.",
         "ask_where": "Dona Tereza, onde a senhora estava às {time}?",
+        "ask_where_cited": "Dona Tereza, {by} falou na senhora. Onde a senhora estava às {time}?",
         "ask_with": "Quem estava com a senhora?",
+        "ask_with_cited": "{by} diz que estava com a senhora. É verdade?",
         "where": "{place}, meu bem. Sentei às nove e levantei às nove e meia.",
         "alone": "Ninguém. Só eu e a minha bolsa.",
         "pal": "{who}. Conversamos o tempo inteiro.",
@@ -2456,7 +2463,9 @@
         "saw": "Vi. {object}, {place}. Nem tentei vender. Aquilo tem cara de problema.",
         "none": "Não vi nada. Se tivesse visto, já tinha dono.",
         "ask_where": "Guri, onde tu estava às {time}?",
+        "ask_where_cited": "Guri, {by} falou em ti. Onde tu estava às {time}?",
         "ask_with": "Quem estava contigo?",
+        "ask_with_cited": "{by} diz que estava contigo. É isso?",
         "where": "{place}, das nove às nove e meia. Ponto bom, movimento ruim.",
         "alone": "Ninguém. Nem freguês.",
         "pal": "{who}. Ficou ali comigo direto.",
@@ -2467,11 +2476,125 @@
         "saw": "Vi. {object}, {place}. Voltei ao livro na mesma hora.",
         "none": "Não vi nada. Eu estava com a cara no livro.",
         "ask_where": "Onde o senhor estava às {time}?",
+        "ask_where_cited": "{by} falou no senhor. Onde o senhor estava às {time}?",
         "ask_with": "Alguém fez companhia ao senhor?",
+        "ask_with_cited": "{by} diz que fez companhia ao senhor. Fez?",
         "where": "{place}, das nove às nove e meia. Lendo, ou tentando.",
         "alone": "Ninguém. Foi a melhor parte.",
         "pal": "{who}. Não pedi companhia, mas tive.",
         "pals": "{who}. Não pedi companhia, mas tive."
+      }
+    },
+    "clear.cited": {
+      "bento": {
+        "fiscal": {
+          "named": "O Fiscal? Se ele falou, já deve estar por escrito.",
+          "yes": "Estava, sim. Pediu a minha identificação. Achei justo.",
+          "no": "Comigo? Não. Estranho, o Fiscal não é de errar endereço."
+        },
+        "tereza": {
+          "named": "Dona Tereza? Ela contou só isso ou tem mais?",
+          "yes": "Estava. Ela conversa, eu entro com os pontos finais.",
+          "no": "Não estava. E olha que eu não gosto de discordar de Dona Tereza."
+        },
+        "guri": {
+          "named": "O Guri, é? Daqui a pouco ele quer cópia da chave.",
+          "yes": "Estava. Ele fala, eu aceno. Igual portaria em dia de mudança.",
+          "no": "Não. Quando falta um nome na lista, o Guri põe o meu."
+        },
+        "leitor": {
+          "named": "O Leitor lembrou de mim? Deve ter sido entre uma reclamação e outra.",
+          "yes": "Estava. A gente não trocou uma palavra. Foi ótimo.",
+          "no": "Comigo, não. Ele é quieto, mas não a esse ponto."
+        }
+      },
+      "fiscal": {
+        "bento": {
+          "named": "Fui citado por Seu Bento? Ele fala pouco. Deve ter sido necessário.",
+          "yes": "Confirmo. Trocamos três palavras. Duas foram boa noite.",
+          "no": "Não confirmo. E lamento, porque Seu Bento é pessoa pontual."
+        },
+        "tereza": {
+          "named": "Em que termos? Dona Tereza costuma escolher bem os dela.",
+          "yes": "Procede. Ela corrigiu a minha postura duas vezes.",
+          "no": "Não procede. Prefiro que outra pessoa comunique isso a ela."
+        },
+        "guri": {
+          "named": "Se o Guri sabe o meu nome, então recebeu a notificação.",
+          "yes": "Confirmo. Recusei sociedade em três empresas.",
+          "no": "Não confirmo. O Guri declara muita coisa. Só não declara renda."
+        },
+        "leitor": {
+          "named": "O Leitor me citou? Com as vírgulas no lugar, espero.",
+          "yes": "Confirmo. Discordamos do início ao fim, em perfeita ordem.",
+          "no": "Isso não confere. E o Leitor costuma ser bom de conta."
+        }
+      },
+      "tereza": {
+        "bento": {
+          "named": "Seu Bento falou em mim? Então já gastou as palavras do mês.",
+          "yes": "Estava, meu bem. Suspirou duas vezes. Eu não perguntei, e ele agradeceu.",
+          "no": "Comigo não, meu anjo. Que pena. Eu tinha até bala para oferecer."
+        },
+        "fiscal": {
+          "named": "O Fiscal? Aposto que disse o meu nome completo.",
+          "yes": "Estava, meu bem. Fiz um elogio a ele. Pediu por escrito.",
+          "no": "Não estava, meu anjo. Mas diz isso a ele com jeito. Ele se abala."
+        },
+        "guri": {
+          "named": "Aquele amor de menino. Quanto ele está pedindo?",
+          "yes": "Estava, meu bem. Saí de lá sócia de alguma coisa.",
+          "no": "Comigo não, meu anjo. Eu teria voltado com um terreno."
+        },
+        "leitor": {
+          "named": "Falou resmungando, espero. Senão eu me preocupo com ele.",
+          "yes": "Estava, meu bem. Reclamou da minha companhia e não arredou pé.",
+          "no": "Não, meu anjo. Daquele resmungo eu me lembraria."
+        }
+      },
+      "guri": {
+        "bento": {
+          "named": "Seu Bento falou de mim? Falou, falou? Com palavras?",
+          "yes": "Tava, sim. Mostrei meu projeto inteiro. Ele disse hum. Senti firmeza.",
+          "no": "Comigo não, chefe. Mas, se for pra entrar de sócio, a gente conversa."
+        },
+        "fiscal": {
+          "named": "Foi elogio ou tinha prazo? Com o Fiscal eu sempre pergunto.",
+          "yes": "Tava, sim. Reunião com o setor público, chefe. Isso abre portas.",
+          "no": "Comigo? Não, cara. Eu evito. É planejamento tributário."
+        },
+        "tereza": {
+          "named": "Ela usou o meu nome inteiro? Ih. Aí é sério.",
+          "yes": "Tava, sim, chefe. Reunião de investidores. Teve bala de goma.",
+          "no": "Não tava, chefe. E olha que investidora eu não esqueço."
+        },
+        "leitor": {
+          "named": "O Leitor? Saiu no jornal ou foi só pessoalmente?",
+          "yes": "Tava, sim. Acabou com uma ideia minha. Consultoria de graça, cara.",
+          "no": "Comigo não, chefe. As minhas ideias de hoje tão todas vivas."
+        }
+      },
+      "leitor": {
+        "bento": {
+          "named": "Seu Bento falou? Devo ter perdido essa edição.",
+          "yes": "Tava. Dividimos o silêncio meio a meio. Sem juros.",
+          "no": "Comigo, não. E é dos poucos que eu teria aceitado."
+        },
+        "fiscal": {
+          "named": "Com protocolo ou sem? O Fiscal não cita ninguém de graça.",
+          "yes": "Tava. Achou um erro na minha cruzadinha. Tinha razão, tu sabe.",
+          "no": "Não. Cobrança eu não esqueço, e ele tem cara de cobrança."
+        },
+        "tereza": {
+          "named": "Falou bem, imagino. Dona Tereza não tem jeito.",
+          "yes": "Tava. Pediu o horóscopo. Eu inventei um bom. Foi fraqueza.",
+          "no": "Não tava. Eu até queria dizer que sim. Mas não tava."
+        },
+        "guri": {
+          "named": "O Guri? Então a notícia já saiu com errata.",
+          "yes": "Tava, infelizmente. Me pediu conselho. Vai fazer o contrário.",
+          "no": "Não. O Guri me põe de fiador em tudo."
+        }
       }
     },
     "library.about": "Escolhe por onde começar.",
@@ -7746,7 +7869,7 @@
           "goal_find": "Falta conferir um detalhe. Perguntar a Carmen pelo que se vê nela, ou procurar o que ela perdeu pela praça.",
           "look_diary": "Olhe o seu diário.",
           "name_liar": "Fale com quem errou tudo e acuse.",
-          "d_colors": "Amarelo: detalhe errado. Vermelho: errou todos os detalhes.",
+          "d_colors": "Amarelo: detalhe errado. Vermelho: errou todos, e não voltou atrás.",
           "goal_show": "Levar os detalhes de volta às testemunhas, até sobrar uma história que se conserta sozinha.",
           "lu_detail": "\"A Carmen não vai se defender, eu conheço aquela cara. E a Doceira virou uma tábua para a parede quando a gente passou. Não aperta, {me}. Compra um doce e fica.\"",
           "lu_detail_lu": "\"A Carmen não vai se defender. E a Doceira virou uma tábua para a parede quando a gente passou. Não aperta. Tu és melhor nisso do que eu: compra um doce e fica.\"",

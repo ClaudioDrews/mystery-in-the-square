@@ -200,13 +200,17 @@ const BOTS = {
             assert.ok(parts.every(p => g.account(x).includes(p)));
             assert.equal(parts.length, x === liar ? 3 : 1);
             assert.equal(all, x === liar);
+            // Until a witness was shown something, the diary leaves the counting to the player.
+            const { shown } = g.story; g.story.shown = {}; assert.ok(!g.mistakes(x).all && !g.exposed && g.mistakes(x).parts.length === parts.length); g.story.shown = shown;
         }
         assert.equal(g.nextLead(), g.X('look_diary'));
         g.diaryRead();
         assert.equal(g.nextLead(), g.X('name_liar'));
-        // Whoever is in red can be accused, even before the others are heard or anything is shown.
+        // Whoever is in red can be accused, even before the others are heard; one thing shown is enough for that.
         const { heard, shown } = g.story;
         Object.assign(g.story, { heard: [liar], shown: {} });
+        assert.ok(!g.extras(liar).some(o => o.label === g.X('accuse')));
+        g.story.shown = { [liar]: [0] };
         assert.ok(g.extras(liar).some(o => o.label === g.X('accuse')));
         Object.assign(g.story, { heard, shown });
         g.certain = () => false;

@@ -88,7 +88,7 @@
 
     function kinds(Tale, { nm, T, fill, NPCS: PEOPLE }) {
         const Game = Object.getPrototypeOf(Tale.prototype); // what the tales leave out and a crime still has
-        const TEXT = T('clear.text'), VOICE = T('clear.voice'), NAME = T('clear.names');
+        const TEXT = T('clear.text'), VOICE = T('clear.voice'), NAME = T('clear.names'), CITED = T('clear.cited');
         const cap = s => s.replace(/(^|[.!?]\s+)(\p{Ll})/gu, (_, a, b) => a + b.toUpperCase()), low = s => s[0].toLowerCase() + s.slice(1);
         const who = x => NAME[x], at = n => NODES[n].locationPhrase;
         const list = xs => xs.length < 2 ? xs.map(who).join('') : xs.slice(0, -1).map(who).join(', ') + TEXT.and + who(xs.at(-1));
@@ -151,7 +151,18 @@
                 Object.assign(this, { guests: {}, company: [], torn: null });
                 this.story.lesson = true;
             }
-            unheard() { return this.near(PEOPLE.filter(x => !heard(this.known, x))); }
+            /** Whoever is still to be heard, the nearest first; but before them those somebody has just named. */
+            unheard() {
+                const all = this.near(PEOPLE.filter(x => !heard(this.known, x)));
+                return [...all.filter(x => this.citer(x)), ...all.filter(x => !this.citer(x))];
+            }
+            /** Who says they were with somebody, as the player last heard it. */
+            citer(x) { return this.known.with.findLast(y => heard(this.known, y) && this.truth.with[y].includes(x)); }
+            /** Told that somebody has named them, people have something to say to it before they answer. It proves nothing. */
+            retort(kind, x) {
+                const by = this.citer(x);
+                return by && kind !== 'saw' ? CITED[x][by][kind === 'where' ? 'named' : this.truth.with[x].includes(by) ? 'yes' : 'no'] + ' ' : '';
+            }
             get unsmelt() { return this.near(this.possible.filter(x => !this.known.smelt.includes(x))); }
             // The lamps wait for whoever is stuck, but not for the minutes lost to a mistake: those are lost.
             // The night proper begins when there is something to go by.
@@ -263,7 +274,7 @@
                 this.ui.log(`${nm('me')}: ${q}`, 'me');
                 const kind = this.asksFact(x, q);
                 if (kind) {
-                    const line = this.answer(kind, x);
+                    const line = this.retort(kind, x) + this.answer(kind, x);
                     this.note(x, line);
                     this.social.remember(x, q, line);
                     this.ui.log(`${nm(x)}: ${line}`, 'npc');
@@ -515,14 +526,15 @@
                     const shoes = this.learn('seen', x);
                     learn = [learn, this.X('you_see', { who: who(x), shoe_own: truth.shoes[x] }), shoes].filter(Boolean).join('\n');
                 }
-                const ask = kind => ({ label: fill(voice['ask_' + kind], { time: this.w.time }), cost: 'topic', hot: true, fn: () => {
+                const by = this.citer(x), asking = kind => cap(fill(voice['ask_' + kind + (by && kind !== 'saw' ? '_cited' : '')], { time: this.w.time, by: by && who(by) }));
+                const ask = kind => ({ label: asking(kind), cost: 'topic', hot: true, fn: () => {
                     this.pay('topic');
                     if (this.over)
                         return;
-                    const line = this.answer(kind, x);
+                    const line = this.retort(kind, x) + this.answer(kind, x);
                     this.note(x, line);
                     this.ui.log(`${nm(x)}: ${line}`, 'npc');
-                    this.menuNPC(x, line, fill(voice['ask_' + kind], { time: this.w.time }), this.learn(kind, x));
+                    this.menuNPC(x, line, asking(kind), this.learn(kind, x));
                 } });
                 if (this.searching) {
                     if (!known.saw.includes(x))
@@ -603,7 +615,7 @@
                     return { stage: 'first', text: this.X('do_first') };
                 const silent = this.unheard(), smell = beside(this.unsmelt).map(x => 'sniff:' + x);
                 if (silent.length)
-                    return { stage: silent.length > 1 ? 'people' : 'person', text: this.X('do_ask', { who: who(silent[0]), n: silent.length }), at: this.ent[silent[0]], acts: beside(silent) };
+                    return { stage: silent.length > 1 ? 'people' : 'person', text: this.X(this.citer(silent[0]) ? 'do_cited' : 'do_ask', { who: who(silent[0]), by: who(this.citer(silent[0])) }), at: this.ent[silent[0]], acts: beside(silent) };
                 if (!story.lesson && possible.length > 1)
                     return { stage: 'rule', text: this.X('do_rule'), acts: smell };
                 if (possible.length > 1 && this.unsmelt.length)
