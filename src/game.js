@@ -1553,7 +1553,9 @@
                     return;
             }
             const { x, node } = lu.goal, to = x && this.ent[x];
-            const way = this.luRoute(x ? (a, b) => Math.max(Math.abs(a - to.x), Math.abs(b - to.y)) <= 1 : (a, b) => E.nodeAt(a, b) === node);
+            // She may step over a thing on the ground, but does not stop on it.
+            const bare = (a, b) => !this.items?.some(i => this.inSight(i) && i.x === a && i.y === b);
+            const way = this.luRoute((a, b) => (x ? Math.max(Math.abs(a - to.x), Math.abs(b - to.y)) <= 1 : E.nodeAt(a, b) === node) && bare(a, b));
             if (!way)
                 return this.luLeave();
             if (way.first) {

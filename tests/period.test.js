@@ -76,6 +76,17 @@ for (const id of all) {
     assert.ok(!ui.open.text.includes(said.says), 'somebody who is not there says nothing');
 }
 
+// The companion steps over the things on the ground, but never stops on one to talk.
+for (const id of Object.keys(Stories.PERIOD)) for (let seed = 1; seed <= 20; seed++) {
+    const g = Stories.create(id, page());
+    g.start(seed * 7919);
+    g.goLive(null, [0, 1, 2]);
+    for (let i = 0; i < 300; i++) {
+        g.idle();
+        assert.ok(!g.lu.with || !g.items.some(o => g.inSight(o) && g.k(o) === g.k(g.ent.lu)), `${id} ${seed}: she stops on a thing`);
+    }
+}
+
 let won = 0, played = 0; const why = {}; const minutes = [], culprits = {};
 const chosen = Object.keys(Stories.PERIOD).filter(id => !process.env.ONLY || id === process.env.ONLY);
 assert.ok(chosen.length);
@@ -89,7 +100,10 @@ for (const id of chosen) for (let seed = 1; seed <= 24; seed++) for (const sure 
     assert.ok(g.cast.every(x => !g.guests[x].here) && nm(g.cast[0]) === c.people[g.cast[0]].name);
     walk(g, () => STATUE);
     g.things().find(t => t.label === tale('statue.sit')).fn();
-    assert.equal(new Set([...g.items, ...Object.values(g.ent), ...g.cast.map(x => g.guests[x])].map(o => g.k(o))).size, g.items.length + 6 + 4, 'two things on one cell');
+    // The companion strolls, and may be stepping over a thing at this moment.
+    const { lu, ...regulars } = g.ent, placed = [...g.items, ...Object.values(regulars), ...g.cast.map(x => g.guests[x])].map(o => g.k(o));
+    assert.equal(new Set(placed).size, g.items.length + 5 + 4, 'two things on one cell');
+    assert.ok(g.cast.every(x => g.k(g.guests[x]) !== g.k(lu)), 'somebody arrives where the companion is');
     assert.ok(g.cast.every(x => g.guests[x].here) && ui.open.text.includes(c.open));
     assert.ok(!ui.open.options.some(o => o.label === P('accuse')));
     again();
