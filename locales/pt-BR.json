@@ -9524,8 +9524,8 @@
               "says": "“Eu? Mas eu não fiz nada! Eles é que vieram atrás. Eu só passeava.”",
               "answers": [
                 [
-                  "“Comigo é igual. Saio para comprar pão e volto com seis apaixonados. É um transtorno.”",
-                  "“Seis!” Ela esquece de piscar. “E o que o senhor faz com eles?” Tu diz que reparte o pão. Ela precisa se virar para rir."
+                  "“Comigo é igual. Saio para comprar pão e volto com seis apaixonadas. É um transtorno.”",
+                  "“Seis!” Ela esquece de piscar. “E o que o senhor faz com elas?” Tu diz que reparte o pão. Ela precisa se virar para rir."
                 ],
                 [
                   "“A senhora sabe muito bem o que fez. Olhe o estado desses homens, todos em fila.”",
@@ -9900,7 +9900,7 @@
               "“Oitenta e nove anos, e um cabelo desses me aparece só agora. Isso é falta de organização do céu.”",
               "“Eu não estou atrás dele, meu filho. Eu ando devagar, e ele vai na frente.”"
             ],
-            "defends": "“Mentiroso é, meu filho, e que bem que mente. Disse que eu sou a única que o compreende. Com quem ele diz isso, eu não quero saber antes de amanhã.”"
+            "defends": "“Mentiroso é, meu filho, e que bem que mente. Disse que eu sou a única que o compreende. Para quantas mais ele diz isso, eu não quero saber antes de amanhã.”"
           },
           "gauderio": {
             "call": "“Buenas! Mulher de leque é que nem vento norte: bonito, e no outro dia a gente acorda com dor de cabeça.”",
@@ -9979,7 +9979,7 @@
             "knows": "“Papo reto: {clue}. Eu vi. Ia botar na rima, mas é tua.”",
             "love": [
               "“Escrevi ‘Casanova’ no caderno e rimei com ‘prova’, ‘cova’ e ‘vida nova’. Tô perdida.”",
-              "“Eu odeio esse tipo de cara. Olha esse cara. Olha a meia dele.”"
+              "“Eu odeio esse tipo de cara. Olha esse cara. Olha a bota dele.”"
             ],
             "defends": "“Não vem com essa. Ele falou que eu sou a única que compreende ele. Eu sei que é papo. Eu vivo de papo, e esse aí é bom.”"
           },
@@ -10032,7 +10032,7 @@
             ],
             [
               "L",
-              "Que homem elegante. Olha essa meia. Desde quando eu olho meia?"
+              "Que homem elegante. Olha essa bota. Desde quando eu olho bota?"
             ],
             [
               "C",
@@ -10216,7 +10216,7 @@
             ],
             [
               "",
-              "Lá adiante, Casanova beija a mão de Lu e sai quase correndo. Os dois se cruzam na esquina, sem se olhar, cada um com pressa de ser feliz."
+              "Lá adiante, Casanova beija a mão de Lu e sai quase correndo. Ele e a Lady se cruzam na esquina, sem se olhar, cada um com pressa de ser feliz."
             ],
             [
               "",
@@ -10247,7 +10247,7 @@
         "end": {
           "win": [
             "Dois corações na plataforma dois",
-            "Pelotas não tem metrô. Tu te apoia num poste, ela se apoia em ti, e os dois riem até o Christopher sentar para esperar.",
+            "Pelotas não tem metrô. Tu te apoia num poste, {lu} se apoia em ti, e os dois riem até o Christopher sentar para esperar.",
             "O pessoal volta aos poucos. Endireita as costas, procura os óculos, pergunta que horas são. Ninguém comenta nada. Alguém ainda suspira, mas pode ser do frio.",
             "{lu}: \"E se eles se encontrarem no caminho?\" Tu pensa nisso. Dois fantasmas perdidos, bem vestidos, sem ninguém para impressionar. \"Aí\", tu diz, \"eu acho que dá certo.\""
           ],
