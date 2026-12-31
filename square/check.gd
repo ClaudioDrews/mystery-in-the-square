@@ -51,7 +51,7 @@ func check_follow(scene: Node):
                 expect(movement.distance_to(heading*scene.PACE/fps) < .01, "Follow test hit an obstacle")
                 expect((scene.dog-before).distance_to(movement) < .01,
                     "Dog stutter at %d Hz going %s" % [fps,heading])
-    if scene.cast.terrier:
+    if scene.cast.bodies.has("trot"):
         var poses = scene.cast.bodies.trot
         expect(poses.size() == 4,"Four full trot drawings")
         for pose in poses:

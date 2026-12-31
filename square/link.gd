@@ -68,12 +68,21 @@ func setup(square: Node):
     paths.offset = paths.cell_size*.5
     paths.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
     paths.update()
+    var closed := Image.load_from_file(PLAN) if FileAccess.file_exists(PLAN) else survey(square,paths.region.size)
     for y in paths.region.size.y: for x in paths.region.size.x:
+        if closed.get_pixel(x,y).r > .5: paths.set_point_solid(Vector2i(x,y))
+
+# Where nobody can stand, a dot for each tile. The export brings it ready (tools/bake.gd).
+const PLAN = "res://world/paths.png"
+static func survey(square, size: Vector2i) -> Image:
+    var closed := Image.create_empty(size.x,size.y,false,Image.FORMAT_L8)
+    for y in size.y: for x in size.x:
         var p := Vector2(x+.5,y+.5)*TILE
         for d in [Vector2.ZERO,Vector2(-12,0),Vector2(12,0),Vector2(0,-10),Vector2(0,10)]:
             if not square.open_at(p+d):
-                paths.set_point_solid(Vector2i(x,y))
+                closed.set_pixel(x,y,Color.WHITE)
                 break
+    return closed
 
 # The game's grid laid over the square: the reverse of sectors.cell().
 func middle(square: Node, cell: Vector2i) -> Vector2:

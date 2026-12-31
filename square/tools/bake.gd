@@ -5,18 +5,41 @@ const Bank = preload("res://bank.gd")
 const Square = preload("res://square.gd")
 var out: String
 
+# What the plans of the square ask of it, without opening it.
+class Ground:
+    var mask := Image.load_from_file("res://world/mask.png")
+    var extent := Vector2(mask.get_size()*4)
+    func kind_at(at: Vector2) -> Color:
+        if at.x < 0 or at.y < 0 or at.x >= extent.x or at.y >= extent.y: return Color.BLACK
+        return mask.get_pixel(int(at.x/4),int(at.y/4))
+    func open_at(at: Vector2) -> bool: return kind_at(at).r > .5
+
 func _initialize():
     if not FileAccess.file_exists("res://.export-copy") or OS.get_cmdline_user_args().size() != 1:
         push_error("Use tools/web.sh to prepare a disposable export copy")
         return quit(1)
     out = OS.get_cmdline_user_args()[0]
+    var ground := Ground.new()
+    var painted := Square.painted_ground(true)
+    if Vector2(painted.get_size()*2) != ground.extent: return quit(1)
+    for y in ceili(ground.extent.y/Square.TILE): for x in ceili(ground.extent.x/Square.TILE):
+        if Square.tile_of(painted,Vector2i(x,y)).save_webp(Square.tile_path(Vector2i(x,y))) != OK: return quit(1)
+    for file in ["dusk","corner"]:
+        if DirAccess.remove_absolute("res://world/"+file+".webp") != OK: return quit(1)
+    var link = preload("res://link.gd")
+    if link.survey(ground,Vector2i(ground.extent)/link.TILE).save_png(link.PLAN) != OK: return quit(1)
+    var flies = preload("res://fireflies.gd").new()
+    flies.settle(ground)
+    FileAccess.open(flies.HOMES,FileAccess.WRITE).store_string(JSON.stringify(var_to_str(flies.swarm)))
+    flies.free()
     var world = JSON.parse_string(FileAccess.get_file_as_string("res://world/world.json"))
     var sectors = preload("res://sectors.gd").new()
-    sectors.setup(world,Vector2(Image.load_from_file("res://world/dusk.webp").get_size()))
+    sectors.setup(world,ground.extent)
     if sectors.weights.save_png("res://world/weights.png") != OK: return quit(1)
     if Square.fog_image().save_png("res://world/banks.png") != OK: return quit(1)
-    for file in DirAccess.get_files_at("res://bank"):
-        if file.ends_with(".png") and not compress_sheet("res://bank/"+file): return quit(1)
+    for dir in ["bank","paintings/detail"]:
+        for file in DirAccess.get_files_at("res://"+dir):
+            if file.ends_with(".png") and not compress_sheet("res://"+dir+"/"+file): return quit(1)
     var cast = preload("res://cast.gd").new()
     cast.collect()
     # Include the backs of the spectators, normally registered only at the end of sessao.
@@ -24,6 +47,7 @@ func _initialize():
         cast.layer(back[0],Rect2(back[1]+back[2]*3-24,3,48,79))
     var crops := {}
     for id in cast.wanted:
+        if cast.wanted[id][0][1] == 0.: continue # kept whole
         if not prepare_cast(cast,id,crops): return quit(1)
     FileAccess.open(cast.ROOT+"crops.json",FileAccess.WRITE).store_string(JSON.stringify(crops))
     for file in DirAccess.get_files_at(cast.ROOT):

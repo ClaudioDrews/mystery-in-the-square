@@ -12,7 +12,9 @@ const SAND = Rect2(780,1690,790,560) # nothing flies over the playground
 const GREEN = Color(.46,1.,.30)
 const YELLOW = Color(1.,.90,.28)
 
-var square: Node
+const HOMES = "res://world/fireflies.json"
+
+var square
 var swarm := [] # home, colour, and a pace of its own
 var clock := 0.
 
@@ -20,6 +22,14 @@ func setup(owner_square: Node):
     square = owner_square
     visible = false
     material = square.halos.material
+    # The export brings their homes ready (tools/bake.gd).
+    if FileAccess.file_exists(HOMES):
+        swarm = str_to_var(JSON.parse_string(FileAccess.get_file_as_string(HOMES)))
+        return
+    settle(square)
+
+func settle(owner_square):
+    square = owner_square
     var dice := RandomNumberGenerator.new()
     dice.seed = 1912
     var shore := []

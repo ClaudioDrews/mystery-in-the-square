@@ -1,9 +1,11 @@
 extends RefCounted
 
 const Bow = preload("res://bow.gd")
+const Bank = preload("res://bank.gd")
 
 # Crop in coordinates of a 740 px wide contact sheet unless a width is given.
 # Each layer is [sheet, crop, horizontal center, bottom, height] in a 100-unit body.
+# A part of a pose is [picture, crop in it, where it goes, sheet]; the picture is null until the sheet is read (fetch).
 const ROOT = "res://paintings/cast/"
 const REGULARS = {
     "Seu Bento": ["1797924777298", 185, 74],
@@ -26,18 +28,20 @@ const WALK = [Rect2(42,21,148,285), Rect2(282,22,136,280),
 const RUN = [Rect2(115,260,91,62), Rect2(347,260,92,62),
              Rect2(569,260,93,62), Rect2(819,259,90,63)]
 const ART = "res://paintings/detail/"
-var terrier: Texture2D
-var sheets := {}
-var wanted := {} # sheet -> [part, width of its coordinates], until cut()
+var wanted := {} # sheet -> [part, width of its coordinates], until it is read; no width for one that is kept whole
 var bodies := {}
+var sizes = null # of the sheets that the export has cut down
 
-# The sheet and the crop in its pixels are filled in by cut(), once all crops are known.
+# The sheet and the crop in its pixels are filled in by fetch(), once all crops are known.
 func layer(id: String, rect: Rect2, width := 740., x := 0., bottom := 0., height := 100.):
     var size := rect.size * height / rect.size.y
-    var part := [null,rect,Rect2(Vector2(x - size.x*.5, bottom - size.y),size)]
+    var part := [null,rect,Rect2(Vector2(x - size.x*.5, bottom - size.y),size),id]
+    enlist(id,part,width)
+    return part
+
+func enlist(id: String, part: Array, width := 0.):
     if not wanted.has(id): wanted[id] = []
     wanted[id].append([part,width])
-    return part
 
 # The sheets are far larger than the poses in use: open one at a time and keep only those.
 static func crop_rect(want: Array, width: int) -> Rect2:
@@ -49,54 +53,64 @@ static func bordered(rect: Rect2) -> Rect2i:
     return Rect2i(Vector2i(rect.position.floor()),Vector2i.ZERO).expand(Vector2i(rect.end.ceil())).grow(1)
 
 func cut():
+    for id in wanted.keys(): fetch(id)
+
+static func there(path: String) -> bool: return FileAccess.file_exists(Bank.image_path(path))
+
+# Read one sheet and hand its pictures to the poses that wait for it. A person seen before that brings their own forward (paint).
+func fetch(id: String):
+    if not wanted.has(id): return
+    var wants: Array = wanted[id]
+    wanted.erase(id)
+    if wants[0][1] == 0.:
+        var whole := ImageTexture.create_from_image(Image.load_from_file(Bank.image_path(id)))
+        for want in wants: want[0][0] = whole
+        return
     var prepared := ROOT+"crops.json"
-    var sizes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(prepared)) if FileAccess.file_exists(prepared) else {}
-    for id in wanted:
-        var path: String = ROOT + id + (".webp" if sizes.has(id) else ".jpg")
-        var src := Image.load_from_file(path) if FileAccess.file_exists(path) else null
-        if not src:
-            push_error("Missing sprite sheet " + path)
-            continue
-        var size: Array = sizes.get(id,[src.get_width(),0,0])
-        var offset := Vector2i(size[1],size[2])
-        var whole := Rect2i(offset,src.get_size())
-        var crops := {}
-        for want in wanted[id]:
-            var part: Array = want[0]
-            var rect := crop_rect(want,int(size[0]))
-            var room := bordered(rect).intersection(whole)
-            if not crops.has(room):
-                crops[room] = ImageTexture.create_from_image(src.get_region(Rect2i(room.position-offset,room.size)))
-            part[0] = crops[room]
-            part[1] = Rect2(rect.position-Vector2(room.position),rect.size)
-    wanted.clear()
+    if sizes == null: sizes = JSON.parse_string(FileAccess.get_file_as_string(prepared)) if FileAccess.file_exists(prepared) else {}
+    var path: String = ROOT + id + (".webp" if sizes.has(id) else ".jpg")
+    var src := Image.load_from_file(path) if FileAccess.file_exists(path) else null
+    if not src:
+        push_error("Missing sprite sheet " + path)
+        return
+    var size: Array = sizes.get(id,[src.get_width(),0,0])
+    var offset := Vector2i(size[1],size[2])
+    var whole := Rect2i(offset,src.get_size())
+    var crops := {}
+    for want in wants:
+        var part: Array = want[0]
+        var rect := crop_rect(want,int(size[0]))
+        var room := bordered(rect).intersection(whole)
+        if not crops.has(room):
+            crops[room] = ImageTexture.create_from_image(src.get_region(Rect2i(room.position-offset,room.size)))
+        part[0] = crops[room]
+        part[1] = Rect2(rect.position-Vector2(room.position),rect.size)
 
 # Pivots sit below the hips, not halfway between the extremes of a stride.
 # Register each row once so feet and shadows stay on the same baseline.
 func cycle(name: String, sheet: String, centers: Array, width: int, top: int, bottom: int, scale: float):
-    var key := ART+sheet+".png"
-    if not sheets.has(key):
-        sheets[key] = ImageTexture.create_from_image(Image.load_from_file(key))
+    var key := ART+sheet
     if not bodies.has(name): bodies[name] = []
     for x in centers:
         var rect := Rect2(x-width*.5,top,width,bottom-top)
         var dest := Rect2(-width*.5*scale,(top-bottom)*scale,width*scale,(bottom-top)*scale)
-        bodies[name].append([[sheets[key],rect,dest]])
+        var part := [null,rect,dest,key]
+        enlist(key,part)
+        bodies[name].append([part])
 
 func movement():
-    if FileAccess.file_exists(ART+"walk.png"):
+    if there(ART+"walk"):
         cycle("profile","walk",[107,301,494,686,879,1071,1262,1450],172,24,314,.342)
         cycle("toward","walk",[100,294,485,677,871,1060,1252,1445],152,364,658,.342)
         cycle("away","walk",[100,294,485,677,871,1060,1252,1445],152,704,998,.342)
-    if FileAccess.file_exists(ART+"run.png"):
+    if there(ART+"run"):
         cycle("sprint","run",[224,666,1110,1552],380,32,412,.25)
         cycle("sprint","run",[224,666,1110,1552],380,478,857,.25)
-    if FileAccess.file_exists(ART+"dash.png"):
+    if there(ART+"dash"):
         cycle("dash_down","dash",[228,668,1109,1547],260,22,422,.242)
         cycle("dash_up","dash",[228,668,1109,1547],260,464,872,.242)
-    if FileAccess.file_exists(ART+"terrier.png"):
+    if there(ART+"terrier"):
         cycle("wag","terrier",[178,478,778,1073],264,62,284,.45)
-        terrier = sheets[ART+"terrier.png"]
         # Capture all four intact silhouettes from the second row. Their feet
         # share a baseline and the ear stays at the same offset from the root.
         cycle("trot","terrier",[164,468,772,1075],254,354,551,.52)
@@ -104,10 +118,10 @@ func movement():
         cycle("approach","terrier",[175,472],240,922,1183,.39)
         cycle("depart","terrier",[770,1068],240,922,1183,.39)
 
-func load_cast():
+func load_cast(now := true):
     movement()
     collect()
-    cut()
+    if now: cut()
 
 func collect():
     resident_walks()
@@ -150,6 +164,7 @@ func paint(node: Node2D, id: String, height: float, flip: bool, frame: int, lift
     var poses = bodies[id]
     var bow: float = node.get_meta("bow",0.)
     for part in poses[frame % poses.size()]:
+        if part[0] == null: fetch(part[3])
         if bow > 0.: Bow.draw(node,part[0],part[2],part[1],100.,bow,200./height)
         else: node.draw_texture_rect_region(part[0],part[2],part[1])
     node.draw_set_transform(Vector2.ZERO)
@@ -158,7 +173,6 @@ func paint(node: Node2D, id: String, height: float, flip: bool, frame: int, lift
 # Drawn frames from a sheet of tools/cut.py: each row becomes the pose ID+suffix.
 func atlas(id: String, path: String, rows: Dictionary):
     var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path+".json"))
-    var tex := ImageTexture.create_from_image(Image.load_from_file(preload("res://bank.gd").image_path(path)))
     var cell := Vector2(meta.cell[0],meta.cell[1])
     var k: float = 100./(cell.y-8.*meta.scale) # the cutter leaves 8 pixels over the head
     var row := 0
@@ -166,7 +180,9 @@ func atlas(id: String, path: String, rows: Dictionary):
         var key: String = id+rows[name]
         bodies[key] = []
         for i in int(meta.rows[name]):
-            bodies[key].append([[tex,Rect2(Vector2(i,row)*cell,cell),Rect2(Vector2(-cell.x*.5,-cell.y)*k,cell*k)]])
+            var part := [null,Rect2(Vector2(i,row)*cell,cell),Rect2(Vector2(-cell.x*.5,-cell.y)*k,cell*k),path]
+            enlist(path,part)
+            bodies[key].append([part])
         row += 1
 
 # Use the actual walk and passing poses on each contact sheet.

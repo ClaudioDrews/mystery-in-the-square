@@ -189,4 +189,6 @@ func paint_crowd():
 func stand(pose: String, foot: Vector2, height: float, frame: int, breath: float):
     var poses: Array = square.cast.bodies[pose]
     crowd.draw_set_transform(foot,0,Vector2(1,1.+breath)*height/100.)
-    for part in poses[frame%poses.size()]: crowd.draw_texture_rect_region(part[0],part[2],part[1])
+    for part in poses[frame%poses.size()]:
+        if part[0] == null: square.cast.fetch(part[3])
+        crowd.draw_texture_rect_region(part[0],part[2],part[1])

@@ -4,7 +4,7 @@ extends Node2D
 # Grande Hotel up, Theatro down, Museu do Doce left, Prefeitura right.
 const CORNER = 64 # how far to the side he looks for a way around
 const TOWER = Vector2i(5434,120) # the domed corner of the mansion towards the market, painted over the ground
-const TILE = 1600 # side of a tile of the ground
+const TILE = 1600 # side of a tile of the ground on the map; its picture has half of that, as each of its dots covers two by two
 const ROUND = Vector2(1,1.9) # the room around somebody, seen from above
 const TROT_STRIDE = 64.
 const Places = preload("res://places.gd")
@@ -127,6 +127,36 @@ var glints := Node2D.new()
 var speaker := ""
 var atlas := false
 
+var bare := [] # tiles of the ground whose pictures are still to be read, with their places
+var later := [] # what else can be read while the title is on the screen
+
+# The painted ground is a drawing of 3200 by 1824 dots, kept at twice that size: back to one pixel for each.
+static func painted_ground(dusk: bool) -> Image:
+    var ground := Image.load_from_file("res://world/dusk.webp" if dusk else "res://world/ground.webp")
+    if not ground: return null
+    if dusk:
+        var corner := Image.load_from_file("res://world/corner.webp")
+        corner.convert(ground.get_format())
+        ground.blit_rect(corner,Rect2i(Vector2i.ZERO,corner.get_size()),TOWER)
+    ground.shrink_x2()
+    return ground
+
+static func tile_path(at: Vector2i) -> String: return "res://world/tile-%d-%d.webp" % [at.x,at.y]
+
+static func tile_of(ground: Image, at: Vector2i) -> Image:
+    var side := TILE/2
+    return ground.get_region(Rect2i(at*side,Vector2i(side,side)).intersection(Rect2i(Vector2i.ZERO,ground.get_size())))
+
+# At once what is about to be seen, and one more thing in each frame.
+func unpack():
+    var near := Rect2(view_corner(),view).grow(300)
+    var left := bare.filter(func(b): return not near.intersects(Rect2(Vector2(b[1]*TILE),Vector2(TILE,TILE))))
+    var now := bare.filter(func(b): return not left.has(b))
+    if now.is_empty() and left: now.append(left.pop_front())
+    elif now.is_empty() and later: later.pop_front().call()
+    for b in now: b[0].texture = ImageTexture.create_from_image(Image.load_from_file(tile_path(b[1])))
+    bare = left
+
 func lit_materials() -> Array:
     return [floor_mat,figure_mat,piece_mat,tree_mat,fountain_mat,lamp_mat,bank_mat,ghost_mat,rain_mat,fog_mat,strange.mat,strange.fire.mat,strange.fire.robe,king_mat,king_ghost_mat,exu_mat,ze_mat,miss_mat,lambe_mat,carmen_mat,lady_mat,gent_mat,snake_mat]
 
@@ -160,7 +190,8 @@ func _ready():
         return
     world = JSON.parse_string(FileAccess.get_file_as_string("res://world/world.json"))
     lines = JSON.parse_string(FileAccess.get_file_as_string("res://lines.json"))
-    cast.load_cast()
+    cast.load_cast(not OS.has_feature("web"))
+    for id in cast.wanted: later.append(cast.fetch.bind(id))
     art_sheet = ImageTexture.create_from_image(Image.load_from_file("res://things/things.png"))
     art_index = JSON.parse_string(FileAccess.get_file_as_string("res://things/things.json"))
     floor_mat.shader = preload("res://pavement.gdshader")
@@ -200,18 +231,16 @@ func _ready():
     tree_mat.set_shader_parameter("trunk",.34)
     fountain_mat.set_shader_parameter("water",1.)
     mask = Image.load_from_file("res://world/mask.png")
-    var dusk := FileAccess.file_exists("res://world/dusk.webp") and FileAccess.file_exists("res://world/dusk-depth.png")
+    # The export has the tiles already cut (tools/bake.gd).
+    var cut := FileAccess.file_exists(tile_path(Vector2i.ZERO))
+    var dusk := (cut or FileAccess.file_exists("res://world/dusk.webp")) and FileAccess.file_exists("res://world/dusk-depth.png")
     var front := Image.load_from_file("res://world/dusk-depth.png" if dusk else "res://world/front.png")
-    var ground := Image.load_from_file("res://world/dusk.webp" if dusk else "res://world/ground.webp")
-    if not mask or not front or not ground:
+    var ground: Image = null if cut else painted_ground(dusk)
+    if not mask or not front or not (cut or ground):
         push_error("Run tools/assemble.py first")
         get_tree().quit(1)
         return
-    if dusk:
-        var corner := Image.load_from_file("res://world/corner.webp")
-        corner.convert(ground.get_format())
-        ground.blit_rect(corner,Rect2i(Vector2i.ZERO,corner.get_size()),TOWER)
-    extent = Vector2(ground.get_size())
+    extent = Vector2(mask.get_size()*4)
     lamp_mat.shader = preload("res://lantern.gdshader")
     rain_mat.shader = preload("res://rain.gdshader")
     fog_mat.shader = preload("res://fog.gdshader")
@@ -225,11 +254,13 @@ func _ready():
         m.set_shader_parameter("front",rows)
     var kinds := ImageTexture.create_from_image(mask)
     for m in [floor_mat,rain_mat]: m.set_shader_parameter("mask",kinds)
-    for y in range(0,ground.get_height(),TILE): for x in range(0,ground.get_width(),TILE):
+    for y in range(0,int(extent.y),TILE): for x in range(0,int(extent.x),TILE):
         var tile := Sprite2D.new()
-        var part := Rect2i(x,y,TILE,TILE).intersection(Rect2i(Vector2i.ZERO,ground.get_size()))
-        tile.texture = ImageTexture.create_from_image(ground.get_region(part))
+        var at := Vector2i(x,y)/TILE
+        if cut: bare.append([tile,at])
+        else: tile.texture = ImageTexture.create_from_image(tile_of(ground,at))
         tile.position = Vector2(x,y)
+        tile.scale = Vector2(2,2)
         tile.centered = false
         tile.material = floor_mat
         tile.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -595,6 +626,7 @@ func _process(delta: float):
     if link.on():
         delta = minf(delta,.05) # building a new case holds a frame; nobody leaps for it
         link.frame(self,delta)
+        if bare or later: unpack()
         if link.waiting: return
         advance(delta)
         link.pace(self,delta)
@@ -811,6 +843,10 @@ func sync_actors(delta: float):
         still = still and t.fade == aim
     settled = still
     moving = camera.position != before or sectors.failing >= 0 or sectors.lid >= 0. or not settled or birds.airborne > 0 or strange.leaving() or strange.over() == "dance" or scenes.stirring() or screening.on() or cafe.on() or finale.on() or valentine.turning()
+    # A lamp out of reach warms nobody: in_view goes 240 past the screen, and the light of a lamp 1.2 times its height.
+    var fires := []
+    var warmed := Rect2(camera.position-view*.5,view).grow(500)
+    for lamp in lamps: if warmed.has_point(lamp.position): fires.append(valentine.burning(lamp))
     for id in actors:
         var body: Node2D = actors[id]
         if not body.visible or not in_view(body.position): continue
@@ -820,9 +856,8 @@ func sync_actors(delta: float):
         if body.get_meta("warm",Vector4.INF) == here: continue
         body.set_meta("warm",here)
         var warmth := 0.
-        for lamp in lamps:
-            var offset: Vector2 = (body.position - lamp.position) * Vector2(1,1.8)
-            var fire: Vector4 = valentine.burning(lamp)
+        for fire: Vector4 in fires:
+            var offset: Vector2 = (body.position - Vector2(fire.x,fire.y)) * Vector2(1,1.8)
             warmth = maxf(warmth,fire.w*(1.-offset.length()/(fire.z*1.2)))
         body.self_modulate = Color(.88,.90,1.).lerp(Color(1.35,1.18,1.).lerp(Color(1.38,1.04,1.08),Lamp.rose).lerp(Color(.92,1.30,1.04).lerp(Color(1.34,1.16,.62),Lamp.gold),Lamp.green),warmth)
         if held > 1.: body.self_modulate *= Color(held*1.12,held,held*.82)
