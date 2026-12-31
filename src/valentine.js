@@ -1,0 +1,364 @@
+/* Valentine's night: Casanova and Lady Cavendish take the whole square with them, and the two friends set out to win the
+ * seducers before nobody is left. The player courts one of them while the companion deals with the other, and their score is the
+ * same. The ghost shows in a gesture what mood it is in, and the mood decides which line works. Each sector that goes
+ * dark takes one more man and one more woman. A class on top of the nights of campaigns.js; its texts are in
+ * "campaign.cases.namorados" of the locales. */
+(function(root) {
+    'use strict';
+    const START = 4, WIN = 90;
+    // What each deed is worth, and what a mistake takes.
+    const DEEDS = { dance: 12, confront: 10, bouquet: 7, note: 7, dog: 7, perfume: 5 };
+    const LINE = 5, WRONG = { points: 4, san: 6, en: 4 }, STINK = { points: 7, san: 6, en: 4 };
+    // Lines in each act of the conversation, and how many deeds the ghost expects before the act begins.
+    const ACTS = [4, 5, 5], NEEDS = [0, 1, 2];
+    const PROMISES = 3; // how many have to repeat the same promise before the ghost can be told of it
+    const FIRST = 2; // of each side, already taken when the night begins
+    const BOTTLES = ['violeta', 'laranja', 'tabaco'];
+    // The regulars and who else is drawn: six men and six women in all.
+    const MEN = { always: ['bento', 'fiscal', 'guri', 'leitor'], drawn: ['gauderio', 'vigia', 'herdeiro', 'ramiro', 'flavio', 'menendez'], many: 2 };
+    const WOMEN = { always: ['tereza'], drawn: ['doceira', 'irma', 'rimadora', 'noemia', 'atriz', 'soprano', 'vedete'], many: 5 };
+    const SPIRITS = ['atriz', 'soprano', 'vedete']; // drawn as ghosts; tonight they cost nothing
+    const LADY = 'cavendish', GENT = 'casanova';
+    const BED = { x: 6, y: 6 }; // beside the flower bed of the column of Yolanda
+
+    /** The class of this night. */
+    function valentine(Night, { Localization, nm, fill, far, E, NPCS, NODES, NODE_IDS }) {
+        const PLACES = NODE_IDS.filter(n => n !== 'teatro');
+        return class Valentine extends Night {
+            get look() { return 'valentine'; }
+            get lamps() { return 1.5; }
+            /** Whom the player courts, and whom the companion keeps busy. */
+            get dear() { return Localization.lead === 'lu' ? GENT : LADY; }
+            get other() { return Localization.lead === 'lu' ? LADY : GENT; }
+            get names() { return { ...super.names, dear: nm(this.dear), other: nm(this.other) }; }
+            X(key, values) { return super.X(key, { dear: nm(this.dear), other: nm(this.other), ...values }); }
+            /** Candles are lit where the lamps go out: the dark hides nobody and wears nobody down. */
+            get candles() { return true; }
+            visible(x) { const at = this.at(x); return !!at && at.here !== false; }
+            get omen() { return { ...super.omen, fallen: this.story.fallen, courted: Math.min(1, this.story.points / WIN) }; }
+
+            // --- how the night is set
+            setting(dice) {
+                const draw = ({ always, drawn, many }) => dice.shuffle([...always, ...dice.shuffle(drawn).slice(0, many)]);
+                const pools = this.c.rounds, picked = ACTS.flatMap((n, act) => dice.shuffle(pools[act].map((_, i) => [act, i])).slice(0, n));
+                this.sky0 = 'clear';
+                Object.assign(this.story, { step: 'court', points: START, round: 0, rounds: picked, done: [], lost: [], promises: [], worn: null, biscuit: false,
+                    right: dice.pick(BOTTLES), men: draw(MEN), women: draw(WOMEN), fallen: [], tip: 0 });
+                this.bring(LADY, 'monu');
+                this.bring(GENT, 'bnorte');
+                const rooms = dice.shuffle(PLACES);
+                this.crowd.filter(x => !NPCS.includes(x)).forEach((x, i) => this.bring(x, rooms[i % rooms.length], SPIRITS.includes(x) ? { shade: true, walks: true } : {}));
+                const at = dice.shuffle(PLACES);
+                const lay = (id, how, node, cell) => this.items.push({ id: 'clue_' + id, clue: id, quest: true, kind: id === 'note' ? 'paper' : 'quest', how, found: false, node, ...(cell || this.cellIn(node, this.occ)) });
+                BOTTLES.forEach((id, i) => lay(id, 'ground', at[i]));
+                lay('note', 'ground', at[3]);
+                lay('dog', 'dig', at[4]);
+                lay('bouquet', 'ground', 'lixo', BED);
+                for (const side of ['men', 'women'])
+                    this.story.fallen.push(...this.story[side].slice(0, FIRST));
+                this.regroup();
+            }
+            get crowd() { return [...this.story.men, ...this.story.women]; }
+            gather() { this.company = []; }
+            luArrive() {
+                this.lu.rest = 2;
+                this.playScene(this.c.scenes.open, 'lu');
+            }
+            /** The companion stays with the ghost that is not the player's. */
+            luStroll() {}
+            /** Nobody whispers of anything else tonight. */
+            nearbyPair() { return null; }
+
+            // --- who has been taken
+            fallen(x) { return this.story.fallen.includes(x); }
+            /** The one somebody runs after: the men after the lady, the women after the gentleman. */
+            idol(x) { return this.story.men.includes(x) ? LADY : GENT; }
+            /** A free cell around somebody, from so many steps on. */
+            around(at, occ, from) {
+                for (let r = from; r < 9; r++)
+                    for (let y = at.y - r; y <= at.y + r; y++)
+                        for (let x = at.x - r; x <= at.x + r; x++)
+                            if (far({ x, y }, at) === r && E.walkable(x, y) && !occ.has(x + ',' + y)) {
+                                occ.add(x + ',' + y);
+                                return { x, y };
+                            }
+                return { x: at.x, y: at.y };
+            }
+            /** Whoever was taken stands around their idol, a step back, so that there is room to come close; the companion right beside. */
+            regroup() {
+                const talking = this.ui.talking?.(), occ = this.occupied(), mine = this.story.fallen.filter(x => x !== talking);
+                occ.add(this.k(this.p));
+                mine.forEach(x => occ.delete(this.k(this.at(x))));
+                if (talking !== 'lu') {
+                    occ.delete(this.k(this.ent.lu));
+                    Object.assign(this.ent.lu, this.around(this.guests[this.other], occ, 1));
+                    this.npcNode.lu = E.nodeAt(this.ent.lu.x, this.ent.lu.y) || this.npcNode.lu;
+                }
+                for (const x of mine) {
+                    Object.assign(this.at(x), this.around(this.guests[this.idol(x)], occ, 2));
+                    if (NPCS.includes(x))
+                        this.npcNode[x] = E.nodeAt(this.at(x).x, this.at(x).y) || this.npcNode[x];
+                }
+            }
+            /** The two ghosts go somewhere else, each to a place of its own, and everybody goes along. */
+            roam() {
+                const dice = E.RNG((this.w.seed + 977 * this.story.round + 31 * this.story.fallen.length) >>> 0), occ = this.occupied(), talking = this.ui.talking?.();
+                occ.add(this.k(this.p));
+                this.items.forEach(i => !i.found && i.x != null && occ.add(this.k(i)));
+                const lit = PLACES.filter(n => !this.isDark(NODES[n].q)), taken = new Set();
+                for (const x of [LADY, GENT]) {
+                    const here = E.nodeAt(this.guests[x].x, this.guests[x].y);
+                    if (x === talking) {
+                        taken.add(here);
+                        continue;
+                    }
+                    const node = dice.shuffle(PLACES).filter(n => n !== here && !taken.has(n)).sort((a, b) => lit.includes(b) - lit.includes(a))[0];
+                    taken.add(node);
+                    occ.delete(this.k(this.guests[x]));
+                    Object.assign(this.guests[x], this.placeIn(node, occ));
+                }
+                this.regroup();
+            }
+            /** A sector goes dark: one more man and one more woman, and the ghosts go where there is light. */
+            blackout(q) {
+                const gone = ['men', 'women'].map(side => this.story[side].find(x => !this.fallen(x))).filter(Boolean);
+                this.story.fallen.push(...gone);
+                super.blackout(q);
+                if (this.over)
+                    return;
+                if (gone.length)
+                    this.ui.log(this.X('taken', { who: gone.map(nm).join(this.X('and')) }), 'warn');
+                this.roam();
+            }
+
+            // --- the score
+            score(n) { this.story.points = Math.max(0, this.story.points + n); }
+            did(deed) { return this.story.done.includes(deed); }
+            /** A deed of the night, once. */
+            deed(id) {
+                if (this.did(id))
+                    return;
+                this.story.done.push(id);
+                this.score(DEEDS[id]);
+                this.ui.log(this.X('up', { n: DEEDS[id] }), 'clue');
+            }
+            get linesLeft() { return this.story.rounds.length - this.story.round; }
+            /** The most that can still be reached. */
+            get best() {
+                const { points, done, lost } = this.story;
+                return points + this.linesLeft * LINE + Object.keys(DEEDS).filter(d => !done.includes(d) && !lost.includes(d)).reduce((n, d) => n + DEEDS[d], 0);
+            }
+            get won() { return this.story.points >= WIN; }
+            /** A mistake costs charm, sanity and energy, and the night when it can no longer be won. */
+            miss({ points, san, en }) {
+                this.score(-points);
+                this.en = Math.max(0, this.en - en);
+                this.ui.log(this.X('down', { n: points, san, en }), 'warn');
+                if (this.shake(san))
+                    return true;
+                if (this.best < WIN)
+                    this.lose('cold');
+                return this.over;
+            }
+            get chapter() { let n = 0, act = 0; while (act < ACTS.length && this.story.round >= n + ACTS[act]) n += ACTS[act++]; return act; }
+            /** Between two acts the ghost wants to see something other than words. */
+            get waits() { return this.chapter < ACTS.length && this.story.done.length < NEEDS[this.chapter]; }
+            get canTalk() { return this.linesLeft > 0 && !this.waits; }
+            get gifts() { return ['bouquet', 'note'].filter(d => this.holds(d) && !this.did(d)); }
+            get offers() { return this.gifts.length > 0 || this.story.biscuit && !this.did('dance') || this.story.promises.length >= PROMISES && !this.did('confront'); }
+
+            // --- where the night stands
+            get hint() { return this.won ? 'date' : this.offers ? 'give' : this.canTalk ? 'court' : 'deed'; }
+            get goal() { return this.X('goal_' + this.hint); }
+            get tally() { return `${this.story.points}/${WIN}`; }
+            nextLead() { return this.over ? '' : this.goal + (this.hint === 'deed' ? '' : this.bearing(this.guests[this.dear])); }
+            get landmark() { const { x, y } = this.guests[this.dear]; return { x, y, name: nm(this.dear) }; }
+            get noScent() { return this.X('no_scent'); }
+
+            // --- the conversation
+            get now() {
+                const [act, i] = this.story.rounds[this.story.round], round = this.c.rounds[act][i], all = this.c.moods[round.mood];
+                return { ...round, gesture: all.gestures[(this.w.seed + this.story.round) % all.gestures.length], tip: all.tip };
+            }
+            /** One line of the ghost, and three ways to answer, in an order of this night. */
+            converse(tip) {
+                if (this.over)
+                    return;
+                const { gesture, says, answers, tip: help } = this.now, order = E.RNG((this.w.seed + 7919 * (this.story.round + 1)) >>> 0).shuffle([0, 1, 2]);
+                this.ui.dialog({ who: this.dear, q: tip && this.X('signal'), text: `${gesture}\n\n${says}${tip ? `\n\n${nm('lu')}: ${fill(help, this.names)}` : ''}`, options: [
+                    ...order.map(n => this.option(answers[n][0], () => this.answer(n), { cost: 'topic', hot: true })),
+                    ...tip ? [] : [this.option(this.X('signal'), () => this.converse(true), { cost: 'topic' })],
+                    this.leaving()] });
+            }
+            answer(n) {
+                const { answers } = this.now, [line, reply] = answers[n], act = this.chapter;
+                this.story.round++;
+                if (n === 0) {
+                    this.score(LINE);
+                    this.ui.log(this.X('up', { n: LINE }), 'clue');
+                }
+                else if (this.miss(WRONG))
+                    return;
+                const moved = this.chapter !== act && !this.won && this.linesLeft > 0;
+                this.menuGuest(this.dear, reply + (moved ? '\n\n' + this.X(this.waits ? 'pause' : 'next_act') : ''), line);
+                this.ui.update();
+            }
+            menuGuest(x, text, q) {
+                if (this.over)
+                    return;
+                if (x === this.dear)
+                    return this.menuDear(text, q);
+                if (x === this.other)
+                    return this.ui.dialog({ who: x, q, text: text || this.next(x, this.c.rival), options: [this.option(this.X('talk'), () => this.menuGuest(x, this.next(x, this.c.rival), this.X('talk')), { cost: 'topic' }), this.leaving()] });
+                this.menuPerson(x, text, q);
+            }
+            menuDear(text, q) {
+                const o = [], give = id => this.option(this.X('do_' + id), () => { this.deed(id); this.ui.closeDialog(); this.playScene(this.c.scenes[id], this.dear); }, { cost: 'trade', hot: true });
+                if (this.won)
+                    o.push({ label: this.X('do_date'), hot: true, fn: () => this.date() });
+                else {
+                    if (this.canTalk)
+                        o.push({ label: this.X(this.story.round ? 'go_on' : 'come_near'), hot: true, fn: () => this.converse() });
+                    this.gifts.forEach(id => o.push(give(id)));
+                    if (this.story.biscuit && !this.did('dance'))
+                        o.push(give('dance'));
+                    if (this.story.promises.length >= PROMISES && !this.did('confront'))
+                        o.push(give('confront'));
+                }
+                o.push(this.leaving());
+                this.ui.dialog({ who: this.dear, q, text: text || this.X(this.won ? 'dear_won' : this.waits ? 'dear_waits' : this.canTalk ? 'dear_open' : 'dear_silent'), options: o });
+            }
+            /** The last conversation; the page calls sceneOver() after its last line. */
+            date() {
+                this.story.step = 'leaving';
+                this.ui.closeDialog();
+                this.playScene(this.c.scenes.date, this.dear);
+                this.sceneOver();
+            }
+            sceneOver() {
+                if (this.over || this.story.step !== 'leaving' || this.sceneBusy)
+                    return;
+                this.story.step = 'done';
+                this.win('win');
+            }
+            idle() {
+                super.idle();
+                this.sceneOver();
+            }
+
+            // --- everybody else
+            menuNPC(x, text, q) { if (!this.over) this.menuPerson(x, text, q); }
+            greeting(x) { return this.crowd.includes(x) ? this.wordOf(x) : super.greeting(x); }
+            callOf(x) { return x === this.dear || x === this.other ? this.X('call_' + x) : this.wordOf(x); }
+            hail0(x) { return this.callOf(x); }
+            /** What somebody says unasked: whoever was taken speaks of nothing else. */
+            wordOf(x) { const { call, love } = this.c.people[x]; return this.fallen(x) ? this.next(x, love) : call; }
+            menuPerson(x, text, q) {
+                const { knows, love, defends } = this.c.people[x], o = [], again = (label, answer) => this.option(label, () => this.menuPerson(x, answer(), label), { cost: 'topic', hot: true });
+                if (this.fallen(x)) {
+                    if (!this.story.asked['denounce:' + x])
+                        o.push(this.option(this.X(this.idol(x) === LADY ? 'denounce_lady' : 'denounce_gent'), () => {
+                            this.story.asked['denounce:' + x] = true;
+                            if (this.idol(x) === this.dear)
+                                this.story.promises.push(x);
+                            this.note(x, defends);
+                            const all = this.story.promises.length === PROMISES && this.idol(x) === this.dear;
+                            this.menuPerson(x, defends + (all ? '\n\n' + this.X('promises') : ''), this.X(this.idol(x) === LADY ? 'denounce_lady' : 'denounce_gent'));
+                        }, { cost: 'question', hot: true }));
+                    o.push({ ...again(this.X('talk'), () => this.next(x, love)), hot: false });
+                }
+                else if (!this.story.asked['likes:' + x])
+                    o.push(again(this.X('ask_likes'), () => {
+                        this.story.asked['likes:' + x] = true;
+                        const all = this.c.likes[this.story.right], said = fill(knows, { clue: all[this.crowd.indexOf(x) % all.length] });
+                        this.note(x, said);
+                        return said;
+                    }));
+                o.push(this.leaving());
+                this.ui.dialog({ who: x, q, text: text || (NPCS.includes(x) ? this.opening(x) : this.wordOf(x)), options: o });
+            }
+
+            // --- what lies about
+            take(item) {
+                if (item.clue == null)
+                    return super.take(item);
+                super.take(item);
+                if (item.clue === 'dog' || BOTTLES.includes(item.clue)) {
+                    this.offerBottle(item.clue, this.clueText(item));
+                    return true;
+                }
+            }
+            /** Bottles in the pocket that nobody has put on yet. */
+            get bottles() { return [...BOTTLES, 'dog'].filter(id => this.holds(id) && !this.story.asked['used:' + id] && !(id === this.story.right && this.story.lost.includes('perfume'))); }
+            offerBottle(id, text) {
+                this.ui.dialog({ who: 'me', text, options: [this.option(this.X(id === 'dog' ? 'wear_dog' : 'wear'), () => this.wear(id), { cost: 'topic', hot: true }), { label: this.X('keep'), leave: true, fn: () => this.ui.closeDialog() }] });
+            }
+            wear(id) {
+                const st = this.story;
+                st.asked['used:' + id] = true;
+                this.ui.closeDialog();
+                if (id === 'dog') {
+                    this.deed('dog');
+                    this.playScene(this.c.scenes.dog, 'me');
+                }
+                else if (id === st.right) {
+                    st.worn = id;
+                    this.deed('perfume');
+                    this.playScene(this.c.scenes.perfume, 'me');
+                }
+                else {
+                    // The wrong one covers the right one, and the right one is nowhere to be found any more.
+                    const had = this.did('perfume');
+                    if (had)
+                        st.done.splice(st.done.indexOf('perfume'), 1);
+                    st.worn = id;
+                    if (!st.lost.includes('perfume'))
+                        st.lost.push('perfume');
+                    const right = this.items.find(i => i.clue === st.right);
+                    if (!right.found)
+                        Object.assign(right, { found: true, gone: true });
+                    if (!this.miss({ ...STINK, points: STINK.points + (had ? DEEDS.perfume : 0) }))
+                        this.playScene(this.c.scenes.stink, 'me');
+                }
+                this.ui.update();
+            }
+            holds(id) { return this.items.some(i => i.clue === id && i.found && !i.gone); }
+            get have() { return this.hunted.filter(i => i.found && !i.gone); }
+
+            // --- the companion
+            luExtras() {
+                const o = this.bottles.map(id => this.option(this.X(id === 'dog' ? 'wear_dog_named' : 'wear_named', { name: this.clueOf(id)[0] }), () => this.wear(id), { cost: 'topic' }));
+                if (!this.story.biscuit)
+                    o.push(this.option(this.X('ask_treat'), () => {
+                        this.story.biscuit = true;
+                        this.luSay(this.X('ask_treat'), this.X('treat'));
+                    }, { cost: 'topic', hot: true }));
+                return o;
+            }
+            /** How it goes on the other side: the two advance together. */
+            luGreeting() {
+                if (this.lu.trust < 45)
+                    return super.luGreeting();
+                const all = this.c.reports;
+                return this.won ? this.X('lu_date') : all[Math.min(all.length - 1, Math.floor(this.story.points / (WIN / all.length)))];
+            }
+            luOpening() { return this.luGreeting(); }
+            /** An idea not tried yet, another one each time. */
+            luNextText() {
+                if (this.won)
+                    return this.X('lu_date');
+                const open = Object.keys(DEEDS).filter(d => !this.did(d) && !this.story.lost.includes(d));
+                return open.length ? this.X('tip_' + open[this.story.tip++ % open.length]) : this.X('tip_none');
+            }
+
+            // --- the end
+            fall(why, win) { return win ? 'hearts' : ''; }
+            face(win) { return win ? this.dear : 'lu'; }
+        };
+    }
+    const api = { valentine, START, WIN, DEEDS, LINE, WRONG, STINK, ACTS, NEEDS, PROMISES, FIRST, BOTTLES, MEN, WOMEN, LADY, GENT, BED };
+    if (typeof module !== 'undefined' && module.exports)
+        module.exports = api;
+    else
+        root.Valentine = api;
+})(typeof window !== 'undefined' ? window : globalThis);

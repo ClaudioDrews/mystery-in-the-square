@@ -1,0 +1,121 @@
+/* Valentine's night, in this language: played to the end by people who read the ghost's gestures well, now and then or
+ * never, with and without the gifts. Run by tests/run.js; WHY=1 prints how the nights went. */
+const assert = require('node:assert/strict');
+const E = require('../src/engine.js');
+const { nm } = require('../src/game.js');
+const Stories = require('../src/stories.js');
+const V = require('../src/valentine.js');
+const { language, campaign } = require('../src/localization.js');
+const { NPCS } = E, ID = 'namorados', c = campaign.cases[ID], { DEEDS, WIN, LINE, ACTS, BOTTLES, LADY, GENT } = V;
+
+const far = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)), ok = t => assert.ok(t && !/undefined|\{\w+\}|NaN|null/.test(t), t);
+const page = () => {
+    const ui = { logs: [], log(t) { ok(t); ui.logs.push(t); }, update() {}, closeDialog() { ui.open = null; }, dialog(d) { ok(d.text); d.options.forEach(o => ok(o.label)); ui.open = d; },
+        end(r) { ui.result = r; ok(r.title); r.text.forEach(ok); }, paper() {}, busy() {}, music() {}, freeAsk() {}, arrow: () => ' >', talking: () => ui.open?.who };
+    return ui;
+};
+const begin = (seed, ui = page()) => { const g = Stories.create(ID, ui); g.start(seed); g.goLive(null, []); return g; };
+const pick = (g, label) => { const o = g.ui.open?.options.find(o => o.label === label); assert.ok(o, label + ' | ' + g.ui.open?.options.map(o => o.label).join(' / ')); o.fn(); };
+function to(g, at) {
+    for (let guard = 0; guard < 250 && !g.over && far(g.p, at()) > 1; guard++) {
+        const blocked = g.occupied(true), queue = [g.p], seen = new Map([[g.k(g.p), null]]);
+        let end = null;
+        for (const free of [false, true]) {
+            for (const c of queue) {
+                if (far(c, at()) <= 1) { end = c; break; }
+                for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+                    const n = { x: c.x + dx, y: c.y + dy }, k = g.k(n);
+                    if (E.walkable(n.x, n.y) && (!blocked.has(k) || free && g.shutsTheWay(n.x, n.y)) && !seen.has(k)) { seen.set(k, c); queue.push(n); }
+                }
+            }
+            if (end) break;
+        }
+        assert.ok(end, 'no way');
+        while (seen.get(g.k(end)) !== g.p) end = seen.get(g.k(end));
+        g.move(end.x - g.p.x, end.y - g.p.y);
+        if (!g.over) g.idle();
+    }
+    return !g.over;
+}
+/** What holds at every moment of the night. */
+function sound(g) {
+    const { men, women, fallen, points } = g.story, cells = [...g.crowd, 'lu', LADY, GENT].map(x => g.k(g.at(x)));
+    assert.equal(men.length, 6); assert.equal(women.length, 6);
+    assert.equal(new Set(cells).size, 14 + 1, 'nobody shares a cell');
+    assert.equal(fallen.length, Math.min(12, 2 * (V.FIRST + 4 - g.litCount())));
+    assert.ok(g.crowd.every(x => g.visible(x)), 'candles hide nobody');
+    if (!g.over) assert.ok(points >= WIN || g.best >= WIN, 'a night that cannot be won is over');
+    ok(g.nextLead()); ok(g.progress.text); ok(g.luNextText()); ok(g.luGreeting());
+    assert.ok(g.benchSays().length >= 2, g.hint);
+}
+/** One night. `skill`: how often the gesture is read rightly; `gifts`: whether deeds beyond talk are done; `ask`: looks at the companion first. */
+function play(seed, { skill = 1, gifts = true, ask = false, wrong = false, check = false }) {
+    let ui = page(), g = begin(seed, ui);
+    const dice = E.RNG(seed * 31 + 5);
+    const again = () => { ui.closeDialog(); const s = g.save(); assert.ok(s); g = Stories.restore(ID, ui, s); };
+    const person = (x, label) => { if (!to(g, () => g.at(x))) return false; NPCS.includes(x) ? g.talk(x) : g.talkGuest(x); pick(g, label); return !g.over; };
+    const rest = () => { while (!g.over && g.en < 25 && g.monster) g.useItem('monster'); while (!g.over && g.san < 30 && g.cig) g.useItem('cig'); };
+    const find = id => { const i = g.items.find(i => i.clue === id); if (i.found || !to(g, () => i)) return false; if (i.how !== 'dig') g.take(i); else while (!g.over && !i.found) { ui.closeDialog(); g.sniff(); } return !g.over; };
+    for (let guard = 0; guard < 120 && !g.over; guard++) {
+        rest(); if (g.over) break;
+        sound(g);
+        if (check && guard % 5 === 0) again();
+        if (g.won) { if (to(g, () => g.at(LADY))) { g.talkGuest(LADY); pick(g, g.X('do_date')); } break; }
+        const { done, promises, lost } = g.story;
+        if (gifts && !g.did('perfume') && !lost.includes('perfume')) {
+            // Those who are still free tell what she likes; two are enough to be sure.
+            const x = g.crowd.filter(x => !g.fallen(x) && !g.story.asked['likes:' + x])[0];
+            if (x && !g.story.asked.liked) { if (!person(x, g.X('ask_likes'))) break; assert.ok(c.likes[g.story.right].some(t => ui.open.text.includes(t))); g.story.asked.liked = true; continue; }
+            const id = wrong ? BOTTLES.find(b => b !== g.story.right) : g.story.right, before = g.story.points;
+            if (!find(id)) break;
+            pick(g, g.X('wear')); if (g.over) break;
+            assert.equal(g.story.points, wrong ? Math.max(0, before - V.STINK.points) : before + DEEDS.perfume);
+            if (wrong) assert.ok(!g.holds(g.story.right) && !g.inSight(g.items.find(i => i.clue === g.story.right)), 'the right one is gone');
+            continue;
+        }
+        if (gifts && !g.did('dog')) { if (!find('dog')) break; pick(g, g.X('wear_dog')); continue; }
+        if (gifts && !g.did('dance') && !g.story.biscuit) { if (!to(g, () => g.ent.lu)) break; g.talkLu(); pick(g, g.X('ask_treat')); assert.ok(g.story.biscuit); ui.closeDialog(); continue; }
+        const free = gifts && ['bouquet', 'note'].find(id => !g.holds(id) && !g.did(id));
+        if (free) { if (!find(free)) break; ui.closeDialog(); continue; }
+        const teller = g.story.men.find(x => g.fallen(x) && !promises.includes(x));
+        if (gifts && !g.did('confront') && promises.length < V.PROMISES && teller) { if (!person(teller, g.X('denounce_lady'))) break; assert.ok(ui.open.text.includes(c.people[teller].defends)); ui.closeDialog(); continue; }
+        if (!to(g, () => g.at(LADY))) break;
+        g.talkGuest(LADY);
+        const give = ['bouquet', 'note', 'dance', 'confront'].map(id => g.X('do_' + id)).find(l => ui.open.options.some(o => o.label === l));
+        if (give) { const n = done.length; pick(g, give); assert.equal(g.story.done.length, n + 1); continue; }
+        if (!g.canTalk) {
+            if (gifts) { g.pay('wait'); ui.closeDialog(); continue; }
+            break;
+        }
+        g.converse();
+        if (ask) { pick(g, g.X('signal')); if (g.over) break; assert.ok(ui.open.text.includes(nm('lu'))); }
+        const { answers } = g.now, before = g.story.points, right = dice.f() < skill;
+        pick(g, answers[right ? 0 : 1 + dice.int(0, 1)][0]);
+        assert.ok(g.over || g.story.points === (right ? before + LINE : Math.max(0, before - V.WRONG.points)));
+        ui.closeDialog();
+    }
+    return { win: !!ui.result?.win, why: ui.result?.why || 'stuck', min: g.min, san: g.san, en: g.en, points: g.story.points };
+}
+
+// The sums of the night: talk alone is not enough, and there is room for three mistakes and no more.
+const lines = ACTS.reduce((a, b) => a + b), all = V.START + lines * LINE + Object.values(DEEDS).reduce((a, b) => a + b);
+assert.ok(V.START + lines * LINE < WIN && all - 3 * (LINE + V.WRONG.points) >= WIN && all - 4 * (LINE + V.WRONG.points) < WIN);
+// The texts: enough lines for each act, three answers to each, a gesture and a tip for each mood.
+c.rounds.forEach((pool, act) => { assert.ok(pool.length > ACTS[act]); for (const r of pool) { assert.ok(c.moods[r.mood], r.mood); assert.equal(r.answers.length, 3); r.answers.flat().forEach(ok); } });
+// The length of a line does not give the answer away: the right one is as often the longest as the shortest.
+const ranks = c.rounds.flat().map(({ answers: [[right], ...others] }) => others.filter(([o]) => o.length > right.length).length);
+for (const rank of [0, 2]) assert.ok(ranks.filter(r => r === rank).length < ranks.length * .5, 'the right answer stands out');
+for (const x of [...V.MEN.always, ...V.MEN.drawn, ...V.WOMEN.always, ...V.WOMEN.drawn]) { const { call, knows, love, defends } = c.people[x]; [call, defends, ...love].forEach(ok); assert.ok(love.length > 1 && knows.includes('{clue}'), x); }
+
+const ways = { perfect: { check: true }, good: { skill: .85 }, fair: { skill: .7 }, helped: { skill: .9, ask: true }, stinks: { wrong: true }, talker: { gifts: false }, guesser: { skill: 1 / 3 } }, tally = {};
+for (const [way, how] of Object.entries(ways)) {
+    const t = tally[way] = { win: 0, min: 0, san: 0, en: 0, whys: {} }, many = 60;
+    for (let seed = 1; seed <= many; seed++) {
+        const r = play(seed * 101, how);
+        t.win += r.win / many; t.min += r.min / many; t.san += r.san / many; t.en += r.en / many; t.whys[r.why] = (t.whys[r.why] || 0) + 1;
+    }
+}
+if (process.env.WHY) console.log(JSON.stringify(tally, null, 1));
+assert.ok(tally.perfect.win > .95 && tally.helped.win > .6 && tally.good.win > .45 && tally.fair.win > .2 && tally.fair.win < .55, JSON.stringify(tally));
+assert.ok(!tally.talker.win && tally.guesser.win < .02);
+console.log(`PASS: Valentine's night (${language}): won by whoever reads the gestures ${Math.round(tally.perfect.win * 100)}%, mostly ${Math.round(tally.good.win * 100)}%, at times ${Math.round(tally.fair.win * 100)}%, never by talk alone.`);

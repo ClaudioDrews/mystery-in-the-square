@@ -17,7 +17,7 @@
         return text.replace(/\b(their|them|they)\b/gi, w => w[0] === 'T' ? cap(say[w.toLowerCase()]) : say[w]);
     };
     // Whoever comes only for some of the cases (E.CAST).
-    const GUESTS = Object.fromEntries(['tipografo', 'catador', 'acendedor', 'jornaleiro', 'irma', 'bacharel', 'rimadora', 'momo', 'doceira', 'gauderio', 'herdeiro', 'vigia', 'ramiro', 'soprano', 'poeta', 'barqueiro', 'vedete', 'preto', 'preto2', 'samman', 'sapo', 'carmen', 'emi', 'osiris', 'hensen', 'rosa', 'rei', 'notarial', 'capanga', 'estagiario', 'menendez', 'terminal', 'gato', 'piloto'].map(x => [x, Localization.tale('name.' + x)]));
+    const GUESTS = Object.fromEntries(['tipografo', 'catador', 'acendedor', 'jornaleiro', 'irma', 'bacharel', 'rimadora', 'momo', 'doceira', 'gauderio', 'herdeiro', 'vigia', 'ramiro', 'soprano', 'poeta', 'barqueiro', 'vedete', 'preto', 'preto2', 'samman', 'sapo', 'carmen', 'emi', 'osiris', 'hensen', 'rosa', 'rei', 'notarial', 'capanga', 'estagiario', 'menendez', 'terminal', 'gato', 'piloto', 'casanova', 'cavendish'].map(x => [x, Localization.tale('name.' + x)]));
     GUESTS.simoes = Localization.tale('name.simoes');
     // The bench where Simões Lopes Neto sits in bronze, at the corner of Rua XV and Lobo da Costa.
     const STATUE = { x: 4, y: 22 };
@@ -724,6 +724,8 @@
         get clock() { return E.nowLabel(this.min); }
         quadAt(p) { return MAP.Q[p.y][p.x]; }
         isDark(q) { return !!this.dark[q]; }
+        /** Whether there is other light where the lamps are out: then the dark wears nobody down. */
+        get candles() { return false; }
         /** The sector whose lamps are about to go out, in the last two minutes before it. */
         get failing() { return this.socialWorld && !this.over && QUADS.find(q => !this.dark[q] && this.w.blackout[q] - this.min <= 2) || null; }
         litCount() { return QUADS.filter(q => !this.dark[q]).length; }
@@ -736,7 +738,7 @@
                 this.min += dt;
                 // A longer night does not wear him down more: the dark, the rain and tiredness are spread over it.
                 const wear = this.socialWorld ? dt / this.stretch : dt, drain = Game.hpDrain ? 1 : 0;
-                if (this.isDark(this.quadAt(this.p))) {
+                if (!this.candles && this.isDark(this.quadAt(this.p))) {
                     this.san -= 0.8 * wear;
                     this.hp -= HP_DARK * wear * drain;
                 }

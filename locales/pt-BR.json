@@ -3684,7 +3684,9 @@
     "stakeout.end_blank": "A lata nunca mais apareceu. O projetor de Otacílio ficou ligado até as onze, só com a luz. Um quadrado branco na parede do Theatro, e gente parada na frente, esperando.",
     "stakeout.end_unfound": "A lata ficou onde Otacílio a escondeu. Uma hora dessas alguém tropeça nela, lê a etiqueta e pergunta a quem passa o que é um filme.",
     "stakeout.end_lost": "A lata ficou contigo, e sem luz não há sessão. Dentro dela, no escuro, o bloco continua passando.",
-    "stakeout.end_lost_gone": "Quando a luz voltar, vão procurar a lata. Na parede do Theatro não vai passar nada."
+    "stakeout.end_lost_gone": "Quando a luz voltar, vão procurar a lata. Na parede do Theatro não vai passar nada.",
+    "name.casanova": "Casanova",
+    "name.cavendish": "Lady Cavendish"
   },
   "cases": {
     "canal": {
@@ -6599,7 +6601,12 @@
         "estagiario": "Estagiário",
         "menendez": "Dono de lancheria",
         "noemia": "Mãe de santo",
-        "flavio": "Advogado"
+        "flavio": "Advogado",
+        "casanova": "Veneziano, aventureiro e muito citado",
+        "cavendish": "Duquesa de outro século",
+        "atriz": "Atriz do Sete de Abril",
+        "soprano": "Prima-dona",
+        "vedete": "Porta-estandarte de outros carnavais"
       },
       "call": {
         "samman": "{me}. Que bom. Eu já ia te descrever para alguém.",
@@ -9391,6 +9398,928 @@
             "Afastamento",
             "Desmaias em cima da via amarela. Quando acordas, ela foi recolhida e devolvida, com um carimbo novo: “Indeferido por ausência.”"
           ]
+        }
+      },
+      "namorados": {
+        "title": "Dia dos Namorados na Praça",
+        "blurb": "Casanova e Lady Cavendish chegaram de braço dado, dois fantasmas muito bem vestidos, e a praça ficou bonita de repente. Agora os homens andam atrás dela, as mulheres atrás dele, e ninguém lembra onde deixou a própria casa. Só há um jeito de tratar com quem seduz por esporte.",
+        "moods": {
+          "vain": {
+            "gestures": [
+              "Ela abre o leque e confere, por cima dele, quantos estão olhando.",
+              "Ela ajeita uma pérola que já estava no lugar e espera.",
+              "Ela se põe de perfil, que é o lado que os pintores preferiam."
+            ],
+            "tip": "\"Tá se exibindo. Elogio ela já tem em casa, em caixas. Cutuca.\""
+          },
+          "bored": {
+            "gestures": [
+              "Ela olha a hora na torre da Prefeitura, por cima do teu ombro.",
+              "O leque bate devagar, como quem conta carneiros.",
+              "Ela acompanha uma mariposa com os olhos. A mariposa está ganhando."
+            ],
+            "tip": "\"Tédio. Se tu explicar, acabou. Começa uma coisa e para no meio.\""
+          },
+          "innocent": {
+            "gestures": [
+              "Ela arregala os olhos e leva a mão ao peito, com muita prática.",
+              "Ela pisca três vezes. A terceira é a mais inocente.",
+              "Ela morde o lábio, de boa moça, e confere se tu viu."
+            ],
+            "tip": "\"Esse olhão é teatro. Se tu desmascarar, ela chora. Entra na peça e faz pior que ela.\""
+          },
+          "wary": {
+            "gestures": [
+              "Ela fecha o leque com um estalo e te mede, dos sapatos à testa.",
+              "Ela dá um passo para trás, só um, e inclina a cabeça.",
+              "O sorriso continua no lugar. Os olhos é que saíram para investigar."
+            ],
+            "tip": "\"Desconfiou. Mentira ela fareja, e a verdade inteira é susto. Dá a metade.\""
+          },
+          "unmasked": {
+            "gestures": [
+              "O leque fica parado. Ela olha para a fonte, e não para ti.",
+              "Por um instante ela esquece de estar bonita. Fica mais.",
+              "Ela alisa a luva no lugar de um anel que não está mais ali."
+            ],
+            "tip": "\"Agora é sério. Sem graça e sem promessa. Pergunta dela e escuta. Tu sabe fazer isso, é o teu emprego.\""
+          }
+        },
+        "rounds": [
+          [
+            {
+              "mood": "vain",
+              "says": "“Todos me dizem que sou inesquecível.”",
+              "answers": [
+                [
+                  "“Que cansativo. E alguém já perguntou do que a senhora se lembra?”",
+                  "O leque erra o compasso. “Em duzentos anos, ninguém. Lembro do cheiro da cera nos salões. Não conte que era só isso.”"
+                ],
+                [
+                  "“E é. Já vi muita mulher bonita nesta vida, e nenhuma chegava perto da senhora.”",
+                  "“Obrigada. Deixe na bandeja, com os outros.”"
+                ],
+                [
+                  "“Inesquecível eu digo amanhã de manhã.”",
+                  "“Amanhã de manhã eu sou uma corrente de ar. Que pressa, a sua.”"
+                ]
+              ]
+            },
+            {
+              "mood": "vain",
+              "says": "“Três homens já se ajoelharam hoje. Um deles não conseguiu se levantar.”",
+              "answers": [
+                [
+                  "“Esse era o joelho, milady. Os outros dois é que eu investigaria.”",
+                  "Ela ri antes de conseguir abrir o leque. “Confesso que fiquei na dúvida. Ele gemeu tão bem.”"
+                ],
+                [
+                  "“E que homem, milady, passaria pela senhora sem se ajoelhar também?”",
+                  "“Um interessante, por exemplo.”"
+                ],
+                [
+                  "Ajoelhar-se também.",
+                  "“Cuidado com a poça.” Tarde demais. “Vejo que o senhor gosta de fila.”"
+                ]
+              ]
+            },
+            {
+              "mood": "bored",
+              "says": "“O senhor também vai falar da lua? Só faltava o senhor.”",
+              "answers": [
+                [
+                  "“Não, eu ia falar da sua luva. Mas agora já passou.”",
+                  "“Que luva? O que tem a minha luva?” Ela olha uma, olha a outra. “Volte aqui. Termine.”"
+                ],
+                [
+                  "“Para quê? Com a senhora aqui, a lua fica com inveja e vai embora.”",
+                  "“A lua já me escreveu pedindo que parassem com isso.”"
+                ],
+                [
+                  "“Então falo de mim. Nasci numa terça-feira, em Pelotas, de parto normal...”",
+                  "“E eu morri num domingo. Viu como dá para resumir?”"
+                ]
+              ]
+            },
+            {
+              "mood": "wary",
+              "says": "“O que o senhor quer de mim? Diga logo. Já fui rica, conheço essa cara.”",
+              "answers": [
+                [
+                  "“Metade é curiosidade. A outra metade eu conto quando a senhora largar o leque, que parece uma faca.”",
+                  "Ela olha o leque. Abre. “Meia verdade. É mais do que costumam me trazer.”"
+                ],
+                [
+                  "“Nada, milady, eu juro. Me basta ficar aqui, na sua companhia, sem pedir coisa alguma.”",
+                  "“Nada! Foi o que disse o homem que levou a prataria.”"
+                ],
+                [
+                  "“Que a senhora devolva essa gente toda, agora, porque eles têm casa e família.”",
+                  "“Ah. Um salvador. Sempre chegam com sede.”"
+                ]
+              ]
+            },
+            {
+              "mood": "innocent",
+              "says": "“Eu? Mas eu não fiz nada! Eles é que vieram atrás. Eu só passeava.”",
+              "answers": [
+                [
+                  "“Comigo é igual. Saio para comprar pão e volto com seis apaixonados. É um transtorno.”",
+                  "“Seis!” Ela esquece de piscar. “E o que o senhor faz com eles?” Tu diz que reparte o pão. Ela precisa se virar para rir."
+                ],
+                [
+                  "“A senhora sabe muito bem o que fez. Olhe o estado desses homens, todos em fila.”",
+                  "Os olhos dela se enchem d'água na mesma hora. É admirável. “Que homem duro. Os senhores ouviram?” Os senhores ouviram."
+                ],
+                [
+                  "“Coitadinha. Deve ser muito difícil ser tão bonita e não poder nem passear em paz.”",
+                  "“É dificílimo.” Ela já está olhando para outro."
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "mood": "bored",
+              "says": "“Que noite comprida. O senhor sabe fazer alguma coisa além de ficar em pé?”",
+              "answers": [
+                [
+                  "“Sei. Mas começa pela luva, e a senhora ainda está com as duas.”",
+                  "Ela tira uma, dedo por dedo, e só então percebe. “O senhor não disse o que era.” Não, não disse."
+                ],
+                [
+                  "“Sei imitar um pato, e modéstia à parte engano até os patos.”",
+                  "“Faça longe.” Tu faz. Fica muito bom. Não ajuda em nada."
+                ],
+                [
+                  "“Sei beijar. Nunca recebi uma reclamação por escrito.”",
+                  "“Quem sabe não avisa. O senhor acaba de avisar.”"
+                ]
+              ]
+            },
+            {
+              "mood": "bored",
+              "says": "“Casanova só tem uma história, a da fuga pelo telhado. Já conheço cada telha.”",
+              "answers": [
+                [
+                  "“A minha também tem telhado. E uma senhora que me emprestou um xale. O resto ela pediu que eu não contasse.”",
+                  "“E o senhor... não conta?” Tu prometeu. Ela chega um passo mais perto. “Que homem irritante. De que cor era o xale?”"
+                ],
+                [
+                  "“Eu tenho uma muito melhor, a da minha dissertação de mestrado. Começa no sumário e tem três anexos.”",
+                  "Ela desaparece por um instante. Volta, por educação."
+                ],
+                [
+                  "“Não ligue para ele, milady. Eu sou um homem simples e sincero, e digo sempre tudo o que sinto.”",
+                  "“Sinceridade é o que se oferece quando acabou o vinho.”"
+                ]
+              ]
+            },
+            {
+              "mood": "innocent",
+              "says": "“Nunca ninguém me explicou essas coisas. O que quer dizer ‘flertar’?”",
+              "answers": [
+                [
+                  "“Não faço ideia. Achei que a senhora soubesse. Vamos ter que perguntar a um guarda.”",
+                  "“A um guarda!” O leque treme. “E se ele pedir que a gente demonstre?”"
+                ],
+                [
+                  "“Deixe comigo, que eu ensino tudo, com calma, desde o começo.”",
+                  "O leque esconde um bocejo enorme. “O senhor é o quarto professor desta noite.”"
+                ],
+                [
+                  "“A senhora está fingindo. Flerta desde antes da invenção do trem.”",
+                  "“E o senhor, estragando. Era uma cena tão boa.”"
+                ]
+              ]
+            },
+            {
+              "mood": "wary",
+              "says": "“A sua amiga conversa com Casanova do mesmo jeito que o senhor comigo. Os dois combinaram?”",
+              "answers": [
+                [
+                  "“Combinamos. O que não estava combinado era eu gostar da conversa.”",
+                  "Ela te olha um segundo a mais. “Essa frase também foi combinada?” Não. “Percebe-se pela qualidade.” Mas não foi embora."
+                ],
+                [
+                  "“Que amiga? Eu vim sozinho. Nunca vi aquela moça na minha vida.”",
+                  "“Aquela que está fazendo sinal para o senhor com os dois braços.”"
+                ],
+                [
+                  "“Juro pela minha mãe que não.”",
+                  "“Só jura quem combinou.”"
+                ]
+              ]
+            },
+            {
+              "mood": "vain",
+              "says": "“Um conde se atirou no Tâmisa por minha causa. Dois, se contarmos o que escorregou.”",
+              "answers": [
+                [
+                  "“E o que escorregou, a senhora socorreu ou terminou a sobremesa?”",
+                  "A gargalhada espanta um quero-quero. “Era pudim! O que o senhor teria feito?”"
+                ],
+                [
+                  "“Por uma mulher assim eu também me atirava, no Tâmisa ou onde fosse.”",
+                  "“A fonte é ali. Tem dois palmos de água. Combina com a promessa.”"
+                ],
+                [
+                  "“Que horror. E a família dele, a senhora chegou a procurar depois?”",
+                  "“O senhor veio me seduzir ou fazer o recenseamento?”"
+                ]
+              ]
+            },
+            {
+              "mood": "innocent",
+              "says": "“Perdi os meus brincos. O senhor me ajuda a procurar? Não faço ideia de onde caíram.” Os dois brilham, um de cada lado.",
+              "answers": [
+                [
+                  "“Que desgraça. Também não estou vendo. Nem o da esquerda, nem o da direita.”",
+                  "Ela leva a mão às orelhas, com um espanto perfeito. “Achou! O senhor é um gênio.” Tu faz o que pode."
+                ],
+                [
+                  "“Pode ficar tranquila, milady. Os dois estão nas suas orelhas, um de cada lado.”",
+                  "“Estão. Muito obrigada, senhor inventário.”"
+                ],
+                [
+                  "“Vai ver caíram no decote. Se a senhora quiser, eu mesmo procuro.”",
+                  "“Procure no dicionário. Letra G, de grosseiro.”"
+                ]
+              ]
+            },
+            {
+              "mood": "unmasked",
+              "says": "“Eu não dançava mal, sabe? Antes de ser só olhada.”",
+              "answers": [
+                [
+                  "“E qual foi a última dança em que a senhora se divertiu?”",
+                  "“Na cozinha, com as criadas. De meias, em véspera de Reis.” Ela marca o compasso com o pé, uma vez só. “Essa ninguém pintou.”"
+                ],
+                [
+                  "“Então venha, dance comigo agora mesmo, aqui, na frente de todos!”",
+                  "“O senhor ouviu ‘dança’ e se levantou. Todos se levantam.”"
+                ],
+                [
+                  "“Dançar faz mal ao joelho, milady. Com duzentos anos, então, nem se fala.”",
+                  "“Para rir de mim já existe fila.” O leque se abre outra vez."
+                ]
+              ]
+            }
+          ],
+          [
+            {
+              "mood": "unmasked",
+              "says": "“Não sei o nome de nenhum deles. Chamo todos de ‘querido’. Nunca falhou.”",
+              "answers": [
+                [
+                  "“E a senhora, como a chamavam em casa, antes do título?”",
+                  "“Nina.” Ela olha em volta, para ver se alguém escutou. “Não ria.” Tu não ria. “É verdade. O senhor não riu.”"
+                ],
+                [
+                  "“Então me chame de querido também, milady, que eu atendo na mesma hora.”",
+                  "“Querido.” E ela já olha para o próximo."
+                ],
+                [
+                  "“Nome eu também esqueço, acontece com todo mundo. O que vale é a intenção.”",
+                  "“É o que dizem quando esquecem o meu.”"
+                ]
+              ]
+            },
+            {
+              "mood": "unmasked",
+              "says": "“Quando eles vão embora, o que fica é o frio do banco. O senhor não escreva isso.”",
+              "answers": [
+                [
+                  "“Não escrevo. Posso sentar na outra ponta. Aí fica frio só no meio.”",
+                  "Ela ri baixinho, sem leque nenhum. “Que oferta mal-acabada.” Aponta a outra ponta do banco. “Fique.”"
+                ],
+                [
+                  "“Isso acabou. Comigo a senhora nunca mais vai ficar sozinha, eu prometo.”",
+                  "“Essa eu ouvi em francês, que é a língua em que se mente melhor.”"
+                ],
+                [
+                  "“Isso se trata, sabia? Eu tenho uma colega ótima, e ela atende às quintas.”",
+                  "Ela abre o leque de novo. “O senhor ia tão bem.”"
+                ]
+              ]
+            },
+            {
+              "mood": "unmasked",
+              "says": "“No retrato da galeria eu estou rindo. O pintor levou três semanas. Ninguém ri por três semanas.”",
+              "answers": [
+                [
+                  "“E que cara a senhora fazia quando ele ia lavar os pincéis?”",
+                  "“Esta.” E ela mostra. É torta, cansada e muito mais bonita. “O senhor é o primeiro que vê.”"
+                ],
+                [
+                  "“Eu daria qualquer coisa para ver esse retrato, nem que fosse uma cópia.”",
+                  "“Todos querem ver o retrato.”"
+                ],
+                [
+                  "“Mas a senhora fica linda rindo. Devia rir o tempo todo, é um presente.”",
+                  "“Três semanas, senhor.”"
+                ]
+              ]
+            },
+            {
+              "mood": "wary",
+              "says": "“O senhor está sendo gentil. Quando é que chega a conta?”",
+              "answers": [
+                [
+                  "“Já chegou. Faz meia hora que esqueci metade do que vim fazer aqui.”",
+                  "“E a outra metade?” Dessa tu ainda lembra, e não gosta muito. “Nem eu”, ela diz. E não pergunta qual é."
+                ],
+                [
+                  "“Que conta? Eu sou gentil de nascença, pergunte a quem quiser aqui na praça.”",
+                  "“De nascença, só se é careca.”"
+                ],
+                [
+                  "“Agora. A conta é soltar esse pessoal todo e deixar cada um voltar para casa.”",
+                  "“Aí está. Vinte minutos de violino para chegar ao boleto.”"
+                ]
+              ]
+            },
+            {
+              "mood": "vain",
+              "says": "“Confesse. O senhor já está apaixonado, como os outros. Só é mais lento.”",
+              "answers": [
+                [
+                  "“Eu estou parado. Quem deu três passos para cá foi a senhora.”",
+                  "Ela olha para o chão e conta. São quatro. “Foi o vento.” Não venta. “O senhor é insuportável. Continue.”"
+                ],
+                [
+                  "“Confesso. Estou perdido desde que a senhora chegou, e não quero ser achado.”",
+                  "Ela risca mais um traço no cabo do leque. “Obrigada. O próximo?”"
+                ],
+                [
+                  "“Apaixonado, não. O que eu tenho pela senhora é um profundo respeito.”",
+                  "“Respeito! Vá buscar o seu chapéu.” Tu não tem chapéu."
+                ]
+              ]
+            },
+            {
+              "mood": "innocent",
+              "says": "“Por que o senhor me olha assim? Sou só uma pobre viúva que se perdeu.”",
+              "answers": [
+                [
+                  "“E eu vim mostrar o caminho e me perdi também. Vamos ter que ficar.”",
+                  "“Que horror!” Ela mede a distância até o banco mais próximo. “Perdidos. E ele tão perto.”"
+                ],
+                [
+                  "“Viúva? Se não for indiscrição, milady, viúva de quantos?”",
+                  "“Que pergunta indelicada. De cinco.”"
+                ],
+                [
+                  "“Pobre, com esse colar? Só a pedra do meio paga a reforma do Mercado.”",
+                  "“É de família. Eu não disse de qual.”"
+                ]
+              ]
+            },
+            {
+              "mood": "bored",
+              "says": "“Diga alguma coisa que eu ainda não ouvi. Tem até a próxima lâmpada.”",
+              "answers": [
+                [
+                  "“Tenho uma. Só que essa se diz baixo, e a senhora está longe.”",
+                  "Ela se inclina. Silêncio. “E então?” Era só isso. O leque dobra de velocidade. “O senhor não presta. Que alívio.”"
+                ],
+                [
+                  "“Tenho. Eu te amo, e nunca disse isso a mais ninguém.”",
+                  "“Ouvi em oito línguas. E de um papagaio, que foi o mais convincente.”"
+                ],
+                [
+                  "“O quero-quero dorme em pé e põe quatro ovos de cada vez. A senhora sabia?”",
+                  "“Agora sei. Era mais feliz antes.”"
+                ]
+              ]
+            }
+          ]
+        ],
+        "likes": {
+          "violeta": [
+            "ela se abaixou no canteiro só para cheirar uma violeta",
+            "ela contou que a única carta que guardou cheirava a violeta",
+            "ela perguntou se ainda se vende bala de violeta, e ficou triste com a resposta"
+          ],
+          "laranja": [
+            "ela escondeu uma flor de laranjeira dentro da luva",
+            "ela disse que um dos casamentos valeu só pelo cheiro da flor de laranjeira",
+            "ela procurou uma laranjeira que já não está ali faz cem anos"
+          ],
+          "tabaco": [
+            "ela passou por um homem de cachimbo e voltou para passar outra vez",
+            "ela disse que só tem saudade de biblioteca, daquelas com charuto e poltrona",
+            "ela cheirou um casaco de couro largado no banco, e olhou se alguém viu"
+          ]
+        },
+        "clues": {
+          "violeta": [
+            "Água de Violetas",
+            "Um vidro lilás, com rolha. Cheira a gaveta de avó e a carta que não foi respondida."
+          ],
+          "laranja": [
+            "Flor de Laranjeira",
+            "Um vidro claro, com fita branca. Cheira a casamento, na parte da manhã, quando ainda ia dar tudo certo."
+          ],
+          "tabaco": [
+            "Couro e Tabaco",
+            "Um vidro escuro e pesado. Cheira a poltrona, biblioteca e um tio que nunca explicou de onde vinha o dinheiro."
+          ],
+          "dog": [
+            "Fidalgo, colônia para cães",
+            "No rótulo, um poodle de gravata. “Uma gota basta.” Christopher cavou, cheirou, entendeu do que se tratava e tentou enterrar de novo."
+          ],
+          "bouquet": [
+            "Buquê do canteiro",
+            "Flores do canteiro da coluna de Yolanda Pereira, já amarradas com uma fita. Ninguém amarrou. Nesta noite as plantas estão muito colaborativas."
+          ],
+          "note": [
+            "Bilhete sem assinatura",
+            "“Milady, penso no seu leque e perco o fio do que ia dizer. Já é a terceira folha. Venha me tirar a pena da mão.” A letra é linda, cheia de voltas. A pessoa se achava ótima, e não assinou."
+          ]
+        },
+        "rival": [
+          "“Boa noite, meu caro! Já lhe contei da minha fuga de Veneza? Foi pelo telhado. Começa com uma telha...”",
+          "“A sua amiga é extraordinária. Eu disse que os olhos dela eram dois abismos, e ela perguntou se havia corrimão.”",
+          "“O segredo, meu amigo, é escutar. Eu, por exemplo, escuto muito bem. Um dia lhe conto quanto. Leva umas três horas.”",
+          "“Cento e vinte e duas conquistas, nas memórias. O editor cortou as outras. Homem invejoso.”",
+          "“Lady Cavendish? Admirável. Trabalhamos juntos há dois séculos, e ela nunca riu do telhado.”"
+        ],
+        "reports": [
+          "\"Ele me contou a fuga pelo telhado. Duas vezes, e na segunda tinha mais telha. Eu disse que li que telhado colonial é um perigo.\"",
+          "\"Tá engatando. Ele beijou a minha mão, e eu agradeci e limpei na frente dele. Ficou encantado. Esse homem precisava de um não.\"",
+          "\"Ele parou de falar de si por quase um minuto. Olhou o relógio, assustado. E a tua?\"",
+          "\"Tá quase. Ele me perguntou uma coisa e esperou a resposta. Acho que foi a primeira vez desde 1760.\""
+        ],
+        "people": {
+          "bento": {
+            "call": "“Rapaz, trinta e um anos de portaria. Aquela ali eu não deixava subir sem avisar.”",
+            "knows": "“Eu só observo. E observei que {clue}. Faça o que quiser com isso.”",
+            "love": [
+              "“Ela me perguntou se a porta estava aberta. Rapaz, eu nem sou mais porteiro. Abri assim mesmo.”",
+              "“Eu ia para casa. Faz uma hora que eu ia para casa.”",
+              "“Ela disse ‘boa noite, Bento’. Eu não tinha dito o nome. Está no crachá, mas mesmo assim.”"
+            ],
+            "defends": "“Engana nada. Você não estava lá. Ela me disse, baixinho, que eu sou o único homem que a compreende. Trinta e um anos dizendo ‘pois não’, e alguém finalmente me compreende de volta.”"
+          },
+          "fiscal": {
+            "call": "“A senhora em questão circula sem autorização de evento. Estou reunindo coragem para notificar.”",
+            "knows": "“Consta nas minhas anotações, às vinte e uma e quarenta, que {clue}. Não sei em que campo se preenche isso.”",
+            "love": [
+              "“Lavrei um auto. Saiu em verso. Não me orgulho, mas a métrica está regular.”",
+              "“O leque dela excede a largura permitida. Eu concedi uma exceção. É a primeira.”",
+              "“O senhor queira circular. Há uma fila, e ela tem ordem de chegada. Eu sou o segundo. Consta.”"
+            ],
+            "defends": "“O senhor está equivocado, e eu peço que retifique. Ela me declarou, na presença de ninguém, que sou o único homem que a compreende. Consta.”"
+          },
+          "guri": {
+            "call": "“Chefe, essa dona é um case. Zero anúncio, cem por cento de conversão. Eu tô só estudando.”",
+            "knows": "“Informação privilegiada, chefe, de graça, porque hoje eu tô romântico: {clue}. Aplica aí.”",
+            "love": [
+              "“Larguei o mate, chefe. Largar, não larguei. Botei em segundo plano.”",
+              "“Eu ofereci sociedade pra ela. Meio a meio. Ela riu. Isso é um sim em potencial.”",
+              "“Vendi a cuia pra comprar uma flor. Aí precisei da cuia. O amor não tem fluxo de caixa.”"
+            ],
+            "defends": "“Capaz, cara! Ela não faz isso. Ela me falou, assim, no ouvido, que eu sou o único que compreende ela. O único! Isso é exclusividade, chefe. Isso não tem preço.”"
+          },
+          "leitor": {
+            "call": "“Boa noite. Tá no jornal que amor é investimento. No banco também diziam isso, e me botaram na rua.”",
+            "knows": "“Eu tava lendo. Não tava, mas tava com o jornal. E {clue}. Não saiu em lugar nenhum.”",
+            "love": [
+              "“Li o mesmo parágrafo onze vezes. Ela passou onze vezes. Tá tudo ligado.”",
+              "“Ela pediu para ver o caderno de cultura. Eu dei. Dei os classificados também. Tudo que eu tinha.”",
+              "“Tu sabe o que é ser notado, depois dos cinquenta? É como aumento. A gente até desconfia.”"
+            ],
+            "defends": "“Tu tá é com inveja. Ela me disse que eu sou o único homem que compreende ela. O único. No banco eu era o 4471.”"
+          },
+          "tereza": {
+            "call": "“Meu filho, esse moço da peruca me chamou de ‘menina’. Tenho oitenta e nove anos. Estou pensando no assunto.”",
+            "knows": "“Eu enxergo pouco, meu filho, mas isso eu vi: {clue}. Mulher não faz isso à toa.”",
+            "love": [
+              "“Ele beijou a minha mão, meu filho. O último que fez isso foi o bispo, e com menos vontade.”",
+              "“Oitenta e nove anos, e uma peruca dessas me aparece só agora. Isso é falta de organização do céu.”",
+              "“Eu não estou atrás dele, meu filho. Eu ando devagar, e ele vai na frente.”"
+            ],
+            "defends": "“Mentiroso é, meu filho, e que bem que mente. Disse que eu sou a única que o compreende. Com quem ele diz isso, eu não quero saber antes de amanhã.”"
+          },
+          "gauderio": {
+            "call": "“Buenas! Mulher de leque é que nem vento norte: bonito, e no outro dia a gente acorda com dor de cabeça.”",
+            "knows": "“Bah, eu vi, e não tava espiando: {clue}. Tava espiando um pouco.”",
+            "love": [
+              "“Atirei o pala no chão pra ela passar. Ela passou. Agora tô sem pala e com frio, mas de coração quente.”",
+              "“Fiz uma trova. Rima ‘milady’ com ‘pago’. Não rima, mas ela fechou os olhos.”"
+            ],
+            "defends": "“Não me fala mal da prenda! Ela me disse que eu sou o único vivente que compreende ela. E olha que eu não entendi metade, que era em inglês.”"
+          },
+          "vigia": {
+            "call": "“Boa noite. Estou de olho nela. É serviço. Meus dois olhos são de serviço.”",
+            "knows": "“Na minha ronda eu anotei que {clue}. É o que tenho. O resto da ronda eu fiquei olhando para ela.”",
+            "love": [
+              "“Deixei três casarões sem vigia. Que levem. Os azulejos não têm aqueles olhos.”",
+              "“Ela disse que se sente segura comigo. Ela atravessa parede. Mesmo assim, gostei.”"
+            ],
+            "defends": "“O senhor não repita isso. Ela me disse que sou o único homem que a compreende. E eu passei a noite inteira calado. Veja o senhor.”"
+          },
+          "herdeiro": {
+            "call": "“Boa noite. Uma lady, imagine. A minha avó ia adorar. E ia trancar os talheres.”",
+            "knows": "“Não sou de comentar, mas {clue}. Ouvi da sacada. A sacada também está à venda.”",
+            "love": [
+              "“Ofereci a ela o casarão da família. Tem goteira, dívida e um tio. Ela perguntou pelo tio.”",
+              "“Ela elogiou o meu paletó. Eu disse de quem era. Ela conhecia o dono.”"
+            ],
+            "defends": "“Calúnia. Ela me confiou que sou o único que a compreende. Uma Cavendish não diz isso a qualquer sobrenome.”"
+          },
+          "ramiro": {
+            "call": "“Boa noite. Essa mulher anda em três por quatro, repara. E todo mundo atrás, em dois por quatro.”",
+            "knows": "“Entre uma música e outra eu reparei: {clue}. Dá uma milonga. Tudo dá.”",
+            "love": [
+              "“Compus onze músicas desde as dez. Todas têm o mesmo nome. Todas têm o mesmo refrão. É o nome.”",
+              "“Quebrou uma corda do violão. Ela sorriu. Quebrei outra, para ver.”"
+            ],
+            "defends": "“Não faz assim, parceiro. Ela me disse, em lá menor, que eu sou o único que a compreende. Ninguém mente em lá menor.”"
+          },
+          "flavio": {
+            "call": "“Boa noite. Já redigi um pacto antenupcial, por precaução. Não é para mim. É para quem precisar.”",
+            "knows": "“Em off: {clue}. Se perguntarem, eu nego, e nego bem.”",
+            "love": [
+              "“Eu advogaria para ela de graça. Repare no que eu acabei de dizer. De graça.”",
+              "“Rasguei o pacto antenupcial. Depois colei. Depois rasguei. São três vias.”"
+            ],
+            "defends": "“Objeção. Ela me declarou, sem testemunhas, que sou o único homem que a compreende. Sem testemunhas é a parte que me incomoda, mas eu não recorro.”"
+          },
+          "menendez": {
+            "call": "“Boa noite. Essa dama já esteve aqui em 1840. Usava o mesmo leque. Eu li a respeito.”",
+            "knows": "“Há registro oral, o meu, de que {clue}. Cite a fonte.”",
+            "love": [
+              "“Quarenta anos de arquivo, e o documento mais bonito aparece andando.”",
+              "“Perguntei a data de nascimento. Ela pôs o leque na minha boca. Foi a melhor entrevista da minha carreira.”"
+            ],
+            "defends": "“Peço rigor. Ela afirmou, e cito de memória, que sou o único homem que a compreende. É fonte primária, meu caro. Primaríssima.”"
+          },
+          "doceira": {
+            "call": "“Boa noite, meu bem. O da peruca comeu seis quindins e me chamou de deusa. Pagou só o elogio.”",
+            "knows": "“Vendendo doce a gente vê tudo, meu bem. Vi que {clue}. E quindim ela não quis.”",
+            "love": [
+              "“Ele disse que o meu quindim é um poema. Eu dei a bandeja. Meu bem, eu dei a receita!”",
+              "“Ele lambeu o dedo, bem devagar, e disse ‘Zilá’. Eu queimei o ponto da calda. Trinta anos que eu não queimava.”"
+            ],
+            "defends": "“Deixa de maldade, meu bem. Ele disse que eu sou a única que o compreende. E repetiu o olho de sogra. Homem que mente não repete.”"
+          },
+          "irma": {
+            "call": "“Boa noite. Um cavalheiro pediu para entrar no casarão. Faz sessenta anos que ninguém pede.”",
+            "knows": "“Eu vi da janela, antes de sair: {clue}. Da janela a gente aprende muito. Pouco se usa.”",
+            "love": [
+              "“Abri as janelas da frente. Todas. A mana, se fosse viva, morria.”",
+              "“Ele perguntou se eu dançava. Eu disse que não. Disse três vezes, dançando.”"
+            ],
+            "defends": "“O senhor não o conhece. Ele me disse que sou a única que o compreende. Esperei sessenta anos por uma frase. Não me peça para examinar a gramática.”"
+          },
+          "rimadora": {
+            "call": "“E aí. Esse tiozão de peruca mandou um verso pra mim. Fraco. Mas o olhar rimou.”",
+            "knows": "“Papo reto: {clue}. Eu vi. Ia botar na rima, mas é tua.”",
+            "love": [
+              "“Escrevi ‘Casanova’ no caderno e rimei com ‘prova’, ‘cova’ e ‘vida nova’. Tô perdida.”",
+              "“Eu odeio esse tipo de cara. Olha esse cara. Olha a meia dele.”"
+            ],
+            "defends": "“Não vem com essa. Ele falou que eu sou a única que compreende ele. Eu sei que é papo. Eu vivo de papo, e esse aí é bom.”"
+          },
+          "noemia": {
+            "call": "“Boa noite, meu filho. Aquele moço está morto há muito tempo e ainda não sossegou. Já vi vivo assim.”",
+            "knows": "“Não precisei de búzio para ver, meu filho: {clue}. Bastou ter olho.”",
+            "love": [
+              "“Eu sei direitinho o que ele é, meu filho. E fui assim mesmo. Deixa a velha passear.”",
+              "“Ele me ofereceu o braço. É frio que só vendo. O da gente esquenta por dois.”"
+            ],
+            "defends": "“Eu sei que é conversa, meu filho. Disse que sou a única que o compreende. E nisso ele acertou sem querer, porque eu compreendo.”"
+          },
+          "atriz": {
+            "call": "“Que entrada a dele! Pela esquerda, com luz de vela. Eu trabalhei anos por uma entrada dessas.”",
+            "knows": "“Eu observo os colegas de cena: {clue}. Isso não estava no texto. Foi verdade.”",
+            "love": [
+              "“Ele errou a deixa e me beijou a mão no lugar errado do ato. Bravo!”",
+              "“Morri em cena quatrocentas vezes. Por ele eu morria a quatrocentos e um, com bis.”"
+            ],
+            "defends": "“Ele representa? Mas é claro, querido! E me disse, olhando para a última fila, que sou a única que o compreende. Que dicção!”"
+          },
+          "soprano": {
+            "call": "“Boa noite. Esse homem falou comigo em italiano. Não me façam isso. Eu tenho nervos.”",
+            "knows": "“Do palco se vê a plateia inteira: {clue}. Era um pianíssimo, mas eu ouvi.”",
+            "love": [
+              "“Dei um dó por ele. O dó de peito. Não dava desde 1908, e quebrou um lampião.”",
+              "“Ele aplaude antes do fim. É um bárbaro. É um anjo.”"
+            ],
+            "defends": "“Silêncio! Ele me disse ‘sei l'unica che mi capisce’. A única que o compreende. Em italiano, meu senhor, e com a mão no peito certo: o dele.”"
+          },
+          "vedete": {
+            "call": "“Boa noite! Esse aí samba com um atraso de duzentos anos. Mas olha o sorriso.”",
+            "knows": "“Quem carrega estandarte olha de cima: {clue}. Pode confiar, meu ângulo é ótimo.”",
+            "love": [
+              "“Eu baixei o estandarte pra ele passar. Não baixei nem para o prefeito.”",
+              "“Ele pediu para segurar o mastro um pouquinho. Faz uma hora. Estou de braços leves e coração pesado.”"
+            ],
+            "defends": "“Não estraga o meu carnaval! Ele disse que eu sou a única que o compreende. Quarta-feira eu penso nisso.”"
+          }
+        },
+        "scenes": {
+          "open": [
+            [
+              "",
+              "Os dois chegam juntos, de braço dado, e as lâmpadas da praça mudam de cor. Ele traz a peruca empoada. Ela traz um leque e o costume de ser olhada."
+            ],
+            [
+              "C",
+              "Boa noite. (Tu alisa a barba. Tu nunca alisa a barba.)"
+            ],
+            [
+              "L",
+              "Que homem elegante. Olha essa meia. Desde quando eu olho meia?"
+            ],
+            [
+              "C",
+              "Ela me deu boa-noite. Tu ouviu como ela me deu boa-noite?"
+            ],
+            [
+              "L",
+              "Cláudio. Vira devagar. Olha quem vem atrás dela."
+            ],
+            [
+              "",
+              "Atrás dela vêm homens. Atrás dele, mulheres. Todos com o mesmo sorriso, e ninguém olha para o chão."
+            ],
+            [
+              "C",
+              "Eu conheço essa cara. Eu tava com ela faz dez segundos."
+            ],
+            [
+              "L",
+              "Eles tão levando a praça inteira. A cada lâmpada que apaga, vai mais um casal."
+            ],
+            [
+              "C",
+              "Então a gente avisa o pessoal."
+            ],
+            [
+              "L",
+              "Avisar apaixonado? Tu trabalha com isso há quanto tempo?"
+            ],
+            [
+              "C",
+              "Tá. Seduzir os sedutores."
+            ],
+            [
+              "L",
+              "Eu fico com o Casanova. Tu fica com a Lady. Se um de nós afundar, afundam os dois."
+            ],
+            [
+              "C",
+              "E se funcionar?"
+            ],
+            [
+              "L",
+              "Aí a gente marca um encontro com eles. Bem longe daqui."
+            ]
+          ],
+          "bouquet": [
+            [
+              "",
+              "Tu estende o buquê. Ela não pega logo. Primeiro conta as flores."
+            ],
+            [
+              "cavendish",
+              "“Treze. O senhor não sabia que dá azar.”"
+            ],
+            [
+              "C",
+              "Sabia. Tirei uma, para dar sorte, e nasceu outra."
+            ],
+            [
+              "",
+              "Ela esconde o rosto no buquê. Fica ali mais tempo do que as flores pedem."
+            ]
+          ],
+          "note": [
+            [
+              "",
+              "Tu entrega o bilhete com a cara de quem passou a noite escrevendo. Ela lê. Lê de novo. A orelha fica rosa, o que num fantasma se nota."
+            ],
+            [
+              "cavendish",
+              "“Venha me tirar a pena da mão... E o senhor escreveu isto sozinho?”"
+            ],
+            [
+              "C",
+              "Sofri bastante na segunda vírgula."
+            ],
+            [
+              "",
+              "Do outro lado da praça, Casanova apalpa os bolsos, um por um."
+            ]
+          ],
+          "dog": [
+            [
+              "",
+              "Uma gota basta. Christopher discorda e corre, volta porque ali estão as pernas conhecidas, e aceita o destino. Fica cheiroso e profundamente traído."
+            ],
+            [
+              "C",
+              "Tu que cavou, meu amigo."
+            ],
+            [
+              "",
+              "Lady Cavendish passa a mão na barba dele, sem luva. Ele olha para longe, com a dignidade de quem posa para uma moeda."
+            ]
+          ],
+          "dance": [
+            [
+              "",
+              "Tu mostra o biscoito em forma de osso. Christopher olha o osso, olha a Lady, e levanta nas patas de trás."
+            ],
+            [
+              "",
+              "Um passo para a esquerda. Um para a direita. Uma volta completa, com a barba atrasada em relação ao resto. No fim, uma reverência, que pode ter sido um desequilíbrio."
+            ],
+            [
+              "cavendish",
+              "“Duzentos e vinte anos de bailes. Este é o primeiro par que não olhou para o meu decote.”"
+            ],
+            [
+              "C",
+              "Ele olhou para o biscoito."
+            ],
+            [
+              "cavendish",
+              "“Pois é assim que se olha!” E ela ri até perder o compasso do leque."
+            ]
+          ],
+          "confront": [
+            [
+              "C",
+              "Milady, tenho uma dúvida de aritmética. Quantas pessoas cabem em ‘o único’?"
+            ],
+            [
+              "",
+              "O leque para."
+            ],
+            [
+              "C",
+              "Porque eu falei com três. Os três são o único que a compreende. Palavra por palavra."
+            ],
+            [
+              "cavendish",
+              "“...O senhor andou conferindo.”"
+            ],
+            [
+              "C",
+              "Eu não fiquei ofendido. Fiquei com pena da frase. Trabalha tanto."
+            ],
+            [
+              "",
+              "Ela tenta ficar indignada, desiste no meio e senta. “Era uma frase boa”, admite. “Uma vez foi verdade.”"
+            ]
+          ],
+          "perfume": [
+            [
+              "",
+              "Duas gotas, atrás da orelha. Do outro lado da praça, Lady Cavendish para no meio de uma frase e vira o rosto para o teu lado, como quem ouviu chamar."
+            ],
+            [
+              "",
+              "Christopher espirra. Não é público-alvo."
+            ]
+          ],
+          "stink": [
+            [
+              "",
+              "Duas gotas, e as violetas do canteiro mais próximo se fecham. Lady Cavendish tapa o nariz com o leque, do outro lado da praça, sem perder a elegância."
+            ],
+            [
+              "",
+              "E um tilintar, ao longe: o vidro certo, seja qual for, acaba de se quebrar de desgosto."
+            ]
+          ],
+          "date": [
+            [
+              "C",
+              "Milady, aqui tem muita gente. E se a gente se encontrasse longe? Só nós dois."
+            ],
+            [
+              "cavendish",
+              "“Longe.” Ela prova a palavra. “O senhor é o primeiro que me convida para sair, e não para entrar.”"
+            ],
+            [
+              "C",
+              "À meia-noite. No bondinho do Laranjal."
+            ],
+            [
+              "cavendish",
+              "“Leve o cachorro.” Ela fecha o leque e entrega a ti, como quem entrega uma arma. “Eu não vou mais precisar disto.”"
+            ],
+            [
+              "",
+              "Lá adiante, Casanova beija a mão de Lu e sai quase correndo. Os dois se cruzam na esquina, sem se olhar, cada um com pressa de ser feliz."
+            ],
+            [
+              "",
+              "Atrás fica a fila, de ombros caídos. Alguém funga. O sorriso vai saindo dos rostos devagar, como maquiagem."
+            ],
+            [
+              "L",
+              "Onde tu marcou?"
+            ],
+            [
+              "C",
+              "No bondinho do Laranjal. À meia-noite."
+            ],
+            [
+              "L",
+              "O Laranjal não tem bondinho."
+            ],
+            [
+              "C",
+              "Não. E o teu?"
+            ],
+            [
+              "L",
+              "Na estação do metrô de Pelotas. Na plataforma dois."
+            ]
+          ]
+        },
+        "end": {
+          "win": [
+            "Dois corações na plataforma dois",
+            "Pelotas não tem metrô. Tu te apoia num poste, ela se apoia em ti, e os dois riem até o Christopher sentar para esperar.",
+            "O pessoal volta aos poucos. Endireita as costas, procura os óculos, pergunta que horas são. Ninguém comenta nada. Alguém ainda suspira, mas pode ser do frio.",
+            "{lu}: \"E se eles se encontrarem no caminho?\" Tu pensa nisso. Dois fantasmas perdidos, bem vestidos, sem ninguém para impressionar. \"Aí\", tu diz, \"eu acho que dá certo.\""
+          ],
+          "cold": [
+            "A Lady fecha o leque",
+            "“Foi uma noite quase agradável”, ela diz, e o quase te acompanha até em casa.",
+            "Casanova oferece o braço. Os dois descem a rua, e a praça inteira vai atrás, sorrindo. No banco sobra só um velho, que nunca gostou de fila."
+          ],
+          "blackout": [
+            "A última lâmpada",
+            "A última lâmpada em forma de coração se apaga, e com ela vai o último casal.",
+            "Eles descem a rua à luz de velas, numa procissão muito bonita. {lu} acena para o pessoal. Ninguém acena de volta. No banco sobra só um velho, que nunca gostou de fila."
+          ],
+          "sanity": [
+            "Mais um",
+            "Tu ia dizer uma coisa importante. Era sobre ela. Tudo é sobre ela.",
+            "O lugar na fila é bom, dá para ver o leque. {lu} te chama pelo nome, lá de trás. É bonito, o nome. Deve ser de outro."
+          ],
+          "health": [
+            "O coração, literalmente",
+            "As pernas dobram no meio de um galanteio. Lady Cavendish se abana. “Ajoelhou-se”, ela conta aos outros. “Mais um.”",
+            "{lu} te leva para casa. A praça vai para o outro lado, toda junta, sorrindo."
+          ]
+        },
+        "x": {
+          "lead": "Lady Cavendish e Casanova estão levando a praça inteira. {lu} cuida dele. Tu, dela. A cada setor que se apaga, vai mais um casal.",
+          "hint": "Antes de cada frase ela faz um gesto. É ele que diz qual resposta serve.",
+          "hud": "Encanto",
+          "goal_court": "Conversa com {dear} e repara no gesto dela",
+          "goal_give": "Tens uma surpresa para {dear}",
+          "goal_deed": "{dear} cansou de palavras. Falta um gesto teu",
+          "goal_date": "Marca um encontro com {dear}, bem longe daqui",
+          "come_near": "Chegar perto e escutar",
+          "go_on": "Continuar a conversa",
+          "signal": "Olhar para {lu}, à espera de um sinal",
+          "pause": "Ela se afasta um passo. “Palavras o senhor tem. E além delas?”",
+          "next_act": "Ela não se afasta. Isso é novo.",
+          "dear_open": "“Boa noite. O senhor chegou sozinho? Que original.”",
+          "dear_waits": "“Palavras o senhor tem. E além delas?”",
+          "dear_silent": "“Já conversamos tanto”, ela diz. Mas olha para as tuas mãos, para ver se trazem alguma coisa.",
+          "dear_won": "Ela não abre o leque. “O senhor ia me dizer alguma coisa.”",
+          "do_bouquet": "Dar o buquê",
+          "do_note": "Entregar o bilhete, como se fosse teu",
+          "do_dance": "Mostrar o biscoito ao Christopher",
+          "do_confront": "“Quantas pessoas cabem em ‘o único’?”",
+          "do_date": "“E se a gente se encontrasse longe daqui?”",
+          "up": "Lady Cavendish se aproxima. (+{n} encanto)",
+          "down": "Lady Cavendish se afasta. (−{n} encanto, −{san} sanidade, −{en} energia)",
+          "taken": "{who}: já estão na fila, com aquele sorriso.",
+          "and": " e ",
+          "denounce_lady": "“Ela está enganando todo mundo.”",
+          "denounce_gent": "“Ele está enganando todo mundo.”",
+          "promises": "É a terceira vez que tu ouve essa frase, igualzinha. Ela talvez gostasse de saber que alguém conferiu.",
+          "ask_likes": "“Reparou em alguma coisa nela?”",
+          "wear": "Passar agora",
+          "wear_dog": "Perfumar o Christopher",
+          "keep": "Guardar no bolso",
+          "wear_named": "Passar: {name}",
+          "wear_dog_named": "Perfumar o Christopher: {name}",
+          "ask_treat": "“Tu trouxe alguma coisa pro Christopher?”",
+          "treat": "\"Biscoito em forma de osso. Trouxe para uma emergência. Ele dança por isso, sabia? Não com vergonha. Com gosto. Guarda para quando ela estiver olhando.\"",
+          "no_scent": "Christopher só sente cheiro de perfume. Vira o focinho, ofendido.",
+          "lu_date": "\"Ele tá pronto. Agora marca, Cláudio. Longe. Bem longe.\"",
+          "tip_perfume": "\"Perfume. Mas o errado estraga tudo. Pergunta do que ela gosta para quem ainda tá com a cabeça no lugar.\"",
+          "tip_bouquet": "\"Flor. É batido porque funciona. O canteiro da Yolanda tá um exagero hoje.\"",
+          "tip_note": "\"O Casanova escreve bilhete e perde. Nem assina. Se tu achar um, a letra é melhor que a tua.\"",
+          "tip_dog": "\"O Christopher não para de cheirar o chão. Tem coisa enterrada. E ele também podia ir mais arrumado.\"",
+          "tip_dance": "\"Tu tem um schnauzer. Ela tem duzentos anos e nunca viu um schnauzer dançar. Pensa.\"",
+          "tip_confront": "\"Fala mal dela para os que tão na fila, e escuta bem o que eles respondem. Todos têm a mesma cara. Vai ver têm a mesma frase.\"",
+          "tip_none": "\"Não tem mais truque. Agora é conversa. Olha o gesto dela antes de abrir a boca.\"",
+          "call_cavendish": "“Mais um? Ponha-se na fila, querido.”",
+          "call_casanova": "“Ah, o rival! Chegue, chegue. Eu não mordo homens.”"
         }
       }
     }
@@ -13085,6 +14014,24 @@
       "home": [
         "Então era isso. Quarenta anos dividindo a praça e nem um miado de despedida.",
         "Vai lá se despedir. Eu não gosto. Fico daqui."
+      ]
+    },
+    "namorados": {
+      "court": [
+        "Quem quer agradar fala. Quem quer ficar repara.",
+        "Mulher de leque avisa tudo antes. É só não olhar para o resto."
+      ],
+      "give": [
+        "Presente no bolso só enfeita o alfaiate.",
+        "Tens uma coisa aí que não é para mim. Ainda bem."
+      ],
+      "deed": [
+        "Conversa sem gesto é rádio.",
+        "Flor, cheiro, cachorro. No meu tempo já era assim, e funcionava com menos."
+      ],
+      "date": [
+        "Fila de apaixonado se desfaz chamando a pessoa para longe.",
+        "Encontro bom é aquele em que só um dos dois sabe o endereço."
       ]
     }
   }

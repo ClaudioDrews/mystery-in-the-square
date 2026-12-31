@@ -7,6 +7,7 @@
     const node = typeof module !== 'undefined' && module.exports;
     const Localization = node ? require('./localization.js') : root.Localization;
     const E = node ? require('./engine.js') : root.Engine;
+    const { valentine } = node ? require('./valentine.js') : root.Valentine;
     const { common: COMMON, cases: CASES } = Localization.campaign;
     /** Cells whose middle is open grass in the painting, with room for the whole thing: away from paths, water,
      *  lamps, monuments and the treetops that would hide it. Measured on the art; the grid does not know. */
@@ -2337,7 +2338,8 @@
             pages() { return this.step === 'deal' ? [{ title: this.X('d_contract'), lines: this.story.clauses.map(k => [this.c.clauses[k][0], [this.X(this.story.state[k] ? 'd_' + this.story.state[k] : 'd_open'), this.story.seen[k] && fill(this.c.clauses[k][2], this.names)].filter(Boolean).join('. ')]) }] : []; }
             face(win) { return win ? 'lu' : 'notarial'; }
         }
-        return { sapos: Toads, amarelo: Yellow, quarta: Fourth, joia: Jewel, favores: Favours, tenda: Tent, mestre: Table, jarras: Jars, firma: Routine, maranhao: Contract };
+        return { sapos: Toads, amarelo: Yellow, quarta: Fourth, joia: Jewel, favores: Favours, tenda: Tent, mestre: Table, jarras: Jars, firma: Routine, maranhao: Contract,
+            namorados: valentine(Night, { Localization, nm, fill, far, E, NPCS, NODES, NODE_IDS }) };
     }
     const api = { load: () => load(root), CASES, COMMON, LAWNS, HATCHES, RACKS, CORNERS, BRUSQUE, kinds };
     if (node)

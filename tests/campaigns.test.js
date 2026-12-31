@@ -528,7 +528,7 @@ function wander(g, dice) {
         if (!g.over) { assert.ok(g.benchSays().length > 1, 'the old man is silent: ' + g.benchStage); ok(g.goal); ok(g.nextLead()); ok(g.luNextText()); ok(g.progress.text); g.diary().forEach(p => p.lines.forEach(([a, b]) => { ok(a); ok(b); })); JSON.stringify(g.omen); g.idle(); g.ui.closeDialog(); g.pay('wait'); }
     }
 }
-const ids = Object.keys(CASES), tally = {};
+const ids = Object.keys(CASES).filter(id => id !== 'namorados'), tally = {};
 assert.deepEqual(Object.keys(BOTS), ids);
 assert.equal(ids.length, 10);
 const SEEDS = +process.env.SEEDS || 12;

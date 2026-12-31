@@ -21,6 +21,8 @@
         joia: { shoe: 'muddy_sandals', earring: 'gold_hoop', deck: 'marked_deck' },
         mestre: { page1: 'scene_leader', page2: 'scene_moon', page3: 'scene_table' },
         firma: { stamp: 'notary_stamp', copy: 'signed_napkin', ticket: 'duty_roster' },
+        // Borrowed drawings, until those of the night are made.
+        namorados: { violeta: 'dye_vial', laranja: 'rat_poison', tabaco: 'medicine_box', dog: 'glitter_jar', bouquet: 'crushed_rose', note: 'love_letter' },
         maranhao: { white: 'ransom_white', yellow: 'ransom_yellow', pink: 'ransom_pink' },
     };
     const NUMBERS = ['num_VIII', 'num_IX', 'num_X', 'num_XI', 'num_XII', 'num_I', 'num_II'];

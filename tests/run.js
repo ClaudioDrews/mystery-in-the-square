@@ -76,11 +76,11 @@ for(const f of ['engine','game','ai','prompts','ui']){
 const waiting=[];let room=Math.max(2,require('node:os').availableParallelism()-2);
 const next=()=>{while(room&&waiting.length){room--;waiting.shift()();}};
 const start=(file,lang,only,lead)=>new Promise((done,fail)=>{waiting.push(()=>execFile(process.execPath,[path.join(__dirname,file+'.test.js')],{env:{...process.env,...(lang&&{GAME_LANGUAGE:lang}),...(only&&{ONLY:only}),...(lead&&{LEAD:lead})},encoding:'utf8',maxBuffer:20*1024*1024},(error,out,err)=>{room++;next();error?fail(error):done({out,err});}));next();});
-const Stories=require('../src/stories.js'),byStory={period:Object.keys(Stories.PERIOD),strange:Object.keys(require('../src/strange.js').NIGHTS).filter(id=>id!=='sonho'),campaigns:Object.keys(require('../src/campaigns.js').CASES)};
+const Stories=require('../src/stories.js'),byStory={period:Object.keys(Stories.PERIOD),strange:Object.keys(require('../src/strange.js').NIGHTS).filter(id=>id!=='sonho'),campaigns:Object.keys(require('../src/campaigns.js').CASES).filter(id=>id!=='namorados')};
 (async()=>{
 const both=['pt-BR','en'];
 const [a,b,...others]=await Promise.all([...both.map(lang=>start('engine',lang).then(({out,err})=>{process.stderr.write(err);return JSON.parse(out);})),
- ...['ai','godot-square','sound','music'].map(file=>start(file)),...['period','strange','campaigns'].flatMap(file=>byStory[file].flatMap(id=>both.map(lang=>start(file,lang,id)))),...both.map(lang=>start('dream',lang,'','lu')),...['dream','cases','clear','stakeout','stories','investigation','visitors','things','stroll','goal','life'].flatMap(file=>both.map(lang=>start(file,lang)))]);
+ ...['ai','godot-square','sound','music'].map(file=>start(file)),...['period','strange','campaigns'].flatMap(file=>byStory[file].flatMap(id=>both.map(lang=>start(file,lang,id)))),...both.map(lang=>start('dream',lang,'','lu')),...['dream','valentine','cases','clear','stakeout','stories','investigation','visitors','things','stroll','goal','life'].flatMap(file=>both.map(lang=>start(file,lang)))]);
 for(const {out,err} of others){process.stderr.write(err);process.stdout.write(out);}
 assert.deepEqual(a,b);
 const {createHash}=require('node:crypto');
