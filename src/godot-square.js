@@ -11,8 +11,15 @@
     // A cell on the ground of the square, in pixels of its map.
     const CELL = [128, 115.2];
     /** Steps from one cell to the free cell closest to (gx, gy). `taken` tells where somebody stands: he slips past them,
-     *  as he does in the picture, in one step that lands beyond, and never ends on such a cell. */
-    function route(from, gx, gy, { W, H, canEnter, taken = () => false }) {
+     *  as he does in the picture, in one step that lands beyond, and never ends on such a cell. Only when that leaves him
+     *  away from where he wants to be, on narrow ground, does he change places with whoever shuts it (`yields`). */
+    function route(from, gx, gy, { yields, ...grid }) {
+        const { taken = () => false } = grid, steps = search(from, gx, gy, { ...grid, taken });
+        const [x, y] = steps.reduce(([x, y], [dx, dy]) => [x + dx, y + dy], [from.x, from.y]);
+        return !yields || Math.max(Math.abs(x - gx), Math.abs(y - gy)) <= 1 ? steps
+            : search(from, gx, gy, { ...grid, taken: (x, y) => taken(x, y) && !yields(x, y) });
+    }
+    function search(from, gx, gy, { W, H, canEnter, taken }) {
         const key = (x, y) => y * W + x, seen = new Map([[key(from.x, from.y), null]]), queue = [[from.x, from.y]];
         const gap = (x, y) => Math.hypot((x - gx) * CELL[0], (y - gy) * CELL[1]);
         let best = [from.x, from.y], least = gap(from.x, from.y);

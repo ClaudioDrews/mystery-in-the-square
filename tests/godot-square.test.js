@@ -38,6 +38,11 @@ for (let gy = 3; gy <= 23; gy++)
     assert.equal(go(7, 4, [4, 4], [5, 4]), '[[3,0],[1,0]]', 'two of them');
     assert.equal(go(4, 4, [4, 4]), '[]', 'he waits before him');
     assert.equal(go(3, 4, [3, 4]), '[]');
+    // Between two others on narrow ground: he changes places with the first, and only when that brings him closer.
+    const shut = at([4, 4], [5, 4], [6, 4], [2, 4], [1, 4]), row = { W: 9, H: 9, canEnter: (x, y) => y === 4 && x > 0 && x < 7, taken: shut };
+    assert.equal(JSON.stringify(route({ x: 3, y: 4 }, 5, 4, row)), '[]');
+    assert.equal(JSON.stringify(route({ x: 3, y: 4 }, 5, 4, { ...row, yields: at([4, 4]) })), '[[1,0]]');
+    assert.equal(JSON.stringify(route({ x: 3, y: 4 }, 4, 4, { ...row, yields: shut })), '[]', 'close enough to talk');
 }
 let probes = 0;
 const next = route({ x: 3, y: 3 }, 4, 3, { ...grid, canEnter() { probes++; return true; } });

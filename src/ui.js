@@ -403,7 +403,7 @@
         world3d = window.PracaWorld.mount($('mapwrap'), {
             language, eco: () => eco.checked,
             canMove: () => canWalk(),
-            grid: () => { const people = game.occupied(true); return { W, H, canEnter: E.walkable, taken: (x, y) => people.has(x + ',' + y) }; },
+            grid: () => ({ W, H, canEnter: E.walkable, taken: crowded(), yields: canWalkThrough(true) }),
             onStep(dx, dy) {
                 if (!canWalk()) return null;
                 game.move(dx, dy);
@@ -1500,6 +1500,7 @@
         return (x, y) => E.walkable(x, y) && (!blocked.has(x + ',' + y) ||
             (through && game.shutsTheWay(x, y, touched ??= game.reachableEdges(blocked))));
     }
+    function crowded() { const people = game.occupied(true); return (x, y) => people.has(x + ',' + y); }
     /** The first step of the way there; `through` goes past people who shut the only way. */
     function nextStep(tx, ty, reach, through) {
         const canEnter = canWalkThrough(through), start = [game.p.x, game.p.y, null], q = [start], seen = new Set([game.p.x + ',' + game.p.y]);
