@@ -188,13 +188,17 @@
             /** The man of bronze reads from the books of others tonight, and what he picks fits the mood the ghost will be in, or
              *  what the night asks for. Each of the readings can be listened to once; only the first one rests. */
             get bench() {
-                const passage = { court: this.linesLeft && this.now.mood, give: 'deed' }[this.hint] || this.hint, { says, says_lu } = this.c.quotes[passage];
-                return { passage, says: Localization.lead === 'lu' ? says_lu : says };
+                const { rounds, round, done } = this.story, mood = ([act, i]) => this.c.rounds[act][i].mood;
+                const about = this.hint === 'court' ? this.now.mood : this.hint === 'give' ? 'deed' : this.hint, pool = this.c.quotes[about];
+                // The same mood again, or another deed: another book, if there is one.
+                const past = about === 'deed' ? done.length : about === 'date' ? 0 : rounds.slice(0, round).filter(r => mood(r) === about).length;
+                const n = (this.w.seed + past) % pool.length, { says, says_lu } = pool[n];
+                return { passage: `${about}.${n}`, says: Localization.lead === 'lu' ? says_lu : says };
             }
             get benchFirst() { return this.heard?.length ? this.X('bench_again') : this.c.bench_first; }
             get benchCalm() { return this.heard?.length ? 0 : super.benchCalm; }
             quote(id) {
-                const { by, text } = this.c.quotes[id];
+                const [about, n] = id.split('.'), { by, text } = this.c.quotes[about][n];
                 if (!(this.heard = this.heard || []).includes(id))
                     this.heard.push(id);
                 return `“${text}”\n— ${by}`;

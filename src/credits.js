@@ -13,7 +13,8 @@
         { key: 'column', names: [['Ana Cláudia Dias', 'memorias']] },
         { key: 'music', names: ['Google Lyra 4'] },
         { key: 'testers', names: [] },
-        { key: 'literature', names: [['João Simões Lopes Neto', 'simoes'], ['Robert W. Chambers', 'chambers'], ['H. P. Lovecraft', 'lovecraft'], ['José de Alencar', 'alencar'], ['Eça de Queirós', 'eca'], ['D. H. Lawrence', 'lawrence']] },
+        { key: 'literature', names: [['João Simões Lopes Neto', 'simoes'], ['Robert W. Chambers', 'chambers'], ['H. P. Lovecraft', 'lovecraft'], ['José de Alencar', 'alencar'], ['Eça de Queirós', 'eca'], ['D. H. Lawrence', 'lawrence'],
+                ['James Salter', 'salter'], ['Julia Quinn', 'quinn'], ['Sarah Waters', 'waters'], ['Yael van der Wouden', 'wouden'], ['Mário Donato', 'donato'], ['Anaïs Nin', 'nin'], ['Cassandra Rios', 'rios']] },
         // The licences of these ask for the credit: see src/sounds/README.md.
         { key: 'recordings', names: [['Pablo H Capovilla', 'cowbirds'], ['Douglas (douglas-u-oliveira)', 'cowbirds'], ['National Park Service', 'thunder']] },
         { key: 'photo', names: [['Eugenio Hansen, OFS', 'sundial'], ['Scheridon', 'theatro']] },

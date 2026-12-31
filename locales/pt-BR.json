@@ -1219,6 +1219,13 @@
     "credits.alencar": "“Lucíola”, 1862 · trechos em “Dia dos Namorados na Praça”",
     "credits.eca": "“O Primo Basílio”, 1878 · trechos em “Dia dos Namorados na Praça”",
     "credits.lawrence": "“O Amante de Lady Chatterley”, 1928 · trecho em “Dia dos Namorados na Praça”, em tradução do jogo",
+    "credits.salter": "“A Sport and a Pastime”, 1967 · citação em “Dia dos Namorados na Praça”",
+    "credits.quinn": "“O Duque e Eu”, 2000 · citação em “Dia dos Namorados na Praça”",
+    "credits.waters": "“Fingersmith”, 2002 · citação em “Dia dos Namorados na Praça”",
+    "credits.wouden": "“The Safekeep”, 2024 · citação em “Dia dos Namorados na Praça”",
+    "credits.donato": "“Presença de Anita”, 1948 · citação em “Dia dos Namorados na Praça”",
+    "credits.nin": "“Little Birds”, 1979 · citação em “Dia dos Namorados na Praça”",
+    "credits.rios": "Citação em “Dia dos Namorados na Praça”",
     "credits.recordings": "Gravações",
     "credits.cowbirds": "Chopins · iNaturalist · CC BY 4.0, editada",
     "credits.thunder": "Trovão · Estados Unidos · domínio público",
@@ -10026,48 +10033,104 @@
         },
         "bench_first": "O bronze está frio, mas o banco, não. Nas outras noites ele só diz o que escreveu. Hoje é Dia dos Namorados, e ele abriu uma exceção: trouxe os livros dos outros.",
         "quotes": {
-          "vain": {
-            "by": "José de Alencar, em Lucíola",
-            "text": "Esta comédia de amor pode divertir os mocinhos de 18 anos e os velhos de 50; mas afianço-te que não lhe acho a menor graça.",
-            "says": "\"Viu? Quando ela tá no palco, apaixonado é figurante. Não aplaude. Implica.\"",
-            "says_lu": "\"Quando ele tá no palco, não bate palma. Implica com a peça.\""
-          },
-          "bored": {
-            "by": "Eça de Queirós, em O Primo Basílio",
-            "text": "De cada vez imagino que é uma paixão, e de cada vez me sai uma maçada!",
-            "says": "\"Maçada é chatice. Se ela já tá olhando para o relógio, não conta tudo. Deixa ela querer o resto.\"",
-            "says_lu": "\"Maçada é chatice. Se ele bocejar, para no meio da frase. Eu nunca consegui, mas dizem que funciona.\""
-          },
-          "innocent": {
-            "by": "Eça de Queirós, em O Primo Basílio",
-            "text": "Começou a fazer-se “uma pobre mulher”, com afetações de zelo, um ar de sofrer tudo, os olhos no chão.",
-            "says": "\"Conheço esse olho no chão. É teatro, e do bom. Não acende a luz da plateia: sobe no palco também.\"",
-            "says_lu": "\"Homem também faz esse número. Não desmente. Faz um pior.\""
-          },
-          "wary": {
-            "by": "José de Alencar, em Lucíola",
-            "text": "Se pensas que valho tanto como os outros, não percas o tempo a fingir o que não és.",
-            "says": "\"Se ela desconfiar, não inventa. Mas também não despeja tudo, Cláudio. Tu tem essa mania.\"",
-            "says_lu": "\"Se ele desconfiar, nem mentira, nem relatório. Um pedaço da verdade, e chega.\""
-          },
-          "unmasked": {
-            "by": "D. H. Lawrence, em O Amante de Lady Chatterley",
-            "text": "Quando os olhos paravam de rir, pareciam ter sofrido muito, sem por isso perder o calor.",
-            "says": "\"Se ela parar de rir, tu para também. Aí não é hora de frase bonita. É hora de pergunta.\"",
-            "says_lu": "\"Se ele parar de rir, não consola nem promete. Pergunta, e espera a resposta.\""
-          },
-          "deed": {
-            "by": "José de Alencar, em Lucíola",
-            "text": "As mulheres, a senhora o sabe por experiência, agradecem mais essas pequenas atenções de que a cercam, do que os verdadeiros sacrifícios.",
-            "says": "\"Pequenas atenções. Ouviu? Ninguém pediu para tu se atirar na fonte.\"",
-            "says_lu": "\"Ele diz ‘as mulheres’. Homem é igual, só que não confessa.\""
-          },
-          "date": {
-            "by": "Eça de Queirós, em O Primo Basílio",
-            "text": "Por um feliz acaso descobri o que precisávamos, um ninho discreto para nos vermos...",
-            "says": "\"Um ninho discreto. E longe, Cláudio. O mais longe que tu conseguir inventar.\"",
-            "says_lu": "\"Ninho discreto. Quanto mais longe daqui, mais discreto.\""
-          }
+          "vain": [
+            {
+              "by": "José de Alencar, em Lucíola",
+              "text": "Esta comédia de amor pode divertir os mocinhos de 18 anos e os velhos de 50; mas afianço-te que não lhe acho a menor graça.",
+              "says": "\"Viu? Quando ela tá no palco, apaixonado é figurante. Não aplaude. Implica.\"",
+              "says_lu": "\"Quando ele tá no palco, não bate palma. Implica com a peça.\""
+            },
+            {
+              "by": "Anaïs Nin, em Little Birds",
+              "text": "Antes mesmo de verem seu rosto, os homens a seguiam.",
+              "says": "\"É isso que ela espera de ti, Cláudio: que tu siga. Fica parado e faz graça. Ninguém faz isso com ela.\"",
+              "says_lu": "\"Com ele são as mulheres. Tu não segue, Lu. Fica onde tá e ri um pouco dele.\""
+            }
+          ],
+          "bored": [
+            {
+              "by": "Eça de Queirós, em O Primo Basílio",
+              "text": "De cada vez imagino que é uma paixão, e de cada vez me sai uma maçada!",
+              "says": "\"Maçada é chatice. Se ela já tá olhando para o relógio, não conta tudo. Deixa ela querer o resto.\"",
+              "says_lu": "\"Maçada é chatice. Se ele bocejar, para no meio da frase. Eu nunca consegui, mas dizem que funciona.\""
+            },
+            {
+              "by": "Yael van der Wouden, em The Safekeep",
+              "text": "Ela pegou a pera. Colocou no bolso. ‘Mais tarde’, disse Isabel.",
+              "says": "\"Viu? A pera no bolso rende mais que a pera na mesa. Se ela se entediar, guarda alguma coisa para mais tarde.\"",
+              "says_lu": "\"Ninguém esquece uma pera que ficou para depois. Começa uma coisa e guarda o resto no bolso.\""
+            },
+            {
+              "by": "Sarah Waters, em Fingersmith",
+              "text": "Mas quanto mais penso nisso, mais a quero.",
+              "says": "\"Então dá a ela uma coisa para pensar, e não termina. O resto ela faz sozinha.\"",
+              "says_lu": "\"Deixa ele pensando. Pensar sozinho é metade do serviço.\""
+            }
+          ],
+          "innocent": [
+            {
+              "by": "Eça de Queirós, em O Primo Basílio",
+              "text": "Começou a fazer-se “uma pobre mulher”, com afetações de zelo, um ar de sofrer tudo, os olhos no chão.",
+              "says": "\"Conheço esse olho no chão. É teatro, e do bom. Não acende a luz da plateia: sobe no palco também.\"",
+              "says_lu": "\"Homem também faz esse número. Não desmente. Faz um pior.\""
+            }
+          ],
+          "wary": [
+            {
+              "by": "José de Alencar, em Lucíola",
+              "text": "Se pensas que valho tanto como os outros, não percas o tempo a fingir o que não és.",
+              "says": "\"Se ela desconfiar, não inventa. Mas também não despeja tudo, Cláudio. Tu tem essa mania.\"",
+              "says_lu": "\"Se ele desconfiar, nem mentira, nem relatório. Um pedaço da verdade, e chega.\""
+            },
+            {
+              "by": "James Salter, em A Sport and a Pastime",
+              "text": "Ela vai primeiro, como sempre... A chave dela abre a porta.",
+              "says": "\"A chave é dela, Cláudio. Se ela recuar, não força a porta. Conta um pouco e espera.\"",
+              "says_lu": "\"Aqui a chave é dele. Não empurra. Conta um pedaço, e deixa ele abrir o resto.\""
+            }
+          ],
+          "unmasked": [
+            {
+              "by": "D. H. Lawrence, em O Amante de Lady Chatterley",
+              "text": "Quando os olhos paravam de rir, pareciam ter sofrido muito, sem por isso perder o calor.",
+              "says": "\"Se ela parar de rir, tu para também. Aí não é hora de frase bonita. É hora de pergunta.\"",
+              "says_lu": "\"Se ele parar de rir, não consola nem promete. Pergunta, e espera a resposta.\""
+            },
+            {
+              "by": "Julia Quinn, em O Duque e Eu",
+              "text": "Daphne podia olhar nos olhos azuis e claros dele e quase esquecer que estava cercada por quinhentas pessoas.",
+              "says": "\"Quando ela esquecer a plateia, esquece tu também. Só pergunta, e escuta.\"",
+              "says_lu": "\"Quando ele esquecer a plateia, não chama ela de volta. Pergunta, e escuta.\""
+            }
+          ],
+          "deed": [
+            {
+              "by": "José de Alencar, em Lucíola",
+              "text": "As mulheres, a senhora o sabe por experiência, agradecem mais essas pequenas atenções de que a cercam, do que os verdadeiros sacrifícios.",
+              "says": "\"Pequenas atenções. Ouviu? Ninguém pediu para tu se atirar na fonte.\"",
+              "says_lu": "\"Ele diz ‘as mulheres’. Homem é igual, só que não confessa.\""
+            },
+            {
+              "by": "Cassandra Rios",
+              "text": "Cheguei a debruçar-me para cheirá-los com cuidado, pois tinha certeza de que eram perfumados.",
+              "says": "\"O nariz se apaixona antes da cabeça. Nem tudo se resolve falando.\"",
+              "says_lu": "\"O nariz se apaixona antes da cabeça. Pergunta pro Christopher. Nem tudo é conversa.\""
+            }
+          ],
+          "date": [
+            {
+              "by": "Eça de Queirós, em O Primo Basílio",
+              "text": "Por um feliz acaso descobri o que precisávamos, um ninho discreto para nos vermos...",
+              "says": "\"Um ninho discreto. E longe, Cláudio. O mais longe que tu conseguir inventar.\"",
+              "says_lu": "\"Ninho discreto. Quanto mais longe daqui, mais discreto.\""
+            },
+            {
+              "by": "Mário Donato, em Presença de Anita",
+              "text": "Se não fosse tarde, queria viver, viver.",
+              "says": "\"Então não deixa ficar tarde. Marca logo esse encontro, bem longe daqui.\"",
+              "says_lu": "\"Então marca antes que fique tarde. Longe, Lu. Bem longe.\""
+            }
+          ]
         },
         "scenes": {
           "open": [

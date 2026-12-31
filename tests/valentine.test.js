@@ -112,17 +112,18 @@ function play(seed, { skill = 1, gifts = true, ask = false, wrong = false, check
 {
     const ui = page(), g = begin(12, ui), keys = Object.keys(c.quotes);
     assert.deepEqual([...keys].sort(), [...Object.keys(c.moods), 'deed', 'date'].sort(), 'a passage for everything');
-    for (const { by, text, says, says_lu } of Object.values(c.quotes)) [by, text, says, says_lu].forEach(ok);
+    for (const { by, text, says, says_lu } of Object.values(c.quotes).flat()) [by, text, says, says_lu].forEach(ok);
     Object.assign(g.p, STATUE); g.san = 50;
     const listen = () => { g.menuStatue(); pick(g, tale('statue.listen')); };
-    assert.equal(g.bench.passage, g.now.mood, 'he reads for the mood to come');
-    const first = g.bench.passage; g.menuStatue(); assert.equal(ui.open.text, c.bench_first); listen();
-    assert.ok(ui.open.text.includes(c.quotes[first].text) && ui.open.text.includes(c.quotes[first].says) && g.san > 50);
+    const about = () => g.bench.passage.split('.')[0], read = () => { const [k, n] = g.bench.passage.split('.'); return c.quotes[k][n]; };
+    assert.equal(about(), g.now.mood, 'he reads for the mood to come');
+    const first = about(); g.menuStatue(); assert.equal(ui.open.text, c.bench_first); listen();
+    assert.ok(ui.open.text.includes(read().text) && ui.open.text.includes(read().says) && g.san > 50);
     g.menuStatue(); assert.ok(!ui.open.options.some(o => o.label === tale('statue.listen')), 'once each');
     while (g.now.mood === first) g.story.round++;
-    const san = g.san; listen(); assert.ok(ui.open.text.includes(c.quotes[g.now.mood].text) && g.san <= san, 'only the first one rests');
-    g.story.round = ACTS[0]; g.story.done = []; assert.equal(g.bench.passage, 'deed'); g.story.points = WIN; assert.equal(g.bench.passage, 'date');
-    g.story.points = 4; g.story.round = g.story.rounds.length; assert.ok(c.quotes[g.bench.passage]);
+    const san = g.san; listen(); assert.ok(ui.open.text.includes(read().text) && g.san <= san, 'only the first one rests');
+    g.story.round = ACTS[0]; g.story.done = []; assert.equal(about(), 'deed'); const one = g.bench.passage; g.story.done = ['dog']; g.story.round += ACTS[1]; assert.equal(about(), 'deed'); assert.notEqual(g.bench.passage, one, 'another deed, another book'); g.story.points = WIN; assert.equal(about(), 'date');
+    g.story.points = 4; g.story.round = g.story.rounds.length; assert.ok(read());
 }
 // The sums of the night: talk alone is not enough, and there is room for three mistakes and no more.
 const lines = ACTS.reduce((a, b) => a + b), all = V.START + lines * LINE + Object.values(DEEDS).reduce((a, b) => a + b);
