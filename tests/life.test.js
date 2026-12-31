@@ -83,6 +83,16 @@ Math.random = E.RNG(1912).f;
             g.talkVisitor(); for (let i = 0; i < 6; i++) { const o = ui.open.options.filter(o => !o.leave); if (!o.length) break; fresh(g); o[i % o.length].fn(); ok(ui.open.text); }
         }
     }
+    // Bento addresses Tereza in both the log and the speech bubble.
+    {
+        const g = Stories.create('relogio', page()); g.start(17); g.goLive();
+        g.overhead = true; g.p = { x: 5, y: 3 };
+        assert.equal(g.nearbyPair().key, 'bento:tereza');
+        g.checkAmbient();
+        const opening = g.lines[0].text;
+        assert.doesNotMatch(opening, /\b(Son|Rapaz)\b/i);
+        assert.ok(g.ui.logs.at(-1).includes(opening));
+    }
     const g = Stories.create('relogio', page()); g.start(5); g.goLive(null, [0, 1]); g.guide();
     assert.ok(!g.items.some(i => i.id !== 'evidence') && !Object.keys(g.guests).length && !g.company.length); next(g, g.ent.bento); g.menuNPC('bento');
     assert.ok(!g.ui.open.options.some(o => o.label === L('game.free_conversation_1377')));

@@ -1008,13 +1008,24 @@
                 if (dist(this.ent[a], this.ent[b]) <= 4 && dist(this.p, this.ent[a]) <= 4 && dist(this.p, this.ent[b]) <= 4)
                     return { pair: [a, b], key };
             } return null; }
-        checkAmbient() { if (!this.socialWorld || this.over || this.busy)
-            return; const e = this.nearbyPair(); if (!e || this.ambientSeen.has(e.key) || this.min - this.ambientLast < 3)
-            return; this.ambientSeen.add(e.key); this.ambientLast = this.min; const [a, b] = e.pair; this.ui.log(`💬 ${nm(a)}${L("game.and_1227")}${nm(b)}${L("game.are_talking_quietly_1228")}${nm(a)}: “${a === 'lu' ? this.lu.lines[0] : AMBIENT_LOCAL[a][0]}${L("game.use_listen_to_follow_the_conversation_1230")}`, 'hint');
-            if (this.overhead && a !== 'lu' && !this.lines?.length)
-                for (const x of e.pair)
-                    this.say(x, AMBIENT_LOCAL[x][0]);
-            this.ui.update(); }
+        checkAmbient() {
+            if (!this.socialWorld || this.over || this.busy)
+                return;
+            const e = this.nearbyPair();
+            if (!e || this.ambientSeen.has(e.key) || this.min - this.ambientLast < 3)
+                return;
+            this.ambientSeen.add(e.key);
+            this.ambientLast = this.min;
+            const [a, b] = e.pair;
+            // Bento's first line addresses a young man.
+            const opening = a === 'lu' ? this.lu.lines[0] : AMBIENT_LOCAL[a][e.key === 'bento:tereza' ? 1 : 0];
+            this.ui.log(`💬 ${nm(a)}${L("game.and_1227")}${nm(b)}${L("game.are_talking_quietly_1228")}${nm(a)}: “${opening}${L("game.use_listen_to_follow_the_conversation_1230")}`, 'hint');
+            if (this.overhead && a !== 'lu' && !this.lines?.length) {
+                this.say(a, opening);
+                this.say(b, AMBIENT_LOCAL[b][0]);
+            }
+            this.ui.update();
+        }
         idle() {
             if (this.socialWorld && !this.over && !this.busy) {
                 if (this.lu.aside && --this.lu.aside.left <= 0) {
