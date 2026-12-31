@@ -358,6 +358,7 @@ func attend(square: Node, fresh: bool):
     for id in square.bank.TALE:
         var w: Dictionary = square.bank.walkers.get(id,{})
         if not w: continue
+        if id == square.cat.WHO and square.valentine.winds(): continue
         if not there.has(id):
             w.here = false
             attending.erase(id)

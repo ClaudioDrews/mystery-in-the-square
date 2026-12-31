@@ -32,6 +32,13 @@ var bushes := []
 var glow := Node2D.new()
 var mat := ShaderMaterial.new()
 
+# What the dog or the cat does for the ghost, while the scene of it is read and a little after ("show" in the omen).
+const AFTER = 5. # seconds
+const WEAVE = 46. # how far to each side of his feet she goes
+var show := ""
+var left := 0.
+var way := 1. # of Niri
+
 func setup(where: Node):
     square = where
     texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -42,6 +49,12 @@ func setup(where: Node):
 
 func read(omen: Dictionary):
     var now: bool = omen.get("kind","") == "valentine"
+    var asked = omen.get("show") if now else null
+    if asked:
+        if asked != show: begin(asked)
+        left = INF
+    elif not now: finish()
+    elif left == INF: left = AFTER
     if now == on: return
     on = now
     visible = on
@@ -150,9 +163,43 @@ func hang():
                 bulbs.append({"at":at+Vector2(0,5),"by":a if t < .5 else b,"beat":beat})
         lines.append(line)
 
+func winds() -> bool: return show == "niri"
+
+func begin(what: String):
+    finish()
+    show = what
+    if show == "dance": square.ze.partner = "cavendish"
+    else:
+        # She comes out of nowhere, as cats do, and only ever for a price.
+        var puss: Dictionary = square.bank.walkers[square.cat.WHO]
+        way = 1.
+        puss.merge({"here":true,"shown":0.,"stay":1e9,"at":square.bank.walkers.casanova.at+Vector2(-WEAVE*2.,9)},true)
+
+func finish():
+    if winds(): square.bank.walkers[square.cat.WHO].merge({"here":false,"moving":false},true)
+    square.ze.partner = ""
+    show = ""
+    left = 0.
+
+# To and fro at his feet: in front of him one way, behind him the other.
+func wind(delta: float):
+    var puss: Dictionary = square.bank.walkers[square.cat.WHO]
+    var goal: Vector2 = square.bank.walkers.casanova.at+Vector2(way*WEAVE,way*9.)
+    var step: Vector2 = (goal-puss.at).limit_length(square.bank.TALE[square.cat.WHO].pace*.8*delta)
+    puss.at += step
+    puss.here = true # another night, read again, clears the guests
+    puss.moving = true
+    puss.left = way < 0.
+    puss.phase = fmod(puss.phase+step.length()/puss.stride,1.)
+    if puss.at.distance_to(goal) < 2.: way = -way
+
 func advance(delta: float):
     if not on: return
     clock += delta
+    if show != "":
+        left -= delta
+        if left <= 0.: finish()
+        elif winds(): wind(delta)
     for b in blooms: b.node.self_modulate.a = b.tree.fade
     queue_redraw()
     glow.queue_redraw()

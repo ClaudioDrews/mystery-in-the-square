@@ -125,6 +125,13 @@ function play(seed, { skill = 1, gifts = true, ask = false, wrong = false, check
     g.story.round = ACTS[0]; g.story.done = []; assert.equal(about(), 'deed'); const one = g.bench.passage; g.story.done = ['dog']; g.story.round += ACTS[1]; assert.equal(about(), 'deed'); assert.notEqual(g.bench.passage, one, 'another deed, another book'); g.story.points = WIN; assert.equal(about(), 'date');
     g.story.points = 4; g.story.round = g.story.rounds.length; assert.ok(read());
 }
+// The square is told of the dance while its scene is read, and of no other scene.
+{
+    const g = begin(13); let pages = [];
+    Object.defineProperty(g, 'sceneBusy', { get: () => pages.length > 0 }); g.sceneLines = all => { pages = all; };
+    g.playScene(c.scenes.dance, LADY); assert.equal(g.omen.show, 'dance'); pages = []; assert.equal(g.omen.show, null);
+    g.playScene(c.scenes.note, LADY); assert.equal(g.omen.show, null);
+}
 // The sums of the night: talk alone is not enough, and there is room for three mistakes and no more.
 const lines = ACTS.reduce((a, b) => a + b), all = V.START + lines * LINE + Object.values(DEEDS).reduce((a, b) => a + b);
 assert.ok(V.START + lines * LINE < WIN && all - 3 * (LINE + V.WRONG.points) >= WIN && all - 4 * (LINE + V.WRONG.points) < WIN);

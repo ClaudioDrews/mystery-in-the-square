@@ -1116,6 +1116,31 @@ func check_scenes(scene: Node, page: Page, run: Callable):
     night.call({"kind":"valentine","deep":0,"end":""})
     expect(scene.actors["cavendish"].material == scene.lady_mat and scene.actors["casanova"].material == scene.gent_mat,"Valentine's ghosts let the light through")
     expect(scene.valentine.SHINE.keys().all(func(id): return scene.bank.walkers.has(id)),"And each has a light")
+    # Christopher dances around the Lady while the scene is read, and a little after; then he trots back.
+    night.call({"kind":"valentine","deep":0,"end":"","show":"dance"})
+    var sides := {}
+    for i in 40:
+        run.call(.25)
+        var off: Vector2 = scene.ze.pup-scene.bank.walkers.cavendish.at
+        if off.length() < 90.: sides[Vector2(signf(off.x),signf(off.y))] = true
+    expect(scene.ze.dances() and sides.size() >= 3,"He goes around her: %s" % [sides.keys()])
+    night.call({"kind":"valentine","deep":0,"end":""})
+    expect(scene.ze.dances(),"One more round")
+    run.call(14.)
+    expect(not scene.ze.dances() and scene.ze.pup == Vector2.INF,"And back to the player")
+    # Niri goes to and fro at the feet of Casanova, before and behind him, and is gone.
+    var niri: Dictionary = scene.bank.walkers.gato
+    night.call({"kind":"valentine","deep":0,"end":"","show":"niri"})
+    sides = {}
+    for i in 40:
+        run.call(.25)
+        var off: Vector2 = niri.at-scene.bank.walkers.casanova.at
+        if absf(off.x) > 30.: sides[signf(off.x)] = true
+        expect(niri.here and niri.moving and off.length() < 110.,"At his feet: %s" % off)
+    expect(sides.size() == 2 and not scene.ze.dances(),"To and fro")
+    night.call({"kind":"valentine","deep":0,"end":""})
+    run.call(7.)
+    expect(not niri.here,"And gone")
     page.guests = {"carmen":{"x":16,"y":17,"name":"Carmen","ghost":false}}
     page.rev += 1
     run.call(3.)

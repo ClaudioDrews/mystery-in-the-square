@@ -31,12 +31,17 @@
             /** Whom the player courts, and whom the companion keeps busy. */
             get dear() { return Localization.lead === 'lu' ? GENT : LADY; }
             get other() { return Localization.lead === 'lu' ? LADY : GENT; }
-            get names() { return { ...super.names, dear: nm(this.dear), other: nm(this.other) }; }
+            get names() { return { ...super.names, dear: nm(this.dear), other: nm(this.other), gato: nm('gato') }; }
             X(key, values) { return super.X(key, { dear: nm(this.dear), other: nm(this.other), ...values }); }
             /** Candles are lit where the lamps go out: the dark hides nobody and wears nobody down. */
             get candles() { return true; }
             visible(x) { const at = this.at(x); return !!at && at.here !== false; }
-            get omen() { return { ...super.omen, fallen: this.story.fallen, courted: Math.min(1, this.story.points / WIN) }; }
+            get omen() { return { ...super.omen, fallen: this.story.fallen, courted: Math.min(1, this.story.points / WIN), show: this.sceneBusy && this.story.show || null }; }
+            /** Christopher dances around the Lady, Niri goes to and fro at the feet of Casanova: only while their scene is read. */
+            playScene(lines, who) {
+                this.story.show = lines !== this.c.scenes.dance ? null : this.dear === GENT ? 'niri' : 'dance';
+                super.playScene(lines, who);
+            }
 
             // --- how the night is set
             setting(dice) {

@@ -42,6 +42,7 @@ var asked := 0. # since the song was last asked where it is
 var beat := 0. # Christopher's own time
 var pup := Vector2.INF # where he dances
 var pup_left := false
+var partner := "" # on another night he dances around somebody else (valentine.gd)
 var paws := 0.
 var dim := 0. # how much of the light has gone
 var pink := 0. # and how much he gives
@@ -86,7 +87,7 @@ func reset():
 func beloved() -> Vector2: return place(lu_is())
 
 func advance(delta: float, news, busy: bool):
-    if over and petals.is_empty() and dim == 0. and pink == 0. and pup == Vector2.INF: return
+    if partner == "" and over and petals.is_empty() and dim == 0. and pink == 0. and pup == Vector2.INF: return
     if news != null: told = news
     fall(delta)
     redraw()
@@ -95,7 +96,7 @@ func advance(delta: float, news, busy: bool):
     sing(there and stage != "petals")
     delta += keep_time(delta)
     shine(delta,there)
-    jig(delta,there and stage in ["first","wait","love","second"])
+    jig(delta,partner != "" or there and stage in ["first","wait","love","second"])
     if over or stage == "" and news == null or busy: return # in a conversation he waits for it to end
     var w := him()
     w.stay = 1e9
@@ -242,7 +243,11 @@ func jig(delta: float, on_: bool):
         beat = 0.
     beat += delta
     var goal := home
-    if on_:
+    if on_ and partner != "":
+        var turn := beat*TAU/9.-PI*.5
+        goal = square.bank.walkers[partner].at+Vector2(cos(turn)*70.,sin(turn)*30.+4.)
+        if not square.open_at(goal): goal = pup
+    elif on_:
         var other: Vector2 = square.people[MATE]
         var both: bool = other.distance_to(square.hero) < 260.
         var middle: Vector2 = (square.hero+other)*.5 if both else square.hero
@@ -257,7 +262,7 @@ func jig(delta: float, on_: bool):
     if absf(gap.x) > 3.: pup_left = gap.x < 0.
     if not on_ and pup.distance_to(goal) < 2.: pup = Vector2.INF
 
-func dances() -> bool: return stage in ["first","wait","love","second"] and near()
+func dances() -> bool: return partner != "" or stage in ["first","wait","love","second"] and near()
 
 func paint_dog(body: Node2D):
     if not dances():
