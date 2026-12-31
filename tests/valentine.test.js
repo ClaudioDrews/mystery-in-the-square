@@ -68,12 +68,16 @@ function play(seed, { skill = 1, gifts = true, ask = false, wrong = false, check
             if (x && !g.story.asked.liked) { if (!person(x, g.X('ask_likes'))) break; assert.ok(c.likes[g.story.right].some(t => ui.open.text.includes(t))); g.story.asked.liked = true; continue; }
             const id = wrong ? BOTTLES.find(b => b !== g.story.right) : g.story.right, before = g.story.points;
             if (!find(id)) break;
-            pick(g, g.X('wear')); if (g.over) break;
+            pick(g, g.X('wear')); ui.closeDialog();
+            if (g.story.scents.length) assert.equal(g.story.points, before, 'nothing happens away from her');
+            if (!to(g, () => g.at(LADY))) break;
+            if (g.story.scents.length) g.meetApparitions();
+            if (g.over) break;
             assert.equal(g.story.points, wrong ? Math.max(0, before - V.STINK.points) : before + DEEDS.perfume);
             if (wrong) assert.ok(!g.holds(g.story.right) && !g.inSight(g.items.find(i => i.clue === g.story.right)), 'the right one is gone');
             continue;
         }
-        if (gifts && !g.did('dog')) { if (!find('dog')) break; pick(g, g.X('wear_dog')); continue; }
+        if (gifts && !g.did('dog')) { if (!find('dog')) break; pick(g, g.X('wear_dog')); if (!g.did('dog')) { assert.ok(g.story.scents.includes('dog') && g.hint !== 'deed'); if (!to(g, () => g.at(LADY))) break; ui.closeDialog(); g.meetApparitions(); } assert.ok(g.over || g.did('dog')); continue; }
         if (gifts && !g.did('dance') && !g.story.biscuit) { if (!to(g, () => g.ent.lu)) break; g.talkLu(); pick(g, g.X('ask_treat')); assert.ok(g.story.biscuit); ui.closeDialog(); continue; }
         const free = gifts && ['bouquet', 'note'].find(id => !g.holds(id) && !g.did(id));
         if (free) { if (!find(free)) break; ui.closeDialog(); continue; }
@@ -131,6 +135,18 @@ function play(seed, { skill = 1, gifts = true, ask = false, wrong = false, check
     Object.defineProperty(g, 'sceneBusy', { get: () => pages.length > 0 }); g.sceneLines = all => { pages = all; };
     g.playScene(c.scenes.dance, LADY); assert.equal(g.omen.show, 'dance'); pages = []; assert.equal(g.omen.show, null);
     g.playScene(c.scenes.note, LADY); assert.equal(g.omen.show, null);
+}
+// A scent works only close to the ghost; two bottles at once are a wrong one.
+{
+    const set = () => { const g = begin(14); Object.assign(g.guests[LADY], { x: 10, y: 10 }); Object.assign(g.p, { x: 25, y: 20 }); [...BOTTLES, 'dog'].forEach(id => Object.assign(g.items.find(i => i.clue === id), { found: true })); return g; };
+    let g = set(); g.wear('dog'); g.wear(g.story.right); g.meetApparitions();
+    assert.ok(!g.story.done.length && g.story.points === V.START && g.hint === 'give', 'far away, nothing');
+    g = Stories.restore(ID, page(), g.save()); Object.assign(g.p, { x: 10 + V.NEAR.cells, y: 10 }); g.meetApparitions();
+    assert.deepEqual([...g.story.done].sort(), ['dog', 'perfume']); assert.equal(g.story.points, V.START + DEEDS.dog + DEEDS.perfume);
+    const wrong = BOTTLES.find(b => b !== g.story.right), points = g.story.points; g.wear(wrong);
+    assert.ok(!g.did('perfume') && g.story.points === points - V.STINK.points - DEEDS.perfume, 'beside her, at once');
+    g = set(); g.story.points = 40; g.wear(wrong); g.wear(g.story.right); Object.assign(g.p, { x: 10 + V.NEAR.cells, y: 10 }); g.meetApparitions();
+    assert.ok(g.story.lost.includes('perfume') && g.story.points === 40 - V.STINK.points);
 }
 // The sums of the night: talk alone is not enough, and there is room for three mistakes and no more.
 const lines = ACTS.reduce((a, b) => a + b), all = V.START + lines * LINE + Object.values(DEEDS).reduce((a, b) => a + b);

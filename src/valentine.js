@@ -48,7 +48,7 @@
                 const draw = ({ always, drawn, many }) => dice.shuffle([...always, ...dice.shuffle(drawn).slice(0, many)]);
                 const pools = this.c.rounds, picked = ACTS.flatMap((n, act) => dice.shuffle(pools[act].map((_, i) => [act, i])).slice(0, n));
                 this.sky0 = 'clear';
-                Object.assign(this.story, { step: 'court', points: START, round: 0, rounds: picked, done: [], lost: [], promises: [], worn: null, biscuit: false,
+                Object.assign(this.story, { step: 'court', points: START, round: 0, rounds: picked, done: [], lost: [], promises: [], scents: [], biscuit: false,
                     right: dice.pick(BOTTLES), men: draw(MEN), women: draw(WOMEN), fallen: [], tip: 0 });
                 this.bring(LADY, 'monu');
                 this.bring(GENT, 'bnorte');
@@ -137,6 +137,8 @@
                         this.ui.log(this.X('near_' + x) + this.haunt(NEAR.san), 'warn');
                     left[x] = null;
                 }
+                if (!this.sceneBusy && !this.ui.talking?.())
+                    this.smelt();
             }
             /** A sector goes dark: one more man and one more woman, and the ghosts go where there is light. */
             blackout(q) {
@@ -184,7 +186,7 @@
             get waits() { return this.chapter < ACTS.length && this.story.done.length < NEEDS[this.chapter]; }
             get canTalk() { return this.linesLeft > 0 && !this.waits; }
             get gifts() { return ['bouquet', 'note'].filter(d => this.holds(d) && !this.did(d)); }
-            get offers() { return this.gifts.length > 0 || this.story.biscuit && !this.did('dance') || this.story.promises.length >= PROMISES && !this.did('confront'); }
+            get offers() { return this.gifts.length > 0 || this.story.scents.length > 0 || this.story.biscuit && !this.did('dance') || this.story.promises.length >= PROMISES && !this.did('confront'); }
 
             // --- where the night stands
             get hint() { return this.won ? 'date' : this.offers ? 'give' : this.canTalk ? 'court' : 'deed'; }
@@ -330,34 +332,42 @@
             offerBottle(id, text) {
                 this.ui.dialog({ who: 'me', text, options: [this.option(this.X(id === 'dog' ? 'wear_dog' : 'wear'), () => this.wear(id), { cost: 'topic', hot: true }), { label: this.X('keep'), leave: true, fn: () => this.ui.closeDialog() }] });
             }
+            /** To put it on is one thing; what it does is felt only close to the ghost. */
             wear(id) {
-                const st = this.story;
-                st.asked['used:' + id] = true;
+                this.story.asked['used:' + id] = true;
+                this.story.scents.push(id);
                 this.ui.closeDialog();
-                if (id === 'dog') {
+                this.playScene(this.c.scenes[id === 'dog' ? 'dog' : 'perfume'], 'me');
+                this.smelt();
+                this.ui.update();
+            }
+            /** Close enough, the ghost smells whatever is new on the two of them. One wrong bottle spoils any other. */
+            smelt() {
+                const st = this.story, all = st.scents, own = all.filter(id => id !== 'dog');
+                if (!all.length || this.over || far(this.guests[this.dear], this.p) > NEAR.cells)
+                    return;
+                st.scents = [];
+                if (all.includes('dog')) {
                     this.deed('dog');
-                    this.playScene(this.c.scenes.dog, 'me');
+                    this.playScene(this.c.scenes.dog_near, this.dear);
                 }
-                else if (id === st.right) {
-                    st.worn = id;
+                if (own.length && own.every(id => id === st.right)) {
                     this.deed('perfume');
-                    this.playScene(this.c.scenes.perfume, 'me');
+                    this.playScene(this.c.scenes.perfume_near, this.dear);
                 }
-                else {
+                else if (own.length) {
                     // The wrong one covers the right one, and the right one is nowhere to be found any more.
                     const had = this.did('perfume');
                     if (had)
                         st.done.splice(st.done.indexOf('perfume'), 1);
-                    st.worn = id;
                     if (!st.lost.includes('perfume'))
                         st.lost.push('perfume');
                     const right = this.items.find(i => i.clue === st.right);
                     if (!right.found)
                         Object.assign(right, { found: true, gone: true });
                     if (!this.miss({ ...STINK, points: STINK.points + (had ? DEEDS.perfume : 0) }))
-                        this.playScene(this.c.scenes.stink, 'me');
+                        this.playScene(this.c.scenes.stink, this.dear);
                 }
-                this.ui.update();
             }
             holds(id) { return this.items.some(i => i.clue === id && i.found && !i.gone); }
             get have() { return this.hunted.filter(i => i.found && !i.gone); }
@@ -384,7 +394,7 @@
             luNextText() {
                 if (this.won)
                     return this.X('lu_date');
-                const open = Object.keys(DEEDS).filter(d => !this.did(d) && !this.story.lost.includes(d));
+                const open = Object.keys(DEEDS).filter(d => !this.did(d) && !this.story.lost.includes(d) && !this.story.scents.some(id => (id === 'dog' ? 'dog' : 'perfume') === d));
                 return open.length ? this.X('tip_' + open[this.story.tip++ % open.length]) : this.X('tip_none');
             }
 

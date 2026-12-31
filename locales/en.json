@@ -10283,10 +10283,12 @@
             [
               "C",
               "Tu que cavou, meu amigo."
-            ],
+            ]
+          ],
+          "dog_near": [
             [
               "",
-              "Lady Cavendish passa a mão na barba dele, sem luva. Ele olha para longe, com a dignidade de quem posa para uma moeda."
+              "Lady Cavendish sente a colônia antes de ver de quem é. Abaixa-se e passa a mão na barba do Christopher, sem luva. Ele olha para longe, com a dignidade de quem posa para uma moeda."
             ]
           ],
           "dance": [
@@ -10340,17 +10342,23 @@
           "perfume": [
             [
               "",
-              "Duas gotas, atrás da orelha. Do outro lado da praça, Lady Cavendish para no meio de uma frase e vira o rosto para o teu lado, como quem ouviu chamar."
-            ],
+              "Duas gotas, atrás da orelha. Christopher espirra. Não é público-alvo."
+            ]
+          ],
+          "perfume_near": [
             [
               "",
-              "Christopher espirra. Não é público-alvo."
+              "Lady Cavendish para no meio de uma frase e vira o rosto para ti, como quem ouviu chamar."
+            ],
+            [
+              "cavendish",
+              "“Esse cheiro...” Ela não termina. Chega meio passo mais perto, e faz de conta que foi o vento."
             ]
           ],
           "stink": [
             [
               "",
-              "Duas gotas, e as violetas do canteiro mais próximo se fecham. Lady Cavendish tapa o nariz com o leque, do outro lado da praça, sem perder a elegância."
+              "Tu chega perto, e as violetas do canteiro ao lado se fecham. Lady Cavendish tapa o nariz com o leque, sem perder a elegância."
             ],
             [
               "",
